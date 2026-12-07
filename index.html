@@ -8,27 +8,29 @@
 <meta property="og:title" content="Walimatulurus Irfan & Nadia">
 <meta property="og:description" content="Sabtu, 20 Mac 2027 · Dewan Taman Rimba, Hulu Langat">
 <meta property="og:image" content="bg.jpg">
-<meta name="theme-color" content="#faf1df">
+<meta name="theme-color" content="#4a0f1c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Amiri&family=Jost:wght@400;500&display=swap">
 <style>
-/* VOICE: tender, formal, airy — a walimah card on cream paper under a flowered pelamin.
-   IDEA: the invitation opens like a veil lifting: a hazy pelamin sharpens into view, then the page scrolls past it onto cream paper with frosted cards.
-   PICTURE: watercolour enchanted-forest pelamin (Codex) as the scrolling hero; floral crops crown and close the paper.
-   COLOUR and TYPE: cream paper, burgundy ink, olive and soft gold accents; Pinyon Script names, Cormorant Garamond text, Jost small labels.
-   LAYOUT: gate → full-screen hero → stacked glass cards in one phone-width column; glass dock at the bottom, music at the top right. */
-:root{color-scheme:light;--paper:#faf1df;--wine:#6a1729;--wine2:#8a2639;--olive:#56622c;--olive2:#7c8a46;--gold:#b08a4a;--ink:#3a2a24;--mute:#7a6a5f;--glass:rgba(255,253,248,.62);--line:rgba(176,138,74,.35)}
+/* VOICE: formal, romantic, old-world — a walimah card on ivory stationery, wrapped in burgundy lace and olive silk.
+   IDEA: the sealed envelope opens and a lace-edged ivory card rises out of it; the page then unfolds like the rest of a stationery suite.
+   PICTURE: oil-painted olive silk (Codex) as the bands between ivory pages; burgundy panels edged in ivory lace; an ivory plaster oval frame around the pelamin.
+   COLOUR and TYPE: ivory paper, burgundy ink, olive and antique gold; Pinyon Script headings, Cormorant Garamond text and small caps.
+   LAYOUT: gate → olive hero with lace card → alternating ivory pages and olive or burgundy bands in one phone-width column; floating Menu pill. */
+:root{color-scheme:light;--ivory:#f6efe2;--paper:#f6efe2;--wine:#6a1729;--wine2:#8a2639;--wdeep:#4f0f1d;--olive:#56622c;--olive2:#7c8a46;--gold:#a8844a;--ink:#3a2a24;--mute:#7a6a5f;--line:rgba(168,132,74,.38);--cream:#f3e6cc}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ink);font:18px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip;background:var(--ivory) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 body.locked{overflow:hidden;height:100vh}
 .script{font-family:"Pinyon Script",cursive;font-weight:400;line-height:1.1}
-.lbl{font:500 12px/1.4 Jost,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(30px,8vw,38px);line-height:1.1;margin:4px 0 0;color:var(--wine)}
-.div{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 20px;color:var(--gold)}
-.div::before,.div::after{content:"";width:56px;height:1px;background:var(--line)}
-.div svg{width:12px;height:12px}
+.lbl{font:600 12.5px/1.4 "Cormorant Garamond",serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.caps{font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+h2{font:400 clamp(44px,12.5vw,56px)/1.05 "Pinyon Script",cursive;margin:6px 0 0;color:var(--wine)}
+.div{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 22px;color:var(--gold)}
+.div::before,.div::after{content:"";width:64px;height:1px;background:var(--line)}
+.div svg{width:11px;height:11px}
+p{margin:0 0 10px}
 
 /* GATE — a sealed burgundy envelope: tap the wax seal, the seal lifts, the flap opens, light spills out */
 #gate{position:fixed;inset:0;z-index:100;overflow:hidden;background:#4a0f1c;perspective:1400px}
@@ -67,111 +69,178 @@ h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(30px,8
 #gate.gone{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.seal::after,.below .hint{animation:none}.stage,.flap,.seal{transition:none}#gate.s3 .bloom{animation:none}#gate.s3{transition:opacity .4s;opacity:0}}
 
-/* HERO: scrolls with the page */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 18px 90px;overflow:hidden;text-align:center}
-.hbg{position:absolute;inset:-6% 0 0;background:var(--paper) url(bg.jpg) center top/cover;will-change:transform}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(rgba(250,241,223,0),var(--paper))}
-.hcard{position:relative;z-index:2;width:min(86vw,330px);padding:34px 22px 24px;border-radius:26px;background:rgba(255,253,248,.5);backdrop-filter:blur(8px) saturate(1.1);-webkit-backdrop-filter:blur(8px) saturate(1.1);border:1px solid rgba(255,255,255,.85);box-shadow:0 20px 50px rgba(106,23,41,.18);transform:translateY(-6vh)}
-.hcard .names{font-size:clamp(56px,17vw,72px);color:var(--wine);margin:6px 0;line-height:1.05}
-.hcard .amp{display:block;font-size:.55em;color:var(--olive2);margin:-.08em 0}
-.hcard .dt{font:500 12px Jost,sans-serif;letter-spacing:.24em;color:var(--olive);margin-top:6px}
-.scrl{margin-top:18px;font:500 10.5px Jost,sans-serif;letter-spacing:.24em;color:var(--mute)}
-.scrl svg{display:block;margin:6px auto 0;width:14px;height:14px;animation:bob 1.8s ease-in-out infinite}
+/* HERO — olive silk, and the lace-edged card rises out of the envelope */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:70px 14px 60px;overflow:hidden;text-align:center}
+.hbg{position:absolute;inset:-8% 0 0;background:#55602f url(drape.jpg) center/cover;will-change:transform}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 80% 60% at 50% 45%,rgba(30,36,12,0) 30%,rgba(30,36,12,.5))}
+.hcard{position:relative;z-index:2;width:min(90vw,390px);aspect-ratio:620/818;background:url(lacecard.webp) center/100% 100% no-repeat;filter:drop-shadow(0 18px 26px rgba(25,30,8,.45));padding:22.5% 20.5% 23.5%;transform:translateY(75vh) rotate(-1.5deg);transition:transform 1.7s cubic-bezier(.18,.8,.22,1)}
+body.opened .hcard{transform:none}
+.hin{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-5px;padding:8px 6px}
+.hin .lbl{font-size:clamp(10px,2.8vw,12px);letter-spacing:.26em;color:var(--olive)}
+.hin .lead{font-style:italic;font-size:clamp(13px,3.7vw,15.5px);line-height:1.35;color:var(--mute);margin:6px 0 2px}
+.hin .names{font-size:clamp(38px,11.5vw,52px);color:var(--wine);margin:0;line-height:1.02}
+.hin .amp{display:block;font-size:.6em;color:var(--olive2)}
+.hin .dt{font:600 clamp(11px,3vw,13px)/1.5 "Cormorant Garamond",serif;letter-spacing:.2em;color:var(--ink)}
+.hin .vn{font-size:clamp(12px,3.3vw,14px);line-height:1.35;color:var(--mute);letter-spacing:.08em}
+.hin .div{margin:6px auto}.hin .div::before,.hin .div::after{width:28px}
+.hin>*{opacity:0;transition:opacity 1s ease}
+body.opened .hin>*{opacity:1;transition-delay:1s}
+body.opened .hin>*:nth-child(3){transition-delay:1.3s}body.opened .hin>*:nth-child(n+4){transition-delay:1.6s}
+.scrl{position:relative;z-index:2;font:600 11px "Cormorant Garamond",serif;letter-spacing:.3em;color:var(--cream);opacity:0;transition:opacity 1s 2.2s}
+body.opened .scrl{opacity:.9}
+.scrl svg{display:block;margin:4px auto 0;width:14px;height:14px;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
-.hcard>*{opacity:0;transform:translateY(12px);transition:opacity 1s ease,transform 1s ease}
-body.opened .hcard>*{opacity:1;transform:none}
-body.opened .hcard>*:nth-child(2){transition-delay:.25s}body.opened .hcard>*:nth-child(3){transition-delay:.5s}body.opened .hcard>*:nth-child(4){transition-delay:.75s}body.opened .hcard>*:nth-child(5){transition-delay:1s}
 
-/* PAPER */
-.paper{position:relative;z-index:1;padding:0 16px 40px}
-.orn{display:block;width:100%;max-width:560px;margin:0 auto;height:auto;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
-.orn.b{-webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%);margin-top:-40px}
-.col{max-width:520px;margin:0 auto;display:grid;gap:22px}
-.card{position:relative;text-align:center;padding:30px 22px;border-radius:28px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 14px 40px rgba(106,23,41,.09)}
-.col>.card:first-child{margin-top:-40px}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+/* PAGES and BANDS */
+.pg{position:relative;max-width:540px;margin:0 auto;padding:76px 22px;text-align:center}
+.band{position:relative;padding:84px 18px;text-align:center;color:var(--cream);background:#55602f url(drape.jpg) center/cover;isolation:isolate}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(34,40,14,.42),rgba(34,40,14,.55))}
+.band h2,.band .script{color:#fbf2e0;text-shadow:0 2px 10px rgba(20,24,6,.5)}
+.band .lbl{color:#eedcb4}
+.band .div{color:#e2c78f}.band .div::before,.band .div::after{background:rgba(238,220,180,.5)}
+.wband{position:relative;padding:92px 20px;text-align:center;color:var(--cream);background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.07),transparent 60%),linear-gradient(var(--wine),var(--wdeep))}
+.wband::before,.wband::after{content:"";position:absolute;left:0;right:0;height:26px;background:radial-gradient(circle at 9px 0,var(--ivory) 8px,transparent 8.6px) 0 0/18px 10px repeat-x,radial-gradient(circle,rgba(246,238,226,.55) 1.6px,transparent 2.2px) 0 15px/18px 6px repeat-x}
+.wband::before{top:0}
+.wband::after{bottom:0;transform:scaleY(-1)}
+.wband h2{color:#fbf0dc}.wband .lbl{color:#e2c78f}.wband .div{color:#e2c78f}.wband .div::before,.wband .div::after{background:rgba(226,199,143,.45)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
 .rv.in{opacity:1;transform:none}
-.arab{font-family:Amiri,serif;font-size:25px;color:var(--wine);line-height:1.7}
-.par{font-weight:600;font-size:20px;color:var(--wine);line-height:1.35;margin:6px 0}
-.bride{font-size:clamp(40px,11vw,48px);color:var(--wine);margin:8px 0 0}
-.bin{font:500 12px Jost,sans-serif;letter-spacing:.16em;color:var(--mute);margin:0}
-.and{font-size:30px;color:var(--olive2);margin:2px 0}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.mini{padding:22px 12px}
-.ico{width:46px;height:46px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;color:var(--wine);background:rgba(255,255,255,.75);box-shadow:0 4px 12px rgba(106,23,41,.1)}
-.ico svg{width:20px;height:20px}
-.mini b{display:block;font-size:20px;color:var(--wine)}
-.mini span{font-size:16px;color:var(--mute);line-height:1.35;display:block}
 
-/* timeline */
-.tl{list-style:none;margin:6px 0 0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:1px;background:var(--line)}
-.tl li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;gap:6px;padding:12px 0}
-.tl .dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fffaf0;border:1px solid var(--line);color:var(--wine);z-index:1}
-.tl .dot svg{width:18px;height:18px}
-.tl time{font:500 13px Jost,sans-serif;letter-spacing:.06em;color:var(--gold);white-space:nowrap}
-.tl strong{display:block;font-size:19px;line-height:1.25;color:var(--ink);font-weight:600}
-.tl small{display:block;font-size:15px;color:var(--mute);line-height:1.3}
-.tl .l{text-align:right}.tl .r{text-align:left}
+/* invitation text */
+.arab{font-family:Amiri,serif;font-size:26px;color:var(--wine);line-height:1.7}
+.par{font-weight:600;font-size:18px;letter-spacing:.12em;text-transform:uppercase;color:var(--wine);line-height:1.6;margin:10px 0}
+.par i{display:block;font:400 italic 26px "Cormorant Garamond",serif;letter-spacing:0;text-transform:none;color:var(--gold)}
+.bride{font-size:clamp(46px,13vw,58px);color:var(--wine);margin:10px 0 0;line-height:1.05}
+.bin{font-weight:600;font-size:13px;letter-spacing:.24em;color:var(--mute);margin:0}
+.and{font-size:34px;color:var(--olive2);margin:4px 0}
 
-.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.cd div{padding:14px 2px 10px;border-radius:16px;background:rgba(255,255,255,.7);box-shadow:0 4px 14px rgba(106,23,41,.07)}
-.cd b{display:block;font-size:clamp(28px,8vw,38px);line-height:1.05;color:var(--wine);font-weight:600;font-variant-numeric:tabular-nums}
-.cd small{font:500 10.5px Jost,sans-serif;letter-spacing:.16em;color:var(--mute)}
-.gmap{display:block;width:100%;height:230px;border:0;border-radius:18px;margin:16px 0 0}
-.addr b{display:block;font-size:21px;color:var(--wine)}
-.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:16px}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 16px;border-radius:40px;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.75);color:var(--wine);font:500 13px Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 4px 14px rgba(106,23,41,.1)}
-.btn.fill{background:linear-gradient(145deg,var(--wine2),var(--wine));color:#fbefe0;border-color:transparent}
-.btn svg{width:18px;height:18px}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.slide:focus-visible,.badge:focus-visible,.dock a:focus-visible,.dock button:focus-visible,#mus:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
-.doa{font-style:italic;font-size:18px;line-height:1.7;margin:0}
+/* oval frame */
+.oval{position:relative;width:min(76vw,320px);aspect-ratio:760/1051;margin:6px auto 22px}
+.oval .ph{position:absolute;left:18.5%;right:18.5%;top:19.5%;bottom:19.5%;border-radius:50%;background:#e8dcc6 url(bg.jpg) center 30%/cover;filter:sepia(.2) saturate(.9)}
+.oval::after{content:"";position:absolute;inset:0;background:url(ovalframe.webp) center/100% 100% no-repeat;filter:drop-shadow(0 10px 18px rgba(20,24,6,.45))}
+.meet{font-size:20px;line-height:1.5;margin:0}
+.meet b{display:block;font-weight:600;letter-spacing:.18em;font-size:17px;text-transform:uppercase;color:#fbf2e0}
 
+/* lace panel */
+.lpanel{position:relative;width:min(92vw,400px);aspect-ratio:620/818;margin:0 auto;background:url(lacepanel.webp) center/100% 100% no-repeat;filter:drop-shadow(0 16px 24px rgba(79,15,29,.3));padding:24% 22% 25%;color:var(--cream)}
+.lpanel>div{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}
+.lpanel .script{font-size:clamp(32px,9vw,42px);color:#fbf0dc;margin-bottom:4px}
+.lpanel dl{margin:0;display:grid;gap:8px}
+.lpanel dt{font-weight:600;font-size:11px;letter-spacing:.3em;color:#e2c78f}
+.lpanel dd{margin:0;font-size:clamp(15px,4.2vw,17px);line-height:1.3}
+.lpanel .btn{margin-top:12px;min-height:40px;padding:8px 16px;font-size:11px}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 26px;border-radius:40px;border:1px solid var(--wine);background:transparent;color:var(--wine);font:600 13px "Cormorant Garamond",serif;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn.fill{background:var(--wine);color:#fbefe0;box-shadow:0 6px 16px rgba(106,23,41,.22)}
+.btn.lt{border-color:rgba(246,234,210,.8);color:#fbf0dc}
+.btn svg{width:17px;height:17px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,#menuB:focus-visible,#menu a:focus-visible,#mclose:focus-visible,#mus:focus-visible{outline:2px solid var(--olive2);outline-offset:3px}
+
+/* timeline grid */
+.tg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px}
+.tg li{display:flex;flex-direction:column;align-items:center}
+.tg li:last-child:nth-child(odd){grid-column:1/-1}
+.tg svg{width:40px;height:40px;color:var(--wine);margin-bottom:8px}
+.tg time{font-weight:600;font-size:15px;letter-spacing:.16em;color:var(--gold)}
+.tg strong{font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);line-height:1.3;margin-top:2px}
+.tg small{font-size:16px;font-style:italic;color:var(--mute);line-height:1.3;margin-top:2px}
+
+/* countdown */
+.cd{display:flex;justify-content:center;align-items:flex-start;gap:4px;margin-top:4px}
+.cd div{min-width:58px}
+.cd b{display:block;font:500 clamp(40px,12vw,54px)/1 "Cormorant Garamond",serif;color:#fbf2e0;font-variant-numeric:tabular-nums;text-shadow:0 2px 10px rgba(20,24,6,.45)}
+.cd small{font-weight:600;font-size:11px;letter-spacing:.24em;color:#eedcb4}
+.cd i{font:400 clamp(32px,9vw,44px)/1.1 "Cormorant Garamond",serif;color:#e2c78f;font-style:normal}
+
+/* location */
+.venue{font-weight:600;font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:#fbf0dc;margin:0}
+.addr{font-size:18px;color:#ead9c0;margin:4px 0 0}
+.gmap{display:block;width:100%;max-width:460px;height:230px;margin:24px auto 0;border:6px solid #f3e6cc;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+
+/* dress code */
+.sw{display:flex;justify-content:center;gap:clamp(8px,3vw,16px);margin-top:22px;flex-wrap:wrap}
+.sw div{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.sw i{width:clamp(46px,13vw,58px);aspect-ratio:1/1.6;border-radius:999px 999px 6px 6px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.18),0 6px 14px rgba(58,42,36,.15)}
+
+/* RSVP envelope */
+.renv{position:relative;width:200px;aspect-ratio:3/2;margin:0 auto 26px;background:linear-gradient(160deg,var(--wine2),var(--wine) 60%,var(--wdeep));border-radius:4px;box-shadow:0 14px 26px rgba(79,15,29,.3);outline:1px dashed rgba(243,230,204,.55);outline-offset:-9px}
+.renv::before{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 62%);background:linear-gradient(#7d2033,#5e1424);filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.renv::after{content:"";position:absolute;left:50%;top:62%;width:58px;aspect-ratio:420/560;transform:translate(-50%,-50%);background:url(seal.webp) center/contain no-repeat;filter:drop-shadow(0 4px 5px rgba(30,0,8,.45))}
 form{display:grid;gap:14px;text-align:left}
-label{display:grid;gap:5px;font:500 12px Jost,sans-serif;letter-spacing:.08em;color:var(--mute)}
-input,select,textarea{width:100%;font:17px/1.4 "Cormorant Garamond",serif;color:var(--ink);background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:14px;padding:12px 14px;letter-spacing:0}
-textarea{min-height:96px;resize:vertical}
+label{display:grid;gap:6px;font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--mute)}
+input,select,textarea{width:100%;font:18px/1.4 "Cormorant Garamond",serif;color:var(--ink);background:#ebe7d9;border:0;border-bottom:1px solid var(--line);border-radius:4px;padding:12px 14px;letter-spacing:0}
+textarea{min-height:100px;resize:vertical}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seg label{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:14px;cursor:pointer;color:var(--wine);background:rgba(255,255,255,.6);font:500 13px Jost,sans-serif;letter-spacing:.1em}
+.seg label{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:4px;cursor:pointer;color:var(--wine);background:#ebe7d9;letter-spacing:.16em}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label:has(input:checked){background:linear-gradient(145deg,var(--wine2),var(--wine));color:#fbefe0;border-color:transparent}
-.seg label:has(input:focus-visible){outline:2px solid var(--olive);outline-offset:2px}
+.seg label:has(input:checked){background:var(--wine);color:#fbefe0;border-color:var(--wine)}
+.seg label:has(input:focus-visible){outline:2px solid var(--olive2);outline-offset:2px}
+form .btn{width:100%}
 .ok{display:none}.ok.show{display:block}
-.ok .script{font-size:44px;color:var(--wine)}
-.note{font-size:14px;color:var(--mute);text-align:center;margin:10px 0 0}
-.wl{display:grid;gap:10px;max-height:420px;overflow-y:auto;margin-top:20px;text-align:left;padding:2px}
-.w{background:rgba(255,255,255,.75);border-radius:16px;padding:12px 16px;box-shadow:0 3px 10px rgba(106,23,41,.06)}
-.w b{color:var(--wine);font-size:17px}
-.w p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.w time{font:400 11px Jost,sans-serif;color:var(--mute)}
+.ok .script{font-size:48px;color:var(--wine)}
+.note{font-size:15px;font-style:italic;color:var(--mute);text-align:center;margin:10px 0 0}
+
+/* wishes */
+.wl{display:grid;gap:12px;max-height:440px;overflow-y:auto;margin-top:24px;text-align:left;padding:2px}
+.w{background:rgba(255,253,247,.65);border:1px solid var(--line);border-radius:3px;padding:14px 16px}
+.w b{color:var(--wine);font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.w p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.w time{font-size:13px;font-style:italic;color:var(--mute)}
 .empty{text-align:center;color:var(--mute);font-style:italic}
-.live{display:inline-flex;align-items:center;gap:6px;font:400 12px Jost,sans-serif;color:var(--mute)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-style:italic;color:var(--mute)}
 .live i{width:7px;height:7px;border-radius:50%;background:#6f9a3a;box-shadow:0 0 6px #6f9a3a}
 .live.off i{background:#a99;box-shadow:none}
-.qr{width:min(60vw,220px);aspect-ratio:1;margin:16px auto 0;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(106,23,41,.1)}
-.qr svg{width:80%;height:80%}
-.bank{margin-top:12px;font-size:16px}
-.bank b{color:var(--wine)}
-.ct{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line);text-align:left}
-.ct:last-child{border:0}
-.ct span{display:block;font-size:15px;color:var(--mute)}
-.ct .btn{min-height:44px}
-.close .script{font-size:44px;color:var(--wine)}
-.close p{margin:4px 0}
-footer{text-align:center;padding:8px 16px 120px;font:400 12px Jost,sans-serif;letter-spacing:.08em;color:var(--mute)}
 
-.dock{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px;border-radius:24px;background:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.45));backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(106,23,41,.14);transform:translateY(160%);transition:transform .8s 1s ease}
-body.opened .dock{transform:none}
-.dock a,.dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;border:0;background:none;color:var(--wine);text-decoration:none;font:500 9.5px Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;border-radius:18px;cursor:pointer}
-.dock a:hover,.dock button:hover{background:rgba(106,23,41,.06)}
-.dock svg{width:19px;height:19px}
-#mus{position:fixed;right:14px;top:max(14px,env(safe-area-inset-top));z-index:101;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:rgba(255,253,248,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--wine);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(106,23,41,.15)}
+/* FAQ */
+.faq{text-align:left;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 2px;cursor:pointer;font-weight:600;font-size:19px;line-height:1.3;color:var(--wine)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;font-weight:400;color:var(--gold);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 2px 16px;color:var(--ink)}
+
+/* gift oval */
+.loval{position:relative;width:min(88vw,370px);aspect-ratio:700/925;margin:8px auto 0;background:url(laceoval.webp) center/100% 100% no-repeat;filter:drop-shadow(0 16px 24px rgba(20,24,6,.4));padding:27% 22% 28%;color:var(--cream)}
+.loval>div{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.loval .script{font-size:clamp(34px,10vw,44px);color:#fbf0dc}
+.qr{width:min(28vw,108px);aspect-ratio:1;margin:8px auto 10px;padding:7px;background:#fff;border-radius:4px}
+.qr svg{width:100%;height:100%;display:block}
+.bank{font-size:16px;line-height:1.35;margin:0}
+.bank b{display:block;font-weight:600;letter-spacing:.08em;color:#f0d9a8}
+
+.doa{font-style:italic;font-size:19px;line-height:1.75;margin:0}
+.ct{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line);text-align:left}
+.ct:last-child{border:0}
+.ct b{font-weight:600;font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--wine)}
+.ct span{display:block;font-size:16px;font-style:italic;color:var(--mute)}
+.ct .btn{min-height:44px;padding:8px 18px;font-size:12px}
+
+/* closing */
+.mono{width:150px;height:150px;margin:20px auto 18px;display:block;color:#f3e6cc}
+.fin{padding:96px 20px 120px}
+.fin .script{font-size:clamp(46px,13vw,58px)}
+.top{display:inline-block;margin-top:26px;color:#f3e6cc;font-weight:600;font-size:12px;letter-spacing:.3em;text-decoration:underline;text-underline-offset:6px}
+
+/* floating menu */
+#menuB{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:45;transform:translate(-50%,160%);transition:transform .8s 2s ease;min-height:46px;padding:0 26px;border:1px solid rgba(243,230,204,.6);border-radius:40px;background:rgba(106,23,41,.92);color:#fbefe0;font:600 12.5px "Cormorant Garamond",serif;letter-spacing:.3em;cursor:pointer;box-shadow:0 8px 22px rgba(58,10,20,.35);display:flex;align-items:center;gap:10px}
+#menuB svg{width:16px;height:16px}
+body.opened #menuB{transform:translate(-50%,0)}
+#menu{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:rgba(246,239,226,.97);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+#menu.open{opacity:1;visibility:visible;transition:opacity .4s}
+#menu nav{display:grid;gap:4px;text-align:center}
+#menu .script{font-size:44px;color:var(--wine);margin-bottom:10px}
+#menu a{display:block;padding:9px 12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.28em;text-transform:uppercase}
+#menu a:hover{color:var(--wine)}
+#mclose{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--wine);font-size:26px;line-height:1;cursor:pointer}
+#mus{position:fixed;right:14px;top:max(14px,env(safe-area-inset-top));z-index:101;width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,230,204,.7);background:rgba(106,23,41,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fbefe0;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(58,10,20,.25)}
 #mus svg{width:18px;height:18px}
 #mus.on svg{animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
-@media(max-width:380px){.tl strong{font-size:17px}.tl small{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.badge,.slide span,#mus.on svg,.scrl svg{animation:none}.rv{opacity:1;transform:none;transition:none}.hcard>*{transition:none}#gate .gbg,#gate .gwrap,#gate .haze{transition:none}#gate.open .bloom{animation:none}}
+@media(prefers-reduced-motion:reduce){#mus.on svg,.scrl svg{animation:none}.rv{opacity:1;transform:none;transition:none}.hcard,.hin>*,.scrl{transition:none}}
 </style>
 </head>
 <body class="locked">
@@ -205,138 +274,197 @@ body.opened .dock{transform:none}
   <div class="bloom"></div>
 </div>
 
-<!-- HERO -->
 <header class="hero" id="home">
   <div class="hbg" id="hbg" aria-hidden="true"></div>
-  <div class="hcard">
+  <div class="hcard"><div class="hin">
     <div class="lbl">Walimatulurus</div>
-    <div class="div" style="margin:10px auto 4px"><svg><use href="#dm"/></svg></div>
+    <p class="lead">Dengan penuh kesyukuran, anda dijemput ke majlis perkahwinan</p>
     <h1 class="names script">Irfan<span class="amp">&amp;</span>Nadia</h1>
+    <div class="div"><svg><use href="#dm"/></svg></div>
     <div class="dt">SABTU · 20 MAC 2027</div>
-    <div class="scrl">SCROLL<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>
-  </div>
+    <div class="vn">Dewan Taman Rimba<br>Hulu Langat</div>
+  </div></div>
+  <div class="scrl">SKROL<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>
 </header>
 
-<main class="paper">
-  <div class="col">
-    <section class="card rv" id="butiran">
-      <div class="lbl">Butiran</div>
-      <div class="div"><svg><use href="#dm"/></svg></div>
-      <div class="arab">بِسْمِ ٱللّٰهِ ٱلرَّحْمٰنِ ٱلرَّحِيمِ</div>
-      <p style="margin:6px 0 10px">Dengan penuh kesyukuran ke hadrat Allah S.W.T</p>
-      <p class="par">Encik Hakim bin Rahman<br>&amp;<br>Puan Salmah binti Yusof</p>
-      <p style="margin:12px 0">Dengan sukacitanya ingin mengundang<br>Dato' Seri | Datin Seri | Dato' | Datin | Tuan | Puan | Encik | Cik<br>seisi keluarga ke majlis perkahwinan puteri kami</p>
-      <p class="bride script">Nadia Hakim</p><p class="bin">BINTI HAKIM</p>
-      <p class="and script">&amp;</p>
-      <p class="bride script">Irfan Zulkifli</p><p class="bin">BIN ZULKIFLI</p>
-    </section>
+<main>
+  <section class="pg rv" id="butiran">
+    <div class="arab">بِسْمِ ٱللّٰهِ ٱلرَّحْمٰنِ ٱلرَّحِيمِ</div>
+    <div class="div"><svg><use href="#dm"/></svg></div>
+    <p>Dengan penuh kesyukuran ke hadrat Allah S.W.T</p>
+    <p class="par">Encik Hakim bin Rahman<i>&amp;</i>Puan Salmah binti Yusof</p>
+    <p>dengan sukacitanya ingin mengundang<br>Dato' Seri | Datin Seri | Dato' | Datin | Tuan | Puan | Encik | Cik<br>seisi keluarga ke majlis perkahwinan puteri kami</p>
+    <p class="bride script">Nadia Hakim</p><p class="bin">BINTI HAKIM</p>
+    <p class="and script">&amp;</p>
+    <p class="bride script">Irfan Zulkifli</p><p class="bin">BIN ZULKIFLI</p>
+  </section>
 
-    <div class="duo">
-      <a class="card mini rv" href="#lokasi" style="text-decoration:none"><div class="ico"><svg><use href="#i-pin"/></svg></div><b>Lokasi</b><span>Dewan Taman Rimba, Hulu Langat</span></a>
-      <a class="card mini rv" href="#kira" style="text-decoration:none"><div class="ico"><svg><use href="#i-cal"/></svg></div><b>Tarikh</b><span>Sabtu<br>20 Mac 2027</span></a>
+  <section class="band" id="tempat">
+    <div class="rv">
+      <div class="lbl">Bertemu di</div>
+      <h2>Taman Rimba</h2>
+      <div class="div"><svg><use href="#dm"/></svg></div>
+      <div class="oval"><div class="ph" role="img" aria-label="Pelamin majlis"></div></div>
+      <p class="meet"><b>Dewan Taman Rimba</b>Hulu Langat, Selangor<br>Sabtu, 20 Mac 2027</p>
     </div>
+  </section>
 
-    <section class="card rv" id="aturcara">
-      <div class="lbl">Aturcara</div>
-      <h2>Atur Cara Majlis</h2>
-      <div class="div"><svg><use href="#dm"/></svg></div>
-      <ol class="tl" id="tl"></ol>
-      <p class="note">Kod pakaian: tona hutan (hijau zaitun, merah anggur, krim)</p>
-    </section>
+  <section class="pg rv">
+    <div class="lpanel"><div>
+      <div class="script">Butiran Majlis</div>
+      <dl>
+        <div><dt>TARIKH</dt><dd>Sabtu, 20 Mac 2027<br>11 Ramadan 1448H</dd></div>
+        <div><dt>MASA</dt><dd>11:00 pagi – 4:00 petang</dd></div>
+        <div><dt>TEMPAT</dt><dd>Dewan Taman Rimba,<br>Hulu Langat</dd></div>
+      </dl>
+      <a class="btn lt" href="#aturcara">Lihat Aturcara</a>
+    </div></div>
+  </section>
 
-    <section class="card rv" id="kira">
+  <section class="pg rv" id="aturcara" style="padding-top:20px">
+    <div class="lbl">Aturcara</div>
+    <h2>Perjalanan Hari Kami</h2>
+    <div class="div"><svg><use href="#dm"/></svg></div>
+    <ol class="tg" id="tl"></ol>
+  </section>
+
+  <section class="band" id="kira">
+    <div class="rv">
       <div class="lbl">Detik Menjelang</div>
-      <h2>Menuju Hari Bahagia</h2>
+      <h2>Menghitung Hari</h2>
       <div class="div"><svg><use href="#dm"/></svg></div>
-      <div class="cd"><div><b id="d">0</b><small>HARI</small></div><div><b id="h">00</b><small>JAM</small></div><div><b id="m">00</b><small>MINIT</small></div><div><b id="s">00</b><small>SAAT</small></div></div>
-      <div class="btns"><a class="btn fill gcal" href="#" target="_blank" rel="noopener"><svg><use href="#i-cal"/></svg>Simpan Tarikh</a></div>
-    </section>
+      <div class="cd"><div><b id="d">0</b><small>HARI</small></div><i>:</i><div><b id="h">00</b><small>JAM</small></div><i>:</i><div><b id="m">00</b><small>MINIT</small></div><i>:</i><div><b id="s">00</b><small>SAAT</small></div></div>
+      <div class="btns"><a class="btn lt gcal" href="#" target="_blank" rel="noopener"><svg><use href="#i-cal"/></svg>Simpan Tarikh</a></div>
+    </div>
+  </section>
 
-    <section class="card rv" id="lokasi">
+  <section class="pg rv" id="pakaian">
+    <div class="lbl">Kod Pakaian</div>
+    <h2>Tona Hutan</h2>
+    <div class="div"><svg><use href="#dm"/></svg></div>
+    <p>Kami amat menghargai jika tetamu dapat memadankan busana dengan palet lembut ini.</p>
+    <div class="sw">
+      <div><i style="background:#56622c"></i>Zaitun</div>
+      <div><i style="background:#6a1729"></i>Anggur</div>
+      <div><i style="background:#a4505f"></i>Mawar</div>
+      <div><i style="background:#dcb8ad"></i>Blush</div>
+      <div><i style="background:#ece0c8"></i>Krim</div>
+    </div>
+  </section>
+
+  <section class="wband" id="lokasi">
+    <div class="rv">
       <div class="lbl">Lokasi Majlis</div>
       <h2>Panduan ke Lokasi</h2>
       <div class="div"><svg><use href="#dm"/></svg></div>
-      <div class="addr"><b>Dewan Taman Rimba</b>Lot 12, Jalan Hutan Lipur,<br>43100 Hulu Langat, Selangor</div>
+      <p class="venue">Dewan Taman Rimba</p>
+      <p class="addr">Lot 12, Jalan Hutan Lipur,<br>43100 Hulu Langat, Selangor</p>
       <iframe class="gmap" title="Peta lokasi majlis" loading="lazy" src="https://maps.google.com/maps?q=Dewan%20Taman%20Rimba%2C%20Hulu%20Langat%2C%20Selangor&output=embed"></iframe>
       <div class="btns">
-        <a class="btn" id="gmapb" href="#" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Google Maps</a>
-        <a class="btn" id="waze" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9 9 0 0 0-9 9c0 2 .7 3.6 1.8 4.8-.6.9-1.6 1.4-2.8 1.5 1.6 1.4 3.6 1.7 5.4 1.3A9 9 0 1 0 12 2zm-3 8a1.2 1.2 0 1 1 0-2.4A1.2 1.2 0 0 1 9 10zm6 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zm-3 5c-2 0-3.4-1-4-2.4h8C15.4 14 14 15 12 15z"/></svg>Waze</a>
+        <a class="btn lt" id="gmapb" href="#" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Lihat Peta</a>
+        <a class="btn lt" id="waze" href="#" target="_blank" rel="noopener">Waze</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="card rv" id="rsvp">
-      <div class="lbl">RSVP</div>
-      <h2>Sahkan Kehadiran</h2>
-      <div class="div"><svg><use href="#dm"/></svg></div>
-      <p class="note" style="margin:-6px 0 18px">Mohon maklumkan sebelum 1 Mac 2027</p>
-      <form id="rf" novalidate>
-        <label>NAMA PENUH<input id="rn" autocomplete="name" maxlength="80"></label>
-        <label>NO. TELEFON<input id="rp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="012-345 6789"></label>
-        <div class="seg" role="radiogroup" aria-label="Kehadiran"><label><input type="radio" name="att" value="hadir" checked>HADIR</label><label><input type="radio" name="att" value="tidak">TIDAK HADIR</label></div>
-        <label id="paxw">BILANGAN ORANG<select id="rx"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
-        <button class="btn fill" type="submit">Hantar RSVP</button>
-        <p class="note" id="rerr" role="alert"></p>
-      </form>
-      <div class="ok" id="rok" aria-live="polite"><div class="script">Terima kasih</div><p id="rmsg"></p><button class="btn" id="redit" type="button">Ubah jawapan</button></div>
-    </section>
+  <section class="pg rv" id="rsvp">
+    <div class="renv" aria-hidden="true"></div>
+    <div class="lbl">RSVP</div>
+    <h2>Mohon Maklum Balas</h2>
+    <div class="div"><svg><use href="#dm"/></svg></div>
+    <p class="note" style="margin:-8px 0 22px">Sila maklumkan kehadiran sebelum 1 Mac 2027</p>
+    <form id="rf" novalidate>
+      <label>NAMA PENUH<input id="rn" autocomplete="name" maxlength="80"></label>
+      <label>NO. TELEFON<input id="rp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="012-345 6789"></label>
+      <div class="seg" role="radiogroup" aria-label="Kehadiran"><label><input type="radio" name="att" value="hadir" checked>HADIR</label><label><input type="radio" name="att" value="tidak">TIDAK HADIR</label></div>
+      <label id="paxw">BILANGAN ORANG<select id="rx"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <button class="btn fill" type="submit">Hantar</button>
+      <p class="note" id="rerr" role="alert"></p>
+    </form>
+    <div class="ok" id="rok" aria-live="polite"><div class="script">Terima kasih</div><p id="rmsg"></p><button class="btn" id="redit" type="button">Ubah jawapan</button></div>
+  </section>
 
-    <section class="card rv" id="ucapan">
-      <div class="lbl">Titipan Doa</div>
-      <h2>Ucapan Tetamu</h2>
-      <div class="div"><svg><use href="#dm"/></svg></div>
-      <p style="margin:-4px 0 6px">Setiap doa dan ucapan anda amat bermakna buat kami.</p>
-      <p style="margin:0 0 16px"><span class="live off" id="live"><i></i><span id="livet">Menyambung…</span></span></p>
-      <form id="wf" novalidate>
-        <label>NAMA<input id="wn" maxlength="60" autocomplete="name"></label>
-        <label>UCAPAN<textarea id="wm" maxlength="400" placeholder="Selamat pengantin baru…"></textarea></label>
-        <button class="btn fill" type="submit">Hantar Ucapan</button>
-        <p class="note" id="werr" role="alert"></p>
-      </form>
-      <div class="wl" id="wl" aria-live="polite"><p class="empty">Jadilah yang pertama menghantar ucapan.</p></div>
-    </section>
+  <section class="pg rv" id="ucapan" style="padding-top:20px">
+    <div class="lbl">Titipan Doa</div>
+    <h2>Ucapan Tetamu</h2>
+    <div class="div"><svg><use href="#dm"/></svg></div>
+    <p>Setiap doa dan ucapan anda amat bermakna buat kami.</p>
+    <p style="margin:0 0 18px"><span class="live off" id="live"><i></i><span id="livet">Menyambung…</span></span></p>
+    <form id="wf" novalidate>
+      <label>NAMA<input id="wn" maxlength="60" autocomplete="name"></label>
+      <label>UCAPAN<textarea id="wm" maxlength="400" placeholder="Selamat pengantin baru…"></textarea></label>
+      <button class="btn fill" type="submit">Hantar Ucapan</button>
+      <p class="note" id="werr" role="alert"></p>
+    </form>
+    <div class="wl" id="wl" aria-live="polite"><p class="empty">Jadilah yang pertama menghantar ucapan.</p></div>
+  </section>
 
-    <section class="card rv" id="salam">
-      <div class="lbl">Gift</div>
+  <section class="band" id="salam">
+    <div class="rv">
+      <div class="lbl">Hadiah</div>
       <h2>Salam Kaut</h2>
       <div class="div"><svg><use href="#dm"/></svg></div>
-      <p style="margin:0">Kehadiran dan doa anda sudah memadai. Jika ingin memberi salam kaut, boleh gunakan QR di bawah.</p>
-      <div class="qr" aria-label="Contoh kod QR"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" id="qrsvg"></svg></div>
-      <p class="bank"><b>Maybank · 1234 5678 9012</b><br>Nadia binti Hakim</p>
-      <p class="note">QR dan nombor akaun ini contoh sahaja</p>
-      <div class="btns"><button class="btn" id="copyacc" type="button">Salin No. Akaun</button></div>
-    </section>
+      <p style="max-width:360px;margin:0 auto 6px">Kehadiran dan doa anda sudah memadai. Jika ingin memberi salam kaut, boleh gunakan QR di bawah.</p>
+      <div class="loval"><div>
+        <div class="script">Terima kasih</div>
+        <div class="qr" aria-label="Contoh kod QR"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" id="qrsvg"></svg></div>
+        <p class="bank"><b>Maybank<br>1234 5678 9012</b>Nadia binti Hakim</p>
+      </div></div>
+      <div class="btns"><button class="btn lt" id="copyacc" type="button">Salin No. Akaun</button></div>
+      <p class="note" style="color:#eedcb4">QR dan nombor akaun ini contoh sahaja</p>
+    </div>
+  </section>
 
-    <section class="card rv" id="doa">
-      <div class="lbl">Doa Pengantin</div>
-      <div class="div"><svg><use href="#dm"/></svg></div>
-      <p class="doa">“Ya Allah, berkatilah majlis ini. Kurniakanlah kepada kedua mempelai ini kebahagiaan, ketenangan dan kasih sayang yang berpanjangan. Jadikanlah mereka pasangan yang saling melengkapi di dunia dan di akhirat. Amin ya Rabbal 'Alamin.”</p>
-    </section>
+  <section class="pg rv" id="soalan">
+    <div class="lbl">Soalan Lazim</div>
+    <h2>Untuk Tetamu</h2>
+    <div class="div"><svg><use href="#dm"/></svg></div>
+    <div class="faq" id="faq"></div>
+  </section>
 
-    <section class="card rv" id="hubungi">
-      <div class="lbl">Hubungi</div>
-      <h2>Untuk Pertanyaan</h2>
-      <div class="div"><svg><use href="#dm"/></svg></div>
-      <div id="ct"></div>
-    </section>
+  <section class="pg rv" id="doa" style="padding-top:20px">
+    <div class="lbl">Doa Pengantin</div>
+    <div class="div"><svg><use href="#dm"/></svg></div>
+    <p class="doa">“Ya Allah, berkatilah majlis ini. Kurniakanlah kepada kedua mempelai ini kebahagiaan, ketenangan dan kasih sayang yang berpanjangan. Jadikanlah mereka pasangan yang saling melengkapi di dunia dan di akhirat. Amin ya Rabbal 'Alamin.”</p>
+  </section>
 
-    <section class="card rv close">
-      <div class="div"><svg><use href="#i-heart" width="12" height="12"/></svg></div>
-      <p style="font-style:italic;color:var(--mute)">Dengan penuh kasih,</p>
+  <section class="pg rv" id="hubungi" style="padding-top:20px">
+    <div class="lbl">Hubungi</div>
+    <h2>Untuk Pertanyaan</h2>
+    <div class="div"><svg><use href="#dm"/></svg></div>
+    <div id="ct"></div>
+  </section>
+
+  <section class="band fin">
+    <div class="rv">
+      <div class="lbl">Dengan Penuh Kasih</div>
+      <svg class="mono" id="mono" viewBox="0 0 150 150" aria-hidden="true"></svg>
       <p class="script">Irfan &amp; Nadia</p>
-      <p class="lbl" style="color:var(--olive)">Sabtu · 20 Mac 2027</p>
-    </section>
-  </div>
-  <img class="orn b" src="orn-bot.jpg" alt="" aria-hidden="true">
+      <p style="color:#ead9c0">Kehadiran dan doa anda amat kami hargai.</p>
+      <a class="top" href="#home">KEMBALI KE ATAS</a>
+    </div>
+  </section>
 </main>
-<footer>Kehadiran dan doa anda amat kami hargai</footer>
 
-<nav class="dock" aria-label="Navigasi">
-  <a href="#butiran"><svg><use href="#i-book"/></svg>Butiran</a>
-  <a href="#lokasi"><svg><use href="#i-pin"/></svg>Lokasi</a>
-  <a href="#rsvp"><svg><use href="#i-mail"/></svg>RSVP</a>
-  <a class="gcal" href="#" target="_blank" rel="noopener"><svg><use href="#i-cal"/></svg>Kalendar</a>
-  <a href="#hubungi"><svg><use href="#i-phone"/></svg>Hubungi</a>
-</nav>
+<button id="menuB" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>MENU</button>
+<div id="menu" role="dialog" aria-label="Menu">
+  <button id="mclose" aria-label="Tutup menu">×</button>
+  <nav>
+    <div class="script">Irfan &amp; Nadia</div>
+    <a href="#butiran">Jemputan</a>
+    <a href="#tempat">Tempat</a>
+    <a href="#aturcara">Aturcara</a>
+    <a href="#kira">Kiraan Detik</a>
+    <a href="#pakaian">Kod Pakaian</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#rsvp">RSVP</a>
+    <a href="#ucapan">Ucapan</a>
+    <a href="#salam">Salam Kaut</a>
+    <a href="#soalan">Soalan Lazim</a>
+    <a href="#hubungi">Hubungi</a>
+    <a class="gcal" href="#" target="_blank" rel="noopener">Simpan ke Kalendar</a>
+  </nav>
+</div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <script type="module">
@@ -348,7 +476,21 @@ const SCHED=[['11:00 PAGI','Ketibaan Tetamu','Jamuan makan bermula','people'],['
 const CONTACTS=[['Encik Hakim','Bapa pengantin perempuan','60123456789','012-345 6789'],['Puan Salmah','Ibu pengantin perempuan','60139876543','013-987 6543'],['Aiman','Abang pengantin','60171234567','017-123 4567']];
 const ACC='123456789012';
 
-$('tl').innerHTML=SCHED.map(([t,a,b,i],k)=>{const txt=`<div class="${k%2?'r':'l'}"><time>${t}</time><strong>${a}</strong><small>${b}</small></div>`;const dot=`<div class="dot"><svg><use href="#i-${i}"/></svg></div>`;return `<li>${k%2?'<div></div>'+dot+txt:txt+dot+'<div></div>'}</li>`}).join('');
+$('tl').innerHTML=SCHED.map(([t,a,b,i])=>`<li><svg><use href="#i-${i}"/></svg><time>${t}</time><strong>${a}</strong><small>${b}</small></li>`).join('');
+const FAQ=[['Pukul berapa sebaiknya saya tiba?','Jamuan bermula jam 11:00 pagi. Pengantin dijangka tiba sekitar 12:30 tengah hari.'],['Adakah tempat letak kereta disediakan?','Ya, di dalam kawasan dewan. Tempat agak terhad, jadi digalakkan berkongsi kenderaan.'],['Bolehkah saya membawa anak-anak?','Boleh, anak-anak dialu-alukan. Sila masukkan mereka dalam bilangan orang semasa RSVP.'],['Ada surau berdekatan?','Ada, di dalam kawasan Taman Rimba, kira-kira dua minit berjalan kaki dari dewan.'],['Bila tarikh akhir RSVP?','Mohon maklumkan kehadiran sebelum 1 Mac 2027 supaya kami dapat membuat persiapan.']];
+$('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+// monogram wreath: two olive sprigs around the initials
+{let s='<circle cx="75" cy="75" r="52" fill="none" stroke="currentColor" stroke-width=".8" opacity=".7"/>';
+for(let k=0;k<2;k++)for(let j=0;j<11;j++){const d=k?80-j*13:100+j*13,a=d*Math.PI/180,x=75+62*Math.cos(a),y=75+62*Math.sin(a),r=d+90+(k?-28:28);
+s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6.5" ry="2.6" transform="rotate(${r.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="currentColor" opacity="${(.95-.04*j).toFixed(2)}"/>`}
+s+='<text x="75" y="66" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="30" fill="currentColor">I</text><path d="M58 75h34" stroke="currentColor" stroke-width=".8"/><text x="75" y="106" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="30" fill="currentColor">N</text>';
+$('mono').innerHTML=s}
+// floating menu
+const menu=$('menu'),menuB=$('menuB');
+const setMenu=o=>{menu.classList.toggle('open',o);menuB.setAttribute('aria-expanded',o);if(o)$('mclose').focus();else menuB.focus({preventScroll:true})};
+menuB.addEventListener('click',()=>setMenu(true));$('mclose').addEventListener('click',()=>setMenu(false));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');menuB.setAttribute('aria-expanded',false)}));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))setMenu(false)});
 $('ct').innerHTML=CONTACTS.map(([n,r,w,d])=>`<div class="ct"><div><b>${n}</b><span>${r} · ${d}</span></div><a class="btn" href="https://wa.me/${w}" target="_blank" rel="noopener">WhatsApp</a></div>`).join('');
 const q=encodeURIComponent(PLACE);
 $('waze').href='https://waze.com/ul?q='+q+'&navigate=yes';
