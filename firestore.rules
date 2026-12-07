@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Ucapan: semua orang boleh baca dan tulis ucapan baru, tapi tak boleh ubah atau padam
+    match /wishes/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['name', 'msg', 'at'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.msg is string
+        && request.resource.data.msg.size() > 0
+        && request.resource.data.msg.size() <= 400
+        && request.resource.data.at == request.time;
+      allow update, delete: if false;
+    }
+
+    // RSVP: tetamu boleh hantar sahaja; hanya tuan rumah baca melalui Firebase console
+    match /rsvp/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'phone', 'att', 'pax', 'at'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 20
+        && request.resource.data.att in ['hadir', 'tidak']
+        && request.resource.data.pax is int
+        && request.resource.data.pax >= 0
+        && request.resource.data.pax <= 10
+        && request.resource.data.at == request.time;
+      allow read, update, delete: if false;
+    }
+  }
+}
