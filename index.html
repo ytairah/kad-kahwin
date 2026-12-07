@@ -552,7 +552,7 @@ const draw=t=>{cx.clearRect(0,0,W,H);
   requestAnimationFrame(draw)};
 
 // music: lagu.mp3, starts when the invitation is opened
-const song=new Audio('lagu.mp3');song.loop=true;song.preload='auto';song.volume=0;
+const song=new Audio('lagu.mp3?v=2');song.loop=true;song.preload='auto';song.volume=0;
 let playing=false,fadeT=null;
 const fadeTo=(v,ms,done)=>{clearInterval(fadeT);const st=song.volume,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);song.volume=st+(v-st)*k;if(k>=1){clearInterval(fadeT);done&&done()}},40)};
 const startMusic=()=>{song.play().then(()=>{playing=true;fadeTo(.85,1500);$('mus').classList.add('on');$('mus').setAttribute('aria-label','Hentikan muzik')}).catch(()=>{})};
