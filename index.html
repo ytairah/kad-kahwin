@@ -72,6 +72,7 @@ p{margin:0 0 10px}
 #gate.s4 .base,#gate.s4 .inside,#gate.s4 .pocket{transform:translateY(115%)}
 #gate.s4 .gbg{opacity:1}
 #gate.s5{opacity:0;transition:opacity .6s ease}
+#gfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 #gate.gone{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.seal::after,.below .hint{animation:none}.stage,.flap,.seal{transition:none}.gcard,.base,.inside,.pocket,.gbg{transition:none}}
 
@@ -284,6 +285,7 @@ body.opened #menuB{transform:translate(-50%,0)}
     <button class="seal" id="seal" aria-label="Tekan cop untuk buka jemputan"><span>I &amp; N</span></button>
     <div class="below"><div class="hint">TEKAN COP UNTUK BUKA</div><div class="to">Kepada<b id="guest">Tetamu yang dihormati</b></div></div>
   </div>
+  <canvas id="gfx" aria-hidden="true"></canvas>
 </div>
 
 <header class="hero" id="home">
@@ -566,6 +568,20 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){s
 $('mus').addEventListener('click',()=>playing?stopMusic():startMusic());
 
 // ---- envelope: tap the seal → seal lifts → flap opens → light → pelamin
+// fireflies that slip out of the opened envelope, then stay on as the page's fireflies
+const gfx=$('gfx'),gx=gfx.getContext('2d');let burst=[],bOn=false;
+const bsize=()=>{gfx.width=innerWidth*DPR;gfx.height=innerHeight*DPR;gx.setTransform(DPR,0,0,DPR,0,0)};
+const spawn=t=>{const s=document.querySelector('.stage').getBoundingClientRect(),cxv=s.left+s.width/2,vy=s.top+s.height*.597;
+  const off=(Math.random()-.5)*Math.min(innerWidth*.9,520),y=vy-Math.abs(off)/(s.width/2)*s.height*.151-8;
+  burst.push({x:cxv+off,y,vx:Math.sign(off||1)*(.3+Math.random()*.9),vy:-(.7+Math.random()*1.4),z:.5+Math.random()*.7,ph:Math.random()*1e4,blink:2200+Math.random()*2600,off:Math.random()*800,t0:t})};
+const bdraw=t=>{if(!bOn)return;gx.clearRect(0,0,innerWidth,innerHeight);
+  for(const p of burst){p.vy=p.vy*.986-.004;p.vx*=.99;if(p.vy>-.25)p.vy=-.25;p.x+=p.vx+Math.cos((t+p.ph)*.0012)*.35;p.y+=p.vy;
+    const age=t-p.t0,k=((age+p.off)%p.blink)/p.blink,flash=age<700?1:Math.max(0,Math.sin(Math.min(1,k/.35)*Math.PI)),o=Math.min(1,age/250)*(.2+.8*flash),R=(12+16*flash)*p.z;
+    gx.globalAlpha=o*.9;gx.drawImage(glow,p.x-R,p.y-R,R*2,R*2);gx.globalAlpha=Math.min(1,o+.25);gx.fillStyle='#fffbe6';gx.beginPath();gx.arc(p.x,p.y,1.6*p.z,0,6.283);gx.fill()}
+  gx.globalAlpha=1;requestAnimationFrame(bdraw)};
+const startBurst=()=>{bsize();bOn=true;const t0=performance.now();let c=0;const iv=setInterval(()=>{spawn(performance.now());if(++c>=26)clearInterval(iv)},55);requestAnimationFrame(bdraw)};
+// the escaped fireflies become the page's fireflies, so none pop in or vanish
+const handOff=()=>{burst.forEach((p,i)=>{if(flies[i]){flies[i].x=p.x;flies[i].y=p.y}})};
 const gate=$('gate');let opened=false;
 const open=()=>{if(opened)return;opened=true;startMusic();
   // the card tucked in the envelope rises, then glides to exactly where the hero card sits
@@ -573,12 +589,13 @@ const open=()=>{if(opened)return;opened=true;startMusic();
   const T=reduce?[0,0,0,0,200,400,900]:[0,450,1600,2500,4000,4000,4700];
   setTimeout(()=>gate.classList.add('s1'),T[0]);
   setTimeout(()=>gate.classList.add('s2'),T[1]);
+  if(!reduce)setTimeout(startBurst,T[1]+650);
   setTimeout(()=>{gate.classList.add('s3');if(!reduce)gc.style.transform=`translateY(${-r0.height*.16}px)`},T[2]);
   setTimeout(()=>{gate.classList.add('s4');const h=$('hcard').getBoundingClientRect();gc.classList.add('glide');
     gc.style.transform=`translate(${(h.left+h.width/2)-(r0.left+r0.width/2)}px,${(h.top+h.height/2)-(r0.top+r0.height/2)}px) scale(${h.width/r0.width})`},T[3]);
   setTimeout(()=>gate.classList.add('s5'),T[4]);
-  setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('opened');document.querySelectorAll('.rv').forEach(el=>io.observe(el));if(!reduce&&!petalsOn){petalsOn=true;requestAnimationFrame(draw)}},T[4]);
-  setTimeout(()=>gate.classList.add('gone'),T[6])};
+  setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('opened');document.querySelectorAll('.rv').forEach(el=>io.observe(el));if(!reduce&&!petalsOn){handOff();petalsOn=true;requestAnimationFrame(draw)}},T[4]);
+  setTimeout(()=>{gate.classList.add('gone');bOn=false},T[6])};
 $('gcard').innerHTML=$('hcard').innerHTML.replace(/<(\/?)h1/g,'<$1div');
 $('seal').addEventListener('click',open);
 
