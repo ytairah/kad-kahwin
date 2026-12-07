@@ -30,53 +30,42 @@ h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(30px,8
 .div::before,.div::after{content:"";width:56px;height:1px;background:var(--line)}
 .div svg{width:12px;height:12px}
 
-/* GATE — cinematic: dusk, fireflies gather into the monogram, dawn, then the badge */
-#gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:#1d1411}
-#gate .gbg{position:absolute;inset:-24px;background:#1d1411 url(bg.jpg) center top/cover;filter:blur(9px) brightness(.24) saturate(.7);transform:scale(1.1);transition:filter 3.2s ease,transform 5s ease,opacity 1s ease}
-#gate.dawn .gbg{filter:blur(6px) brightness(1) saturate(.9);transform:scale(1.04)}
-#gate .haze{position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,rgba(255,250,238,0) 0,rgba(255,250,238,.35) 55%,rgba(250,241,223,.7) 100%);opacity:0;transition:opacity 3s ease}
-#gate.dawn .haze{opacity:1}
-#gate .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 30%,rgba(20,8,8,.65) 100%);transition:opacity 3s ease}
-#gate.dawn .vig{opacity:.25}
-#gfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.gwrap{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:24px;transition:opacity .8s ease,transform .8s ease}
-.badge{position:relative;width:min(66vw,250px);aspect-ratio:1;border-radius:50%;border:0;padding:0;cursor:pointer;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--wine)}
-.badge::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,253,247,.92) 0,rgba(251,243,227,.85) 70%,rgba(243,230,204,.8) 100%);box-shadow:0 18px 50px rgba(106,23,41,.22);opacity:0;transform:scale(.92);transition:opacity 1.2s ease,transform 1.2s ease}
-.badge .ring{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);overflow:visible}
-.badge .ring circle{fill:none;stroke:#c9a35c;stroke-width:1.2;stroke-dasharray:820;stroke-dashoffset:820;transition:stroke-dashoffset 2.2s ease}
-.badge .ring circle+circle{stroke:rgba(255,255,255,.7);stroke-width:5;transition-delay:.2s}
-.badge small,.badge .mono{position:relative;opacity:0;transition:opacity 1.2s ease,transform 1.2s ease;transform:translateY(6px)}
-.badge small{font:500 10.5px Jost,sans-serif;letter-spacing:.2em;color:var(--mute)}
-.badge .mono{font-size:clamp(54px,16vw,66px);margin:2px 0;transform:none;color:transparent;background:linear-gradient(100deg,var(--wine) 38%,#f0cf86 50%,var(--wine) 62%) 120% 0/300% 100%;-webkit-background-clip:text;background-clip:text}
-#gate.s-mono .badge .mono{opacity:1;animation:sheen 2.6s ease .4s forwards}
-@keyframes sheen{to{background-position:-60% 0}}
-#gate.s-ring .badge .ring circle{stroke-dashoffset:0}
-#gate.s-ring .badge::before{opacity:1;transform:none}
-#gate.s-ring .badge small{opacity:1;transform:none}
-#gate.s-cta .badge{animation:breathe 3.2s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.025)}}
-.guest,.slide{opacity:0;transform:translateY(10px);transition:opacity 1s ease,transform 1s ease}
-#gate.s-cta .guest,#gate.s-cta .slide{opacity:1;transform:none}
-#gate.s-cta .slide{transition-delay:.3s}
-.guest{text-align:center;color:var(--ink);text-shadow:0 0 12px #fff,0 0 20px #fff}
-.guest span{display:block;font-size:15px;color:var(--mute)}
-.guest b{font-size:22px;font-weight:600;color:var(--wine)}
-.slide{position:relative;width:min(78vw,290px);height:56px;border-radius:40px;background:rgba(255,253,248,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 26px rgba(106,23,41,.15);touch-action:none;user-select:none;-webkit-user-select:none}
-.slide span{position:absolute;inset:0;display:grid;place-items:center;padding-left:44px;font:500 12px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--wine);animation:shim 2.4s infinite}
-@keyframes shim{50%{opacity:.4}}
-.knob{position:absolute;left:4px;top:4px;width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,var(--wine2),var(--wine));display:grid;place-items:center;color:#fbefe0;cursor:grab;box-shadow:0 3px 10px rgba(106,23,41,.35)}
-.knob svg{width:18px;height:18px}
-.skip{position:absolute;z-index:4;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);min-height:44px;padding:0 16px;border:0;background:none;font:500 11px Jost,sans-serif;letter-spacing:.2em;color:rgba(255,245,230,.75);cursor:pointer;transition:opacity .8s}
-#gate.s-cta .skip{opacity:0;pointer-events:none}
-.bloom{position:absolute;z-index:5;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,250,235,.9) 40%,rgba(255,250,235,0) 70%);transform:scale(0);opacity:0;pointer-events:none}
-#gate.open .bloom{animation:bloom 1.5s ease-out forwards}
-@keyframes bloom{0%{transform:scale(0);opacity:1}60%{opacity:1}100%{transform:scale(60);opacity:0}}
-#gate.open .gwrap{opacity:0;transform:scale(1.08)}
-#gate.open .gbg{filter:none;transform:none;opacity:0;transition:filter 1.2s ease,transform 1.4s ease,opacity 1.1s ease .5s}
-#gate.open .haze,#gate.open .vig{opacity:0;transition:opacity 1s ease}
-#gate.open{background:transparent;transition:background 1s ease .6s}
+/* GATE — a sealed burgundy envelope: tap the wax seal, the seal lifts, the flap opens, light spills out */
+#gate{position:fixed;inset:0;z-index:100;overflow:hidden;background:#4a0f1c;perspective:1400px}
+.stage{position:absolute;left:50%;top:50%;width:max(100vw,56.25vh);height:max(100vh,177.78vw);transform:translate(-50%,-50%);transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.6,0,.3,1),opacity 1s ease}
+.stage .base{position:absolute;inset:0;background:url(envelope.jpg) 0 0/100% 100%}
+.stage .inside{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 44.5%,50% 59.7%,0 44.7%);background:radial-gradient(ellipse 60% 40% at 50% 45%,rgba(255,226,160,.95) 0,rgba(214,150,60,.55) 35%,rgba(70,14,26,0) 75%),linear-gradient(#2c0710,#4a0f1c 70%);opacity:0;transition:opacity .4s ease}
+.flap{position:absolute;inset:0;transform-origin:50% 0;transition:transform 1.2s cubic-bezier(.55,0,.25,1),filter 1.2s ease;will-change:transform}
+.flap .front{position:absolute;inset:0;background:url(envelope.jpg) 0 0/100% 100%;clip-path:polygon(0 0,100% 0,100% 44.5%,50% 59.7%,0 44.7%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.ftxt{position:absolute;left:0;right:0;top:max(19%,90px);text-align:center;color:#f3e6cc;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.ftxt .lbl{color:#e9d3a6}
+.ftxt .script{font-size:clamp(44px,12vw,56px);margin:6px 0 4px;color:#f6ead2}
+.ftxt .dt{font:500 11.5px Jost,sans-serif;letter-spacing:.24em;color:#e9d3a6}
+.ftxt .ornl{display:block;width:120px;height:14px;margin:10px auto 0;color:#d9b97a}
+.seal{position:absolute;left:50%;top:59.7%;width:clamp(120px,34vw,180px);aspect-ratio:420/560;transform:translate(-50%,-50%);border:0;padding:0;background:url(seal.webp) center/contain no-repeat;cursor:pointer;filter:drop-shadow(0 10px 14px rgba(30,0,8,.45)) drop-shadow(0 2px 3px rgba(30,0,8,.35));transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .6s ease,filter .6s ease;z-index:3}
+.seal:hover{transform:translate(-50%,-50%) scale(1.03)}
+.seal:focus-visible{outline:2px solid #f3e6cc;outline-offset:6px;border-radius:40%}
+.seal span{position:absolute;left:0;right:0;top:63%;text-align:center;font:500 clamp(20px,6vw,28px)/1 "Cormorant Garamond",serif;letter-spacing:.06em;color:#e7d6b4;text-shadow:-1px -1px 0 rgba(255,255,255,.75),1px 1px 1px rgba(120,86,40,.55)}
+.seal::after{content:"";position:absolute;inset:-9%;border-radius:50%;border:1px solid rgba(243,230,204,.5);animation:ping 2.6s ease-out infinite}
+@keyframes ping{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.below{position:absolute;left:0;right:0;top:calc(59.7% + clamp(80px,22.7vw,120px) + 24px);text-align:center;color:#f3e6cc;transition:opacity .5s ease}
+.below .hint{font:500 11px Jost,sans-serif;letter-spacing:.24em;color:#e9d3a6;animation:shim 2.4s infinite}
+@keyframes shim{50%{opacity:.45}}
+.below .to{margin-top:14px;font-size:15px;color:#e6d2bd}
+.below b{display:block;font-size:22px;font-weight:600;color:#fbf0dc}
+.bloom{position:absolute;z-index:5;left:50%;top:48%;width:40px;height:40px;margin:-20px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,246,225,.95) 40%,rgba(255,246,225,0) 70%);transform:scale(0);opacity:0;pointer-events:none}
+/* opening sequence */
+#gate.s1 .seal{transform:translate(-50%,-80%) scale(1.12) rotate(-6deg);opacity:0;filter:drop-shadow(0 30px 30px rgba(30,0,8,.3))}
+#gate.s1 .seal::after{animation:none;opacity:0}
+#gate.s1 .below{opacity:0}
+#gate.s2 .inside{opacity:1}
+#gate.s2 .flap{transform:rotateX(178deg);filter:brightness(.7)}
+#gate.s3 .stage{transform:translate(-50%,-50%) scale(1.6) translateY(4%);opacity:0}
+#gate.s3 .bloom{animation:bloom 1.6s ease-out forwards}
+@keyframes bloom{0%{transform:scale(0);opacity:1}55%{opacity:1}100%{transform:scale(60);opacity:0}}
+#gate.s3{background:transparent;transition:background 1s ease .5s}
 #gate.gone{visibility:hidden}
-@media(prefers-reduced-motion:reduce){#gate .gbg,#gate .haze,#gate .vig,.badge::before,.badge small,.badge .mono,.guest,.slide,.badge .ring circle{transition:none}#gate.s-mono .badge .mono{animation:none;color:var(--wine)}#gate.s-cta .badge{animation:none}}
+@media(prefers-reduced-motion:reduce){.seal::after,.below .hint{animation:none}.stage,.flap,.seal{transition:none}#gate.s3 .bloom{animation:none}#gate.s3{transition:opacity .4s;opacity:0}}
 
 /* HERO: scrolls with the page */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 18px 90px;overflow:hidden;text-align:center}
@@ -203,20 +192,16 @@ body.opened .dock{transform:none}
 <button id="mus" aria-label="Mainkan muzik"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
 
 <!-- GATE -->
-<div id="gate" role="dialog" aria-label="Buka jemputan">
-  <div class="gbg"></div><div class="vig"></div><div class="haze"></div>
-  <canvas id="gfx" aria-hidden="true"></canvas>
-  <div class="gwrap">
-    <button class="badge" id="badge" aria-label="Tekan untuk buka jemputan">
-      <svg class="ring" viewBox="0 0 266 266" aria-hidden="true"><circle cx="133" cy="133" r="130" transform="rotate(-90 133 133)"/><circle cx="133" cy="133" r="125" transform="rotate(-90 133 133)"/></svg>
-      <small>WALIMATULURUS</small>
-      <span class="script mono" id="mono">I &amp; N</span>
-      <small>TEKAN UNTUK BUKA</small>
-    </button>
-    <div class="guest"><span>Kepada</span><b id="guest">Tetamu yang dihormati</b></div>
-    <div class="slide" id="slide" role="slider" tabindex="0" aria-label="Leret untuk buka jemputan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span>Leret untuk buka</span><div class="knob" id="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></div></div>
+<div id="gate" role="dialog" aria-label="Sampul jemputan">
+  <div class="stage">
+    <div class="base"></div>
+    <div class="inside"></div>
+    <div class="flap"><div class="front"></div>
+      <div class="ftxt"><div class="lbl">Walimatulurus</div><div class="script">Irfan &amp; Nadia</div><div class="dt">SABTU · 20 MAC 2027</div><svg class="ornl" viewBox="0 0 120 14" aria-hidden="true"><path d="M2 7h40M78 7h40" stroke="currentColor"/><path d="M60 1l6 6-6 6-6-6z" fill="currentColor"/></svg></div>
+    </div>
+    <button class="seal" id="seal" aria-label="Tekan cop untuk buka jemputan"><span>I &amp; N</span></button>
+    <div class="below"><div class="hint">TEKAN COP UNTUK BUKA</div><div class="to">Kepada<b id="guest">Tetamu yang dihormati</b></div></div>
   </div>
-  <button class="skip" id="skip" type="button">LANGKAU ›</button>
   <div class="bloom"></div>
 </div>
 
@@ -426,70 +411,16 @@ const stopMusic=()=>{playing=false;fadeTo(0,500,()=>song.pause());$('mus').class
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){song.pause()}else if(!document.hidden&&playing){song.play().catch(()=>{})}});
 $('mus').addEventListener('click',()=>playing?stopMusic():startMusic());
 
-// ---- cinematic gate: dusk → fireflies gather into "I & N" → dawn → badge → tap/slide to open
-const gate=$('gate'),gfx=$('gfx'),gx=gfx.getContext('2d');let GW=0,GH=0;
-const gsize=()=>{const r=Math.min(2,devicePixelRatio||1);GW=innerWidth;GH=innerHeight;gfx.width=GW*r;gfx.height=GH*r;gx.setTransform(r,0,0,r,0,0)};
-gsize();addEventListener('resize',gsize);
-const gglow=(()=>{const c=document.createElement('canvas'),R=32;c.width=c.height=R*2;const g=c.getContext('2d'),gr=g.createRadialGradient(R,R,0,R,R,R);
-  gr.addColorStop(0,'rgba(255,244,190,1)');gr.addColorStop(.18,'rgba(255,214,110,.9)');gr.addColorStop(.45,'rgba(240,180,60,.3)');gr.addColorStop(1,'rgba(240,180,60,0)');g.fillStyle=gr;g.fillRect(0,0,R*2,R*2);return c})();
-const NP=innerWidth<600?110:150;
-const P=Array.from({length:NP},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,a:Math.random()*6.28,v:.3+Math.random()*.5,tx:null,ty:null,d:Math.random()*900,ph:Math.random()*6.28,s:.6+Math.random()*.7,vx:0,vy:0}));
-let gT0=performance.now(),gPhase='wander',gDone=false,burstAt=0;
-const stage=c=>gate.classList.add(c);
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function targets(){
-  await Promise.race([document.fonts.load('64px "Pinyon Script"'),wait(1500)]).catch(()=>{});
-  const m=$('mono'),r=m.getBoundingClientRect(),fs=parseFloat(getComputedStyle(m).fontSize);
-  const oc=document.createElement('canvas'),w=Math.ceil(r.width)+20,h=Math.ceil(r.height)+20;oc.width=w;oc.height=h;
-  const o=oc.getContext('2d');o.fillStyle='#000';o.font=`${fs}px "Pinyon Script", cursive`;o.textAlign='center';o.textBaseline='middle';o.fillText(m.textContent,w/2,h/2+fs*.06);
-  const d=o.getImageData(0,0,w,h).data,pts=[];
-  for(let y=0;y<h;y+=3)for(let x=0;x<w;x+=3)if(d[(y*w+x)*4+3]>140)pts.push([r.left-10+x,r.top-10+y]);
-  for(let i=pts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pts[i],pts[j]]=[pts[j],pts[i]]}
-  P.forEach((p,i)=>{const q=pts.length?pts[i%pts.length]:[GW/2,GH/2];p.tx=q[0];p.ty=q[1]});
-}
-function gdraw(now){
-  const t=now-gT0;gx.clearRect(0,0,GW,GH);
-  const burst=burstAt?Math.min(1,(now-burstAt)/1400):0;
-  for(const p of P){
-    if(burstAt){p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy*=.985}
-    else if(gPhase==='form'&&p.tx!=null&&t>1400+p.d){const k=gPhase==='form'?.06:.02;p.x+=(p.tx-p.x)*k+Math.cos(now/500+p.ph)*.15;p.y+=(p.ty-p.y)*k+Math.sin(now/600+p.ph)*.15}
-    else{p.a+=(Math.random()-.5)*.25;p.x+=Math.cos(p.a)*p.v;p.y+=Math.sin(p.a)*p.v-.08}
-    const settled=gPhase==='form'&&t>3600;
-    let o=(settled?.45:.55)+.45*Math.abs(Math.sin(now/700+p.ph));
-    if(t>4300&&!burstAt)o*=Math.max(.25,1-(t-4300)/1500);
-    if(burstAt)o*=1-burst;
-    const R=(settled?5:7)*p.s+2;
-    gx.globalAlpha=o;gx.drawImage(gglow,p.x-R,p.y-R,R*2,R*2)}
-  gx.globalAlpha=1;
-  if(!(burstAt&&burst>=1))requestAnimationFrame(gdraw);else gDone=true;
-}
-const showAll=()=>['dawn','s-mono','s-ring','s-cta'].forEach(stage);
-if(reduce){showAll()}else{
-  requestAnimationFrame(gdraw);
-  targets().then(()=>{gPhase='form'});
-  setTimeout(()=>stage("dawn"),1700);
-  setTimeout(()=>stage('s-mono'),3500);
-  setTimeout(()=>stage('s-ring'),4200);
-  setTimeout(()=>stage('s-cta'),5200);
-}
-$('skip').addEventListener('click',showAll);
-
-// open: fireflies scatter, light blooms, the pelamin sharpens
-let opened=false;
-const open=()=>{if(opened)return;opened=true;showAll();startMusic();
-  if(!reduce){burstAt=performance.now();const cxm=GW/2,cym=GH*.45;for(const p of P){const dx=p.x-cxm,dy=p.y-cym,l=Math.hypot(dx,dy)||1,sp=4+Math.random()*6;p.vx=dx/l*sp;p.vy=dy/l*sp-1}}
-  gate.classList.add('open');
-  setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('opened');document.querySelectorAll('.rv').forEach(el=>io.observe(el));if(!reduce&&!petalsOn){petalsOn=true;requestAnimationFrame(draw)}},700);
-  setTimeout(()=>gate.classList.add('gone'),1900)};
-$('badge').addEventListener('click',open);
-const sl=$('slide'),kn=$('knob');let drag=false,sx=0,cur=0;
-const maxX=()=>sl.clientWidth-kn.offsetWidth-8;
-const setX=x=>{cur=Math.max(0,Math.min(maxX(),x));kn.style.left=(4+cur)+'px';sl.setAttribute('aria-valuenow',Math.round(cur/maxX()*100))};
-kn.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX-cur;kn.setPointerCapture(e.pointerId);kn.style.transition='none'});
-kn.addEventListener('pointermove',e=>{if(drag)setX(e.clientX-sx)});
-const end=()=>{if(!drag)return;drag=false;kn.style.transition='left .3s';if(cur>maxX()*.85){setX(maxX());open()}else setX(0)};
-kn.addEventListener('pointerup',end);kn.addEventListener('pointercancel',end);
-sl.addEventListener('keydown',e=>{if(['ArrowRight','Enter',' '].includes(e.key)){e.preventDefault();setX(maxX());open()}});
+// ---- envelope: tap the seal → seal lifts → flap opens → light → pelamin
+const gate=$('gate');let opened=false;
+const open=()=>{if(opened)return;opened=true;startMusic();
+  const T=reduce?[0,0,0,300,500]:[0,450,1500,2300,3300];
+  setTimeout(()=>gate.classList.add('s1'),T[0]);
+  setTimeout(()=>gate.classList.add('s2'),T[1]);
+  setTimeout(()=>gate.classList.add('s3'),T[2]);
+  setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('opened');document.querySelectorAll('.rv').forEach(el=>io.observe(el));if(!reduce&&!petalsOn){petalsOn=true;requestAnimationFrame(draw)}},T[3]);
+  setTimeout(()=>gate.classList.add('gone'),T[4])};
+$('seal').addEventListener('click',open);
 
 // data: Firebase Firestore (realtime)
 const FB_CONFIG={
