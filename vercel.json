@@ -1,7 +1,7 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/:slug", "destination": "/kad.html" }
+    { "source": "/:slug", "destination": "/kad" }
   ],
   "headers": [
     { "source": "/(.*)\\.(jpg|webp|mp3)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
