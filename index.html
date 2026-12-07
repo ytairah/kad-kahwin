@@ -364,15 +364,41 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hbg=$('hbg');let ticking=false;
 addEventListener('scroll',()=>{if(reduce||ticking)return;ticking=true;requestAnimationFrame(()=>{const y=scrollY;if(y<innerHeight*1.2)hbg.style.transform=`translateY(${y*.35}px)`;ticking=false})},{passive:true});
 
-// falling petals (only while the hero is on screen)
-const cv=$('fx'),cx=cv.getContext('2d');let W=0,H=0;
-const size=()=>{const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)};
+// falling rose petals, leaves and golden sparkles through the whole page
+const cv=$('fx'),cx=cv.getContext('2d');let W=0,H=0,DPR=1;
+const size=()=>{DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)};
 size();addEventListener('resize',size);
-const petals=Array.from({length:W<600?12:20},()=>({x:Math.random()*W,y:Math.random()*H-H,s:5+Math.random()*5,vy:.5+Math.random()*.7,sw:Math.random()*6.28,rot:Math.random()*6.28,vr:(Math.random()-.5)*.03,c:Math.random()<.75?'138,38,57':'124,138,70'}));
-let petalsOn=false;
-const draw=()=>{cx.clearRect(0,0,W,H);const fade=Math.max(0,1-scrollY/(innerHeight*.9));
-  if(fade>0)for(const p of petals){p.y+=p.vy;p.sw+=.02;p.x+=Math.sin(p.sw)*.6;p.rot+=p.vr;if(p.y>H+20){p.y=-20;p.x=Math.random()*W}
-    cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=`rgba(${p.c},${.7*fade})`;cx.beginPath();cx.ellipse(0,0,p.s,p.s*.55,0,0,6.28);cx.fill();cx.restore()}
+// pre-drawn sprites: a rose petal (rounded, notched tip, darker base) and a small olive leaf
+const sprite=(w,h,paint)=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const g=c.getContext('2d');g.scale(2,2);g.translate(w/2,h/2);paint(g,w,h);return c};
+const petal=(base,mid,tip)=>sprite(26,30,(g,w,h)=>{const hw=w*.46,hh=h*.46;
+  g.beginPath();g.moveTo(0,hh);
+  g.bezierCurveTo(-hw*1.15,hh*.35,-hw*1.05,-hh*.85,-hw*.28,-hh);
+  g.quadraticCurveTo(0,-hh*.72,hw*.28,-hh);
+  g.bezierCurveTo(hw*1.05,-hh*.85,hw*1.15,hh*.35,0,hh);g.closePath();
+  const gr=g.createLinearGradient(0,hh,0,-hh);gr.addColorStop(0,base);gr.addColorStop(.55,mid);gr.addColorStop(1,tip);g.fillStyle=gr;g.fill();
+  const sh=g.createRadialGradient(-hw*.3,-hh*.3,1,0,0,hw*1.4);sh.addColorStop(0,'rgba(255,255,255,.28)');sh.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=sh;g.fill();
+  g.strokeStyle='rgba(60,10,20,.18)';g.lineWidth=.6;g.beginPath();g.moveTo(0,hh*.9);g.quadraticCurveTo(hw*.1,0,0,-hh*.7);g.stroke()});
+const leaf=sprite(14,28,(g,w,h)=>{const hw=w*.45,hh=h*.47;g.beginPath();g.moveTo(0,hh);g.quadraticCurveTo(-hw*1.4,0,0,-hh);g.quadraticCurveTo(hw*1.4,0,0,hh);g.closePath();
+  const gr=g.createLinearGradient(-hw,0,hw,0);gr.addColorStop(0,'#5d6b2e');gr.addColorStop(1,'#8f9c55');g.fillStyle=gr;g.fill();
+  g.strokeStyle='rgba(255,255,240,.35)';g.lineWidth=.7;g.beginPath();g.moveTo(0,hh);g.lineTo(0,-hh*.8);g.stroke()});
+const SPR=[petal('#5a0f20','#8a2639','#b5475a'),petal('#6e1729','#a3364a','#d07a86'),petal('#7a2436','#c06a78','#efc2c6'),petal('#8a2639','#c4566a','#e9a3ad'),leaf];
+const small=W<600;
+const mk=(init)=>{const t=Math.random();const isLeaf=t>.86;return{spr:isLeaf?SPR[4]:SPR[Math.floor(Math.random()*4)],
+  x:Math.random()*W,y:init?Math.random()*H:-30-Math.random()*H*.5,z:.55+Math.random()*.65,
+  vy:.35+Math.random()*.55,sw:Math.random()*6.28,sws:.008+Math.random()*.014,amp:.4+Math.random()*.9,
+  rot:Math.random()*6.28,vr:(Math.random()-.5)*.025,flip:Math.random()*6.28,vf:.02+Math.random()*.04}};
+const petals=Array.from({length:small?16:26},()=>mk(true));
+const sparks=Array.from({length:small?14:24},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*1.6,p:Math.random()*6.28,v:.1+Math.random()*.2,a:Math.random()*6.28}));
+let petalsOn=false,lastY=scrollY;
+const draw=t=>{cx.clearRect(0,0,W,H);
+  // scrolling nudges everything a little, so the petals feel like they float in the same air as the page
+  const dy=(scrollY-lastY)*.25;lastY=scrollY;
+  for(const s of sparks){s.a+=(Math.random()-.5)*.15;s.x+=Math.cos(s.a)*s.v;s.y+=Math.sin(s.a)*s.v-dy*.4;s.x=(s.x+W)%W;s.y=(s.y+H)%H;
+    const o=.25+.6*Math.abs(Math.sin(t/1100+s.p)),R=s.r*5,g=cx.createRadialGradient(s.x,s.y,0,s.x,s.y,R);g.addColorStop(0,`rgba(255,226,160,${o})`);g.addColorStop(1,'rgba(255,226,160,0)');cx.fillStyle=g;cx.fillRect(s.x-R,s.y-R,R*2,R*2)}
+  for(const p of petals){p.y+=p.vy*p.z-dy*p.z;p.sw+=p.sws;p.x+=Math.sin(p.sw)*p.amp;p.rot+=p.vr;p.flip+=p.vf;
+    if(p.y>H+40||p.y<-H*.6||p.x<-40||p.x>W+40)Object.assign(p,mk(false),{y:p.y>H+40||p.x<-40||p.x>W+40?-30:H+30});
+    const w=p.spr.width/2*p.z,h=p.spr.height/2*p.z;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.scale(Math.cos(p.flip),1);cx.globalAlpha=.55+.4*p.z;cx.drawImage(p.spr,-w/2,-h/2,w,h);cx.restore()}
   requestAnimationFrame(draw)};
 
 // music: lagu.mp3, starts when the invitation is opened
