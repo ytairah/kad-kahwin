@@ -55,26 +55,32 @@ p{margin:0 0 10px}
 @keyframes shim{50%{opacity:.45}}
 .below .to{margin-top:14px;font-size:15px;color:#e6d2bd}
 .below b{display:block;font-size:22px;font-weight:600;color:#fbf0dc}
-.bloom{position:absolute;z-index:5;left:50%;top:48%;width:40px;height:40px;margin:-20px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,246,225,.95) 40%,rgba(255,246,225,0) 70%);transform:scale(0);opacity:0;pointer-events:none}
 /* opening sequence */
 #gate.s1 .seal{transform:translate(-50%,-80%) scale(1.12) rotate(-6deg);opacity:0;filter:drop-shadow(0 30px 30px rgba(30,0,8,.3))}
 #gate.s1 .seal::after{animation:none;opacity:0}
 #gate.s1 .below{opacity:0}
 #gate.s2 .inside{opacity:1}
 #gate.s2 .flap{transform:rotateX(178deg);filter:brightness(.7)}
-#gate.s3 .stage{transform:translate(-50%,-50%) scale(1.6) translateY(4%);opacity:0}
-#gate.s3 .bloom{animation:bloom 1.6s ease-out forwards}
-@keyframes bloom{0%{transform:scale(0);opacity:1}55%{opacity:1}100%{transform:scale(60);opacity:0}}
-#gate.s3{background:transparent;transition:background 1s ease .5s}
+.gbg{position:absolute;inset:-8% 0 0;background:#55602f url(drape.jpg) center/cover;opacity:0;transition:opacity 1.3s ease}
+.gbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 45%,rgba(30,36,12,0) 30%,rgba(30,36,12,.5))}
+.gcard{position:absolute;left:50%;top:calc(59.7% - var(--cw)*.713);transform-origin:50% 50%;margin-left:calc(min(90vw,390px)/-2);transition:transform 1s cubic-bezier(.3,.7,.3,1)}
+.gcard.glide{transition:transform 1.5s cubic-bezier(.45,0,.2,1)}
+.pocket{position:absolute;inset:0;filter:drop-shadow(0 -4px 6px rgba(30,0,8,.4));pointer-events:none}
+.pocket i{position:absolute;inset:0;background:url(envelope.jpg) 0 0/100% 100%;clip-path:polygon(0 44.7%,50% 59.7%,100% 44.5%,100% 100%,0 100%)}
+.stage .base,.stage .inside,.pocket{transition:transform 1.3s cubic-bezier(.55,0,.8,.3),opacity .4s ease}
+#gate.s3 .flap{opacity:0;transition:opacity .5s}
+#gate.s4 .base,#gate.s4 .inside,#gate.s4 .pocket{transform:translateY(115%)}
+#gate.s4 .gbg{opacity:1}
+#gate.s5{opacity:0;transition:opacity .6s ease}
 #gate.gone{visibility:hidden}
-@media(prefers-reduced-motion:reduce){.seal::after,.below .hint{animation:none}.stage,.flap,.seal{transition:none}#gate.s3 .bloom{animation:none}#gate.s3{transition:opacity .4s;opacity:0}}
+@media(prefers-reduced-motion:reduce){.seal::after,.below .hint{animation:none}.stage,.flap,.seal{transition:none}.gcard,.base,.inside,.pocket,.gbg{transition:none}}
 
 /* HERO — olive silk, and the lace-edged card rises out of the envelope */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:70px 14px 60px;overflow:hidden;text-align:center}
 .hbg{position:absolute;inset:-8% 0 0;background:#55602f url(drape.jpg) center/cover;will-change:transform}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 80% 60% at 50% 45%,rgba(30,36,12,0) 30%,rgba(30,36,12,.5))}
-.hcard{position:relative;z-index:2;width:min(90vw,390px);aspect-ratio:620/818;background:url(lacecard.webp) center/100% 100% no-repeat;filter:drop-shadow(0 18px 26px rgba(25,30,8,.45));padding:22.5% 20.5% 23.5%;transform:translateY(75vh) rotate(-1.5deg);transition:transform 1.7s cubic-bezier(.18,.8,.22,1)}
-body.opened .hcard{transform:none}
+.hcard,.gcard{--cw:min(90vw,390px);width:var(--cw);aspect-ratio:620/818;background:url(lacecard.webp) center/100% 100% no-repeat;filter:drop-shadow(0 18px 26px rgba(25,30,8,.45));padding:calc(var(--cw)*.225) calc(var(--cw)*.205) calc(var(--cw)*.235)}
+.hcard{position:relative;z-index:2}
 .hin{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-5px;padding:8px 6px}
 .hin .lbl{font-size:clamp(10px,2.8vw,12px);letter-spacing:.26em;color:var(--olive)}
 .hin .lead{font-style:italic;font-size:clamp(13px,3.7vw,15.5px);line-height:1.35;color:var(--mute);margin:6px 0 2px}
@@ -83,10 +89,7 @@ body.opened .hcard{transform:none}
 .hin .dt{font:600 clamp(11px,3vw,13px)/1.5 "Cormorant Garamond",serif;letter-spacing:.2em;color:var(--ink)}
 .hin .vn{font-size:clamp(12px,3.3vw,14px);line-height:1.35;color:var(--mute);letter-spacing:.08em}
 .hin .div{margin:6px auto}.hin .div::before,.hin .div::after{width:28px}
-.hin>*{opacity:0;transition:opacity 1s ease}
-body.opened .hin>*{opacity:1;transition-delay:1s}
-body.opened .hin>*:nth-child(3){transition-delay:1.3s}body.opened .hin>*:nth-child(n+4){transition-delay:1.6s}
-.scrl{position:relative;z-index:2;font:600 11px "Cormorant Garamond",serif;letter-spacing:.3em;color:var(--cream);opacity:0;transition:opacity 1s 2.2s}
+.scrl{position:relative;z-index:2;font:600 11px "Cormorant Garamond",serif;letter-spacing:.3em;color:var(--cream);opacity:0;transition:opacity 1s .4s}
 body.opened .scrl{opacity:.9}
 .scrl svg{display:block;margin:4px auto 0;width:14px;height:14px;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
@@ -247,7 +250,7 @@ body.opened #menuB{transform:translate(-50%,0)}
 #mus.on svg{animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
-@media(prefers-reduced-motion:reduce){#mus.on svg,.scrl svg{animation:none}.rv{opacity:1;transform:none;transition:none}.hcard,.hin>*,.scrl{transition:none}}
+@media(prefers-reduced-motion:reduce){#mus.on svg,.scrl svg{animation:none}.rv{opacity:1;transform:none;transition:none}.scrl{transition:none}}
 </style>
 </head>
 <body class="locked">
@@ -269,21 +272,23 @@ body.opened #menuB{transform:translate(-50%,0)}
 
 <!-- GATE -->
 <div id="gate" role="dialog" aria-label="Sampul jemputan">
+  <div class="gbg" aria-hidden="true"></div>
   <div class="stage">
     <div class="base"></div>
     <div class="inside"></div>
+    <div class="gcard" id="gcard" aria-hidden="true"></div>
+    <div class="pocket" aria-hidden="true"><i></i></div>
     <div class="flap"><div class="front"></div>
       <div class="ftxt"><div class="lbl">Walimatulurus</div><div class="script">Irfan &amp; Nadia</div><div class="dt">SABTU · 20 MAC 2027</div><svg class="ornl" viewBox="0 0 120 14" aria-hidden="true"><path d="M2 7h40M78 7h40" stroke="currentColor"/><path d="M60 1l6 6-6 6-6-6z" fill="currentColor"/></svg></div>
     </div>
     <button class="seal" id="seal" aria-label="Tekan cop untuk buka jemputan"><span>I &amp; N</span></button>
     <div class="below"><div class="hint">TEKAN COP UNTUK BUKA</div><div class="to">Kepada<b id="guest">Tetamu yang dihormati</b></div></div>
   </div>
-  <div class="bloom"></div>
 </div>
 
 <header class="hero" id="home">
   <div class="hbg" id="hbg" aria-hidden="true"></div>
-  <div class="hcard"><div class="hin">
+  <div class="hcard" id="hcard"><div class="hin">
     <div class="lbl">Walimatulurus</div>
     <p class="lead">Dengan penuh kesyukuran, anda dijemput ke majlis perkahwinan</p>
     <h1 class="names script">Irfan<span class="amp">&amp;</span>Nadia</h1>
@@ -563,12 +568,18 @@ $('mus').addEventListener('click',()=>playing?stopMusic():startMusic());
 // ---- envelope: tap the seal → seal lifts → flap opens → light → pelamin
 const gate=$('gate');let opened=false;
 const open=()=>{if(opened)return;opened=true;startMusic();
-  const T=reduce?[0,0,0,300,500]:[0,450,1500,2300,3300];
+  // the card tucked in the envelope rises, then glides to exactly where the hero card sits
+  const gc=$('gcard'),r0=gc.getBoundingClientRect();
+  const T=reduce?[0,0,0,0,200,400,900]:[0,450,1600,2500,4000,4000,4700];
   setTimeout(()=>gate.classList.add('s1'),T[0]);
   setTimeout(()=>gate.classList.add('s2'),T[1]);
-  setTimeout(()=>gate.classList.add('s3'),T[2]);
-  setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('opened');document.querySelectorAll('.rv').forEach(el=>io.observe(el));if(!reduce&&!petalsOn){petalsOn=true;requestAnimationFrame(draw)}},T[3]);
-  setTimeout(()=>gate.classList.add('gone'),T[4])};
+  setTimeout(()=>{gate.classList.add('s3');if(!reduce)gc.style.transform=`translateY(${-r0.height*.16}px)`},T[2]);
+  setTimeout(()=>{gate.classList.add('s4');const h=$('hcard').getBoundingClientRect();gc.classList.add('glide');
+    gc.style.transform=`translate(${(h.left+h.width/2)-(r0.left+r0.width/2)}px,${(h.top+h.height/2)-(r0.top+r0.height/2)}px) scale(${h.width/r0.width})`},T[3]);
+  setTimeout(()=>gate.classList.add('s5'),T[4]);
+  setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('opened');document.querySelectorAll('.rv').forEach(el=>io.observe(el));if(!reduce&&!petalsOn){petalsOn=true;requestAnimationFrame(draw)}},T[4]);
+  setTimeout(()=>gate.classList.add('gone'),T[6])};
+$('gcard').innerHTML=$('hcard').innerHTML.replace(/<(\/?)h1/g,'<$1div');
 $('seal').addEventListener('click',open);
 
 // data: Firebase Firestore (realtime)
