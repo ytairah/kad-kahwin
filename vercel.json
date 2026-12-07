@@ -1,0 +1,9 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/:slug([a-z0-9][a-z0-9-]{2,39})", "destination": "/kad.html" }
+  ],
+  "headers": [
+    { "source": "/(.*)\\.(jpg|webp|mp3)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+  ]
+}

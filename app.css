@@ -1,0 +1,70 @@
+/* Titik Rintik Creation: account and admin pages — ivory paper, burgundy ink, olive accents */
+:root{color-scheme:light;--ivory:#f6efe2;--card:#fffdf8;--wine:#6a1729;--wine2:#8a2639;--olive:#56622c;--olive2:#7c8a46;--gold:#a8844a;--ink:#3a2a24;--mute:#7a6a5f;--line:#e4d7c1;--ok:#3f7a3a;--bad:#a3263a}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif}
+a{color:var(--wine)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;color:var(--wine);line-height:1.15;margin:0}
+.script{font-family:"Pinyon Script",cursive;font-weight:400}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:rgba(106,23,41,.97);color:#f3e6cc}
+.top a.brand{color:#f3e6cc;text-decoration:none;font:600 13px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.top .who{font-size:13px;opacity:.85;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.top button{background:none;border:1px solid rgba(243,230,204,.5);color:#f3e6cc;border-radius:20px;padding:6px 14px;font:500 12px Jost,sans-serif;letter-spacing:.08em;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 80px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 6px 20px rgba(106,23,41,.05)}
+.box+.box{margin-top:18px}
+.muted{color:var(--mute)}.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:30px;border:1px solid var(--wine);background:transparent;color:var(--wine);font:500 14px Jost,sans-serif;letter-spacing:.06em;text-decoration:none;cursor:pointer}
+.btn.fill{background:var(--wine);color:#fbefe0}
+.btn.sm{min-height:36px;padding:6px 14px;font-size:13px}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.tabs button:focus-visible{outline:2px solid var(--olive2);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label{display:grid;gap:5px;font-size:13px;font-weight:500;color:var(--mute)}
+label .hint{font-weight:400;font-size:12.5px}
+input,select,textarea{width:100%;font:16px/1.4 Jost,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+input[type=color]{padding:2px;height:42px;width:56px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--wine)}
+textarea{min-height:84px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid .full{grid-column:1/-1}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.check{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink)}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px}
+details.sec>summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;font:600 20px "Cormorant Garamond",serif;color:var(--wine)}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"+";font:400 22px Jost;color:var(--gold)}
+details.sec[open]>summary::after{content:"–"}
+details.sec>.in{padding:0 20px 20px}
+.rep{display:grid;gap:10px}
+.rep .it{display:grid;gap:8px;padding:12px;border:1px dashed var(--line);border-radius:10px;background:#fffaf0}
+.rep .it .row>*{flex:1 1 140px}
+.rep .x{flex:0 0 auto!important}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font:500 11.5px Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.badge.draf{background:#f1e4cf;color:#7a5a2a}.badge.aktif{background:#dcebd5;color:var(--ok)}.badge.tamat{background:#e6e0da;color:var(--mute)}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:18px 0}
+.tabs button{border:0;background:none;padding:10px 16px;font:500 14px Jost,sans-serif;color:var(--mute);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--wine);border-color:var(--wine)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stats div{background:#fffaf0;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stats b{display:block;font:600 30px "Cormorant Garamond",serif;color:var(--wine);font-variant-numeric:lining-nums}
+.stats span{font-size:12.5px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.tw{overflow-x:auto}
+.msg{padding:10px 14px;border-radius:10px;font-size:14.5px;margin-top:12px}
+.msg.ok{background:#e5f0df;color:var(--ok)}.msg.bad{background:#f6e0e3;color:var(--bad)}.msg.info{background:#f3ead8;color:#6b5330}
+.cards{display:grid;gap:12px}
+.cardi{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.cardi h3{font-size:24px}
+.save{position:sticky;bottom:0;z-index:15;display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;padding:12px 0;margin-top:14px;background:linear-gradient(rgba(246,239,226,0),var(--ivory) 30%)}
+.thumb{width:120px;height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#fff}
+.auth{max-width:420px;margin:40px auto}
+.auth .or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin:16px 0}
+.auth .or::before,.auth .or::after{content:"";flex:1;height:1px;background:var(--line)}
+.gbtn{width:100%;background:#fff;border-color:var(--line);color:var(--ink)}
+.gbtn svg{width:18px;height:18px}
+[hidden]{display:none!important}

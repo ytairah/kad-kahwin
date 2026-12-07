@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akaun Saya · Titik Rintik Creation</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#6a1729">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Pinyon+Script&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Titik Rintik Creation</a><div class="who" id="who"></div></header>
+<main class="wrap" id="app"><p class="muted">Memuatkan…</p></main>
+
+<script type="module">
+import {firestore,DEMO,BLANK,MUSIC,ICONS,esc,slugify,validSlug,tarikhPanjang,masa} from '/js/lib.js';
+import {withAuth} from '/js/auth.js';
+const app=document.getElementById('app'),who=document.getElementById('who');
+const F=await firestore();
+let USER=null,A=null,unsub=[];
+const clean=()=>{unsub.forEach(f=>f());unsub=[]};
+const STATUS={draf:'Draf',aktif:'Aktif',tamat:'Tamat'};
+
+A=await withAuth(app,u=>{USER=u;clean();
+  if(!u){who.innerHTML='';return}
+  who.innerHTML=`<span>${esc(u.email||u.displayName||'')}</span><button id="out">Log keluar</button>`;
+  document.getElementById('out').onclick=()=>A.signOut(A.auth);
+  route()},{title:'Akaun Saya',lead:'Log masuk untuk membina dan mengurus kad jemputan anda.'});
+addEventListener('hashchange',()=>USER&&route());
+
+function route(){clean();const h=location.hash.slice(1);
+  if(h.startsWith('kad/'))return manage(h.slice(4));
+  if(h==='baru')return createView();
+  listView()}
+
+// ---------- my cards
+async function listView(){
+  app.innerHTML=`<div class="row" style="justify-content:space-between"><h1 style="font-size:38px">Kad Saya</h1><a class="btn fill" href="#baru">+ Buat kad baharu</a></div><div class="cards" id="list" style="margin-top:18px"><p class="muted">Memuatkan…</p></div>`;
+  try{const s=await F.getDocs(F.query(F.collection(F.db,'weddings'),F.where('uid','==',USER.uid)));
+    const el=document.getElementById('list');
+    if(s.empty){el.innerHTML=`<div class="box"><h2>Selamat datang!</h2><p>Anda belum ada kad jemputan. Mulakan dengan menekan <b>Buat kad baharu</b>. Anda boleh isi butiran majlis, lihat pratonton dan ubah bila-bila masa.</p><a class="btn fill" href="#baru">+ Buat kad baharu</a></div>`;return}
+    el.innerHTML=s.docs.map(d=>{const w=d.data(),D=w.d||{};return `<div class="cardi"><div><span class="badge ${w.status}">${STATUS[w.status]||w.status}</span><h3 style="margin-top:6px">${esc((D.lelaki||{}).panggilan||'?')} &amp; ${esc((D.perempuan||{}).panggilan||'?')}</h3><div class="muted small">${esc(tarikhPanjang(D.tarikh)||'Tarikh belum diisi')} · ${esc(location.host)}/${esc(d.id)}</div></div><div class="row"><a class="btn sm ghost" href="/${esc(d.id)}" target="_blank" rel="noopener">Lihat kad</a><a class="btn sm fill" href="#kad/${esc(d.id)}">Urus</a></div></div>`}).join('')}
+  catch(e){document.getElementById('list').innerHTML=`<div class="msg bad">Senarai kad tidak dapat dimuatkan (${esc(e.code||e.message)}).</div>`}
+}
+
+// ---------- create a new card: names → link
+function createView(){
+  app.innerHTML=`<p><a href="#">← Kad Saya</a></p><div class="box"><h1 style="font-size:34px">Kad baharu</h1><p class="muted">Mula dengan nama panggilan pengantin. Butiran lain boleh diisi selepas ini.</p>
+  <form id="cf" class="grid" novalidate>
+    <label>Nama panggilan pengantin lelaki<input id="cL" maxlength="30" placeholder="cth. Irfan"></label>
+    <label>Nama panggilan pengantin perempuan<input id="cP" maxlength="30" placeholder="cth. Nadia"></label>
+    <label class="full">Link kad anda<span class="hint">Huruf kecil, nombor dan tanda sempang sahaja. Tidak boleh ditukar selepas dibuat.</span>
+      <div class="row" style="flex-wrap:nowrap"><span class="muted small" style="white-space:nowrap">${esc(location.host)}/</span><input id="cS" maxlength="40" placeholder="irfan-nadia"></div></label>
+    <div class="full row"><button class="btn fill" id="cB" type="submit">Buat kad</button></div>
+  </form><div id="cM"></div></div>`;
+  const $=id=>document.getElementById(id);let touched=false;
+  const auto=()=>{if(!touched)$('cS').value=slugify($('cL').value+' '+$('cP').value)};
+  $('cL').oninput=auto;$('cP').oninput=auto;$('cS').oninput=()=>{touched=true;$('cS').value=slugify($('cS').value)};
+  $('cf').onsubmit=async e=>{e.preventDefault();const L=$('cL').value.trim(),P=$('cP').value.trim(),s=$('cS').value.trim();const say=(t,k='bad')=>$('cM').innerHTML=`<div class="msg ${k}">${esc(t)}</div>`;
+    if(!L||!P)return say('Sila isi kedua-dua nama panggilan.');
+    if(!validSlug(s))return say('Link perlu 3–40 aksara: huruf kecil, nombor atau tanda sempang, dan bukan perkataan simpanan.');
+    $('cB').disabled=true;
+    const d=BLANK();d.lelaki.panggilan=L;d.perempuan.panggilan=P;
+    try{const ref=F.doc(F.db,'weddings',s);
+      const mine=await F.getDoc(ref).then(x=>x.exists(),()=>false);if(mine){$('cB').disabled=false;return say('Anda sudah ada kad dengan link ini.')}
+      await F.setDoc(ref,{uid:USER.uid,email:USER.email||'',status:'draf',d,createdAt:F.serverTimestamp(),updatedAt:F.serverTimestamp()});
+      location.hash='kad/'+s}
+    catch(err){$('cB').disabled=false;say(err.code==='permission-denied'?'Link ini sudah digunakan. Sila pilih link lain.':'Kad tidak dapat dibuat ('+(err.code||err.message)+').')}};
+}
+
+// ---------- manage one card
+async function manage(slug){
+  app.innerHTML='<p class="muted">Memuatkan…</p>';
+  const ref=F.doc(F.db,'weddings',slug);let w;
+  try{const s=await F.getDoc(ref);if(!s.exists())throw {code:'not-found'};w=s.data()}catch(e){app.innerHTML=`<p><a href="#">← Kad Saya</a></p><div class="msg bad">Kad tidak dijumpai atau anda tiada akses.</div>`;return}
+  const D=w.d;
+  app.innerHTML=`<p><a href="#">← Kad Saya</a></p>
+  <div class="row" style="justify-content:space-between"><div><span class="badge ${w.status}">${STATUS[w.status]||w.status}</span><h1 style="font-size:38px;margin-top:6px" id="mT"></h1><div class="muted small">${esc(location.host)}/${esc(slug)}</div></div>
+  <a class="btn" href="/${esc(slug)}" target="_blank" rel="noopener">Pratonton kad ↗</a></div>
+  ${w.status==='draf'?'<div class="msg info">Kad ini masih <b>draf</b>. Hanya anda boleh melihatnya. Selepas pembayaran disahkan, Titik Rintik Creation akan mengaktifkan kad ini supaya tetamu boleh membuka, RSVP dan menghantar ucapan.</div>':''}
+  <div class="tabs" role="tablist"><button role="tab" data-t="butiran" aria-selected="true">Butiran kad</button><button role="tab" data-t="rsvp">RSVP</button><button role="tab" data-t="ucapan">Ucapan</button><button role="tab" data-t="kongsi">Kongsi</button></div>
+  <div id="pane"></div>`;
+  const setT=()=>document.getElementById('mT').textContent=`${D.lelaki.panggilan||'?'} & ${D.perempuan.panggilan||'?'}`;setT();
+  const tabs=[...app.querySelectorAll('.tabs button')];
+  const show=t=>{clean();tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));({butiran:editForm,rsvp:rsvpTab,ucapan:wishTab,kongsi:shareTab})[t](slug,D,setT)};
+  tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));show('butiran');
+}
+
+// ---------- the details form
+const get=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const set=(o,p,v)=>{const k=p.split('.');let a=o;k.slice(0,-1).forEach(x=>{if(a[x]==null)a[x]={};a=a[x]});a[k[k.length-1]]=v};
+const F_=(p,label,type='text',extra={})=>({p,label,type,...extra});
+const SECTIONS=[
+  ['Pengantin',[F_('pihak','Majlis ini di pihak','select',{opts:[['perempuan','Pengantin perempuan ("puteri kami")'],['lelaki','Pengantin lelaki ("putera kami")']],full:1}),
+    F_('lelaki.panggilan','Nama panggilan pengantin lelaki','text',{ph:'Irfan',req:1}),F_('perempuan.panggilan','Nama panggilan pengantin perempuan','text',{ph:'Nadia',req:1}),
+    F_('lelaki.penuh','Nama pengantin lelaki dalam kad','text',{ph:'Irfan Zulkifli',req:1}),F_('perempuan.penuh','Nama pengantin perempuan dalam kad','text',{ph:'Nadia Hakim',req:1}),
+    F_('lelaki.bin','Bin','text',{ph:'bin Zulkifli'}),F_('perempuan.bin','Binti','text',{ph:'binti Hakim'})],1],
+  ['Tuan rumah',[F_('bapa','Nama bapa, dengan gelaran','text',{ph:'Encik Hakim bin Rahman'}),F_('ibu','Nama ibu, dengan gelaran','text',{ph:'Puan Salmah binti Yusof'})]],
+  ['Tarikh dan masa',[F_('tarikh','Tarikh majlis','date',{req:1}),F_('hijrah','Tarikh Hijrah (pilihan)','text',{ph:'11 Ramadan 1448H'}),F_('mula','Masa mula','time',{req:1}),F_('tamat','Masa tamat','time')]],
+  ['Tempat',[F_('tempat.nama','Nama tempat','text',{ph:'Dewan Taman Rimba',req:1}),F_('tempat.kawasan','Kawasan ringkas','text',{ph:'Hulu Langat'}),F_('tempat.alamat','Alamat penuh','textarea',{full:1}),F_('tempat.peta','Pautan Google Maps (pilihan)','url',{ph:'https://maps.app.goo.gl/…',full:1,hint:'Jika kosong, peta dicari menggunakan nama tempat dan alamat.'})]],
+  ['Aturcara',[{rep:'aturcara',add:'+ Tambah acara',blank:{masa:'',acara:'',ket:'',ikon:'heart'},fields:[F_('masa','Masa','time'),F_('acara','Acara','text'),F_('ket','Keterangan','text'),F_('ikon','Ikon','select',{opts:Object.entries(ICONS)})]}]],
+  ['RSVP',[F_('rsvp.akhir','Tarikh akhir RSVP','date'),F_('rsvp.maks','Bilangan maksimum orang bagi setiap RSVP','number',{min:1,max:10})]],
+  ['Kod pakaian',[F_('pakaian.on','Paparkan bahagian kod pakaian','check',{full:1}),F_('pakaian.tajuk','Tajuk','text',{ph:'Tona Hutan'}),F_('pakaian.ket','Keterangan','textarea',{full:1}),
+    {rep:'pakaian.warna',add:'+ Tambah warna',max:6,blank:{hex:'#6a1729',nama:''},fields:[F_('hex','Warna','color'),F_('nama','Nama warna','text')]}]],
+  ['Gambar',[{media:'photo',label:'Gambar dalam bingkai oval',hint:'Gambar pasangan atau pelamin. Jika tiada, gambar pelamin asal digunakan.',max:900,q:.82}]],
+  ['Salam kaut',[F_('salam.on','Paparkan bahagian salam kaut','check',{full:1}),F_('salam.bank','Bank','text',{ph:'Maybank'}),F_('salam.akaun','No. akaun','text',{ph:'1234 5678 9012'}),F_('salam.nama','Nama pemegang akaun','text',{full:1}),
+    {media:'qr',label:'Kod QR (DuitNow atau bank)',hint:'Muat naik tangkapan skrin kod QR. Ia dikecilkan secara automatik.',max:600,q:.92}]],
+  ['Hubungi',[{rep:'hubungi',add:'+ Tambah orang',max:6,blank:{nama:'',peranan:'',tel:''},fields:[F_('nama','Nama','text'),F_('peranan','Peranan','text',{ph:'Bapa pengantin'}),F_('tel','No. telefon (WhatsApp)','tel')]}]],
+  ['Soalan lazim',[{rep:'faq',add:'+ Tambah soalan',max:10,blank:{s:'',j:''},fields:[F_('s','Soalan','text'),F_('j','Jawapan','textarea')]}]],
+  ['Doa dan muzik',[F_('doa','Doa pengantin','textarea',{full:1}),F_('lagu','Muzik latar','select',{opts:Object.entries(MUSIC).map(([k,v])=>[k,v[0]])})]]
+];
+const fieldHTML=(f,val,attr)=>{const id='f'+Math.random().toString(36).slice(2,8),cls=f.full?' class="full"':'';
+  if(f.type==='check')return `<label class="check full"><input type="checkbox" ${attr} ${val?'checked':''}>${esc(f.label)}</label>`;
+  const lab=`${esc(f.label)}${f.req?' *':''}${f.hint?`<span class="hint">${esc(f.hint)}</span>`:''}`;
+  if(f.type==='select')return `<label${cls}>${lab}<select ${attr}>${f.opts.map(([v,t])=>`<option value="${esc(v)}" ${v===val?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+  if(f.type==='textarea')return `<label${cls}>${lab}<textarea ${attr}>${esc(val)}</textarea></label>`;
+  return `<label${cls}>${lab}<input type="${f.type}" ${attr} value="${esc(val??'')}" ${f.ph?`placeholder="${esc(f.ph)}"`:''} ${f.min?`min="${f.min}"`:''} ${f.max?`max="${f.max}"`:''}></label>`};
+
+async function editForm(slug,D,setT){
+  const pane=document.getElementById('pane'),mref=F.doc(F.db,'weddings',slug,'media','main');
+  let media={};try{const m=await F.getDoc(mref);if(m.exists())media=m.data()}catch(e){}
+  let dirty=false,mediaDirty=false;
+  const repHTML=r=>{const arr=get(D,r.rep)||[];return arr.map((it,i)=>`<div class="it"><div class="row">${r.fields.map(f=>fieldHTML(f,it[f.p],`data-r="${r.rep}" data-i="${i}" data-k="${f.p}"`)).join('')}<button type="button" class="btn sm danger x" data-del="${r.rep}" data-i="${i}" aria-label="Buang">✕</button></div></div>`).join('')+(arr.length<(r.max||12)?`<div><button type="button" class="btn sm ghost" data-add="${r.rep}">${esc(r.add)}</button></div>`:'')};
+  const mediaHTML=m=>`<div class="full"><label>${esc(m.label)}<span class="hint">${esc(m.hint)}</span></label><div class="row" style="margin-top:8px">${media[m.media]?`<img class="thumb" src="${media[m.media]}" alt="">`:'<div class="thumb" style="display:grid;place-items:center;color:var(--mute);font-size:12px">Tiada</div>'}<div style="display:grid;gap:8px"><input type="file" accept="image/*" data-media="${m.media}" data-max="${m.max}" data-q="${m.q}">${media[m.media]?`<button type="button" class="btn sm danger" data-mdel="${m.media}">Buang gambar</button>`:''}</div></div></div>`;
+  const draw=()=>{pane.innerHTML=SECTIONS.map(([t,fs,open])=>`<details class="sec" ${open?'open':''}><summary>${t}</summary><div class="in grid">${fs.map(f=>f.rep?`<div class="full rep" data-rep="${f.rep}">${repHTML(f)}</div>`:f.media?mediaHTML(f):fieldHTML(f,get(D,f.p),`data-p="${f.p}"`)).join('')}</div></details>`).join('')+
+    `<div class="save"><span class="small muted" id="sv"></span><a class="btn" href="/${esc(slug)}" target="_blank" rel="noopener">Pratonton ↗</a><button class="btn fill" id="saveB" type="button">Simpan</button></div><div id="sM"></div>`;
+    bind()};
+  const openNow=()=>[...pane.querySelectorAll('details.sec')].map(d=>d.open);
+  const redraw=()=>{const o=openNow();draw();pane.querySelectorAll('details.sec').forEach((d,i)=>d.open=o[i])};
+  const mark=()=>{dirty=true;const s=document.getElementById('sv');if(s)s.textContent='Ada perubahan belum disimpan'};
+  const val=el=>el.type==='checkbox'?el.checked:el.type==='number'?(+el.value||0):el.value;
+  function bind(){
+    pane.querySelectorAll('[data-p]').forEach(el=>el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input',()=>{set(D,el.dataset.p,val(el));mark();if(el.dataset.p.endsWith('panggilan'))setT()}));
+    pane.querySelectorAll('[data-r]').forEach(el=>el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{get(D,el.dataset.r)[+el.dataset.i][el.dataset.k]=val(el);mark()}));
+    pane.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const r=SECTIONS.flatMap(s=>s[1]).find(f=>f.rep===b.dataset.add);if(!get(D,r.rep))set(D,r.rep,[]);get(D,r.rep).push({...r.blank});mark();redraw()});
+    pane.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{get(D,b.dataset.del).splice(+b.dataset.i,1);mark();redraw()});
+    pane.querySelectorAll('[data-media]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;try{media[inp.dataset.media]=await shrink(f,+inp.dataset.max,+inp.dataset.q);mediaDirty=true;mark();redraw()}catch(e){alert('Gambar tidak dapat dibaca. Cuba fail lain (JPG atau PNG).')}});
+    pane.querySelectorAll('[data-mdel]').forEach(b=>b.onclick=()=>{media[b.dataset.mdel]='';mediaDirty=true;mark();redraw()});
+    document.getElementById('saveB').onclick=save}
+  async function save(){const say=(t,k='bad')=>document.getElementById('sM').innerHTML=`<div class="msg ${k}">${t}</div>`;
+    const miss=SECTIONS.flatMap(s=>s[1]).filter(f=>f.req&&!String(get(D,f.p)||'').trim()).map(f=>f.label);
+    if(miss.length)return say('Sila isi: '+miss.map(esc).join(', ')+'.');
+    const b=document.getElementById('saveB');b.disabled=true;b.textContent='Menyimpan…';
+    try{await F.updateDoc(F.doc(F.db,'weddings',slug),{d:D,updatedAt:F.serverTimestamp()});
+      if(mediaDirty){await F.setDoc(mref,{photo:media.photo||'',qr:media.qr||''});mediaDirty=false}
+      dirty=false;document.getElementById('sv').textContent='Disimpan ✓';say('Butiran kad telah disimpan. Tekan <b>Pratonton</b> untuk melihat kad.','ok')}
+    catch(e){say('Tidak dapat disimpan ('+esc(e.code||e.message)+'). Jika gambar terlalu besar, cuba gambar yang lebih kecil.')}
+    b.disabled=false;b.textContent='Simpan'}
+  const warn=e=>{if(dirty){e.preventDefault();e.returnValue=''}};addEventListener('beforeunload',warn);unsub.push(()=>removeEventListener('beforeunload',warn));
+  draw();
+}
+// resize an uploaded picture in the browser so it fits in the database
+function shrink(file,max,q){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q))};img.onerror=rej;img.src=u})}
+
+// ---------- RSVP list
+function rsvpTab(slug){
+  const pane=document.getElementById('pane');pane.innerHTML='<p class="muted">Memuatkan RSVP…</p>';
+  let rows=[];
+  unsub.push(F.onSnapshot(F.query(F.collection(F.db,'weddings',slug,'rsvp'),F.orderBy('at','desc')),s=>{rows=s.docs.map(d=>({id:d.id,...d.data({serverTimestamps:'estimate'})}));draw()},e=>pane.innerHTML=`<div class="msg bad">RSVP tidak dapat dimuatkan (${esc(e.code)}).</div>`));
+  const when=t=>t&&t.toDate?t.toDate().toLocaleString('ms-MY',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+  function draw(){const h=rows.filter(r=>r.att==='hadir'),pax=h.reduce((a,r)=>a+(+r.pax||0),0);
+    pane.innerHTML=`<div class="stats"><div><b>${pax}</b><span>Jumlah orang hadir</span></div><div><b>${h.length}</b><span>Respons hadir</span></div><div><b>${rows.length-h.length}</b><span>Tidak hadir</span></div></div>
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="muted small">${rows.length} respons · dikemas kini secara langsung</span><button class="btn sm" id="csv" ${rows.length?'':'disabled'}>Muat turun (Excel / CSV)</button></div>
+    ${rows.length?`<div class="tw box" style="padding:6px 10px"><table><thead><tr><th>Nama</th><th>Telefon</th><th>Kehadiran</th><th>Orang</th><th>Masa</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.phone)}</td><td>${r.att==='hadir'?'Hadir':'Tidak hadir'}</td><td>${r.att==='hadir'?esc(r.pax):'–'}</td><td class="small muted">${esc(when(r.at))}</td><td><button class="btn sm danger" data-x="${r.id}" aria-label="Padam">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="box muted">Belum ada RSVP. Kongsi link kad anda kepada tetamu.</div>'}`;
+    const c=document.getElementById('csv');if(c)c.onclick=()=>{const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;const csv='﻿'+[['Nama','Telefon','Kehadiran','Bilangan orang','Masa'].map(q).join(','),...rows.map(r=>[r.name,r.phone,r.att==='hadir'?'Hadir':'Tidak hadir',r.att==='hadir'?r.pax:0,when(r.at)].map(q).join(','))].join('\r\n');
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`rsvp-${slug}.csv`;a.click()};
+    pane.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{if(confirm('Padam RSVP ini?'))try{await F.deleteDoc(F.doc(F.db,'weddings',slug,'rsvp',b.dataset.x))}catch(e){alert('Tidak dapat dipadam.')}})}
+}
+
+// ---------- wishes (with remove)
+function wishTab(slug){
+  const pane=document.getElementById('pane');pane.innerHTML='<p class="muted">Memuatkan ucapan…</p>';
+  unsub.push(F.onSnapshot(F.query(F.collection(F.db,'weddings',slug,'wishes'),F.orderBy('at','desc')),s=>{
+    pane.innerHTML=s.empty?'<div class="box muted">Belum ada ucapan.</div>':`<p class="muted small">${s.size} ucapan. Anda boleh membuang ucapan yang tidak sesuai.</p><div class="cards">${s.docs.map(d=>{const w=d.data();return `<div class="cardi"><div style="flex:1"><b>${esc(w.name)}</b><p style="margin:4px 0 0;white-space:pre-wrap">${esc(w.msg)}</p></div><button class="btn sm danger" data-x="${d.id}">Buang</button></div>`}).join('')}</div>`;
+    pane.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{if(confirm('Buang ucapan ini?'))try{await F.deleteDoc(F.doc(F.db,'weddings',slug,'wishes',b.dataset.x))}catch(e){alert('Tidak dapat dibuang.')}})},
+    e=>pane.innerHTML=`<div class="msg bad">Ucapan tidak dapat dimuatkan (${esc(e.code)}).</div>`));
+}
+
+// ---------- share: link, WhatsApp message, per-guest links
+function shareTab(slug,D){
+  const pane=document.getElementById('pane'),url=`${location.origin}/${slug}`,pair=`${D.lelaki.panggilan} & ${D.perempuan.panggilan}`;
+  const text=`Assalamualaikum dan salam sejahtera.\n\nDengan penuh kesyukuran, kami menjemput anda ke majlis perkahwinan ${pair}${D.tarikh?` pada ${tarikhPanjang(D.tarikh)}`:''}${D.mula?`, jam ${masa(D.mula)}`:''}${D.tempat.nama?` di ${D.tempat.nama}`:''}.\n\nSila buka kad jemputan di sini:\n${url}`;
+  pane.innerHTML=`<div class="box"><h2>Link kad</h2><div class="row" style="margin-top:10px"><input id="u" value="${esc(url)}" readonly style="flex:1 1 240px"><button class="btn sm" id="cp">Salin</button><a class="btn sm fill" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">Kongsi di WhatsApp</a></div></div>
+  <div class="box"><h2>Mesej jemputan</h2><textarea id="tx" style="min-height:170px;margin-top:10px">${esc(text)}</textarea><div class="row" style="margin-top:8px"><button class="btn sm" id="cpt">Salin mesej</button></div></div>
+  <div class="box"><h2>Link dengan nama tetamu</h2><p class="muted small">Nama tetamu akan tertera pada sampul: "Kepada Encik Ali".</p><div class="row"><input id="gn" placeholder="cth. Encik Ali sekeluarga" style="flex:1 1 240px"><button class="btn sm" id="gb">Salin link</button></div><p class="small" id="gl" style="word-break:break-all"></p></div>`;
+  const copy=async(t,b)=>{try{await navigator.clipboard.writeText(t);const o=b.textContent;b.textContent='Disalin ✓';setTimeout(()=>b.textContent=o,1800)}catch(e){prompt('Salin:',t)}};
+  const $=id=>document.getElementById(id);
+  $('cp').onclick=()=>copy(url,$('cp'));$('cpt').onclick=()=>copy($('tx').value,$('cpt'));
+  const gl=()=>`${url}#${encodeURIComponent($('gn').value.trim().replace(/\s+/g,'-'))}`;
+  $('gn').oninput=()=>$('gl').textContent=$('gn').value.trim()?gl():'';
+  $('gb').onclick=()=>$('gn').value.trim()&&copy(gl(),$('gb'));
+}
+</script>
+</body>
+</html>

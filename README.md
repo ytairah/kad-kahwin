@@ -1,9 +1,22 @@
-# Kad Kahwin Digital: Irfan & Nadia
+# Titik Rintik Creation: platform kad jemputan digital
 
-Website jemputan perkahwinan bertema Magical Forest (burgundy & olive).
+Satu website untuk semua pelanggan. Setiap pasangan dapat link sendiri, contohnya `/irfan-nadia`.
 
-- `index.html`: keseluruhan website (HTML, CSS, JS)
-- `bg.jpg`: gambar latar watercolor (Canva)
-- `firestore.rules`: peraturan keselamatan Firestore (salin ke Firebase console, tab Rules)
+| Halaman | Kegunaan |
+|---|---|
+| `/` | Laman utama Titik Rintik Creation |
+| `/contoh` | Kad contoh (Irfan & Nadia) |
+| `/akaun` | Pelanggan log masuk, isi borang, pratonton, tengok RSVP dan ucapan, kongsi link |
+| `/admin` | Admin: senarai semua kad, aktifkan kad selepas bayaran |
+| `/<link-kad>` | Kad jemputan pasangan (fail `kad.html`) |
 
-Data: ucapan disimpan dalam koleksi `wishes` dan RSVP dalam koleksi `rsvp` (Firebase project `e-invite-8a9b6`).
+## Data (Firestore)
+- `weddings/{link}`: `uid`, `email`, `status` (`draf` / `aktif` / `tamat`), `d` (butiran kad)
+- `weddings/{link}/media/main`: gambar oval dan kod QR (dikecilkan dalam pelayar)
+- `weddings/{link}/wishes`, `weddings/{link}/rsvp`
+- `admins/{uid}`: senarai admin, ditambah secara manual di Firebase console
+
+Peraturan keselamatan ada dalam `firestore.rules`.
+
+## Muzik
+Fail dalam `muzik/`, senarainya dalam `js/lib.js` (`MUSIC`). Untuk kegunaan komersial, guna lagu yang ada lesen.

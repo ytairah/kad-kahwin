@@ -1,0 +1,56 @@
+// Titik Rintik Creation: shared Firebase setup, formatting helpers and the sample card.
+export const FB_CONFIG={
+  apiKey:"AIzaSyAjiHHzXI5BTY3MN24XrWooU43hICDj2z4",
+  authDomain:"e-invite-8a9b6.firebaseapp.com",
+  projectId:"e-invite-8a9b6",
+  storageBucket:"e-invite-8a9b6.firebasestorage.app",
+  messagingSenderId:"784567745430",
+  appId:"1:784567745430:web:0b01ea885b96817138fbb7"
+};
+const V='13.4.0',G=`https://www.gstatic.com/firebasejs/${V}/`;
+let appP=null;
+export const app=()=>appP||(appP=import(G+'firebase-app.js').then(m=>m.initializeApp(FB_CONFIG)));
+export const firestore=async()=>{const [a,fs]=await Promise.all([app(),import(G+'firebase-firestore.js')]);return {db:fs.getFirestore(a),...fs}};
+export const authLib=async()=>{const [a,au]=await Promise.all([app(),import(G+'firebase-auth.js')]);return {auth:au.getAuth(a),...au}};
+
+export const BRAND='Titik Rintik Creation';
+export const RESERVED=['akaun','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login'];
+export const MUSIC={'its-you':["It's You (piano)",'/muzik/its-you.mp3'],'magical-mystery':['Magical Mystery','/muzik/magical-mystery.mp3'],'tiada':['Tiada muzik','']};
+export const ICONS={people:'Tetamu',ring:'Cincin',crown:'Mahkota',cam:'Kamera',heart:'Hati',food:'Hidangan',pray:'Doa',music:'Muzik',gift:'Hadiah',car:'Kereta'};
+
+export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const slugify=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/&/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
+export const validSlug=s=>/^[a-z0-9][a-z0-9-]{2,39}$/.test(s)&&!RESERVED.includes(s);
+
+const HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+const BULAN=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+export const toDate=(ymd,hm='00:00')=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(String(ymd||'')))return null;const [y,m,d]=String(ymd||'').split('-').map(Number),[H,M]=String(hm||'0:0').split(':').map(Number);const t=new Date(y,(m||1)-1,d||1,H||0,M||0);return isNaN(t)?null:t};
+export const tarikhPanjang=ymd=>{const t=toDate(ymd);return t?`${HARI[t.getDay()]}, ${t.getDate()} ${BULAN[t.getMonth()]} ${t.getFullYear()}`:''};
+export const tarikhRingkas=ymd=>{const t=toDate(ymd);return t?`${t.getDate()} ${BULAN[t.getMonth()]} ${t.getFullYear()}`:''};
+export const tarikhCaps=ymd=>{const t=toDate(ymd);return t?`${HARI[t.getDay()]} · ${t.getDate()} ${BULAN[t.getMonth()].slice(0,3)} ${t.getFullYear()}`.toUpperCase():''};
+export const masa=hm=>{const [H,M]=String(hm||'').split(':').map(Number);if(isNaN(H))return'';const h=H%12||12,w=H<12?'pagi':H<14?'tengah hari':H<19?'petang':'malam';return `${h}:${String(M||0).padStart(2,'0')} ${w}`};
+export const masaPendek=hm=>{const [H,M]=String(hm||'').split(':').map(Number);if(isNaN(H))return'';const h=H%12||12,w=H<12?'PAGI':H<14?'TGH':H<19?'PTG':'MLM';return `${h}:${String(M||0).padStart(2,'0')} ${w}`};
+export const waNum=t=>{let d=String(t||'').replace(/\D/g,'');if(d.startsWith('0'))d='6'+d;return d};
+
+// The sample card (also the starting point for a new card in the form)
+export const DEMO={
+  pihak:'perempuan',
+  lelaki:{panggilan:'Irfan',penuh:'Irfan Zulkifli',bin:'bin Zulkifli'},
+  perempuan:{panggilan:'Nadia',penuh:'Nadia Hakim',bin:'binti Hakim'},
+  bapa:'Encik Hakim bin Rahman',ibu:'Puan Salmah binti Yusof',
+  tarikh:'2027-03-20',mula:'11:00',tamat:'16:00',hijrah:'11 Ramadan 1448H',
+  tempat:{nama:'Dewan Taman Rimba',kawasan:'Hulu Langat',alamat:'Lot 12, Jalan Hutan Lipur,\n43100 Hulu Langat, Selangor',peta:''},
+  aturcara:[{masa:'11:00',acara:'Ketibaan Tetamu',ket:'Jamuan makan bermula',ikon:'people'},{masa:'12:30',acara:'Ketibaan Pengantin',ket:'Diiringi paluan kompang',ikon:'ring'},{masa:'13:00',acara:'Majlis Bersanding',ket:'Merenjis & doa selamat',ikon:'crown'},{masa:'14:00',acara:'Sesi Bergambar',ket:'Bersama keluarga & sahabat',ikon:'cam'},{masa:'16:00',acara:'Majlis Bersurai',ket:'Terima kasih atas kehadiran',ikon:'heart'}],
+  rsvp:{akhir:'2027-03-01',maks:5},
+  pakaian:{on:true,tajuk:'Tona Hutan',ket:'Kami amat menghargai jika tetamu dapat memadankan busana dengan palet lembut ini.',warna:[{hex:'#56622c',nama:'Zaitun'},{hex:'#6a1729',nama:'Anggur'},{hex:'#a4505f',nama:'Mawar'},{hex:'#dcb8ad',nama:'Blush'},{hex:'#ece0c8',nama:'Krim'}]},
+  hubungi:[{nama:'Encik Hakim',peranan:'Bapa pengantin perempuan',tel:'012-345 6789'},{nama:'Puan Salmah',peranan:'Ibu pengantin perempuan',tel:'013-987 6543'},{nama:'Aiman',peranan:'Abang pengantin',tel:'017-123 4567'}],
+  salam:{on:true,bank:'Maybank',akaun:'1234 5678 9012',nama:'Nadia binti Hakim'},
+  faq:[{s:'Pukul berapa sebaiknya saya tiba?',j:'Jamuan bermula jam 11:00 pagi. Pengantin dijangka tiba sekitar 12:30 tengah hari.'},{s:'Adakah tempat letak kereta disediakan?',j:'Ya, di dalam kawasan dewan. Tempat agak terhad, jadi digalakkan berkongsi kenderaan.'},{s:'Bolehkah saya membawa anak-anak?',j:'Boleh, anak-anak dialu-alukan. Sila masukkan mereka dalam bilangan orang semasa RSVP.'},{s:'Bila tarikh akhir RSVP?',j:'Mohon maklumkan kehadiran sebelum tarikh akhir supaya kami dapat membuat persiapan.'}],
+  doa:"Ya Allah, berkatilah majlis ini. Kurniakanlah kepada kedua mempelai ini kebahagiaan, ketenangan dan kasih sayang yang berpanjangan. Jadikanlah mereka pasangan yang saling melengkapi di dunia dan di akhirat. Amin ya Rabbal 'Alamin.",
+  lagu:'its-you'
+};
+// A blank card for a new customer: structure of DEMO, wording kept, personal details cleared
+export const BLANK=()=>{const d=JSON.parse(JSON.stringify(DEMO));
+  d.lelaki={panggilan:'',penuh:'',bin:''};d.perempuan={panggilan:'',penuh:'',bin:''};d.bapa='';d.ibu='';d.tarikh='';d.hijrah='';
+  d.tempat={nama:'',kawasan:'',alamat:'',peta:''};d.hubungi=[{nama:'',peranan:'',tel:''}];d.salam={on:false,bank:'',akaun:'',nama:''};d.rsvp={akhir:'',maks:5};
+  d.faq=d.faq.slice(1,3);return d};

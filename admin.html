@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin · Titik Rintik Creation</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#6a1729">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Pinyon+Script&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="/">Titik Rintik Creation · Admin</a><div class="who" id="who"></div></header>
+<main class="wrap" id="app"><p class="muted">Memuatkan…</p></main>
+<script type="module">
+import {firestore,esc,tarikhPanjang} from '/js/lib.js';
+import {withAuth} from '/js/auth.js';
+const app=document.getElementById('app'),who=document.getElementById('who');
+const F=await firestore();let A=null,stop=null;
+A=await withAuth(app,async u=>{if(stop){stop();stop=null}
+  if(!u){who.innerHTML='';return}
+  who.innerHTML=`<span>${esc(u.email||'')}</span><button id="out">Log keluar</button>`;document.getElementById('out').onclick=()=>A.signOut(A.auth);
+  let ok=false;try{ok=(await F.getDoc(F.doc(F.db,'admins',u.uid))).exists()}catch(e){}
+  if(!ok){app.innerHTML=`<div class="box"><h1 style="font-size:32px">Bukan akaun admin</h1><p>Untuk jadikan akaun ini admin, buka Firebase console → Firestore Database → buat collection <b>admins</b> dan dokumen dengan ID di bawah (tiada field diperlukan, atau tambah field <code>nama</code>).</p><div class="row"><input value="${esc(u.uid)}" readonly style="flex:1 1 260px"></div><p class="small muted">Selepas itu, muat semula halaman ini.</p></div>`;return}
+  list()},{title:'Admin',lead:'Log masuk dengan akaun admin Titik Rintik Creation.'});
+
+function list(){
+  app.innerHTML=`<div class="row" style="justify-content:space-between"><h1 style="font-size:38px">Semua kad</h1><div class="row"><select id="fl" style="width:auto"><option value="">Semua status</option><option value="draf">Draf</option><option value="aktif">Aktif</option><option value="tamat">Tamat</option></select><input id="q" placeholder="Cari nama, link atau e-mel" style="width:220px"></div></div>
+  <div class="stats" id="st" style="margin-top:16px"></div><div class="cards" id="ls"><p class="muted">Memuatkan…</p></div>`;
+  let rows=[];
+  stop=F.onSnapshot(F.query(F.collection(F.db,'weddings'),F.orderBy('updatedAt','desc')),s=>{rows=s.docs.map(d=>({id:d.id,...d.data()}));draw()},e=>document.getElementById('ls').innerHTML=`<div class="msg bad">Tidak dapat dimuatkan (${esc(e.code)}).</div>`);
+  document.getElementById('fl').onchange=draw;document.getElementById('q').oninput=draw;
+  function draw(){const fl=document.getElementById('fl').value,q=document.getElementById('q').value.toLowerCase().trim();
+    const c=k=>rows.filter(r=>r.status===k).length;
+    document.getElementById('st').innerHTML=`<div><b>${c('draf')}</b><span>Draf (menunggu bayaran)</span></div><div><b>${c('aktif')}</b><span>Aktif</span></div><div><b>${rows.length}</b><span>Jumlah kad</span></div>`;
+    const vis=rows.filter(r=>(!fl||r.status===fl)&&(!q||[r.id,r.email,r.d&&r.d.lelaki&&r.d.lelaki.panggilan,r.d&&r.d.perempuan&&r.d.perempuan.panggilan].join(' ').toLowerCase().includes(q)));
+    document.getElementById('ls').innerHTML=vis.length?vis.map(r=>{const D=r.d||{},up=r.updatedAt&&r.updatedAt.toDate?r.updatedAt.toDate().toLocaleDateString('ms-MY'):'';return `<div class="cardi"><div><span class="badge ${r.status}">${esc(r.status)}</span><h3 style="margin-top:6px">${esc((D.lelaki||{}).panggilan||'?')} &amp; ${esc((D.perempuan||{}).panggilan||'?')}</h3><div class="small muted">/${esc(r.id)} · ${esc(r.email||'')} · majlis ${esc(tarikhPanjang(D.tarikh)||'–')} · dikemas kini ${esc(up)}</div></div>
+      <div class="row"><a class="btn sm ghost" href="/${esc(r.id)}" target="_blank" rel="noopener">Lihat</a><select data-s="${esc(r.id)}" style="width:auto">${['draf','aktif','tamat'].map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select><button class="btn sm danger" data-del="${esc(r.id)}">Padam</button></div></div>`}).join(''):'<div class="box muted">Tiada kad.</div>';
+    document.querySelectorAll('[data-s]').forEach(s=>s.onchange=async()=>{try{await F.updateDoc(F.doc(F.db,'weddings',s.dataset.s),{status:s.value,updatedAt:F.serverTimestamp()})}catch(e){alert('Tidak dapat dikemas kini: '+e.code)}});
+    document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(prompt(`Taip ${b.dataset.del} untuk padam kad ini selama-lamanya:`)!==b.dataset.del)return;try{await F.deleteDoc(F.doc(F.db,'weddings',b.dataset.del))}catch(e){alert('Tidak dapat dipadam: '+e.code)}})}
+}
+</script>
+</body>
+</html>
