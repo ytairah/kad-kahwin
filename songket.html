@@ -12,16 +12,16 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600&family=Alex+Brush&display=swap">
 <style>
 /* VOICE: formal and warm, a Malay walimah in songket and carved timber.
-   IDEA: a songket cloth tears open onto an engraved scene: carved gateway, a Malay house, jasmine and frangipani growing in; a magpie-robin
+   IDEA: a songket cloth parts along its own stepped-diamond motif onto an engraved scene: carved gateway, a Malay house, jasmine and frangipani growing in; a magpie-robin
    flies in and then hops from perch to perch as the guest scrolls through the invitation.
    PICTURE: copperplate engravings (Codex) used as masks, so every drawing takes the couple's own theme colours.
    COLOUR: paper cream; primary ink (default songket maroon), secondary ink (sage) and songket gold; all set from the card data.
    TYPE: Alex Brush for names, Cinzel small caps for headings, Cormorant Garamond for text.
    LAYOUT: one phone-width column; on wide screens the column sits on a songket cloth. */
-:root{--pri:#7b1e2c;--sec:#6f7d64;--gold:#b38b45;--paper:#fbf6ee;--ink:#3b2a26;--mute:#7b6a62;--cream:#f6ead2;--col:min(100vw,480px)}
+:root{--pri:#c25b7c;--sec:#5f8f86;--stone:#a7aeab;--gold:#c09a55;--paper:#fffaf8;--ink:#3b2a26;--mute:#7b6a62;--cream:#f6ead2;--col:min(100vw,480px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--pri);color:var(--ink);font:400 18px/1.6 "Cormorant Garamond",Georgia,serif;-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 "Cormorant Garamond",Georgia,serif;-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden}
 body.locked{overflow:hidden;height:100svh}
 .script{font-family:"Alex Brush",cursive;font-weight:400}
 .cz{font-family:Cinzel,serif;letter-spacing:.18em;text-transform:uppercase}
@@ -34,47 +34,61 @@ a{color:inherit}
 .col{width:var(--col);margin:0 auto;background:var(--paper);position:relative;box-shadow:0 0 60px rgba(0,0,0,.35)}
 /* engravings as tinted masks */
 .ink{display:block;background:var(--c,var(--pri));-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
-.sk .p{fill:var(--pri)}.sk .g{fill:var(--gold)}.sk .gs{fill:none;stroke:var(--gold)}.sk .d{fill:rgba(0,0,0,.22)}
+.sk .p{fill:var(--pri)}.sk .g{fill:var(--gold)}.sk .gs{fill:none;stroke:var(--gold)}.sk .bg{fill:var(--paper)}.sk .s{fill:var(--sec)}
 
 /* loading */
-#load{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--pri);color:var(--cream);text-align:center;padding:24px;transition:opacity .6s}
+#load{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--paper);color:var(--pri);text-align:center;padding:24px;transition:opacity .6s}
 #load.done{opacity:0;pointer-events:none}
 #load .spin{width:34px;height:34px;border-radius:50%;border:2px solid rgba(246,234,210,.25);border-top-color:var(--gold);animation:sp 1s linear infinite;margin:0 auto 14px}
 @keyframes sp{to{transform:rotate(360deg)}}
 #draft{position:fixed;top:0;left:0;right:0;z-index:80;background:#2b2b2b;color:#fff;font:500 12px/1 Cinzel,serif;letter-spacing:.12em;text-align:center;padding:7px}
 
-/* ===== gate: songket cloth that tears open ===== */
+/* ===== gate: songket cloth that parts along its stepped-diamond motif ===== */
 #gate{position:fixed;inset:0;z-index:60;pointer-events:auto}
-#gate .half{position:absolute;inset:0;transition:transform 1.5s cubic-bezier(.7,0,.25,1)}
+#gate .half{position:absolute;inset:0;transition:transform 3s cubic-bezier(.6,0,.2,1);filter:drop-shadow(0 0 9px rgba(60,40,30,.28))}
 #gate .half svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#gate .rim{position:absolute;inset:0;background:#fdf8ee;opacity:0}
-#gate.s1 .rim{opacity:1}
+#gate .rim{position:absolute;inset:0;background:var(--gold)}
 #gate .cl{position:absolute;inset:0}
-#gate.torn .half.l{transform:translateX(-104%) rotate(-3deg)}
-#gate.torn .half.r{transform:translateX(104%) rotate(3deg)}
+#gate.open .half.l{transform:translateX(-108%)}
+#gate.open .half.r{transform:translateX(108%)}
+#gate.open{pointer-events:none}
 #gate.gone{display:none}
-.gtxt{background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,.25) 55%,transparent);padding-top:120px!important;top:auto!important;position:absolute;left:50%;top:0;bottom:0;width:var(--col);translate:-50% 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 28px calc(9svh + env(safe-area-inset-bottom));text-align:center;color:var(--cream);transition:opacity .5s}
-#gate.s1 .gtxt{opacity:0}
-.gtxt .kick{font:500 12px/1 Cinzel,serif;letter-spacing:.32em;color:#f3dfb0;margin:0}
-.gtxt .gn{font-size:clamp(46px,13vw,62px);line-height:1.05;margin:10px 0 4px;color:#fff6e4;text-shadow:0 2px 14px rgba(0,0,0,.35)}
-.gtxt .gd{font:500 12px/1 Cinzel,serif;letter-spacing:.24em;margin:0 0 22px;color:var(--cream)}
-.gtxt .to{font-size:15px;margin-bottom:18px;opacity:.95}.gtxt .to b{display:block;font-weight:600;font-size:20px}
-#openB{border:1px solid var(--gold);background:rgba(0,0,0,.18);color:#fff6e4;border-radius:999px;padding:14px 30px;font:500 12px/1 Cinzel,serif;letter-spacing:.24em;cursor:pointer;position:relative;overflow:hidden}
+.gtxt{position:absolute;left:50%;bottom:calc(6svh + env(safe-area-inset-bottom));translate:-50% 0;width:min(calc(var(--col) - 48px),380px);background:var(--paper);border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-7px;border-radius:20px;padding:24px 22px 26px;text-align:center;color:var(--ink);box-shadow:0 14px 34px -16px rgba(40,20,20,.45);transition:opacity .7s,translate .7s}
+#gate.s1 .gtxt{opacity:0;translate:-50% 14px}
+.gtxt .kick{font:500 11px/1 Cinzel,serif;letter-spacing:.32em;color:var(--gold);margin:0}
+.gtxt .gn{font-size:clamp(40px,11vw,52px);line-height:1.05;margin:10px 0 4px;color:var(--pri)}
+.gtxt .gd{font:500 11px/1 Cinzel,serif;letter-spacing:.22em;margin:0 0 16px;color:var(--ink)}
+.gtxt .to{font-size:15px;margin-bottom:16px;color:var(--mute)}.gtxt .to b{display:block;font-weight:600;font-size:20px;color:var(--ink)}
+#openB{border:1px solid var(--pri);background:var(--pri);color:var(--paper);border-radius:999px;padding:14px 30px;font:500 12px/1 Cinzel,serif;letter-spacing:.24em;cursor:pointer;position:relative;overflow:hidden}
 #openB::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,240,200,.45) 50%,transparent 70%);translate:-100% 0;animation:shine 2.8s ease-in-out infinite}
 @keyframes shine{60%,100%{translate:100% 0}}
-#openB:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+#openB:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 
 /* ===== hero scene ===== */
 .scene{position:relative;height:max(100svh,calc(var(--col)*1.8));min-height:600px;overflow:hidden;background:radial-gradient(120% 70% at 50% 40%,#fffdf8,var(--paper) 70%)}
 .scene .ink{position:absolute}
-.scene .mtn{--m:url(t/songket/mountains.webp);--c:var(--sec);width:118%;left:-9%;aspect-ratio:1400/244;bottom:30%;opacity:0;transform:translateY(20px);transition:opacity 1.6s,transform 1.6s}
-.scene .gte{--m:url(t/songket/gate.webp);--c:var(--sec);width:112%;left:-6%;aspect-ratio:900/1350;top:-3%;opacity:0;transform:scale(1.06);transition:opacity 1.4s,transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.lyr{position:absolute;inset:0;will-change:transform}
+.scene .mtn{--m:url(t/songket/mountains.webp);--c:var(--stone);width:118%;left:-9%;aspect-ratio:1400/244;bottom:30%;opacity:0;transform:translateY(20px);transition:opacity 1.6s,transform 1.6s}
+.scene .gte{--m:url(t/songket/gate.webp);--c:var(--stone);width:112%;left:-6%;aspect-ratio:900/1350;top:-3%;opacity:0;transform:scale(1.06);transition:opacity 1.4s,transform 1.8s cubic-bezier(.2,.7,.2,1)}
 .scene .hse{--m:url(t/songket/house.webp);width:84%;left:8%;aspect-ratio:1100/722;bottom:14%;opacity:0;transform:translateY(40px);transition:opacity 1.3s,transform 1.6s cubic-bezier(.2,.7,.2,1)}
 .scene .fol{--m:url(t/songket/foliage.webp);--c:var(--sec);width:150%;left:-25%;aspect-ratio:1536/436;bottom:-2%;clip-path:inset(100% 0 0 0);transition:clip-path 1.8s cubic-bezier(.3,.7,.2,1)}
 .scene .flw{--m:url(t/songket/flowers.webp);width:130%;left:-15%;aspect-ratio:1536/331;bottom:-1%;clip-path:inset(100% 0 0 0);transition:clip-path 1.8s cubic-bezier(.3,.7,.2,1)}
-.scene .br{--m:url(t/songket/branch.webp);width:44%;aspect-ratio:625/730;top:-2%;clip-path:inset(0 100% 100% 0);transition:clip-path 2s cubic-bezier(.3,.7,.2,1)}
+.scene .br{--m:url(t/songket/branch.webp);width:36%;aspect-ratio:625/730;top:-2%;clip-path:inset(0 100% 100% 0);transition:clip-path 2s cubic-bezier(.3,.7,.2,1)}
 .scene .br.l{left:-6%}
-.scene .br.r{right:-6%;transform:scaleX(-1)}
+.scene .bgw{position:absolute;width:82%;right:-7%;top:2.5%;aspect-ratio:1200/791;transform-origin:100% 55%;clip-path:inset(0 0 0 100%);transition:clip-path 2.4s cubic-bezier(.3,.7,.2,1)}
+.scene .bgh{--m:url(t/songket/bough.webp);--c:var(--sec);position:absolute;inset:0}
+.scene .hp{position:absolute;left:30%;top:57.5%;width:1px;height:1px}
+/* after opening, everything keeps breathing: leaves drift side to side, the boughs sway */
+.sway .fol{animation:swx 7s ease-in-out infinite}
+.sway .flw{animation:swx2 5.4s ease-in-out infinite}
+.sway .mtn{animation:swx3 16s ease-in-out infinite}
+.sway .br.l{transform-origin:0 0;animation:swr 6.5s ease-in-out infinite}
+.sway .bgw{animation:swb 8s ease-in-out infinite}
+@keyframes swx{0%,100%{translate:-11px 0}50%{translate:11px 0}}
+@keyframes swx2{0%,100%{translate:8px 0;rotate:.4deg}50%{translate:-8px 0;rotate:-.4deg}}
+@keyframes swx3{0%,100%{translate:-14px 0}50%{translate:14px 0}}
+@keyframes swr{0%,100%{rotate:-1.6deg}50%{rotate:2deg}}
+@keyframes swb{0%,100%{rotate:-.7deg}50%{rotate:.9deg}}
 .scene .title{position:absolute;left:0;right:0;top:27%;text-align:center;padding:0 30px}
 .scene .kick{font:500 12px/1 Cinzel,serif;letter-spacing:.32em;color:var(--gold);margin:0;opacity:0;transition:opacity 1s}
 .scene h1{font-size:clamp(54px,16vw,76px);line-height:.95;margin:10px 0 8px;color:var(--pri);font-weight:400}
@@ -84,13 +98,12 @@ a{color:inherit}
 .scene .cue{position:absolute;left:50%;bottom:16px;translate:-50% 0;font:500 10px/1 Cinzel,serif;letter-spacing:.3em;color:var(--pri);opacity:0;transition:opacity 1s;display:flex;flex-direction:column;align-items:center;gap:8px}
 .scene .cue i{width:1px;height:26px;background:var(--pri);animation:cue 1.8s ease-in-out infinite;transform-origin:top}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-.scene .hp{position:absolute;left:66%;bottom:31%;width:1px;height:1px}
 /* build-up, stage by stage */
 .b1 .mtn{opacity:.5;transform:none}
-.b1 .gte{opacity:.85;transform:none}
+.b1 .gte{opacity:.9;transform:none}
 .b2 .hse{opacity:1;transform:none}
 .b3 .fol{clip-path:inset(0 0 0 0)}
-.b3 .br{clip-path:inset(0 0 0 0)}
+.b3 .br,.b3 .bgw{clip-path:inset(0 0 0 0)}
 .b4 .flw{clip-path:inset(0 0 0 0)}
 .b5 .kick,.b5 .hd{opacity:1}
 .b5 h1 span{clip-path:inset(-20% -5% -20% 0)}
@@ -98,7 +111,7 @@ a{color:inherit}
 .b6 .cue{opacity:1}
 
 /* ===== bird ===== */
-#bird{position:absolute;left:0;top:0;z-index:40;pointer-events:none;width:86px;height:63px;will-change:transform;opacity:0}
+#bird{position:absolute;left:0;top:0;z-index:40;pointer-events:none;width:62px;height:45px;will-change:transform;opacity:0}
 #bird.on{opacity:1}
 #bird .ink{position:absolute;--c:var(--pri)}
 #bird .pp{--m:url(t/songket/bird_perch.webp);inset:0}
@@ -194,6 +207,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 #mus svg{width:18px;height:18px}
 #mus.on svg{animation:sp 5s linear infinite}
 body.opened #mus{opacity:1;pointer-events:auto}
+#pick{position:fixed;left:50%;translate:-50% 0;top:12px;z-index:55;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:6px 10px;box-shadow:0 8px 20px -12px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .6s}
+body.opened #pick{opacity:1;pointer-events:auto}
+#pick button{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);cursor:pointer;padding:0}
+#pick button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+#pick a{font:600 10px/1 Cinzel,serif;letter-spacing:.12em;text-decoration:none;color:var(--ink);padding:4px 2px 4px 6px;border-left:1px solid rgba(0,0,0,.12);margin-left:2px}
 #bar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));translate:-50% 0;z-index:50;display:flex;gap:2px;background:rgba(251,246,238,.92);backdrop-filter:blur(8px);border:1px solid rgba(179,139,69,.45);border-radius:999px;padding:5px;box-shadow:0 10px 24px -12px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .6s}
 body.opened #bar{opacity:1;pointer-events:auto}
 #bar a{font:500 9.5px/1 Cinzel,serif;letter-spacing:.14em;text-decoration:none;color:var(--pri);padding:11px 11px;border-radius:999px;white-space:nowrap}
@@ -221,11 +239,14 @@ body.opened #bar{opacity:1;pointer-events:auto}
 
 <div class="col" id="col">
 <header class="scene" id="home">
-  <i class="ink mtn"></i><i class="ink gte"></i><i class="ink hse"></i>
-  <i class="ink br l"></i><i class="ink br r"></i>
-  <i class="ink fol"></i><i class="ink flw"></i>
+  <div class="lyr" data-d=".15"><i class="ink mtn"></i></div>
+  <div class="lyr" data-d=".3"><i class="ink gte"></i></div>
+  <div class="lyr" data-d=".5"><i class="ink hse"></i></div>
+  <div class="lyr" data-d=".8"><i class="ink br l"></i></div>
+  <div class="lyr" data-d=".9"><div class="bgw"><i class="ink bgh"></i><span class="hp" id="hp"></span></div></div>
+  <div class="lyr" data-d="1.1"><i class="ink fol"></i></div>
+  <div class="lyr" data-d="1.4"><i class="ink flw"></i></div>
   <div class="title"><p class="kick" id="hKick"></p><h1 class="script" id="hNames"></h1><p class="hd" id="hDate"></p></div>
-  <span class="hp" id="hp"></span>
   <div class="cue" id="cue"><span id="cueT"></span><i></i></div>
 </header>
 <main>
@@ -315,6 +336,7 @@ body.opened #bar{opacity:1;pointer-events:auto}
 </main>
 <div class="credit">Titik Rintik Creation</div>
 </div>
+<div id="pick" hidden></div>
 <nav id="bar"><a href="#butiran" data-t="nUndangan"></a><a href="#lokasi" data-t="nLokasi"></a><a href="#rsvp" data-t="nRsvp"></a><a href="#ucapan" data-t="nUcapan"></a></nav>
 <div id="bird" aria-hidden="true"><div class="face"><i class="ink pp"></i><i class="ink fu"></i><i class="ink fd"></i></div></div>
 
@@ -332,16 +354,17 @@ let F=null;
 
 /* ---------- theme colours ---------- */
 const TEMA={
-  merah:{pri:'#7b1e2c',sec:'#6f7d64',gold:'#b38b45',nama:'Merah Songket'},
-  biru:{pri:'#1f3a5f',sec:'#74877f',gold:'#b69552',nama:'Biru Diraja'},
-  hijau:{pri:'#2f4f3a',sec:'#8a9a7b',gold:'#b8964f',nama:'Hijau Zamrud'},
-  ungu:{pri:'#5a2d5e',sec:'#80886f',gold:'#b08d57',nama:'Ungu Raja'},
-  jambu:{pri:'#b04d6f',sec:'#8c9a8b',gold:'#b69a62',nama:'Merah Jambu'},
-  hitam:{pri:'#2b2622',sec:'#7d7a6c',gold:'#b8975a',nama:'Hitam Emas'}
+  jambu:{nama:'Jambu Pastel',pri:'#c25b7c',sec:'#5f8f86',stone:'#a7aeab',gold:'#c09a55',paper:'#fffaf8'},
+  biru:{nama:'Biru Diraja',pri:'#2c5687',sec:'#7a9fb5',stone:'#b0b7c3',gold:'#c4a15a',paper:'#f9fbfd'},
+  firus:{nama:'Firus',pri:'#13707a',sec:'#d0926a',stone:'#b9b3a6',gold:'#c39a4f',paper:'#fbfaf5'},
+  ungu:{nama:'Lavender',pri:'#7550a0',sec:'#9fb4a6',stone:'#bab3c6',gold:'#c3a264',paper:'#fcf9fd'},
+  terakota:{nama:'Terakota',pri:'#b45f3c',sec:'#4f8a86',stone:'#c6b8a7',gold:'#c09450',paper:'#fdf8f2'},
+  merah:{nama:'Merah Songket',pri:'#8e1b2f',sec:'#c79a5b',stone:'#b9aea4',gold:'#b8862b',paper:'#fdf8f0'},
+  hitam:{nama:'Hitam Emas',pri:'#2a2a2a',sec:'#a08a5c',stone:'#bdb6a6',gold:'#b8913f',paper:'#f8f4ec'}
 };
 const hex=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v:null;
-function applyTheme(t){const base=TEMA[t&&t.nama]||TEMA[t]||TEMA.merah,o=typeof t==='object'&&t?t:{};
-  const c={pri:hex(o.pri)||base.pri,sec:hex(o.sec)||base.sec,gold:hex(o.gold)||base.gold};
+function applyTheme(t){const base=TEMA[t&&t.nama]||TEMA[t]||TEMA.jambu,o=typeof t==='object'&&t?t:{};
+  const c={};for(const k of ['pri','sec','stone','gold','paper'])c[k]=hex(o[k])||base[k];
   for(const k in c)document.documentElement.style.setProperty('--'+k,c[k]);
   document.querySelector('meta[name=theme-color]').content=c.pri}
 
@@ -389,7 +412,7 @@ const DEMO_EN={...DEMO,bapa:'Mr Hakim Rahman',ibu:'Mrs Salmah Yusof',hijrah:'',
   doa:'May this union be blessed with love, patience and joy, and may the couple grow together in faith and kindness for all their days.'};
 
 async function loadCard(){
-  if(demo){L=qs.get('lang')==='en'?'en':'ms';const d={...(L==='en'?DEMO_EN:DEMO),tpl:'songket',bahasa:L,tema:qs.get('tema')||'merah'};return {d,media:{},status:'aktif'}}
+  if(demo){L=qs.get('lang')==='en'?'en':'ms';const d={...(L==='en'?DEMO_EN:DEMO),tpl:'songket',bahasa:L,tema:qs.get('tema')||'jambu'};return {d,media:{},status:'aktif'}}
   F=await firestore();
   const ref=F.doc(F.db,'weddings',slug),get=async()=>{const s=await F.getDoc(ref);return s.exists()?s.data():null};
   let w=null,denied=false;try{w=await get()}catch(e){denied=true}
@@ -400,15 +423,15 @@ async function loadCard(){
 }
 
 /* ---------- songket artwork (SVG, coloured by the theme) ---------- */
-function songketTile(id){return `<pattern id="${id}" width="36" height="36" patternUnits="userSpaceOnUse"><rect class="p" width="36" height="36"/><rect class="d" width="36" height="36" opacity=".25"/>
-  <path class="g" d="M18 7l5 11-5 11-5-11z" opacity=".9"/><path class="p" d="M18 12l2.4 6-2.4 6-2.4-6z"/><circle class="g" cx="18" cy="18" r="1.3"/>
+function songketTile(id){return `<pattern id="${id}" width="36" height="36" patternUnits="userSpaceOnUse"><rect class="bg" width="36" height="36"/>
+  <path class="p" d="M18 7l5 11-5 11-5-11z" opacity=".8"/><path class="bg" d="M18 12l2.4 6-2.4 6-2.4-6z"/><circle class="g" cx="18" cy="18" r="1.3"/>
   <path class="g" d="M0 0l3 3-3 3-3-3zM36 0l3 3-3 3-3-3zM0 36l3-3 3 3-3 3zM36 36l-3-3 3-3 3 3z" opacity=".75"/>
   <path class="gs" d="M0 18h6M30 18h6M18 0v4M18 32v4" stroke-width=".9" opacity=".6"/></pattern>`}
 function rebungRow(y,h,w,up){let s='';const n=Math.ceil(w/24)+1;for(let i=0;i<n;i++){const x=i*24;
   s+=up?`<path class="g" d="M${x} ${y+h}L${x+12} ${y}L${x+24} ${y+h}z"/><path class="p" d="M${x+5} ${y+h}L${x+12} ${y+h*.35}L${x+19} ${y+h}z"/><path class="g" d="M${x+9} ${y+h}L${x+12} ${y+h*.62}L${x+15} ${y+h}z"/>`
        :`<path class="g" d="M${x} ${y}L${x+12} ${y+h}L${x+24} ${y}z"/><path class="p" d="M${x+5} ${y}L${x+12} ${y+h*.65}L${x+19} ${y}z"/><path class="g" d="M${x+9} ${y}L${x+12} ${y+h*.38}L${x+15} ${y}z"/>`}return s}
 function clothSVG(W,H,medal){const cx=W/2,my=H*.3,r=Math.min(W*.22,92);
-  let s=`<svg class="sk" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><defs>${songketTile('t'+medal)}<radialGradient id="v${medal}" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>
+  let s=`<svg class="sk" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><defs>${songketTile('t'+medal)}<radialGradient id="v${medal}" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#3a2a20" stop-opacity=".12"/></radialGradient></defs>
   <rect width="${W}" height="${H}" fill="url(#t${medal})"/>`;
   // kepala kain: a plain band with pucuk rebung top and bottom across the middle of the cloth
   const by=Math.min(H*.5,my+r*1.25+40);s+=`<rect class="p" y="${by-6}" width="${W}" height="78"/>${rebungRow(by-6,26,W,false)}${rebungRow(by+46,26,W,true)}<rect class="g" y="${by-8}" width="${W}" height="2"/><rect class="g" y="${by+72}" width="${W}" height="2"/>`;
@@ -425,16 +448,18 @@ function clothSVG(W,H,medal){const cx=W/2,my=H*.3,r=Math.min(W*.22,92);
   s+=`<rect width="${W}" height="${H}" fill="url(#v${medal})"/></svg>`;return s}
 function bandSVG(el,i){const w=480;el.setAttribute('viewBox',`0 0 ${w} 30`);el.setAttribute('preserveAspectRatio','xMidYMid slice');
   el.innerHTML=`<defs>${songketTile('b'+i)}</defs><rect width="${w}" height="30" fill="url(#b${i})"/>${rebungRow(0,9,w,false)}${rebungRow(21,9,w,true)}`}
-// jagged tear down the middle: the same points cut both halves so they fit
-function tear(){const pts=[];let x=50;for(let y=0;y<=100;y+=2.5){x=50+Math.max(-3.5,Math.min(3.5,x-50+(Math.random()-.5)*3.2));pts.push([x,y])}
-  const L=['0% 0%',...pts.map(([x,y])=>`${x}% ${y}%`),'0% 100%'].join(','),R=['100% 0%',...pts.map(([x,y])=>`${x}% ${y}%`),'100% 100%'].join(',');
-  const Lr=['0% 0%',...pts.map(([x,y])=>`${x+.9}% ${y}%`),'0% 100%'].join(','),Rr=['100% 0%',...pts.map(([x,y])=>`${x-.9}% ${y}%`),'100% 100%'].join(',');
+// the seam follows a chain of stepped songket diamonds, alternating left and right, so the halves interlock
+let seamH=0;
+function seam(W,H){const cx=W/2,u=60,st=[[0,0],[8,0],[8,10],[16,10],[16,20],[24,20],[24,40],[16,40],[16,50],[8,50],[8,60],[0,60]];const pts=[];
+  for(let i=0,y=0;y<H+u;i++,y+=u){const sg=i%2?1:-1;for(const [dx,dy] of st)pts.push([cx+sg*dx,y+dy])}
+  const pc=(x,y,o)=>`${((x+o)/W*100).toFixed(3)}% ${(y/H*100).toFixed(3)}%`;
+  const poly=(side,o)=>`polygon(${side==='l'?'0% 0%':'100% 0%'},${pts.map(([x,y])=>pc(x,y,o)).join(',')},${side==='l'?'0% 100%':'100% 100%'})`;
   const [l,r]=document.querySelectorAll('#gate .half');
-  l.querySelector('.cl').style.clipPath=`polygon(${L})`;l.querySelector('.rim').style.clipPath=`polygon(${Lr})`;
-  r.querySelector('.cl').style.clipPath=`polygon(${R})`;r.querySelector('.rim').style.clipPath=`polygon(${Rr})`}
+  l.querySelector('.cl').style.clipPath=poly('l',0);l.querySelector('.rim').style.clipPath=poly('l',3);
+  r.querySelector('.cl').style.clipPath=poly('r',0);r.querySelector('.rim').style.clipPath=poly('r',-3)}
 function drawCloth(ini){const W=Math.max(360,innerWidth),H=Math.max(640,innerHeight);
   document.querySelectorAll('#gate .cl').forEach((c,i)=>{c.innerHTML=clothSVG(W,H,i+1);const t=c.querySelector('text');if(t)t.textContent=ini});
-  $('cloth').innerHTML=clothSVG(W,H,0)}
+  $('cloth').innerHTML=clothSVG(W,H,0);seam(W,H)}
 
 /* ---------- fill the card ---------- */
 function render(D,media){
@@ -442,7 +467,7 @@ function render(D,media){
   document.querySelectorAll('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(typeof v==='string')e.textContent=v});
   const A=D.lelaki,B=D.perempuan,host=D.pihak==='lelaki'?A:B,other=D.pihak==='lelaki'?B:A,pair=`${A.panggilan} & ${B.panggilan}`;
   document.title=`${T.kick} ${pair}`;
-  const ini=`${(A.panggilan||'?')[0]}·${(B.panggilan||'?')[0]}`.toUpperCase();drawCloth(ini);tear();
+  const ini=`${(A.panggilan||'?')[0]}·${(B.panggilan||'?')[0]}`.toUpperCase();drawCloth(ini);
   $('gKick').textContent=T.kick;$('gNames').textContent=pair;$('gDate').textContent=dt(D.tarikh,'caps');$('gTo').textContent=T.kepada;$('openB').textContent=T.buka;
   $('guest').textContent=T.tetamu;
   const hk=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ').trim();if(hk&&hk.length<50&&!document.getElementById(location.hash.slice(1)))$('guest').textContent=hk;
@@ -491,14 +516,14 @@ function spot(el){const r=el.getBoundingClientRect(),flip=getComputedStyle(el).t
   // land on the twig: about 40% across from its base, a little below its top edge
   const fx=flip?r.right-r.width*.42:r.left+r.width*.42;return {x:fx+scrollX-BW()*FEET,y:r.top+scrollY+r.height*.28-BH()}}
 const place=(x,y)=>{bx=x;by=y;bird.style.transform=`translate(${x}px,${y}px)`};
-function flap(on){clearInterval(flapT);bird.classList.toggle('fly',on);if(on)flapT=setInterval(()=>bird.classList.toggle('up'),120)}
+function flap(on){clearInterval(flapT);bird.classList.toggle('fly',on);if(on)flapT=setInterval(()=>bird.classList.toggle('up'),170)}
 function flyTo(el,done){if(!el)return;bTarget=el;const p=spot(el);
   if(reduce){place(p.x,p.y);return done&&done()}
   cancelAnimationFrame(anim);const x0=bx,y0=by,dx=p.x-x0,dy=p.y-y0,dist=Math.hypot(dx,dy);
   if(dist<4){place(p.x,p.y);return done&&done()}
   bird.classList.toggle('left',dx<-2);flap(true);
-  const dur=Math.max(650,Math.min(1700,dist*1.25)),lift=Math.min(140,40+dist*.25),t0=performance.now();
-  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  const dur=Math.max(2000,Math.min(4200,dist*2.6)),lift=Math.min(160,50+dist*.25),t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=(1-Math.cos(Math.PI*k))/2;
     const q=spot(el);// the page may move while flying
     const x=x0+(q.x-x0)*e,y=y0+(q.y-y0)*e-Math.sin(Math.PI*e)*lift;place(x,y);
     if(k<1)anim=requestAnimationFrame(step);else{flap(false);bird.classList.remove('hop');void bird.offsetWidth;bird.classList.add('hop');done&&done()}};
@@ -507,21 +532,32 @@ const stops=()=>[$('hp'),...[...document.querySelectorAll('[data-stop]')].filter
 function current(){const line=innerHeight*.55;let best=$('hp');for(const s of stops()){if(s.getBoundingClientRect().top<line)best=s}return best}
 let birdLive=false,sT=null;
 addEventListener('scroll',()=>{if(!birdLive)return;clearTimeout(sT);sT=setTimeout(()=>{const c=current();if(c!==bTarget)flyTo(c)},90)},{passive:true});
+// depth: each layer drifts by its own amount with the pointer, the tilt of the phone, the scroll, and a slow idle breath
+let tx=0,ty=0,cx=0,cy=0;
+addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+const onTilt=e=>{if(e.gamma==null)return;tx=Math.max(-1,Math.min(1,e.gamma/25));ty=Math.max(-1,Math.min(1,(e.beta-45)/25))};
+function depth(t){const hero=$('home'),sy=Math.min(scrollY,hero.offsetHeight);
+  cx+=(tx+Math.sin(t/3800)*.45-cx)*.05;cy+=(ty+Math.cos(t/5200)*.3-cy)*.05;
+  if(sy<hero.offsetHeight)for(const l of document.querySelectorAll('.lyr')){const d=+l.dataset.d;l.style.transform=`translate3d(${(cx*d*12).toFixed(2)}px,${(cy*d*7-sy*(d-.5)*.22).toFixed(2)}px,0)`}
+  if(birdLive&&bTarget===$('hp')&&!bird.classList.contains('fly')){const p=spot($('hp'));place(p.x,p.y)}
+  requestAnimationFrame(depth)}
 addEventListener('resize',()=>{if(!birdLive)return;drawCloth(document.querySelector('#gate text')?.textContent||'');const p=spot(bTarget||$('hp'));place(p.x,p.y)});
 
 /* ---------- opening ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 let opened=false;
 function open(){if(opened)return;opened=true;startMusic();
-  const g=$('gate'),h=$('home'),S=reduce?[0,0,0,0,0,0,0,0]:[0,500,1500,2300,2900,3500,5200,6200];
-  g.classList.add('s1');setTimeout(()=>g.classList.add('torn'),S[1]);
-  setTimeout(()=>h.classList.add('b1'),S[2]);setTimeout(()=>h.classList.add('b2'),S[3]);setTimeout(()=>h.classList.add('b3'),S[4]);setTimeout(()=>h.classList.add('b4'),S[5]);
-  setTimeout(()=>{h.classList.add('b5');
-    // bird flies in from the right edge of the column to its first perch
-    const c=$('col').getBoundingClientRect();place(c.right+scrollX+10,innerHeight*.05+scrollY);bird.classList.add('on','left');
-    flyTo($('hp'),()=>{bird.classList.remove('left')});birdLive=true},S[5]+300);
-  setTimeout(()=>{h.classList.add('b6');document.body.classList.remove('locked');document.body.classList.add('opened');g.classList.add('gone');
-    document.querySelectorAll('.rv').forEach(el=>io.observe(el))},S[6])}
+  try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')addEventListener('deviceorientation',onTilt)}).catch(()=>{});else addEventListener('deviceorientation',onTilt)}catch(e){}
+  const g=$('gate'),h=$('home'),S=reduce?[0,0,0,0,0,0,0,0,0]:[0,500,800,1500,2300,2900,3600,4300,5000];
+  g.classList.add('s1');setTimeout(()=>g.classList.add('open'),S[1]);setTimeout(()=>g.classList.add('gone'),S[1]+3100);
+  setTimeout(()=>h.classList.add('b1'),S[2]);setTimeout(()=>h.classList.add('b2'),S[3]);setTimeout(()=>h.classList.add('b3','sway'),S[4]);setTimeout(()=>h.classList.add('b4'),S[5]);
+  setTimeout(()=>h.classList.add('b5'),S[6]);
+  setTimeout(()=>{// the bird glides in from the left and settles on the bough
+    const c=$('col').getBoundingClientRect();place(c.left+scrollX-90,innerHeight*.12+scrollY);bird.classList.add('on');
+    birdLive=true;flyTo($('hp'))},S[7]);
+  setTimeout(()=>{h.classList.add('b6');document.body.classList.remove('locked');document.body.classList.add('opened');
+    document.querySelectorAll('.rv').forEach(el=>io.observe(el))},S[8]);
+  requestAnimationFrame(depth)}
 $('openB').addEventListener('click',open);
 
 /* ---------- music ---------- */
@@ -562,6 +598,9 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$
   const saved=local(RK);if(saved)showOk(saved);
   const tr=MUSIC[c.d.lagu]||MUSIC['its-you'];if(tr&&tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto';$('mus').hidden=false;$('mus').setAttribute('aria-label',T.muzik)}
   if(c.status!=='aktif'){$('draft').textContent=T.draf;$('draft').hidden=false}
+  if(demo){const pk=$('pick');pk.hidden=false;let cur=c.d.tema;
+    const draw=()=>{pk.innerHTML=Object.entries(TEMA).map(([k,t])=>`<button type="button" data-k="${k}" title="${t.nama}" aria-label="${t.nama}" aria-pressed="${k===cur}" style="background:linear-gradient(135deg,${t.pri} 50%,${t.sec} 50%)"></button>`).join('')+`<a href="?lang=${L==='en'?'ms':'en'}&tema=${cur}">${L==='en'?'BM':'EN'}</a>`};
+    draw();pk.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;applyTheme(cur);draw();history.replaceState(null,'',`?lang=${L}&tema=${cur}`)})}
   startData();$('load').classList.add('done');$('openB').focus({preventScroll:true});
 })();
 </script>
