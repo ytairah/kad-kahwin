@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600&family=Alex+Brush&display=swap">
 <style>
 /* VOICE: formal and warm, a Malay walimah in songket and carved timber.
-   IDEA: a songket cloth parts along its own stepped-diamond motif onto an engraved scene: carved gateway, a Malay house, jasmine and frangipani growing in; a magpie-robin
+   IDEA: a carved awan larat panel parts along its own scrolls onto an engraved scene: carved gateway, a Malay house, jasmine and frangipani growing in; a magpie-robin
    flies in and then hops from perch to perch as the guest scrolls through the invitation.
    PICTURE: copperplate engravings (Codex) used as masks, so every drawing takes the couple's own theme colours.
    COLOUR: paper cream; primary ink (default songket maroon), secondary ink (sage) and songket gold; all set from the card data.
@@ -29,8 +29,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 [hidden]{display:none!important}
 /* songket cloth behind the column on wide screens */
-#cloth{position:fixed;inset:0;z-index:-1;background:var(--deep) center/cover no-repeat}
-#cloth svg{width:100%;height:100%;display:block}
+#cloth{position:fixed;inset:0;z-index:-1;background:var(--paper)}
+#cloth .art{opacity:.45}
+#cloth .ink{-webkit-mask-size:cover;mask-size:cover}
 .col{width:var(--col);margin:0 auto;background:var(--grain),var(--paper);position:relative;box-shadow:0 0 60px rgba(0,0,0,.35)}
 /* engravings as tinted masks */
 .ink{display:block;background:var(--c,var(--pri));-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
@@ -43,21 +44,36 @@ a{color:inherit}
 @keyframes sp{to{transform:rotate(360deg)}}
 #draft{position:fixed;top:0;left:0;right:0;z-index:80;background:#2b2b2b;color:#fff;font:500 12px/1 Cinzel,serif;letter-spacing:.12em;text-align:center;padding:7px}
 
-/* ===== gate: songket cloth that parts along its stepped-diamond motif ===== */
+/* ===== gate: a carved awan larat panel that parts along the gaps in its carving ===== */
 #gate{position:fixed;inset:0;z-index:60;pointer-events:auto}
 #gate.open{pointer-events:none}
 #gate.gone{display:none}
 .gtxt{position:absolute;left:50%;bottom:calc(7svh + env(safe-area-inset-bottom));translate:-50% 0;width:var(--col);text-align:center;transition:opacity .7s,translate .7s}
 #gate.s1 .gtxt{opacity:0;translate:-50% 14px}
-.gtxt::before{content:"";position:absolute;left:50%;top:50%;width:min(420px,110vw);height:260px;translate:-50% -50%;background:radial-gradient(closest-side,rgba(8,4,4,.62),rgba(8,4,4,.3) 60%,transparent);z-index:-1;pointer-events:none}
-.gtxt .to{margin:0 0 14px;font:500 11px/1.4 Cinzel,serif;letter-spacing:.26em;text-transform:uppercase;color:var(--goldl);text-shadow:0 1px 6px rgba(0,0,0,.6)}
-.gtxt .to b{display:block;font:italic 500 22px/1.3 "Cormorant Garamond",serif;letter-spacing:.02em;text-transform:none;color:#fff3da;margin-top:4px}
-#veil{position:absolute;inset:0;width:100%;height:100%;display:block}
-#gate .flat{position:absolute;inset:0;background:center/100% 100% no-repeat;display:none;overflow:hidden;transition:transform 2.8s cubic-bezier(.6,0,.2,1)}
-#gate.noveil .flat{display:block}#gate.noveil #veil{display:none}
-#gate.noveil.open .flat{transform:translateY(-105%)}
+.gtxt::before{content:"";position:absolute;left:50%;top:50%;width:min(420px,110vw);height:260px;translate:-50% -50%;background:radial-gradient(closest-side,var(--paper),color-mix(in srgb,var(--paper) 80%,transparent) 55%,transparent);z-index:-1;pointer-events:none}
+.gtxt .to{margin:0 0 14px;font:500 11px/1.4 Cinzel,serif;letter-spacing:.26em;text-transform:uppercase;color:var(--pri)}
+.gtxt .to b{display:block;font:italic 500 22px/1.3 "Cormorant Garamond",serif;letter-spacing:.02em;text-transform:none;color:var(--ink);margin-top:4px}
+/* the carved panel: one artwork, cut into three pieces along the gaps in its awan larat */
+.art{position:absolute;inset:0;background:var(--grain),var(--paper)}
+.art .ink{position:absolute;inset:0}
+.art .ag{--m:url(t/songket/buka/grey.webp);--c:color-mix(in srgb,var(--stone),#3a3a3a 28%)}
+.art .ap{--m:url(t/songket/buka/pink.webp);--c:var(--pri)}
+.art .ad{--m:url(t/songket/buka/deep.webp);--c:color-mix(in srgb,var(--pri),#1a0a10 45%)}
+#gate .gbg{position:absolute;inset:0;transition:opacity 1.6s}
+#gate .gbg .art{opacity:.5}#gate .gbg .ink{-webkit-mask-size:cover;mask-size:cover}
+#gate.open .gbg{opacity:0}
+#gate .panel{position:absolute;left:50%;top:50%;width:calc(100svh*2/3);aspect-ratio:2/3;translate:-50% -50%}
+#gate .pw{position:absolute;inset:0;filter:drop-shadow(0 5px 12px rgba(50,25,30,.32));transition:transform 2.8s cubic-bezier(.62,0,.2,1),opacity 1.4s}
+#gate .pc{position:absolute;inset:0}
+#gate .pw.l .pc,#gate .pw.r .pc{-webkit-mask:url(t/songket/buka/hole.webp) center/100% 100% no-repeat;mask:url(t/songket/buka/hole.webp) center/100% 100% no-repeat}
+#gate .pw.e .pc{-webkit-mask:url(t/songket/buka/emblem.webp) center/100% 100% no-repeat;mask:url(t/songket/buka/emblem.webp) center/100% 100% no-repeat}
+#gate .pw.e{transition:transform 2s cubic-bezier(.5,0,.2,1),opacity 1.6s ease-in;animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{0%,100%{scale:1}50%{scale:1.012}}
+#gate.lift .pw.e{transform:translateY(-34%) scale(1.22);opacity:0}
+#gate.open .pw.l{transform:translate(-80%,-9%) rotate(-5deg)}
+#gate.open .pw.r{transform:translate(80%,9%) rotate(5deg)}
 @keyframes sheen{0%{background-position:115% 0}55%,100%{background-position:-15% 0}}
-#openB{border:1px solid var(--goldl);background:rgba(12,6,6,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:var(--goldl);box-shadow:0 0 0 4px rgba(0,0,0,.18),0 10px 24px -10px rgba(0,0,0,.7);border-radius:999px;padding:14px 30px;font:500 12px/1 Cinzel,serif;letter-spacing:.24em;cursor:pointer;position:relative;overflow:hidden}
+#openB{border:1px solid var(--pri);background:var(--pri);color:var(--paper);box-shadow:0 0 0 4px color-mix(in srgb,var(--paper) 85%,transparent),0 0 0 5px color-mix(in srgb,var(--pri) 40%,transparent),0 10px 24px -10px rgba(60,20,30,.5);border-radius:999px;padding:14px 30px;font:500 12px/1 Cinzel,serif;letter-spacing:.24em;cursor:pointer;position:relative;overflow:hidden}
 #openB::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,240,200,.45) 50%,transparent 70%);translate:-100% 0;animation:shine 2.8s ease-in-out infinite}
 @keyframes shine{60%,100%{translate:100% 0}}
 #openB:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
@@ -246,13 +262,18 @@ body.opened #bar{opacity:1;pointer-events:auto}
 </style>
 </head>
 <body class="locked">
-<div id="cloth" aria-hidden="true"></div>
+<div id="cloth" aria-hidden="true"><div class="art"><i class="ink ag"></i><i class="ink ap"></i><i class="ink ad"></i></div></div>
 <div id="load" role="status"><div><div class="spin"></div><p id="loadT">Memuatkan jemputan…</p></div></div>
 <div id="draft" hidden></div>
 <button id="mus" aria-label="Muzik" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
 
 <div id="gate" role="dialog" aria-modal="true">
-  <canvas id="veil" aria-hidden="true"></canvas><div class="flat" id="flat"></div>
+  <div class="gbg"><div class="art"><i class="ink ag"></i><i class="ink ap"></i><i class="ink ad"></i></div></div>
+  <div class="panel">
+    <div class="pw l"><div class="pc"><div class="art"><i class="ink ag"></i><i class="ink ap"></i><i class="ink ad"></i></div></div></div>
+    <div class="pw r"><div class="pc"><div class="art"><i class="ink ag"></i><i class="ink ap"></i><i class="ink ad"></i></div></div></div>
+    <div class="pw e"><div class="pc"><div class="art"><i class="ink ag"></i><i class="ink ap"></i><i class="ink ad"></i></div></div></div>
+  </div>
   <div class="gtxt">
     <p class="to" id="gToW" hidden><span id="gTo"></span> <b id="guest"></b></p>
     <button id="openB" type="button"></button>
@@ -375,7 +396,6 @@ body.opened #bar{opacity:1;pointer-events:auto}
 <script type="module">
 import {firestore,authLib,DEMO,MUSIC,esc,toDate,waNum} from '/js/lib.js';
 import {createGarden} from '/t/songket/garden.js';
-import {createVeil} from '/t/songket/veil.js';
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qs=new URLSearchParams(location.search);
@@ -468,65 +488,10 @@ function rebungRow(y,h,w,up){let s='';const n=Math.ceil(w/24)+1;for(let i=0;i<n;
        :`<path class="g" d="M${x} ${y}L${x+12} ${y+h}L${x+24} ${y}z"/><path class="p" d="M${x+5} ${y}L${x+12} ${y+h*.65}L${x+19} ${y}z"/><path class="g" d="M${x+9} ${y}L${x+12} ${y+h*.38}L${x+15} ${y}z"/>`}return s}
 function bandSVG(el,i){const w=480;el.setAttribute('viewBox',`0 0 ${w} 30`);el.setAttribute('preserveAspectRatio','xMidYMid slice');
   el.innerHTML=`<defs>${songketTile('b'+i)}</defs><rect width="${w}" height="30" fill="url(#b${i})"/>${rebungRow(0,9,w,false)}${rebungRow(21,9,w,true)}`}
-/* ---------- the songket selendang: gold floats laid on the weaving grid ----------
-   tepi (edges) with gigi yu, a kepala of interlocking pucuk rebung at the head and the foot,
-   a badan of bunga tabur around one large bunga, and a fringe of gold threads at the hem */
-const rgbOf=h=>{h=(h||'#000').trim().replace('#','');const n=parseInt(h,16);return [n>>16&255,n>>8&255,n&255]};
-const mixc=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k)),cssc=c=>`rgb(${c.join(',')})`;
-let clothURL='',veil=null;
-async function drawCloth(){const W=Math.max(320,innerWidth),H=Math.max(560,innerHeight),dpr=Math.min(2,devicePixelRatio||1);
-  const c=Math.max(3,Math.round(Math.min(W,520)/104)),cols=Math.floor(W/c)+1,rows=Math.floor(H/c)+1,last=Math.floor(W/c)-1,lastR=Math.floor(H/c)-1,F=7,rb=lastR-F;
-  const cv=document.createElement('canvas');cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);const x=cv.getContext('2d');x.scale(dpr,dpr);
-  const cs=getComputedStyle(document.documentElement),pri=rgbOf(cs.getPropertyValue('--pri')),gold=rgbOf(cs.getPropertyValue('--gold'));
-  const ink=[12,6,8],bodyH=(rb+1)*c;
-  const rg=x.createRadialGradient(W/2,H*.42,0,W/2,H*.42,Math.max(W,H)*.75);rg.addColorStop(0,cssc(mixc(pri,ink,.34)));rg.addColorStop(1,cssc(mixc(pri,ink,.66)));
-  x.fillStyle=rg;x.fillRect(0,0,W,bodyH);
-  const on=new Set(),P=(cx,cy)=>{if(cx>=0&&cy>=0&&cx<cols&&cy<rows)on.add(cy*cols+cx)},M=(cx,cy)=>{P(cx,cy);P(last-cx,cy)};
-  const dia=(cx,cy,r)=>{for(let d=-r;d<=r;d++){const w=r-Math.abs(d);P(cx-w,cy+d);P(cx+w,cy+d)}};
-  // tepi
-  for(let y=0;y<=rb;y++){M(1,y);M(6,y);const r=y%6,w=3-Math.abs(r-3);for(let i=0;i<w;i++)M(2+i,y)}
-  // kepala: two rows of pucuk rebung that interlock, framed by gold lines
-  const D=14,T=28,kepala=(z0)=>{
-    for(let xx=8;xx<=last-8;xx++){P(xx,z0-4);P(xx,z0-2);P(xx,z0+D+1);P(xx,z0+D+3);
-      const r=((xx-Math.floor(last/2))%T+T)%T,th=T/2-Math.abs(r-T/2);
-      if(th>0)P(xx,z0+th-1);if(th<D)P(xx,z0+th);if(th>=6)P(xx,z0+th-4);if(D-th>=6)P(xx,z0+th+3);
-      for(let y=z0+1;y<=z0+th-7;y++)if(Math.abs(r-T/2)>1&&(xx+y)%3===0)P(xx,y);
-      for(let y=z0+th+6;y<=z0+D-2;y++)if(r>1&&r<T-1&&(xx+y)%3===0)P(xx,y);
-      if(r===T/2)for(let j=2;j<D-3;j+=4)dia(xx,z0+j,1);
-      if(r===0)for(let j=2;j<D-3;j+=4)dia(xx,z0+D-1-j,1);
-      if(xx%6===0)dia(xx,z0+D+6,1)}};
-  const zTop=7,zBot=rb-D-4;kepala(zTop);kepala(zBot);
-  for(let xx=8;xx<=last-8;xx++)if(xx%6===3)dia(xx,zTop-7,1);
-  // badan: one large bunga, with bunga tabur around it
-  const b0=zTop+D+10,b1=zBot-10,mx=Math.floor(last/2),my=Math.round(b0+(b1-b0)*.42),RR=Math.min(22,Math.floor((last-18)/2)-2);
-  const flower=(cx,cy)=>{for(let dy=-5;dy<=5;dy++)for(let dx=-5;dx<=5;dx++){const ax=Math.abs(dx),ay=Math.abs(dy);
-    if((ax+ay<=1&&ax+ay>0)||(ax>=2&&Math.abs(ax-3)+ay<=1)||(ay>=2&&Math.abs(ay-3)+ax<=1)||(ax===3&&ay===3)||(dx===0&&ay===5)||(dy===0&&ax===5))P(cx+dx,cy+dy)}};
-  for(let dy=-RR-6;dy<=RR+6;dy++)for(let dx=-RR-6;dx<=RR+6;dx++){const ax=Math.abs(dx),ay=Math.abs(dy),d=ax+ay,m=Math.max(ax,ay);
-    const star=d===RR||d===RR-2||m===RR-7||m===RR-5&&d>RR;                                   // diamond + square = eight-pointed star
-    const band=(d<RR-2&&d>RR-6&&(dx+dy)%2===0)||(m<RR-7&&m>RR-10&&d>RR-2&&(dx+dy)%2===0);      // dotted bands inside the points
-    const inner=d===7||(d<=4&&d>=3)||(d===10&&(ax===ay||ax===0||ay===0));
-    const rays=(dx===0||dy===0)&&d>=RR+2&&d<=RR+6&&d%2===0||(ax===ay&&m>=RR-4&&m<=RR-2);
-    if(star||band||inner||rays)P(mx+dx,my+dy)}
-  for(const [ox,oy] of [[0,-13],[0,13],[-13,0],[13,0]])flower(mx+ox,my+oy);
-  for(const [ox,oy] of [[1,1],[1,-1],[-1,1],[-1,-1]])dia(mx+ox*(RR-7),my+oy*(RR-7),2);
-  const S=14;
-  for(let i=0,gx=13;gx+5<=last-8;i++,gx+=S)for(let gy=b0+(i%2?S/2:0);gy<=b1;gy+=S){
-    if(Math.abs(gx-mx)+Math.abs(gy-my)<RR+14||Math.max(Math.abs(gx-mx),Math.abs(gy-my))<RR+2)continue;flower(gx,gy);
-    if(gx+S/2+2<=last-8&&gy+S/2<=b1&&Math.abs(gx+S/2-mx)+Math.abs(gy+S/2-my)>RR+8)dia(gx+S/2,gy+S/2,1)}
-  // rumbai: a fringe of gold threads with a knot every few strands
-  for(let xx=2;xx<=last-2;xx+=2){const len=F-1-((xx>>1)%3?1:0);for(let y=rb+1;y<=rb+len;y++)P(xx,y);if(xx%8===0){P(xx-1,rb+2);P(xx+1,rb+2)}}
-  const gg=x.createLinearGradient(0,0,W*.7,H);const gl=mixc(gold,[255,248,225],.5),gd=mixc(gold,[40,25,5],.38);
-  [[0,gold],[.18,gd],[.4,gl],[.52,gold],[.72,gd],[.88,gold],[1,gl]].forEach(([o,cc])=>gg.addColorStop(o,cssc(cc)));
-  const sh=Math.max(1,c*.24),X=k=>(k%cols)*c,Y=k=>((k/cols)|0)*c;
-  x.fillStyle=gg;for(const k of on)x.fillRect(X(k),Y(k),c,c);
-  x.fillStyle='rgba(0,0,0,.3)';for(const k of on)if(!on.has(k+cols)&&Y(k)<bodyH)x.fillRect(X(k),Y(k)+c-sh,c,sh);
-  x.fillStyle='rgba(255,255,255,.16)';for(const k of on)if(!on.has(k-cols))x.fillRect(X(k),Y(k),c,Math.max(.5,c*.16));
-  x.fillStyle='rgba(0,0,0,.14)';for(let y=0;y<bodyH;y+=2)x.fillRect(0,y,W,.7);
-  x.fillStyle='rgba(255,255,255,.03)';for(let i=0;i<W;i+=3)x.fillRect(i,0,.6,bodyH);
-  if(veil)veil.setTexture(cv);
-  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(clothURL)URL.revokeObjectURL(clothURL);clothURL=URL.createObjectURL(blob);
-  $('flat').style.backgroundImage=`url(${clothURL})`;$('cloth').style.backgroundImage=`url(${clothURL})`}
-addEventListener('tema',()=>drawCloth());
+/* ---------- the carved panel's cut: a path found along the gaps between its scrolls ---------- */
+async function setupCut(){try{const {seam}=await (await fetch('/t/songket/buka/cut.json')).json();const pts=seam.map(([x,y])=>`${x}% ${y}%`).join(',');
+  document.querySelector('#gate .pw.l .pc').style.clipPath=`polygon(0% 0%,${pts},0% 100%)`;
+  document.querySelector('#gate .pw.r .pc').style.clipPath=`polygon(100% 0%,${pts},100% 100%)`}catch(e){}}
 /* ---------- songket valance with swinging tassels ---------- */
 function drawTirai(){const el=$('tirai'),W=Math.round($('col').offsetWidth),n=Math.max(6,Math.round(W/44)),u=W/n;let s='';
   s+=`<rect class="p" width="${W}" height="16"/><rect class="g" y="15" width="${W}" height="1.5"/>`;
@@ -558,8 +523,6 @@ setInterval(()=>{if(!birdLive||bird.classList.contains('fly'))return;const r=Mat
   if(r<.45){bird.classList.remove('flick');void bird.offsetWidth;bird.classList.add('flick')}
   else if(r<.75){bird.classList.toggle('left');setTimeout(()=>{if(!bird.classList.contains('fly'))bird.classList.toggle('left')},1400+Math.random()*900)}},3200);
 
-try{veil=createVeil($('veil'))}catch(e){veil=null}
-if(!veil)$('gate').classList.add('noveil');
 
 /* ---------- fill the card ---------- */
 function render(D,media){
@@ -567,7 +530,7 @@ function render(D,media){
   document.querySelectorAll('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(typeof v==='string')e.textContent=v});
   const A=D.lelaki,B=D.perempuan,host=D.pihak==='lelaki'?A:B,other=D.pihak==='lelaki'?B:A,pair=`${A.panggilan} & ${B.panggilan}`;
   document.title=`${T.kick} ${pair}`;
-  drawCloth();$('gTo').textContent=T.kepada;$('openB').textContent=T.buka;
+  setupCut();$('gTo').textContent=T.kepada;$('openB').textContent=T.buka;
   const hk=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ').trim();if(hk&&hk.length<50&&!document.getElementById(location.hash.slice(1))){$('guest').textContent=hk;$('gToW').hidden=false}
   $('hKick').textContent=T.kick;$('cueT').textContent=T.skrol;
   $('hNames').innerHTML=`<span>${esc(A.panggilan)}</span><span class="amp">&amp;</span><span>${esc(B.panggilan)}</span>`;
@@ -642,7 +605,7 @@ function depth(t){const hero=$('home'),sy=Math.min(scrollY,hero.offsetHeight);
   if(flies.length&&sy<$('home').offsetHeight)moveFlies(t);
   if(birdLive&&bTarget===$('hp')&&!bird.classList.contains('fly')){const p=spot($('hp'));place(p.x,p.y)}
   requestAnimationFrame(depth)}
-let rzT=null;addEventListener('resize',()=>{drawTirai();clearTimeout(rzT);rzT=setTimeout(drawCloth,250);if(!birdLive)return;const p=spot(bTarget||$('hp'));place(p.x,p.y)});
+let rzT=null;addEventListener('resize',()=>{drawTirai();clearTimeout(rzT);if(!birdLive)return;const p=spot(bTarget||$('hp'));place(p.x,p.y)});
 
 /* ---------- opening ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
@@ -650,7 +613,7 @@ let opened=false,garden=null;
 function open(){if(opened)return;opened=true;startMusic();
   try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')addEventListener('deviceorientation',onTilt)}).catch(()=>{});else addEventListener('deviceorientation',onTilt)}catch(e){}
   const g=$('gate'),h=$('home'),S=reduce?[0,0,0,0,0,0,0,0,0]:[0,500,800,1500,2300,2900,3600,4300,5000];
-  g.classList.add('s1');setTimeout(()=>{g.classList.add('open');if(veil&&!reduce)veil.lift(4200).then(()=>g.classList.add('gone'));else setTimeout(()=>g.classList.add('gone'),reduce?0:3000)},S[1]);
+  g.classList.add('s1');setTimeout(()=>g.classList.add('lift'),reduce?0:250);setTimeout(()=>g.classList.add('open'),S[1]+300);setTimeout(()=>g.classList.add('gone'),reduce?0:S[1]+3300);
   setTimeout(()=>h.classList.add('b1'),S[2]);setTimeout(()=>h.classList.add('b2'),S[3]);setTimeout(()=>{h.classList.add('b3','sway');if(garden){reduce?garden.show():0;garden.start()}},S[4]);setTimeout(()=>h.classList.add('b4'),S[5]);
   setTimeout(()=>h.classList.add('b5'),S[6]);
   setTimeout(()=>{// the bird glides in from the left and settles on the bough
