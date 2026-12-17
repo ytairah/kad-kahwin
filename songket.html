@@ -45,12 +45,6 @@ a{color:inherit}
 
 /* ===== gate: songket cloth that parts along its stepped-diamond motif ===== */
 #gate{position:fixed;inset:0;z-index:60;pointer-events:auto}
-#gate .half{position:absolute;inset:0;transition:transform 3s cubic-bezier(.6,0,.2,1);filter:drop-shadow(0 0 9px rgba(60,40,30,.28))}
-#gate .half svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#gate .rim{position:absolute;inset:0;background:var(--gold)}
-#gate .cl{position:absolute;inset:0}
-#gate.open .half.l{transform:translateX(-108%)}
-#gate.open .half.r{transform:translateX(108%)}
 #gate.open{pointer-events:none}
 #gate.gone{display:none}
 .gtxt{position:absolute;left:50%;bottom:calc(7svh + env(safe-area-inset-bottom));translate:-50% 0;width:var(--col);text-align:center;transition:opacity .7s,translate .7s}
@@ -58,8 +52,10 @@ a{color:inherit}
 .gtxt::before{content:"";position:absolute;left:50%;top:50%;width:min(420px,110vw);height:260px;translate:-50% -50%;background:radial-gradient(closest-side,rgba(8,4,4,.62),rgba(8,4,4,.3) 60%,transparent);z-index:-1;pointer-events:none}
 .gtxt .to{margin:0 0 14px;font:500 11px/1.4 Cinzel,serif;letter-spacing:.26em;text-transform:uppercase;color:var(--goldl);text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .gtxt .to b{display:block;font:italic 500 22px/1.3 "Cormorant Garamond",serif;letter-spacing:.02em;text-transform:none;color:#fff3da;margin-top:4px}
-#gate .cl{background:center/100% 100% no-repeat}
-#gate .cl::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 36%,rgba(255,232,180,.14) 46%,rgba(255,250,235,.26) 50%,rgba(255,232,180,.14) 54%,transparent 64%) 0 0/260% 100% no-repeat;mix-blend-mode:screen;animation:sheen 7.5s ease-in-out infinite}
+#veil{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gate .flat{position:absolute;inset:0;background:center/100% 100% no-repeat;display:none;overflow:hidden;transition:transform 2.8s cubic-bezier(.6,0,.2,1)}
+#gate.noveil .flat{display:block}#gate.noveil #veil{display:none}
+#gate.noveil.open .flat{transform:translateY(-105%)}
 @keyframes sheen{0%{background-position:115% 0}55%,100%{background-position:-15% 0}}
 #openB{border:1px solid var(--goldl);background:rgba(12,6,6,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:var(--goldl);box-shadow:0 0 0 4px rgba(0,0,0,.18),0 10px 24px -10px rgba(0,0,0,.7);border-radius:999px;padding:14px 30px;font:500 12px/1 Cinzel,serif;letter-spacing:.24em;cursor:pointer;position:relative;overflow:hidden}
 #openB::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,240,200,.45) 50%,transparent 70%);translate:-100% 0;animation:shine 2.8s ease-in-out infinite}
@@ -256,8 +252,7 @@ body.opened #bar{opacity:1;pointer-events:auto}
 <button id="mus" aria-label="Muzik" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
 
 <div id="gate" role="dialog" aria-modal="true">
-  <div class="half l"><div class="rim"></div><div class="cl"></div></div>
-  <div class="half r"><div class="rim"></div><div class="cl"></div></div>
+  <canvas id="veil" aria-hidden="true"></canvas><div class="flat" id="flat"></div>
   <div class="gtxt">
     <p class="to" id="gToW" hidden><span id="gTo"></span> <b id="guest"></b></p>
     <button id="openB" type="button"></button>
@@ -380,6 +375,7 @@ body.opened #bar{opacity:1;pointer-events:auto}
 <script type="module">
 import {firestore,authLib,DEMO,MUSIC,esc,toDate,waNum} from '/js/lib.js';
 import {createGarden} from '/t/songket/garden.js';
+import {createVeil} from '/t/songket/veil.js';
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qs=new URLSearchParams(location.search);
@@ -472,59 +468,64 @@ function rebungRow(y,h,w,up){let s='';const n=Math.ceil(w/24)+1;for(let i=0;i<n;
        :`<path class="g" d="M${x} ${y}L${x+12} ${y+h}L${x+24} ${y}z"/><path class="p" d="M${x+5} ${y}L${x+12} ${y+h*.65}L${x+19} ${y}z"/><path class="g" d="M${x+9} ${y}L${x+12} ${y+h*.38}L${x+15} ${y}z"/>`}return s}
 function bandSVG(el,i){const w=480;el.setAttribute('viewBox',`0 0 ${w} 30`);el.setAttribute('preserveAspectRatio','xMidYMid slice');
   el.innerHTML=`<defs>${songketTile('b'+i)}</defs><rect width="${w}" height="30" fill="url(#b${i})"/>${rebungRow(0,9,w,false)}${rebungRow(21,9,w,true)}`}
-/* ---------- the woven cloth: gold floats laid on the weaving grid ----------
-   tepi (edges) with gigi yu teeth, a badan of bunga tabur, and down the middle a kepala of
-   pucuk rebung: two rows of shoots that interlock, and the cloth parts exactly between them */
+/* ---------- the songket selendang: gold floats laid on the weaving grid ----------
+   tepi (edges) with gigi yu, a kepala of interlocking pucuk rebung at the head and the foot,
+   a badan of bunga tabur around one large bunga, and a fringe of gold threads at the hem */
 const rgbOf=h=>{h=(h||'#000').trim().replace('#','');const n=parseInt(h,16);return [n>>16&255,n>>8&255,n&255]};
 const mixc=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k)),cssc=c=>`rgb(${c.join(',')})`;
-let clothURL='',CG=null;
-function clothGeo(W,H){const c=Math.max(3,Math.round(Math.min(W,520)/104)),cols=Math.floor(W/c)+1,rows=Math.floor(H/c)+1,D=16,T=32,xL=Math.floor(cols/2)-D/2;
-  return {W,H,c,cols,rows,D,T,xL,xR:xL+D,last:Math.floor(W/c)-1,off:Math.floor(rows/2)%T}}
-const toothW=(g,row)=>{const r=((row-g.off)%g.T+g.T)%g.T;return g.T/2-Math.abs(r-g.T/2)};   // left shoot's width on this row
-async function drawCloth(){const W=Math.max(320,innerWidth),H=Math.max(560,innerHeight),dpr=Math.min(2,devicePixelRatio||1),g=clothGeo(W,H);CG=g;
+let clothURL='',veil=null;
+async function drawCloth(){const W=Math.max(320,innerWidth),H=Math.max(560,innerHeight),dpr=Math.min(2,devicePixelRatio||1);
+  const c=Math.max(3,Math.round(Math.min(W,520)/104)),cols=Math.floor(W/c)+1,rows=Math.floor(H/c)+1,last=Math.floor(W/c)-1,lastR=Math.floor(H/c)-1,F=7,rb=lastR-F;
   const cv=document.createElement('canvas');cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);const x=cv.getContext('2d');x.scale(dpr,dpr);
   const cs=getComputedStyle(document.documentElement),pri=rgbOf(cs.getPropertyValue('--pri')),gold=rgbOf(cs.getPropertyValue('--gold'));
-  const ink=[12,6,8],base=mixc(pri,ink,.5);
-  const rg=x.createRadialGradient(W/2,H*.45,0,W/2,H*.45,Math.max(W,H)*.75);rg.addColorStop(0,cssc(mixc(pri,ink,.36)));rg.addColorStop(1,cssc(mixc(base,ink,.35)));
-  x.fillStyle=rg;x.fillRect(0,0,W,H);
-  const on=new Set(),P=(cx,cy)=>{if(cx>=0&&cy>=0&&cx<g.cols&&cy<g.rows)on.add(cy*g.cols+cx)},M=(cx,cy)=>{P(cx,cy);P(g.last-cx,cy)};
-  const dia=(cx,cy,r,both)=>{for(let d=-r;d<=r;d++){const w=r-Math.abs(d);(both?M:P)(cx-w,cy+d);(both?M:P)(cx+w,cy+d)}};
-  for(let y=0;y<g.rows;y++){
-    // tepi: two gold lines with gigi yu teeth between them
-    M(1,y);M(6,y);const r=y%6,w=3-Math.abs(r-3);for(let i=0;i<w;i++)M(2+i,y);
-    // the kepala's frame: gold, dark, gold on both sides
-    P(g.xL-1,y);P(g.xL-3,y);P(g.xR,y);P(g.xR+2,y);
-    // pucuk rebung: left shoots point right, right shoots point left, and they interlock
-    const tw=toothW(g,y),bx=g.xL+tw,rr=((y-g.off)%g.T+g.T)%g.T;
-    if(tw>0)P(bx-1,y);if(bx<g.xR)P(bx,y);
-    if(tw>=6)P(bx-4,y);if(g.D-tw>=6)P(bx+3,y);
-    const nearL=Math.abs(rr-g.T/2)<2,nearR=rr<2||rr>g.T-2;
-    for(let xi=g.xL+1;xi<=bx-7;xi++)if(!nearL&&(xi+y)%3===0)P(xi,y);
-    for(let xi=bx+6;xi<=g.xR-2;xi++)if(!nearR&&(xi+y)%3===0)P(xi,y);
-    if(rr===g.T/2)for(let i=2;i<g.D-3;i+=4)dia(g.xL+i,y,1);           // a chain of small diamonds down each shoot's spine
-    if(rr===0)for(let i=2;i<g.D-3;i+=4)dia(g.xR-1-i,y,1);
-    if(y%6===0){dia(g.xL-6,y,1);dia(g.xR+5,y,1)}                       // diamond chain outside the kepala
-  }
-  // badan: bunga tabur on a half-drop grid, with a small diamond in each gap
-  const S=14,x0=8,x1=g.xL-9;
+  const ink=[12,6,8],bodyH=(rb+1)*c;
+  const rg=x.createRadialGradient(W/2,H*.42,0,W/2,H*.42,Math.max(W,H)*.75);rg.addColorStop(0,cssc(mixc(pri,ink,.34)));rg.addColorStop(1,cssc(mixc(pri,ink,.66)));
+  x.fillStyle=rg;x.fillRect(0,0,W,bodyH);
+  const on=new Set(),P=(cx,cy)=>{if(cx>=0&&cy>=0&&cx<cols&&cy<rows)on.add(cy*cols+cx)},M=(cx,cy)=>{P(cx,cy);P(last-cx,cy)};
+  const dia=(cx,cy,r)=>{for(let d=-r;d<=r;d++){const w=r-Math.abs(d);P(cx-w,cy+d);P(cx+w,cy+d)}};
+  // tepi
+  for(let y=0;y<=rb;y++){M(1,y);M(6,y);const r=y%6,w=3-Math.abs(r-3);for(let i=0;i<w;i++)M(2+i,y)}
+  // kepala: two rows of pucuk rebung that interlock, framed by gold lines
+  const D=14,T=28,kepala=(z0)=>{
+    for(let xx=8;xx<=last-8;xx++){P(xx,z0-4);P(xx,z0-2);P(xx,z0+D+1);P(xx,z0+D+3);
+      const r=((xx-Math.floor(last/2))%T+T)%T,th=T/2-Math.abs(r-T/2);
+      if(th>0)P(xx,z0+th-1);if(th<D)P(xx,z0+th);if(th>=6)P(xx,z0+th-4);if(D-th>=6)P(xx,z0+th+3);
+      for(let y=z0+1;y<=z0+th-7;y++)if(Math.abs(r-T/2)>1&&(xx+y)%3===0)P(xx,y);
+      for(let y=z0+th+6;y<=z0+D-2;y++)if(r>1&&r<T-1&&(xx+y)%3===0)P(xx,y);
+      if(r===T/2)for(let j=2;j<D-3;j+=4)dia(xx,z0+j,1);
+      if(r===0)for(let j=2;j<D-3;j+=4)dia(xx,z0+D-1-j,1);
+      if(xx%6===0)dia(xx,z0+D+6,1)}};
+  const zTop=7,zBot=rb-D-4;kepala(zTop);kepala(zBot);
+  for(let xx=8;xx<=last-8;xx++)if(xx%6===3)dia(xx,zTop-7,1);
+  // badan: one large bunga, with bunga tabur around it
+  const b0=zTop+D+10,b1=zBot-10,mx=Math.floor(last/2),my=Math.round(b0+(b1-b0)*.42),RR=Math.min(22,Math.floor((last-18)/2)-2);
   const flower=(cx,cy)=>{for(let dy=-5;dy<=5;dy++)for(let dx=-5;dx<=5;dx++){const ax=Math.abs(dx),ay=Math.abs(dy);
-    if((ax+ay<=1&&ax+ay>0)||(ax>=2&&Math.abs(ax-3)+ay<=1)||(ay>=2&&Math.abs(ay-3)+ax<=1)||(ax===3&&ay===3)||(dx===0&&ay===5)||(dy===0&&ax===5))M(cx+dx,cy+dy)}};
-  for(let i=0,gx=x0+5;gx+5<=x1;i++,gx+=S)for(let gy=-S+(i%2?S/2:0);gy<g.rows+S;gy+=S){flower(gx,gy);if(gx+S/2+2<=x1)dia(gx+S/2,gy+S/2,1,true)}
+    if((ax+ay<=1&&ax+ay>0)||(ax>=2&&Math.abs(ax-3)+ay<=1)||(ay>=2&&Math.abs(ay-3)+ax<=1)||(ax===3&&ay===3)||(dx===0&&ay===5)||(dy===0&&ax===5))P(cx+dx,cy+dy)}};
+  for(let dy=-RR-6;dy<=RR+6;dy++)for(let dx=-RR-6;dx<=RR+6;dx++){const ax=Math.abs(dx),ay=Math.abs(dy),d=ax+ay,m=Math.max(ax,ay);
+    const star=d===RR||d===RR-2||m===RR-7||m===RR-5&&d>RR;                                   // diamond + square = eight-pointed star
+    const band=(d<RR-2&&d>RR-6&&(dx+dy)%2===0)||(m<RR-7&&m>RR-10&&d>RR-2&&(dx+dy)%2===0);      // dotted bands inside the points
+    const inner=d===7||(d<=4&&d>=3)||(d===10&&(ax===ay||ax===0||ay===0));
+    const rays=(dx===0||dy===0)&&d>=RR+2&&d<=RR+6&&d%2===0||(ax===ay&&m>=RR-4&&m<=RR-2);
+    if(star||band||inner||rays)P(mx+dx,my+dy)}
+  for(const [ox,oy] of [[0,-13],[0,13],[-13,0],[13,0]])flower(mx+ox,my+oy);
+  for(const [ox,oy] of [[1,1],[1,-1],[-1,1],[-1,-1]])dia(mx+ox*(RR-7),my+oy*(RR-7),2);
+  const S=14;
+  for(let i=0,gx=13;gx+5<=last-8;i++,gx+=S)for(let gy=b0+(i%2?S/2:0);gy<=b1;gy+=S){
+    if(Math.abs(gx-mx)+Math.abs(gy-my)<RR+14||Math.max(Math.abs(gx-mx),Math.abs(gy-my))<RR+2)continue;flower(gx,gy);
+    if(gx+S/2+2<=last-8&&gy+S/2<=b1&&Math.abs(gx+S/2-mx)+Math.abs(gy+S/2-my)>RR+8)dia(gx+S/2,gy+S/2,1)}
+  // rumbai: a fringe of gold threads with a knot every few strands
+  for(let xx=2;xx<=last-2;xx+=2){const len=F-1-((xx>>1)%3?1:0);for(let y=rb+1;y<=rb+len;y++)P(xx,y);if(xx%8===0){P(xx-1,rb+2);P(xx+1,rb+2)}}
   const gg=x.createLinearGradient(0,0,W*.7,H);const gl=mixc(gold,[255,248,225],.5),gd=mixc(gold,[40,25,5],.38);
-  [[0,gd],[.16,gl],[.3,gold],[.48,gd],[.64,gl],[.8,gold],[1,gd]].forEach(([o,c])=>gg.addColorStop(o,cssc(c)));
-  const c=g.c,sh=Math.max(1,c*.24);x.fillStyle=gg;for(const k of on)x.fillRect((k%g.cols)*c,((k/g.cols)|0)*c,c,c);
-  x.fillStyle='rgba(0,0,0,.3)';for(const k of on)if(!on.has(k+g.cols))x.fillRect((k%g.cols)*c,((k/g.cols)|0)*c+c-sh,c,sh);   // each float casts a little shadow
-  x.fillStyle='rgba(255,255,255,.16)';for(const k of on)if(!on.has(k-g.cols))x.fillRect((k%g.cols)*c,((k/g.cols)|0)*c,c,Math.max(.5,c*.16));
-  x.fillStyle='rgba(0,0,0,.14)';for(let y=0;y<H;y+=2)x.fillRect(0,y,W,.7);                  // weft
-  x.fillStyle='rgba(255,255,255,.03)';for(let i=0;i<W;i+=3)x.fillRect(i,0,.6,H);             // warp
-  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));if(clothURL)URL.revokeObjectURL(clothURL);clothURL=URL.createObjectURL(blob);
-  document.querySelectorAll('#gate .cl').forEach(e=>e.style.backgroundImage=`url(${clothURL})`);$('cloth').style.backgroundImage=`url(${clothURL})`;seam(g)}
-function seam(g){const pts=[];for(let y=0;y<g.rows;y++){const bx=(g.xL+toothW(g,y))*g.c;pts.push([bx,y*g.c],[bx,(y+1)*g.c])}
-  const pc=(x,y,o)=>`${((x+o)/g.W*100).toFixed(3)}% ${(Math.min(y,g.H)/g.H*100).toFixed(3)}%`;
-  const poly=(side,o)=>`polygon(${side==='l'?'0% 0%':'100% 0%'},${pts.map(([x,y])=>pc(x,y,o)).join(',')},${side==='l'?'0% 100%':'100% 100%'})`;
-  const [l,r]=document.querySelectorAll('#gate .half');
-  l.querySelector('.cl').style.clipPath=poly('l',0);l.querySelector('.rim').style.clipPath=poly('l',2.5);
-  r.querySelector('.cl').style.clipPath=poly('r',0);r.querySelector('.rim').style.clipPath=poly('r',-2.5)}
+  [[0,gold],[.18,gd],[.4,gl],[.52,gold],[.72,gd],[.88,gold],[1,gl]].forEach(([o,cc])=>gg.addColorStop(o,cssc(cc)));
+  const sh=Math.max(1,c*.24),X=k=>(k%cols)*c,Y=k=>((k/cols)|0)*c;
+  x.fillStyle=gg;for(const k of on)x.fillRect(X(k),Y(k),c,c);
+  x.fillStyle='rgba(0,0,0,.3)';for(const k of on)if(!on.has(k+cols)&&Y(k)<bodyH)x.fillRect(X(k),Y(k)+c-sh,c,sh);
+  x.fillStyle='rgba(255,255,255,.16)';for(const k of on)if(!on.has(k-cols))x.fillRect(X(k),Y(k),c,Math.max(.5,c*.16));
+  x.fillStyle='rgba(0,0,0,.14)';for(let y=0;y<bodyH;y+=2)x.fillRect(0,y,W,.7);
+  x.fillStyle='rgba(255,255,255,.03)';for(let i=0;i<W;i+=3)x.fillRect(i,0,.6,bodyH);
+  if(veil)veil.setTexture(cv);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(clothURL)URL.revokeObjectURL(clothURL);clothURL=URL.createObjectURL(blob);
+  $('flat').style.backgroundImage=`url(${clothURL})`;$('cloth').style.backgroundImage=`url(${clothURL})`}
 addEventListener('tema',()=>drawCloth());
 /* ---------- songket valance with swinging tassels ---------- */
 function drawTirai(){const el=$('tirai'),W=Math.round($('col').offsetWidth),n=Math.max(6,Math.round(W/44)),u=W/n;let s='';
@@ -556,6 +557,9 @@ function moveFlies(t){const s=$('home'),W=s.offsetWidth,H=s.offsetHeight;
 setInterval(()=>{if(!birdLive||bird.classList.contains('fly'))return;const r=Math.random();
   if(r<.45){bird.classList.remove('flick');void bird.offsetWidth;bird.classList.add('flick')}
   else if(r<.75){bird.classList.toggle('left');setTimeout(()=>{if(!bird.classList.contains('fly'))bird.classList.toggle('left')},1400+Math.random()*900)}},3200);
+
+try{veil=createVeil($('veil'))}catch(e){veil=null}
+if(!veil)$('gate').classList.add('noveil');
 
 /* ---------- fill the card ---------- */
 function render(D,media){
@@ -646,7 +650,7 @@ let opened=false,garden=null;
 function open(){if(opened)return;opened=true;startMusic();
   try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')addEventListener('deviceorientation',onTilt)}).catch(()=>{});else addEventListener('deviceorientation',onTilt)}catch(e){}
   const g=$('gate'),h=$('home'),S=reduce?[0,0,0,0,0,0,0,0,0]:[0,500,800,1500,2300,2900,3600,4300,5000];
-  g.classList.add('s1');setTimeout(()=>g.classList.add('open'),S[1]);setTimeout(()=>g.classList.add('gone'),S[1]+3100);
+  g.classList.add('s1');setTimeout(()=>{g.classList.add('open');if(veil&&!reduce)veil.lift(4200).then(()=>g.classList.add('gone'));else setTimeout(()=>g.classList.add('gone'),reduce?0:3000)},S[1]);
   setTimeout(()=>h.classList.add('b1'),S[2]);setTimeout(()=>h.classList.add('b2'),S[3]);setTimeout(()=>{h.classList.add('b3','sway');if(garden){reduce?garden.show():0;garden.start()}},S[4]);setTimeout(()=>h.classList.add('b4'),S[5]);
   setTimeout(()=>h.classList.add('b5'),S[6]);
   setTimeout(()=>{// the bird glides in from the left and settles on the bough
