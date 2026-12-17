@@ -18,7 +18,7 @@
    COLOUR: paper cream; primary ink (default songket maroon), secondary ink (sage) and songket gold; all set from the card data.
    TYPE: Alex Brush for names, Cinzel small caps for headings, Cormorant Garamond for text.
    LAYOUT: one phone-width column; on wide screens the column sits on a songket cloth. */
-:root{--pri:#c25b7c;--sec:#5f8f86;--stone:#a7aeab;--gold:#c09a55;--paper:#fffaf8;--ink:#3b2a26;--mute:#7b6a62;--cream:#f6ead2;--col:min(100vw,480px)}
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--pri:#c25b7c;--sec:#5f8f86;--stone:#a7aeab;--gold:#c09a55;--paper:#fffaf8;--ink:#3b2a26;--mute:#7b6a62;--cream:#f6ead2;--col:min(100vw,480px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 "Cormorant Garamond",Georgia,serif;-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden}
@@ -31,7 +31,7 @@ a{color:inherit}
 /* songket cloth behind the column on wide screens */
 #cloth{position:fixed;inset:0;z-index:-1}
 #cloth svg{width:100%;height:100%;display:block}
-.col{width:var(--col);margin:0 auto;background:var(--paper);position:relative;box-shadow:0 0 60px rgba(0,0,0,.35)}
+.col{width:var(--col);margin:0 auto;background:var(--grain),var(--paper);position:relative;box-shadow:0 0 60px rgba(0,0,0,.35)}
 /* engravings as tinted masks */
 .ink{display:block;background:var(--c,var(--pri));-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
 .sk .p{fill:var(--pri)}.sk .g{fill:var(--gold)}.sk .gs{fill:none;stroke:var(--gold)}.sk .bg{fill:var(--paper)}.sk .s{fill:var(--sec)}
@@ -65,7 +65,7 @@ a{color:inherit}
 #openB:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 
 /* ===== hero scene ===== */
-.scene{position:relative;height:max(100svh,calc(var(--col)*1.8));min-height:600px;overflow:hidden;background:radial-gradient(120% 70% at 50% 40%,#fffdf8,var(--paper) 70%)}
+.scene{position:relative;height:max(100svh,calc(var(--col)*1.8));min-height:600px;overflow:hidden;background:var(--grain),radial-gradient(120% 70% at 50% 40%,#fffdf8,var(--paper) 70%)}
 .scene .ink{position:absolute}
 .lyr{position:absolute;inset:0;will-change:transform}
 .scene .mtn{--m:url(t/songket/mountains.webp);--c:var(--stone);width:118%;left:-9%;aspect-ratio:1400/244;bottom:30%;opacity:0;transform:translateY(20px);transition:opacity 1.6s,transform 1.6s}
@@ -77,6 +77,22 @@ a{color:inherit}
 .scene .br.l{left:-6%}
 .scene .bgw{position:absolute;width:82%;right:-7%;top:2.5%;aspect-ratio:1200/791;transform-origin:100% 55%;clip-path:inset(0 0 0 100%);transition:clip-path 2.4s cubic-bezier(.3,.7,.2,1)}
 .scene .bgh{--m:url(t/songket/bough.webp);--c:var(--sec);position:absolute;inset:0}
+.tirai{position:absolute;left:0;top:0;width:100%;overflow:visible;translate:0 -120%;transition:translate 1.6s cubic-bezier(.3,1.35,.45,1)}
+.b1 .tirai{translate:0 0}
+.tirai .tsl{animation:tsl 3.6s ease-in-out infinite;transform-box:view-box}
+@keyframes tsl{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+.petals{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pt{position:absolute;top:0;width:var(--s);animation:fall var(--t) linear var(--dl) infinite;opacity:0}
+.pt i{display:block;animation:flut calc(var(--t)/4) ease-in-out var(--dl) infinite alternate}
+.pt svg{display:block;width:100%;overflow:visible}
+.scene:not(.sway) .pt,.scene:not(.sway) .pt i{animation:none}
+@keyframes fall{0%{translate:0 0;opacity:0}6%{opacity:.9}88%{opacity:.8}100%{translate:var(--dx) var(--dy);opacity:0}}
+@keyframes flut{0%{translate:-14px 0;rotate:-35deg}100%{translate:14px 0;rotate:40deg}}
+#flies{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.sway #flies{opacity:1}
+.bf{position:absolute;left:0;top:0;width:36px;height:25px;will-change:transform}
+.bf .ink{position:absolute;inset:0;display:none}
+.bf .ink.on{display:block}
 .garden{position:absolute;left:0;bottom:0;width:100%;height:36%;pointer-events:none;display:none}
 .gl .garden{display:block}.gl .fol,.gl .flw{display:none}
 .scene .hp{position:absolute;left:30%;top:57.5%;width:1px;height:1px}
@@ -94,7 +110,7 @@ a{color:inherit}
 .scene .title{position:absolute;left:0;right:0;top:27%;text-align:center;padding:0 30px}
 .scene .kick{font:500 12px/1 Cinzel,serif;letter-spacing:.32em;color:var(--gold);margin:0;opacity:0;transition:opacity 1s}
 .scene h1{font-size:clamp(54px,16vw,76px);line-height:.95;margin:10px 0 8px;color:var(--pri);font-weight:400}
-.scene h1 span{display:block;clip-path:inset(-20% 100% -20% 0);transition:clip-path 1.6s cubic-bezier(.5,0,.3,1)}
+.scene h1 span{display:block;clip-path:inset(-20% 100% -20% 0);filter:blur(7px);opacity:.2;transition:clip-path 1.8s cubic-bezier(.5,0,.3,1),filter 2.2s ease-out,opacity 1.6s}
 .scene h1 .amp{font-size:.55em;color:var(--gold);margin:-4px 0}
 .scene .hd{font:500 12px/1.6 Cinzel,serif;letter-spacing:.22em;color:var(--ink);margin:0;opacity:0;transition:opacity 1s}
 .scene .cue{position:absolute;left:50%;bottom:16px;translate:-50% 0;font:500 10px/1 Cinzel,serif;letter-spacing:.3em;color:var(--pri);opacity:0;transition:opacity 1s;display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -108,7 +124,7 @@ a{color:inherit}
 .b3 .br,.b3 .bgw{clip-path:inset(0 0 0 0)}
 .b4 .flw{clip-path:inset(0 0 0 0)}
 .b5 .kick,.b5 .hd{opacity:1}
-.b5 h1 span{clip-path:inset(-20% -5% -20% 0)}
+.b5 h1 span{clip-path:inset(-20% -5% -20% 0);filter:blur(0);opacity:1}
 .b5 h1 span:nth-child(2){transition-delay:.9s}.b5 h1 span:nth-child(3){transition-delay:1.3s}
 .b6 .cue{opacity:1}
 
@@ -124,13 +140,22 @@ a{color:inherit}
 #bird .face{position:absolute;inset:0;transition:transform .2s}
 #bird.left .face{transform:scaleX(-1)}
 #bird.hop .face{animation:hop .5s ease-out}
+#bird.flick .pp{animation:flick .7s ease-in-out;transform-origin:58% 100%}
+@keyframes flick{30%{rotate:-7deg}65%{rotate:3deg}}
 @keyframes hop{30%{translate:0 -6px}60%{translate:0 0}80%{translate:0 -2px}}
 
 /* ===== pages ===== */
 main{position:relative}
-.sec{padding:34px 28px 46px;text-align:center;position:relative}
+.sec{padding:34px 28px 46px;text-align:center;position:relative;overflow:clip}
 .stop{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:0 0 20px;min-height:64px}
 .stop h2{margin:0;font:500 15px/1.4 Cinzel,serif;letter-spacing:.26em;color:var(--pri);text-transform:uppercase}
+.stop h2::after{content:"";display:block;width:110px;height:11px;margin:10px auto 0;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M0 6h48M72 6h48' stroke='%23000' stroke-width='.8'/%3E%3Cpath d='M60 0l6 6-6 6-6-6z'/%3E%3Cpath d='M50 6l3-3 3 3-3 3zM64 6l3-3 3 3-3 3z' opacity='.7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M0 6h48M72 6h48' stroke='%23000' stroke-width='.8'/%3E%3Cpath d='M60 0l6 6-6 6-6-6z'/%3E%3Cpath d='M50 6l3-3 3 3-3 3zM64 6l3-3 3 3-3 3z' opacity='.7'/%3E%3C/svg%3E") center/contain no-repeat}
+.sec:nth-of-type(even){background:color-mix(in srgb,var(--pri) 5%,transparent)}
+.sec>*{position:relative;z-index:1}
+.sec>.cp{position:absolute;z-index:0;bottom:0;height:min(190px,60%);aspect-ratio:var(--ar);--c:var(--sec);opacity:.5;pointer-events:none;transform-origin:50% 100%;animation:cps 7s ease-in-out infinite}
+.sec>.cp.l{left:-18px}.sec>.cp.r{right:-18px;scale:-1 1}
+.sec>.cp.fl{--c:var(--pri);opacity:.4}
+@keyframes cps{0%,100%{rotate:-1.5deg}50%{rotate:1.5deg}}
 .perch{--m:url(t/songket/perch.webp);--c:var(--sec);width:96px;aspect-ratio:480/274;position:absolute;bottom:4px;opacity:.9}
 .sec:nth-of-type(odd) .perch{right:6px}
 .sec:nth-of-type(even) .perch{left:6px;transform:scaleX(-1)}
@@ -244,12 +269,15 @@ body.opened #bar{opacity:1;pointer-events:auto}
 <header class="scene" id="home">
   <div class="lyr" data-d=".15"><i class="ink mtn"></i></div>
   <div class="lyr" data-d=".3"><i class="ink gte"></i></div>
+  <div class="lyr" data-d=".38"><svg class="tirai sk" id="tirai" aria-hidden="true"></svg></div>
   <div class="lyr" data-d=".5"><i class="ink hse"></i></div>
   <div class="lyr" data-d=".8"><i class="ink br l"></i></div>
   <div class="lyr" data-d=".9"><div class="bgw"><i class="ink bgh"></i><span class="hp" id="hp"></span></div></div>
   <div class="lyr" data-d="1.1"><i class="ink fol"></i></div>
   <div class="lyr" data-d="1.4"><i class="ink flw"></i></div>
+  <div class="lyr" data-d=".95"><div class="petals" id="petals"></div></div>
   <canvas class="garden" id="gdn" aria-hidden="true"></canvas>
+  <div id="flies"></div>
   <div class="title"><p class="kick" id="hKick"></p><h1 class="script" id="hNames"></h1><p class="hd" id="hDate"></p></div>
   <div class="cue" id="cue"><span id="cueT"></span><i></i></div>
 </header>
@@ -263,12 +291,14 @@ body.opened #bar{opacity:1;pointer-events:auto}
   </section>
   <svg class="band sk" data-band></svg>
   <section class="sec rv" id="tarikh">
+    <i class="ink cp l" style="--m:url(t/songket/g/l_a3.webp);--ar:109/300" aria-hidden="true"></i>
     <div class="stop"><h2 data-t="tarikh"></h2><i class="ink perch" data-stop></i></div>
     <dl class="facts" id="facts"></dl>
     <div class="cd" aria-live="off"><div><b id="cdD">0</b><small data-t="hari"></small></div><div><b id="cdH">0</b><small data-t="jam"></small></div><div><b id="cdM">0</b><small data-t="minit"></small></div><div><b id="cdS">0</b><small data-t="saat"></small></div></div>
     <a class="btn ghost" id="gcal" target="_blank" rel="noopener" data-t="simpan"></a>
   </section>
   <section class="sec rv" id="aturcara">
+    <i class="ink cp r fl" style="--m:url(t/songket/g/l_b1.webp);--ar:114/300" aria-hidden="true"></i>
     <div class="stop"><h2 data-t="aturcara"></h2><i class="ink perch" data-stop></i></div>
     <ol class="tl" id="tl"></ol>
   </section>
@@ -287,6 +317,7 @@ body.opened #bar{opacity:1;pointer-events:auto}
     <div class="btns"><a class="btn" id="gmapb" target="_blank" rel="noopener">Google Maps</a><a class="btn ghost" id="waze" target="_blank" rel="noopener">Waze</a></div>
   </section>
   <section class="sec rv" id="rsvp">
+    <i class="ink cp l" style="--m:url(t/songket/g/l_a1.webp);--ar:111/300" aria-hidden="true"></i>
     <div class="stop"><h2 data-t="rsvp"></h2><i class="ink perch" data-stop></i></div>
     <p class="note" id="rNote"></p>
     <form id="rf" novalidate>
@@ -312,6 +343,7 @@ body.opened #bar{opacity:1;pointer-events:auto}
     <div class="wl" id="wl" aria-live="polite"></div>
   </section>
   <section class="sec rv" id="salam">
+    <i class="ink cp r fl" style="--m:url(t/songket/g/l_b5.webp);--ar:124/300" aria-hidden="true"></i>
     <div class="stop"><h2 data-t="salam"></h2><i class="ink perch" data-stop></i></div>
     <div class="qr" id="qrBox"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" id="qrsvg"></svg></div>
     <p class="bank" id="bank"></p>
@@ -319,6 +351,7 @@ body.opened #bar{opacity:1;pointer-events:auto}
     <p class="note" id="qrNote" hidden data-t="contohQR" style="margin-top:12px"></p>
   </section>
   <section class="sec rv" id="soalan">
+    <i class="ink cp l" style="--m:url(t/songket/g/l_c3.webp);--ar:412/300" aria-hidden="true"></i>
     <div class="stop"><h2 data-t="soalan"></h2><i class="ink perch" data-stop></i></div>
     <div class="faq" id="faq"></div>
   </section>
@@ -328,6 +361,7 @@ body.opened #bar{opacity:1;pointer-events:auto}
     <p class="doa" id="doaT"></p>
   </section>
   <section class="sec rv" id="hubungi">
+    <i class="ink cp r" style="--m:url(t/songket/g/l_c5.webp);--ar:318/300" aria-hidden="true"></i>
     <div class="stop"><h2 data-t="hubungi"></h2><i class="ink perch" data-stop></i></div>
     <div id="ct"></div>
   </section>
@@ -466,6 +500,37 @@ function drawCloth(ini){const W=Math.max(360,innerWidth),H=Math.max(640,innerHei
   document.querySelectorAll('#gate .cl').forEach((c,i)=>{c.innerHTML=clothSVG(W,H,i+1);const t=c.querySelector('text');if(t)t.textContent=ini});
   $('cloth').innerHTML=clothSVG(W,H,0);seam(W,H)}
 
+/* ---------- songket valance with swinging tassels ---------- */
+function drawTirai(){const el=$('tirai'),W=Math.round($('col').offsetWidth),n=Math.max(6,Math.round(W/44)),u=W/n;let s='';
+  s+=`<rect class="p" width="${W}" height="16"/><rect class="g" y="15" width="${W}" height="1.5"/>`;
+  for(let i=0;i<W;i+=14)s+=`<path class="g" d="M${i} 3l4 5-4 5-4-5z" opacity=".9"/>`;
+  for(let i=0;i<n;i++){const x=i*u;s+=`<path class="p" d="M${x} 16Q${x+u/2} 36 ${x+u} 16z"/><path class="gs" d="M${x} 16.5Q${x+u/2} 36 ${x+u} 16.5" stroke-width="1.2"/>`}
+  for(let i=1;i<n;i++){const x=i*u,d=(i*0.37%1)*-3.6;
+    s+=`<g class="tsl" style="transform-origin:${x}px 17px;animation-delay:${d.toFixed(2)}s"><path class="gs" d="M${x} 17v${14+(i%2)*6}" stroke-width="1"/>
+    <g transform="translate(${x} ${31+(i%2)*6})"><circle class="g" r="3.2"/><path class="g" d="M-3.4 2h6.8l2.2 15h-11.2z"/><path class="gs" d="M-2 4v12M0 4v13M2 4v12" stroke-width=".5" style="stroke:var(--paper)" opacity=".5"/></g></g>`}
+  el.setAttribute('viewBox',`0 0 ${W} 60`);el.setAttribute('height',60);el.innerHTML=s}
+/* ---------- petals drifting down from the bough ---------- */
+function drawPetals(){const box=$('petals');let h='';const r=(a,b)=>a+Math.random()*(b-a);
+  for(let i=0;i<9;i++)h+=`<span class="pt" style="left:${r(28,96).toFixed(1)}%;top:${r(10,22).toFixed(1)}%;--s:${r(9,15).toFixed(1)}px;--t:${r(11,17).toFixed(1)}s;--dl:${(i*1.7+r(0,1.5)).toFixed(1)}s;--dx:${r(-120,40).toFixed(0)}px;--dy:${r(440,640).toFixed(0)}px"><i><svg viewBox="-6 -2 18 22"><path d="M0 0C7-3 13 4 10 12C8 18 2 17 0 11C-1 7-2 3 0 0Z" fill="var(--pri)" opacity=".55"/><path d="M0 0C7-3 13 4 10 12C8 18 2 17 0 11C-1 7-2 3 0 0ZM1 2Q5 8 4 14" fill="none" stroke="var(--pri)" stroke-width=".7"/></svg></i></span>`;
+  box.innerHTML=h}
+/* ---------- butterflies wandering over the garden ---------- */
+const flies=[];
+function makeFlies(){const box=$('flies');box.innerHTML='';flies.length=0;
+  [['var(--gold)',0],['var(--pri)',2.1],['var(--sec)',4.3]].forEach(([c,ph],i)=>{const el=document.createElement('div');el.className='bf';
+    el.innerHTML=['fly_open','fly_half','fly_shut'].map(f=>`<i class="ink" style="--m:url(t/songket/${f}.webp);--c:${c}"></i>`).join('');
+    box.appendChild(el);flies.push({el,ph,f:[...el.children],k:0,glide:0,sp:.8+i*.17,last:0,x:0,y:0})})}
+function moveFlies(t){const s=$('home'),W=s.offsetWidth,H=s.offsetHeight;
+  for(const b of flies){const T=t/1000*b.sp*.35+b.ph;
+    const x=W*(.5+.36*Math.sin(T*1.1)+.1*Math.sin(T*2.7+1)),y=H*(.62+.13*Math.sin(T*1.7+.5)+.06*Math.cos(T*3.1));
+    const ang=Math.atan2(y-b.y,x-b.x)*180/Math.PI+90;b.x=x;b.y=y;
+    if(t-b.last>65){b.last=t;if(b.glide>0)b.glide--;else{b.k=(b.k+1)%4;if(Math.random()<.02)b.glide=10}
+      const fr=b.glide>0?0:[0,1,2,1][b.k];b.f.forEach((e,j)=>e.classList.toggle('on',j===fr))}
+    b.el.style.transform=`translate(${(x-18).toFixed(1)}px,${(y-12).toFixed(1)}px) rotate(${ang.toFixed(0)}deg)`}}
+/* the bird is never quite still: it flicks its tail and looks around */
+setInterval(()=>{if(!birdLive||bird.classList.contains('fly'))return;const r=Math.random();
+  if(r<.45){bird.classList.remove('flick');void bird.offsetWidth;bird.classList.add('flick')}
+  else if(r<.75){bird.classList.toggle('left');setTimeout(()=>{if(!bird.classList.contains('fly'))bird.classList.toggle('left')},1400+Math.random()*900)}},3200);
+
 /* ---------- fill the card ---------- */
 function render(D,media){
   L=D.bahasa==='en'?'en':'ms';T=W[L];document.documentElement.lang=L;applyTheme(D.tema);
@@ -508,6 +573,7 @@ function render(D,media){
   const tick=()=>{const ms=Math.max(0,(s||new Date())-new Date());$('cdD').textContent=Math.floor(ms/864e5);$('cdH').textContent=Math.floor(ms/36e5)%24;$('cdM').textContent=Math.floor(ms/6e4)%60;$('cdS').textContent=Math.floor(ms/1e3)%60};
   tick();setInterval(tick,1000);
   document.querySelectorAll('[data-band]').forEach(bandSVG);
+  drawTirai();drawPetals();makeFlies();
 }
 function fakeQR(){let r='',seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="var(--pri)"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="var(--pri)"/>`;
   for(let y=0;y<29;y++)for(let x=0;x<29;x++){const inF=(x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20);if(!inF&&rnd()<.48)r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#3b2a26"/>`}
@@ -545,9 +611,10 @@ function depth(t){const hero=$('home'),sy=Math.min(scrollY,hero.offsetHeight);
   cx+=(tx+Math.sin(t/3800)*.45-cx)*.05;cy+=(ty+Math.cos(t/5200)*.3-cy)*.05;
   if(sy<hero.offsetHeight)for(const l of document.querySelectorAll('.lyr')){const d=+l.dataset.d;l.style.transform=`translate3d(${(cx*d*12).toFixed(2)}px,${(cy*d*7-sy*(d-.5)*.22).toFixed(2)}px,0)`}
   if(garden)garden.depth(cx,cy,sy);
+  if(flies.length&&sy<$('home').offsetHeight)moveFlies(t);
   if(birdLive&&bTarget===$('hp')&&!bird.classList.contains('fly')){const p=spot($('hp'));place(p.x,p.y)}
   requestAnimationFrame(depth)}
-addEventListener('resize',()=>{if(!birdLive)return;drawCloth(document.querySelector('#gate text')?.textContent||'');const p=spot(bTarget||$('hp'));place(p.x,p.y)});
+addEventListener('resize',()=>{drawTirai();if(!birdLive)return;drawCloth(document.querySelector('#gate text')?.textContent||'');const p=spot(bTarget||$('hp'));place(p.x,p.y)});
 
 /* ---------- opening ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
