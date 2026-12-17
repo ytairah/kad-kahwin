@@ -14,7 +14,7 @@ export const firestore=async()=>{const [a,fs]=await Promise.all([app(),import(G+
 export const authLib=async()=>{const [a,au]=await Promise.all([app(),import(G+'firebase-auth.js')]);return {auth:au.getAuth(a),...au}};
 
 export const BRAND='Titik Rintik Creation';
-export const RESERVED=['akaun','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login'];
+export const RESERVED=['akaun','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login','songket'];
 export const MUSIC={'its-you':["It's You (piano)",'/muzik/its-you.mp3'],'magical-mystery':['Magical Mystery','/muzik/magical-mystery.mp3'],'tiada':['Tiada muzik','']};
 export const ICONS={people:'Tetamu',ring:'Cincin',crown:'Mahkota',cam:'Kamera',heart:'Hati',food:'Hidangan',pray:'Doa',music:'Muzik',gift:'Hadiah',car:'Kereta'};
 
