@@ -233,7 +233,28 @@ main{padding-bottom:10svh}
 .end.lit .mono .fl{animation:flood 1.4s 1.2s ease forwards}
 .end.lit .mono .ln{animation:draw 2s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes flood{to{opacity:.85}}
+/* ---------- v3: centred, script names, soft grey menu ---------- */
+html.k-putih{--paper:#e6e5e1;--card:#f8f7f4;--ink:#2f2a27;--mute:#6f6862;--line:#e2ded7}
+.hero{padding:0 17vw}
+@media (min-aspect-ratio:4/5){.hero{padding:0 12vw}}
+.wu{font:400 clamp(22px,6.4vw,30px)/1.2 "Pinyon Script",cursive;letter-spacing:.04em;text-transform:none;color:var(--ink);margin:0}
+.hero .nm{margin:20px 0 26px;font:400 clamp(44px,15vw,68px)/1.05 "Pinyon Script",cursive;letter-spacing:0;text-transform:none;color:#1f1b19;background:none;-webkit-background-clip:border-box;background-clip:border-box}
+.hero .nm span{margin:0}
+.hero .nm i{font:400 clamp(20px,6vw,28px)/1 "Pinyon Script",cursive;margin:14px 0 10px;color:#1f1b19;padding:0}
+.day{font:400 14px/1.4 var(--sans);letter-spacing:.08em;text-transform:none;color:var(--ink);margin:0}
+.dt{font:400 clamp(18px,5.4vw,23px)/1.4 var(--sans);letter-spacing:.12em;color:var(--ink);margin:4px 0 26px .12em}
+.ven{font:italic 500 clamp(22px,6.6vw,28px)/1.2 var(--serif);color:var(--ink)}
+.ar{font:400 13px/1.6 var(--sans);letter-spacing:.06em;text-transform:none;color:var(--ink);margin:6px 0 0}
+.nav{background:rgba(120,113,108,.82);border-color:rgba(255,255,255,.25);box-shadow:0 6px 20px -8px rgba(40,30,25,.45)}
+.nav a{color:#fff}.nav a:active{background:rgba(255,255,255,.15)}
+.nav span{font-size:10px}
+#mus{background:#fff;border:0}
+#petals i{background:radial-gradient(circle at 30% 30%,#e6e0da,#d5cdc5);opacity:.55;box-shadow:none}
+.end .names{font:400 clamp(40px,13vw,58px)/1.05 "Pinyon Script",cursive;letter-spacing:0;text-transform:none;color:#1f1b19}
+.end .names i{font-size:clamp(20px,6vw,26px);margin:6px 0}
+@media (max-height:700px){.hero .nm{font-size:clamp(38px,12vw,52px);margin:12px 0 16px}.hero .nm i{margin:8px 0 6px}.dt{margin-bottom:16px}.wu{font-size:22px}}
 </style>
+<link rel="preload" as="image" href="/img/emboss-bg.jpg">
 </head>
 <body class="locked">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="240" y2="200"><stop offset="0" stop-color="#a8741f"/><stop offset=".3" stop-color="#f3d77a"/><stop offset=".5" stop-color="#b8862b"/><stop offset=".68" stop-color="#f8e7ad"/><stop offset="1" stop-color="#a8741f"/></linearGradient><linearGradient id="gold3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="240" y2="200"><stop offset="0" stop-color="#a8741f"/><stop offset=".3" stop-color="#f3d77a"/><stop offset=".5" stop-color="#b8862b"/><stop offset=".68" stop-color="#f8e7ad"/><stop offset="1" stop-color="#a8741f"/></linearGradient></defs></svg>
@@ -338,191 +359,44 @@ main{padding-bottom:10svh}
 <div style="height:8svh"></div>
 
 <script>
-/* ================= blind emboss: a height map of paper flowers, lit on the GPU ================= */
+/* ================= emboss: a plaster-relief photo, brought to light by a finger ================= */
 const EMB=(()=>{
- let W=0,H=0,S=1,h=null,hb=null,mask=null,PB=[245,240,229],MW=0,MH=0,cv=null,gl=null,ctx=null,prog=null,texH=null,texM=null,U={},maskDirty=true;
- let cpu=null;// fallback for phones without WebGL
- let sd=7;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;
- const gray=v=>{v=Math.max(0,Math.min(255,Math.round(v)));return `rgb(${v},${v},${v})`};
-
- /* ---------- drawing the relief: brighter = higher ---------- */
- // fill the current path with a gradient along the petal, then shade its sides by multiplying
- function shade(g,len,w,lv,cup=0){
-  const a=g.createLinearGradient(0,0,0,-len);a.addColorStop(0,gray(lv-55));a.addColorStop(.35,gray(lv-10+cup*-20));a.addColorStop(.8,gray(lv+cup*15));a.addColorStop(1,gray(lv-15));
-  g.fillStyle=a;g.fill();
-  const b=g.createLinearGradient(-w,0,w,0);b.addColorStop(0,gray(150));b.addColorStop(.3,gray(235));b.addColorStop(.5,gray(255));b.addColorStop(.7,gray(235));b.addColorStop(1,gray(150));
-  g.globalCompositeOperation='multiply';g.fillStyle=b;g.fill();g.globalCompositeOperation='source-over'}
- // a crisp groove round the edge, so overlapping petals stay separate
- function edge(g,lv,lw=1.15){g.lineJoin='round';g.lineWidth=lw*S;g.strokeStyle=gray(lv*.42);g.stroke()}
- function grooves(g,len,w,n,lv,from=.1,to=.88){g.save();g.clip();g.lineCap='round';g.strokeStyle=gray(lv-48);g.lineWidth=.7*S;
-  for(let k=0;k<n;k++){const t=n>1?(k/(n-1)-.5)*2:0;g.beginPath();g.moveTo(t*w*.08,-len*from);g.quadraticCurveTo(t*w*.45,-len*.5,t*w*.62,-len*to);g.stroke()}g.restore()}
-
- // cosmos petal: long, widening, with a toothed tip
- function cosmosPath(g,len,w){g.beginPath();g.moveTo(0,0);
-  g.bezierCurveTo(w*.3,-len*.12,w*.66,-len*.48,w*.56,-len*.84);
-  g.quadraticCurveTo(w*.46,-len*.98,w*.3,-len*.92);g.quadraticCurveTo(w*.2,-len*1.02,w*.1,-len*.94);g.quadraticCurveTo(0,-len*1.05,-w*.1,-len*.94);
-  g.quadraticCurveTo(-w*.2,-len*1.02,-w*.3,-len*.92);g.quadraticCurveTo(-w*.46,-len*.98,-w*.56,-len*.84);
-  g.bezierCurveTo(-w*.66,-len*.48,-w*.3,-len*.12,0,0);g.closePath()}
- function cosmos(g,x,y,r,rot,tilt=1){g.save();g.translate(x,y);g.rotate(rot);g.scale(1,tilt);const n=8,off=rr()*.3;
-  for(const pass of [1,0])for(let i=pass;i<n;i+=2){g.save();g.rotate(i/n*6.2832+off+(rr()-.5)*.12);const L=r*(.9+rr()*.14),w=r*.5,lv=pass?170:198;
-   cosmosPath(g,L,w);shade(g,L,w*.62,lv);cosmosPath(g,L,w);grooves(g,L,w,5,lv,.22,.86);cosmosPath(g,L,w);edge(g,lv);g.restore()}
-  // the centre: a dome of tiny florets
-  const c=r*.2,gr=g.createRadialGradient(-c*.25,-c*.25,0,0,0,c);gr.addColorStop(0,gray(250));gr.addColorStop(1,gray(190));
-  g.fillStyle=gr;g.beginPath();g.arc(0,0,c,0,7);g.fill();edge(g,190,1);
-  const m=Math.round(c*c/(5.5*S*S));for(let i=0;i<m;i++){const a=i*2.39996,d=Math.sqrt((i+.5)/m)*c*.9;g.beginPath();g.arc(Math.cos(a)*d,Math.sin(a)*d,Math.max(.9*S,c*.075),0,7);g.fillStyle=gray(255);g.fill();g.lineWidth=.6*S;g.strokeStyle=gray(150);g.stroke()}
-  for(let i=0;i<20;i++){const a=i/20*6.2832,d=c*1.22;g.beginPath();g.arc(Math.cos(a)*d,Math.sin(a)*d,.95*S,0,7);g.fillStyle=gray(240);g.fill();g.lineWidth=.5*S;g.strokeStyle=gray(120);g.stroke()}
-  g.restore()}
-
- // peony petal: broad, rounded, with a ruffled rim
- function ruffPath(g,len,w,wav=3){g.beginPath();g.moveTo(0,0);g.bezierCurveTo(w*.85,-len*.1,w*1.08,-len*.6,w*.78,-len*.9);
-  const pts=[];for(let k=0;k<=wav*2;k++){const t=k/(wav*2),x=w*.78*(1-2*t),yy=-len*(.9+Math.sin(t*Math.PI)*.1)-(k%2?len*.05:0);pts.push([x,yy])}
-  for(let k=1;k<pts.length;k++){const p=pts[k-1],q=pts[k];g.quadraticCurveTo((p[0]+q[0])/2,Math.min(p[1],q[1])-len*.03,q[0],q[1])}
-  g.bezierCurveTo(-w*1.08,-len*.6,-w*.85,-len*.1,0,0);g.closePath()}
- function peony(g,x,y,r,rot,tilt=1){g.save();g.translate(x,y);g.rotate(rot);g.scale(1,tilt);
-  const rings=[[1,7,150,.62],[.8,6,172,.56],[.6,6,195,.5],[.4,5,218,.46]];
-  rings.forEach(([k,n,lv,wf],ri)=>{const o=ri*.45+rr()*.3;for(let i=0;i<n;i++){g.save();g.rotate(i/n*6.2832+o+(rr()-.5)*.15);const L=r*k*(.92+rr()*.12),w=r*k*wf;
-   ruffPath(g,L,w,2+(ri<2?1:0));shade(g,L,w,lv,ri>1?1:0);ruffPath(g,L,w,2+(ri<2?1:0));grooves(g,L,w,ri<2?7:4,lv,.15,.85);ruffPath(g,L,w,2+(ri<2?1:0));edge(g,lv);g.restore()}});
-  // a cupped heart of curled petals
-  for(let i=0;i<4;i++){g.save();g.rotate(i*1.6+rr());g.beginPath();g.ellipse(r*.05,-r*.06,r*.16,r*.09,0,0,7);const gr=g.createLinearGradient(0,-r*.15,0,r*.05);gr.addColorStop(0,gray(250));gr.addColorStop(1,gray(205));g.fillStyle=gr;g.fill();edge(g,230,1);g.restore()}
-  g.restore()}
-
- // a closed bud with two sepals
- function bud(g,x,y,r,rot){g.save();g.translate(x,y);g.rotate(rot);
-  const P=()=>{g.beginPath();g.moveTo(0,0);g.bezierCurveTo(r*.7,-r*.25,r*.55,-r*1.15,0,-r*1.55);g.bezierCurveTo(-r*.55,-r*1.15,-r*.7,-r*.25,0,0)};
-  P();shade(g,r*1.55,r*.6,220);P();g.save();g.clip();g.strokeStyle=gray(160);g.lineWidth=.7*S;for(const t of [-.3,0,.3]){g.beginPath();g.moveTo(t*r*.2,-r*.15);g.quadraticCurveTo(t*r*.7,-r*.8,0,-r*1.5);g.stroke()}g.restore();P();edge(g,220);
-  for(const s of [1,-1]){g.beginPath();g.moveTo(0,r*.05);g.bezierCurveTo(s*r*.75,-r*.1,s*r*.5,-r*.7,s*r*.18,-r*1.05);g.quadraticCurveTo(s*r*.2,-r*.4,0,r*.05);shade(g,r,r*.5,175);g.beginPath();g.moveTo(0,r*.05);g.bezierCurveTo(s*r*.75,-r*.1,s*r*.5,-r*.7,s*r*.18,-r*1.05);g.quadraticCurveTo(s*r*.2,-r*.4,0,r*.05);edge(g,175)}
-  g.restore()}
-
- // a slender leaf, folded along the midrib
- function leaf(g,x,y,len,rot,wf=.24){g.save();g.translate(x,y);g.rotate(rot);const w=len*wf,bend=(rr()-.5)*w*.6;
-  const P=()=>{g.beginPath();g.moveTo(0,0);g.bezierCurveTo(w*1.15,-len*.2,w*.9+bend,-len*.72,bend,-len);g.bezierCurveTo(-w*.9+bend,-len*.72,-w*1.15,-len*.2,0,0)};
-  P();shade(g,len,w,165);P();g.save();g.clip();
-  g.globalCompositeOperation='multiply';g.fillStyle=gray(205);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(bend*.3,-len*.5,bend,-len);g.lineTo(-w*2,-len);g.lineTo(-w*2,0);g.fill();g.globalCompositeOperation='source-over';
-  g.lineCap='round';g.strokeStyle=gray(95);g.lineWidth=1.1*S;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(bend*.3,-len*.5,bend,-len);g.stroke();
-  g.lineWidth=.6*S;g.strokeStyle=gray(120);for(let k=1;k<9;k++){const t=k/10,mx=bend*t*t;for(const s of [1,-1]){g.beginPath();g.moveTo(mx,-len*t);g.quadraticCurveTo(mx+s*w*.45,-len*(t+.05),mx+s*w*.95,-len*(t+.14));g.stroke()}}
-  g.restore();P();edge(g,165,1);g.restore()}
- // little five-petal blossoms on a sprig
- function blossom(g,x,y,r){g.save();g.translate(x,y);g.rotate(rr()*6.28);for(let i=0;i<5;i++){g.save();g.rotate(i/5*6.2832);g.beginPath();g.ellipse(0,-r*.55,r*.34,r*.5,0,0,7);shade(g,r,r*.34,215);g.beginPath();g.ellipse(0,-r*.55,r*.34,r*.5,0,0,7);edge(g,215,.9);g.restore()}
-  g.beginPath();g.arc(0,0,r*.2,0,7);g.fillStyle=gray(255);g.fill();edge(g,200,.8);g.restore()}
- function stem(g,pts,wd){g.lineCap='round';g.lineJoin='round';for(const [lw,lv] of [[wd,95],[wd*.62,165],[wd*.25,225]]){g.lineWidth=lw;g.strokeStyle=gray(lv);g.beginPath();pts.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()}}
- const bez=(a,b,c,d,t)=>{const m=1-t;return [m*m*m*a[0]+3*m*m*t*b[0]+3*m*t*t*c[0]+t*t*t*d[0],m*m*m*a[1]+3*m*m*t*b[1]+3*m*t*t*c[1]+t*t*t*d[1]]};
- const curve=(a,b,c,d,n=50)=>Array.from({length:n+1},(_,k)=>bez(a,b,c,d,k/n));
- const ang=(p,q)=>Math.atan2(q[1]-p[1],q[0]-p[0]);
- // one branch: stem, leaves along it, something at the tip (drawn last, on top)
- function branch(g,a,b,c,d,o){const P=curve(a,b,c,d),late=[];stem(g,P,o.w);
-  for(let k=0;k<(o.leaves||0);k++){const t=(o.from??.12)+k*((o.to??.8)-(o.from??.12))/Math.max(1,o.leaves-1),p=bez(a,b,c,d,t),q=bez(a,b,c,d,Math.min(1,t+.02)),s=k%2?1:-1;
-   const ln=o.leaf*(.8+rr()*.35),at=ang(p,q)+1.5708+s*(.65+rr()*.35);
-   // a short leaf stalk
-   stem(g,[p,[p[0]+Math.sin(at)*ln*.08,p[1]-Math.cos(at)*ln*.08]],o.w*.5);leaf(g,p[0]+Math.sin(at)*ln*.08,p[1]-Math.cos(at)*ln*.08,ln,at)}
-  const tip=P[P.length-1],dir=ang(P[P.length-3],tip)+1.5708;
-  if(o.tip==='peony')late.push(()=>peony(g,tip[0],tip[1],o.r,rr()*6.28,o.tilt||1));
-  if(o.tip==='cosmos')late.push(()=>cosmos(g,tip[0],tip[1],o.r,rr()*6.28,o.tilt||1));
-  if(o.tip==='bud')bud(g,tip[0],tip[1],o.r,dir);
-  if(o.tip==='sprig')for(let k=0;k<6;k++){const t=.3+k*.13,p=bez(a,b,c,d,Math.min(1,t)),s=k%2?1:-1,q=[p[0]+s*o.r*1.5,p[1]-o.r*2];stem(g,[p,q],o.w*.45);late.push(()=>blossom(g,q[0],q[1],o.r*(.8+rr()*.4)))}
-  return late}
- function layout(g){sd=31;const u=Math.min(W,H*.62),R=W,late=[];
-  const B=(a,b,c,d,o)=>late.push(...branch(g,a,b,c,d,o));
-  // the main spray climbs the right edge
-  const m0=[R+u*.03,H+u*.02],m1=[R-u*.24,H*.8],m2=[R-u*.02,H*.5],m3=[R-u*.17,H*.17];
-  const on=t=>bez(m0,m1,m2,m3,t);
-  B(m0,m1,m2,m3,{w:3.4*S,leaves:7,leaf:u*.17,from:.1,to:.82,tip:'bud',r:u*.05});
-  {const p=on(.9);B(p,[p[0]-u*.03,p[1]-u*.03],[p[0]-u*.06,p[1]-u*.05],[p[0]-u*.1,p[1]-u*.09],{w:1.8*S,tip:'bud',r:u*.04})}
-  {const p=on(.74);B(p,[p[0]+u*.04,p[1]-u*.03],[p[0]+u*.06,p[1]-u*.07],[p[0]+u*.06,p[1]-u*.12],{w:2*S,leaves:1,leaf:u*.1,tip:'bud',r:u*.045})}
-  {const p=on(.62);B(p,[p[0]-u*.05,p[1]-u*.03],[p[0]-u*.1,p[1]-u*.05],[p[0]-u*.14,p[1]-u*.1],{w:2.4*S,leaves:1,leaf:u*.11,tip:'cosmos',r:u*.12,tilt:.82})}
-  {const p=on(.44);B(p,[p[0]+u*.05,p[1]-u*.04],[p[0]+u*.07,p[1]-u*.08],[p[0]+u*.04,p[1]-u*.15],{w:2.6*S,leaves:1,leaf:u*.12,tip:'cosmos',r:u*.13})}
-  {const p=on(.22);B(p,[p[0]-u*.1,p[1]-u*.02],[p[0]-u*.15,p[1]-u*.1],[p[0]-u*.17,p[1]-u*.2],{w:3*S,leaves:2,leaf:u*.14,tip:'peony',r:u*.2,tilt:.9})}
-  
-  // a smaller spray falls from the top-left corner
-  const t0=[-u*.05,-u*.02],t1=[u*.1,H*.03],t2=[u*.17,H*.09],t3=[u*.3,H*.125];
-  B(t0,t1,t2,t3,{w:2.6*S,leaves:4,leaf:u*.12,from:.15,to:.7,tip:'cosmos',r:u*.1,tilt:.85});
-  {const p=bez(t0,t1,t2,t3,.45);B(p,[p[0]+u*.02,p[1]+u*.05],[p[0]+u*.04,p[1]+u*.08],[p[0]+u*.03,p[1]+u*.13],{w:1.8*S,leaves:1,leaf:u*.08,tip:'bud',r:u*.04})}
-  {const p=bez(t0,t1,t2,t3,.35);B(p,[p[0]+u*.06,p[1]+u*.05],[p[0]+u*.1,p[1]+u*.08],[p[0]+u*.16,p[1]+u*.12],{w:1.4*S,tip:'sprig',r:u*.024})}
-  // and a sprig of leaves in the bottom-left corner
-  B([-u*.04,H+u*.02],[u*.06,H-u*.06],[u*.1,H-u*.1],[u*.22,H-u*.14],{w:2*S,leaves:4,leaf:u*.1,from:.2,to:.85,tip:'bud',r:u*.04});
-  late.forEach(f=>f())}
-
- function blur(a,r){if(r<1)return;const t=new Float32Array(a.length),d=2*r+1;
-  for(let y=0;y<H;y++){let s=0;const o=y*W;for(let x=-r;x<=r;x++)s+=a[o+Math.min(W-1,Math.max(0,x))];for(let x=0;x<W;x++){t[o+x]=s/d;s+=a[o+Math.min(W-1,x+r+1)]-a[o+Math.max(0,x-r)]}}
-  for(let x=0;x<W;x++){let s=0;for(let y=-r;y<=r;y++)s+=t[Math.min(H-1,Math.max(0,y))*W+x];for(let y=0;y<H;y++){a[y*W+x]=s/d;s+=t[Math.min(H-1,y+r+1)*W+x]-t[Math.max(0,y-r)*W+x]}}}
-
- /* ---------- the GPU light ---------- */
- const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
- const FS=`precision highp float;varying vec2 v;uniform sampler2D uH,uM;uniform vec2 uPx,uG;uniform vec3 uL,uP;uniform float uStr,uK,uSh,uGo;
- float H(vec2 q){vec4 t=texture2D(uH,q);return t.r+t.g/255.;}
- float hs(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
- float vn(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
- void main(){float h=H(v);
-  float hx=H(v+vec2(uPx.x,0.))-H(v-vec2(uPx.x,0.)),hy=H(v+vec2(0.,uPx.y))-H(v-vec2(0.,uPx.y));
-  vec3 n=normalize(vec3(-hx*uK,-hy*uK,1.));
-  float m=texture2D(uM,v).r*uStr,val=1.;
-  vec2 fp=v/uPx;
-  float paper=(vn(fp*.18)-.5)*.022+(vn(fp*.9)-.5)*.014+(hs(fp)-.5)*.012;
-  if(m>.002){vec2 ld=normalize(uL.xy+vec2(1e-4));
-   float hl=max(H(v+ld*uSh*uPx),H(v+ld*uSh*.5*uPx));float s=max(0.,hl-h-.02)*.4;
-   float occ=max(0.,texture2D(uH,v).b-h)*1.6;
-   float d=dot(n,uL)-uL.z;val=1.+(d*.9-s-occ+h*.06)*m;
-   if(uGo>0.){vec2 dg=(fp-uG)/(150.*uSh/4.);float q=dot(dg,dg);if(q<1.)val+=(1.-q)*.05*m;}}
-  val+=paper;
-  vec3 c=uP*val+vec3(max(val-1.,0.)*.12);
-  gl_FragColor=vec4(min(c,vec3(1.)),1.);}`;
- function initGL(){try{gl=cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:true,alpha:false})}catch(e){gl=null}
-  if(!gl)return false;const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
-  try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('link')}catch(e){gl=null;return false}
-  gl.useProgram(prog);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-  const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  ['uH','uM','uPx','uG','uL','uP','uStr','uK','uSh','uGo'].forEach(k=>U[k]=gl.getUniformLocation(prog,k));
-  const tex=(unit,filter)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
-   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,filter);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filter);
-   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t};
-  texH=tex(0,gl.NEAREST);texM=tex(1,gl.LINEAR);gl.uniform1i(U.uH,0);gl.uniform1i(U.uM,1);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);return true}
-
- function build(canvas,cssW,cssH){const dpr=window.devicePixelRatio||1;
-  if(cv!==canvas){cv=canvas;gl=null;ctx=null;if(!initGL())ctx=cv.getContext('2d')}
-  S=gl?Math.min(2,Math.max(1,dpr)):Math.min(1.25,Math.max(1,dpr*.5));
-  if(gl){const mx=gl.getParameter(gl.MAX_TEXTURE_SIZE)||4096;S=Math.min(S,mx/Math.max(cssW,cssH))}
+ const SRC='/img/emboss-bg.jpg',BASE=[230,229,225];// the plain paper in the middle of the photo
+ let W=0,H=0,S=1,cv=null,ctx=null,img=null,ready=false,mask=null,MW=0,MH=0,mc=null,mx=null,mdata=null,maskDirty=true,PB=BASE,last={};
+ const loaded=new Promise(res=>{img=new Image();img.decoding='async';img.onload=()=>{ready=true;res()};img.onerror=()=>res();img.src=SRC});
+ function build(canvas,cssW,cssH){cv=canvas;ctx=cv.getContext('2d');S=Math.min(2,Math.max(1,window.devicePixelRatio||1));
   W=Math.round(cssW*S);H=Math.round(cssH*S);cv.width=W;cv.height=H;
-  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);
-  layout(g);
-  const px=g.getImageData(0,0,W,H).data;h=new Float32Array(W*H);for(let i=0;i<W*H;i++)h[i]=px[i*4]/255;
-  blur(h,Math.max(1,Math.round(.9*S)));blur(h,Math.round(.6*S));
-  hb=Float32Array.from(h);blur(hb,Math.round(6*S));blur(hb,Math.round(4*S));
-  MW=Math.ceil(W/8);MH=Math.ceil(H/8);mask=new Float32Array(MW*MH);maskDirty=true;
-  if(gl){const d=new Uint8Array(W*H*4);for(let i=0;i<W*H;i++){const v=h[i]*255,hi=Math.floor(v);d[i*4]=hi;d[i*4+1]=Math.round((v-hi)*255);d[i*4+2]=Math.round(hb[i]*255);d[i*4+3]=255}
-   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texH);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,d);gl.viewport(0,0,W,H)}
-  else cpuPrep()}
-
- /* ---------- the CPU fallback, coarser ---------- */
- function cpuPrep(){const nx=new Int8Array(W*H),ny=new Int8Array(W*H),nz=new Uint8Array(W*H),k=6;
-  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;let a=(h[i-1]-h[i+1])*k,b=(h[i-W]-h[i+W])*k;const l=Math.sqrt(a*a+b*b+1);nx[i]=Math.round(a/l*127);ny[i]=Math.round(b/l*127);nz[i]=Math.round(255/l)}
-  for(let i=0;i<W;i++){nz[i]=255;nz[W*H-1-i]=255}for(let y=0;y<H;y++){nz[y*W]=255;nz[y*W+W-1]=255}
-  const grn=new Int8Array(W*H);{let q=0;for(let i=0;i<W*H;i++){q=q*.55+(Math.random()-.5)*.9;grn[i]=Math.round(q*90)}}
-  cpu={nx,ny,nz,grn,out:ctx.createImageData(W,H)}}
- function cpuRender(L,str){const {nx,ny,nz,grn,out}=cpu,d=out.data,sh=Math.round(4*S);
-  let lx=L.ax??-.55,ly=L.ay??-.65,lz=.62;const l=Math.hypot(lx,ly,lz);lx/=l;ly/=l;lz/=l;
-  const ka=lx/127,kb=ly/127,kc=lz/255,dl=Math.hypot(lx,ly)||1,so=Math.round(lx/dl*sh)+Math.round(ly/dl*sh)*W,N=W*H;
-  for(let y=0;y<H;y++){const my=(y>>3)*MW;for(let x=0;x<W;x++){const i=y*W+x,m=mask[my+(x>>3)]*str;let v=1;
-   if(m>.002){const dot=nx[i]*ka+ny[i]*kb+nz[i]*kc-lz;let s=0;const j=i+so;if(j>=0&&j<N){const dh=h[j]-h[i];if(dh>.02)s=dh*.55}
-    v=1+(dot*.9-s-Math.max(0,hb[i]-h[i])*1.6+h[i]*.06)*m}
-   v+=grn[i]*.00016;const o=i*4,hi=v>1?(v-1)*30:0;d[o]=Math.min(255,PB[0]*v+hi);d[o+1]=Math.min(255,PB[1]*v+hi);d[o+2]=Math.min(255,PB[2]*v+hi);d[o+3]=255}}
-  ctx.putImageData(out,0,0)}
-
- // paint the reveal mask with a soft brush (css px)
- function brush(x,y,rad,amt=.35){const cx=x*S/8,cy=y*S/8,r=rad*S/8;
+  MW=Math.ceil(cssW/6);MH=Math.ceil(cssH/6);mask=new Float32Array(MW*MH);mc=document.createElement('canvas');mc.width=MW;mc.height=MH;mx=mc.getContext('2d');mdata=mx.createImageData(MW,MH);maskDirty=true;
+  if(!ready)loaded.then(()=>render(last.L,last.str))}
+ // where the photo sits: fill a phone screen (squeezing a little rather than cropping the side flowers); on wide screens, a tall card in the middle
+ function place(){const iw=img.naturalWidth,ih=img.naturalHeight;
+  if(W/H>.75){const h=H,w=iw*h/ih;return [(W-w)/2,0,w,h]}
+  let sy=H/ih,sx=W/iw;if(sx<sy)sx=Math.max(sx,sy*.9);else sy=Math.max(sy,sx*.9);
+  const w=iw*sx,h=ih*sy;return [(W-w)/2,(H-h)/2,w,h]}
+ function brush(x,y,rad,amt=.35){const cx=x/6,cy=y/6,r=rad/6;
   for(let j=Math.max(0,Math.floor(cy-r));j<Math.min(MH,Math.ceil(cy+r));j++)for(let i=Math.max(0,Math.floor(cx-r));i<Math.min(MW,Math.ceil(cx+r));i++){const d=Math.hypot(i-cx,j-cy)/r;if(d<1){const k=j*MW+i;mask[k]=Math.min(1,mask[k]+amt*(1-d*d))}}
   maskDirty=true}
  const revealed=()=>{let s=0;for(let i=0;i<mask.length;i++)s+=mask[i];return s/mask.length};
  const fillMask=(v,k)=>{if(v<0){for(let i=0;i<mask.length;i++)if(mask[i]<k)mask[i]=k}else mask.fill(v);maskDirty=true};
- // light: a direction {ax,ay} (screen axes, from the top-left by default) and, optionally, a glow {gx,gy} in css px
- function render(L={},str=1){if(!h)return;
-  if(!gl)return cpuRender(L,str);
-  if(maskDirty){const m=new Uint8Array(MW*MH);for(let i=0;i<m.length;i++)m[i]=Math.round(mask[i]*255);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,texM);
-   gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,MW,MH,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,m);maskDirty=false}
-  let lx=L.ax??-.55,ly=L.ay??-.65,lz=.62;const l=Math.hypot(lx,ly,lz);
-  gl.uniform3f(U.uL,lx/l,ly/l,lz/l);gl.uniform3f(U.uP,PB[0]/255,PB[1]/255,PB[2]/255);gl.uniform2f(U.uPx,1/W,1/H);
-  gl.uniform1f(U.uStr,str);gl.uniform1f(U.uK,4.2*S);gl.uniform1f(U.uSh,4*S);
-  gl.uniform1f(U.uGo,L.gx!==undefined?1:0);gl.uniform2f(U.uG,(L.gx||0)*S,(L.gy||0)*S);
-  gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
- return {paper(c){PB=c},build,brush,revealed,fillMask,render,get size(){return [W,H,S,!!gl]}}})();
+ const rgb=c=>`rgb(${c[0]},${c[1]},${c[2]})`;
+ // L: light direction {ax,ay} (-1..1) moves the photo a few pixels and a soft sheen; {gx,gy} is a finger glow in css px
+ function render(L={},str=1){last={L,str};if(!ctx)return;
+  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+  if(!ready){ctx.fillStyle=rgb(BASE);ctx.fillRect(0,0,W,H);return}
+  const ax=L.ax??-.55,ay=L.ay??-.65,[x,y,w,h]=place(),px=(ax+.55)*5*S,py=(ay+.65)*5*S;
+  ctx.drawImage(img,x-px-6*S,y-py-6*S,w+12*S,h+12*S);
+  // only what the light has reached shows; the rest is plain paper
+  if(maskDirty){const d=mdata.data;for(let i=0;i<mask.length;i++){d[i*4]=d[i*4+1]=d[i*4+2]=255;d[i*4+3]=Math.round(Math.min(1,mask[i]*str)*255)}mx.putImageData(mdata,0,0);maskDirty=false}
+  if(str<1||mask.some(v=>v<1)){ctx.globalCompositeOperation='destination-in';ctx.imageSmoothingEnabled=true;ctx.drawImage(mc,0,0,W,H);ctx.globalCompositeOperation='destination-over';ctx.fillStyle=rgb(BASE);ctx.fillRect(0,0,W,H)}
+  ctx.globalCompositeOperation='source-over';
+  if(W/H>.75){ctx.fillStyle=rgb(BASE);ctx.fillRect(0,0,Math.max(0,x-px-6*S),H);ctx.fillRect(x-px+w+6*S,0,W,H)}
+  // a soft sheen from the light's side
+  const g=ctx.createRadialGradient(W*(.5+ax*.55),H*(.5+ay*.55),0,W*(.5+ax*.55),H*(.5+ay*.55),Math.max(W,H)*.75);
+  g.addColorStop(0,'rgba(255,255,255,.16)');g.addColorStop(1,'rgba(120,110,100,.06)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  if(L.gx!==undefined){const r=150*S,f=ctx.createRadialGradient(L.gx*S,L.gy*S,0,L.gx*S,L.gy*S,r);f.addColorStop(0,'rgba(255,252,245,.22)');f.addColorStop(1,'rgba(255,252,245,0)');ctx.fillStyle=f;ctx.fillRect(0,0,W,H)}
+  // another paper colour: tint the white plaster
+  if(PB.join()!==BASE.join()){ctx.globalCompositeOperation='multiply';ctx.fillStyle=rgb(PB.map((v,i)=>Math.min(255,Math.round(v/BASE[i]*255))));ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over'}}
+ return {paper(c){PB=c},build,brush,revealed,fillMask,render,loaded,get size(){return [W,H,S]}}})();
 
 </script>
 <script type="module">
@@ -617,7 +491,7 @@ const SFX={
 
 const INK='#3d3540';
 /* ================= Emboss: the paper, the light and the reveal ================= */
-const PAPERS={putih:[245,240,229],lilac:[226,219,234],blush:[238,218,212],kelabu:[229,227,223]};
+const PAPERS={putih:[230,229,225],lilac:[226,219,234],blush:[238,218,212],kelabu:[229,227,223]};
 const cvs=$('emb');let LX=-.55,LY=-.65,drawn={x:9,y:9},glow=null,str=1,lit=false,raf=0;
 let bootW=0,bootH=0;
 function paperOf(D){let k=String(D.kertas||'').toLowerCase();if(demo)k=qs.get('kertas')||k||'putih';if(!PAPERS[k])k='putih';
@@ -696,13 +570,13 @@ function resetEnd(){stamped=false;holdV=0;ring.style.strokeDashoffset=264;$('end
 function initEmb(D,A,B,host,other){
  paperOf(D);
  const td=toDate(D.tarikh),p2=n=>String(n).padStart(2,'0');
- $('oKick').textContent=T.kick;$('n1').textContent=host.panggilan;$('n2').textContent=other.panggilan;$('nAnd').textContent=T.dan;
+ $('oKick').textContent=T.kick;$('n1').textContent=host.panggilan;$('n2').textContent=other.panggilan;$('nAnd').textContent='&';
  if(td){$('hDay').textContent=L==='ms'?HARI[td.getDay()]:td.toLocaleDateString('en-GB',{weekday:'long'});$('hDt').textContent=`${p2(td.getDate())} | ${p2(td.getMonth()+1)} | ${td.getFullYear()}`}
  $('hVen').textContent=D.tempat.nama||'';$('hAr').textContent=D.tempat.kawasan||'';
  $('hintT').textContent=T.hint;
  const i1=(host.panggilan||'?').trim()[0].toUpperCase(),i2=(other.panggilan||'?').trim()[0].toUpperCase();
  $$('.m1').forEach(t=>t.textContent=i1);$$('.m2').forEach(t=>t.textContent=i2);$('sealM').textContent=i1+i2;
- $('rans').innerHTML=`${esc(host.panggilan)}<i>${esc(T.dan)}</i>${esc(other.panggilan)}`;
+ $('rans').innerHTML=`${esc(host.panggilan)}<i>&amp;</i>${esc(other.panggilan)}`;
  buildPaper();petals();navSync()}
 
 const measure=()=>{};
