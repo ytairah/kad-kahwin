@@ -180,7 +180,7 @@ form .btn{width:100%;margin-top:4px}
 html.k-lilac{--paper:#e2dbea;--card:#f3eff7;--ink:#584d63;--mute:#8a7f96;--line:#ddd3e6}
 html.k-blush{--paper:#eedad4;--card:#f8eeea;--ink:#6a4d48;--mute:#9a7f79;--line:#ead8d2}
 html.k-kelabu{--paper:#e5e3df;--card:#f4f3f0;--ink:#4f4c48;--mute:#88837d;--line:#dedad4}
-html.k-putih{--paper:#f2efe9;--card:#fbf9f5}
+html.k-putih{--paper:#f5f0e5;--card:#fcf9f2;--ink:#5a5046;--mute:#958a7c;--line:#e8e0d2}
 .deb{color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(40,30,50,.08)}
 .foil2{background:var(--deep);background-size:300% 300%;background-position:var(--gp);-webkit-background-clip:text;background-clip:text;color:transparent}
 
@@ -565,10 +565,10 @@ const SFX={
 
 const INK='#3d3540';
 /* ================= Emboss: the paper, the light and the reveal ================= */
-const PAPERS={putih:[242,239,233],lilac:[226,219,234],blush:[238,218,212],kelabu:[229,227,223]};
+const PAPERS={putih:[245,240,229],lilac:[226,219,234],blush:[238,218,212],kelabu:[229,227,223]};
 const cvs=$('emb');let LX=-.55,LY=-.65,drawn={x:9,y:9},glow=null,str=1,lit=false,raf=0;
 let bootW=0,bootH=0;
-function paperOf(D){let k=String(D.kertas||'').toLowerCase();if(demo)k=qs.get('kertas')||k||'lilac';if(!PAPERS[k])k='putih';
+function paperOf(D){let k=String(D.kertas||'').toLowerCase();if(demo)k=qs.get('kertas')||k||'putih';if(!PAPERS[k])k='putih';
  document.documentElement.classList.add('k-'+k);EMB.paper(PAPERS[k]);
  const meta=document.querySelector('meta[name=theme-color]');if(meta)meta.content=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()||'#f6f3ee'}
 function buildPaper(){bootW=innerWidth;bootH=Math.max(innerHeight,document.documentElement.clientHeight);EMB.build(cvs,bootW,bootH,{});
