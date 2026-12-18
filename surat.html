@@ -6,7 +6,7 @@
 <title>Kad Kahwin</title>
 <meta name="theme-color" content="#e9e0d0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;700&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;700&family=Special+Elite&family=Pinyon+Script&display=swap">
 <style>
 :root{--desk:#e9e0d0;--paper:#fbf7ee;--ink:#2b3a55;--mute:#6f7486;--red:#b8322f;--blue:#2e4a8b;--kraft:#d8c19d;--gold:#b8914a;--wax:#9b2a25;--sage:#7d8f6a;
  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -234,6 +234,64 @@ form .btn{width:100%;margin-top:4px}
 #mus svg{width:18px;height:18px;fill:var(--ink)}
 #mus .off{display:none}#mus.muted .on{display:none}#mus.muted .off{display:block}
 
+/* ---------- 4. the ending: the letter goes back in its envelope, on the desk ---------- */
+#fin{position:fixed;inset:0;z-index:72;background:#d3b088;overflow:hidden;opacity:0;transition:opacity .8s}
+#fin.on{opacity:1}
+#fst{position:absolute;left:0;top:0;width:400px;height:720px;transform-origin:0 0;will-change:transform}
+#fst.zoom{transition:transform 5.5s cubic-bezier(.45,0,.2,1)}
+#fdesk{position:absolute;left:-800px;top:-600px;width:2000px;height:1920px;max-width:none}
+.fcal{position:absolute;left:244px;top:54px;width:124px;padding:16px 8px 9px;background:#fffdf7;transform:rotate(6deg);box-shadow:5px 7px 0 rgba(90,60,30,.16),0 1px 2px rgba(90,60,30,.2);text-align:center;color:var(--ink)}
+.fcal::before{content:"";position:absolute;left:12px;right:12px;top:4px;height:6px;background:radial-gradient(circle,#3b3f48 2.2px,transparent 2.6px) 0 0/12px 6px repeat-x}
+.fcal b{display:block;background:var(--red);color:#fff;font:400 8.5px/1 "Special Elite",monospace;letter-spacing:.18em;padding:5px 0 4px;margin:0 -2px 6px;text-transform:uppercase}
+.fcal .g{display:grid;grid-template-columns:repeat(7,1fr);row-gap:3px;font:500 8px/1.25 "EB Garamond",serif}
+.fcal .g i{font:400 5.5px/1.6 "Special Elite",monospace;color:var(--mute);font-style:normal}
+.fcal .g span{position:relative}
+.fcal .g .d{color:var(--red);font-weight:600}
+.fcal svg{position:absolute;left:-6px;top:-5px;width:26px;height:22px;overflow:visible}
+.fcal path{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.3s cubic-bezier(.5,0,.5,1)}
+#fin.circled .fcal path{stroke-dashoffset:0}
+.fenv{position:absolute;left:105px;top:268px;width:190px;height:124px;perspective:700px;transform:rotate(-2deg)}
+.fenv .in{position:absolute;inset:0;background:#bfa47c;border-radius:3px;box-shadow:6px 8px 0 rgba(90,60,30,.16)}
+.fenv .fp{position:absolute;left:0;right:0;top:0;height:60%;z-index:0;background:var(--noise),#ead8b5;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform:rotateX(180deg);transition:transform .8s cubic-bezier(.5,0,.3,1)}
+.fenv.shut .fp{transform:none;z-index:4;filter:drop-shadow(0 1.5px 1px rgba(80,55,30,.25))}
+.fenv .pk{position:absolute;inset:0;z-index:3;border-radius:3px;background:var(--noise),#f2e4c8;clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%)}
+.fenv .pk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:repeating-linear-gradient(-45deg,var(--red) 0 6px,#fbf5ea 6px 9px,var(--blue) 9px 15px,#fbf5ea 15px 18px)}
+.fenv .av{position:absolute;left:10px;bottom:15px;z-index:3;background:var(--blue);color:#fff;font:400 5.5px/1 "Special Elite",monospace;letter-spacing:.14em;padding:3px 5px}
+.fseal{position:absolute;left:50%;top:60%;width:50px;z-index:5;transform:translate(-50%,-50%) scale(1.9) rotate(-14deg);opacity:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.28))}
+.fseal.on{opacity:1;transform:translate(-50%,-50%) rotate(-8deg);transition:transform .25s cubic-bezier(.3,1.5,.5,1),opacity .12s}
+.flet{position:absolute;left:10px;top:-224px;width:170px;height:222px;z-index:2;perspective:600px;transition:transform 1s cubic-bezier(.55,0,.35,1),opacity .6s;opacity:0;transform:translateY(-70px)}
+.flet.on{opacity:1;transform:none}
+.flet.inside{transform:translateY(172px)}
+.flet>div{position:absolute;left:0;width:100%;height:74px;background:var(--noise),var(--paper);box-shadow:0 1px 2px rgba(70,50,30,.18);transition:transform .75s cubic-bezier(.5,0,.3,1),box-shadow .75s}
+.flet .p1{top:0;transform-origin:50% 100%;z-index:3;padding:14px 16px 0}
+.flet .p2{top:74px;z-index:1;padding:4px 16px 0}
+.flet .p3{top:148px;transform-origin:50% 0;z-index:2;padding:6px 16px 0;text-align:left}
+.flet.f3 .p3{transform:rotateX(180deg)}
+.flet.f1 .p1{transform:rotateX(-180deg)}
+.flet .tx{transition:opacity 0s .37s}
+.flet.f3 .p3 .tx,.flet.f1 .p1 .tx{opacity:0}
+.flet .ln{height:5px;margin:5px 0;background:rgba(43,58,85,.32);border-radius:3px}
+.flet .p1 h4{font:italic 600 16px/1 "Cormorant Garamond",serif;color:var(--red);text-align:center;margin-bottom:9px}
+.flet .p3 small{font:500 11px/1 Caveat,cursive;color:var(--mute)}
+.flet .p3 p{font:700 17px/1 Caveat,cursive;transform:rotate(-3deg);transform-origin:left;margin-top:3px}
+.fty,.fbrand,.fbtns{position:absolute;left:0;width:400px;text-align:center;opacity:0;transform:translateY(8px);transition:opacity 1s,transform 1s}
+.fty.on,.fbrand.on,.fbtns.on{opacity:1;transform:none}
+.fty{top:412px}
+.fty h3{font:italic 600 44px/1 "Cormorant Garamond",serif;color:#8f2420;text-shadow:0 1px 0 rgba(255,240,220,.4)}
+.fty p{font:700 25px/1.1 Caveat,cursive;color:var(--ink);margin-top:6px}
+.fty small{display:block;font:400 9.5px/1 "Special Elite",monospace;letter-spacing:.24em;text-transform:uppercase;color:#5a4330;margin-top:8px}
+.fbrand{top:586px;color:#5a3a28;text-decoration:none;display:block;left:110px;width:180px}
+.fbrand .dots{display:flex;justify-content:center;gap:5px;margin-bottom:5px}
+.fbrand .dots i{width:3.5px;height:3.5px;border-radius:50%;background:currentColor;opacity:.55;animation:drip 2.4s ease-in-out infinite}
+.fbrand .dots i:nth-child(2){animation-delay:.3s}.fbrand .dots i:nth-child(3){animation-delay:.6s}
+@keyframes drip{0%,100%{transform:none}50%{transform:translateY(3px)}}
+.fbrand small{display:block;font:500 14px/1 Caveat,cursive;opacity:.8}
+.fbrand b{display:block;font:400 34px/1.15 "Pinyon Script",cursive;font-weight:400;margin-top:4px}
+.fbrand em{display:block;font:400 7.5px/1 "Special Elite",monospace;letter-spacing:.5em;font-style:normal;margin-left:.5em}
+.fbtns{top:664px;display:flex;justify-content:center;gap:10px}
+.fbtns button{height:36px;padding:0 16px;border-radius:99px;background:rgba(251,247,238,.95);box-shadow:0 3px 8px -4px rgba(0,0,0,.4);font:400 9.5px/1 "Special Elite",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.fbtns button:first-child{background:var(--red);color:#fff}
+
 /* ---------- 3. posting the reply ---------- */
 #post{position:fixed;inset:0;z-index:75;display:grid;place-items:center;background:rgba(43,58,85,.3);opacity:0;transition:opacity .4s}
 #post.on{opacity:1}
@@ -392,6 +450,18 @@ form .btn{width:100%;margin-top:4px}
     <p class="credit">Titik Rintik Creation</p>
   </div></section>
 </main>
+<div id="fin" hidden aria-live="polite"><div id="fst">
+  <img id="fdesk" alt="" aria-hidden="true">
+  <div class="fcal" id="fcal" aria-hidden="true"></div>
+  <div class="fenv" id="fenv" aria-hidden="true"><div class="in"></div><div class="fp"></div>
+    <div class="flet" id="flet"><div class="p2"><div class="tx"><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:60%;margin:5px auto"></div></div></div>
+      <div class="p3"><div class="tx"><small id="fYb"></small><p id="fSg"></p></div></div>
+      <div class="p1"><div class="tx"><h4 id="fH"></h4><div class="ln"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:70%"></div></div></div></div>
+    <div class="pk"></div><span class="av">PAR AVION</span><span class="fseal" id="fseal"></span></div>
+  <div class="fty" id="fty"><h3 id="fTy"></h3><p id="fNm"></p><small id="fDt"></small></div>
+  <a class="fbrand" id="fbrand" href="/" target="_blank" rel="noopener"><span class="dots"><i></i><i></i><i></i></span><small id="fBy"></small><b>Titik Rintik</b><em>CREATION</em></a>
+  <div class="fbtns" id="fbtns"><button id="fAgain" type="button"></button><button id="fClose" type="button"></button></div>
+</div></div>
 <nav id="pnav" hidden><button id="pPrev" type="button" aria-label="‹">‹</button><span id="pNo"></span><button id="pNext" type="button"></button></nav>
 
 <script type="module">
@@ -414,7 +484,7 @@ const W={
   undangan:'Undangan',tarikh:'Tarikh & Masa',aturcara:'Aturcara Majlis',lokasi:'Alamat Majlis',pakaian:'Kod Pakaian',rsvp:'Kad Balasan',ucapan:'Catatan Ucapan',salam:'Salam Kaut',soalan:'Soalan Lazim',hubungi:'Hubungi Kami',doa:'Doa',akhir:'Terima Kasih',
   lbl:{tarikh:'Cap Pos',aturcara:'Jadual',lokasi:'Alamat',pakaian:'Lampiran',rsvp:'Balasan',ucapan:'Catatan',salam:'Kiriman Wang',soalan:'P.S.',hubungi:'Pertanyaan',doa:'Penutup'},
   hari:'Hari',jam:'Jam',minit:'Minit',saat:'Saat',simpan:'Simpan Tarikh',namaPenuh:'Nama penuh',telefon:'No. telefon',hadir:'Hadir',tidak:'Tidak hadir',bilangan:'Bilangan orang',poskan:'Poskan balasan',terima:'Terima kasih!',ubah:'Ubah jawapan',nama:'Nama',ucapanL:'Ucapan',hantarU:'Hantar ucapan',salin:'Salin No. Akaun',disalin:'Disalin',contohQR:'QR dan nombor akaun ini contoh sahaja',
-  penutup:'Kehadiran dan doa restu anda amat kami hargai.',fMasa:'Masa',fTempat:'Tempat',fTarikh:'Tarikh',ulang:'Baca semula',selak:'Selak',warnaTema:'Warna Tema',alamatL:'Alamat',balasan:'Kad Balasan',setem:'Setem',terhantar:'Terhantar',kiriman:'Kiriman Wang',yangBenar:'Yang benar,',orang:'orang',
+  penutup:'Kehadiran dan doa restu anda amat kami hargai.',fMasa:'Masa',fTempat:'Tempat',fTarikh:'Tarikh',ulang:'Baca semula',tutupS:'Tutup surat',tutup:'Tutup',olehTR:'Dihasilkan dengan kasih oleh',hariP:['A','I','S','R','K','J','S'],selak:'Selak',warnaTema:'Warna Tema',alamatL:'Alamat',balasan:'Kad Balasan',setem:'Setem',terhantar:'Terhantar',kiriman:'Kiriman Wang',yangBenar:'Yang benar,',orang:'orang',
   bism:'Assalamualaikum warahmatullahi wabarakatuh',
   inv:p=>`Dengan sukacitanya kami menjemput Dato' | Datin | Tuan | Puan | Encik | Cik seisi keluarga ke majlis perkahwinan ${p==='lelaki'?'putera':'puteri'} kami`,
   rsvpBy:d=>`Sila poskan balasan sebelum ${d}.`,rsvpAny:'Sila maklumkan kehadiran anda.',
@@ -428,7 +498,7 @@ const W={
   undangan:'Invitation',tarikh:'Date & Time',aturcara:'Programme',lokasi:'Venue',pakaian:'Dress Code',rsvp:'Reply Card',ucapan:'Notes & Wishes',salam:'Gifts',soalan:'Questions',hubungi:'Contact',doa:'A Prayer',akhir:'Thank You',
   lbl:{tarikh:'Postmark',aturcara:'Schedule',lokasi:'Address',pakaian:'Enclosure',rsvp:'Reply',ucapan:'Notes',salam:'Money Order',soalan:'P.S.',hubungi:'Enquiries',doa:'Closing'},
   hari:'Days',jam:'Hours',minit:'Mins',saat:'Secs',simpan:'Save the Date',namaPenuh:'Full name',telefon:'Phone number',hadir:'Attending',tidak:'Not attending',bilangan:'Number of guests',poskan:'Post your reply',terima:'Thank you!',ubah:'Change reply',nama:'Name',ucapanL:'Your wishes',hantarU:'Send wishes',salin:'Copy account no.',disalin:'Copied',contohQR:'This QR code and account number are examples only',
-  penutup:'Your presence and blessings mean the world to us.',fMasa:'Time',fTempat:'Venue',fTarikh:'Date',ulang:'Read again',selak:'Next',warnaTema:'Theme Colours',alamatL:'Address',balasan:'Reply Card',setem:'Stamp',terhantar:'Posted',kiriman:'Money Order',yangBenar:'With love,',orang:'guests',
+  penutup:'Your presence and blessings mean the world to us.',fMasa:'Time',fTempat:'Venue',fTarikh:'Date',ulang:'Read again',tutupS:'Close letter',tutup:'Close',olehTR:'Made with love by',hariP:['S','M','T','W','T','F','S'],selak:'Next',warnaTema:'Theme Colours',alamatL:'Address',balasan:'Reply Card',setem:'Stamp',terhantar:'Posted',kiriman:'Money Order',yangBenar:'With love,',orang:'guests',
   bism:'',
   inv:p=>`together with their families request the honour of your presence at the wedding of their ${p==='lelaki'?'son':'daughter'}`,
   rsvpBy:d=>`Kindly post your reply by ${d}.`,rsvpAny:'Kindly let us know if you can attend.',
@@ -681,7 +751,7 @@ function layPages(){PAGES=$$('.sec').filter(x=>!x.hidden);
   if(pg&&i<PAGES.length-1&&!pg.querySelector('.ear')){const e=document.createElement('span');e.className='ear';e.setAttribute('aria-hidden','true');e.onclick=()=>go(cur+1);pg.appendChild(e)}
   if(ro)ro.observe(x)});
  fitH();navUI()}
-function navUI(){const n=PAGES.length;$('pNo').textContent=`${String(cur+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}`;$('pPrev').disabled=cur===0;$('pNext').disabled=cur>=n-1;$('pNext').textContent=T.selak+' ›'}
+function navUI(){const n=PAGES.length;$('pNo').textContent=`${String(cur+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}`;$('pPrev').disabled=cur===0;$('pNext').disabled=false;$('pNext').textContent=cur>=n-1?T.tutupS+' ✉':T.selak+' ›'}
 // fold the page along the line halfway between its corner C and where that corner has been lifted to, P
 function curl(sec,fl,W,H,C,P){const mx=(C[0]+P[0])/2,my=(C[1]+P[1])/2;let nx=C[0]-P[0],ny=C[1]-P[1];const d=Math.hypot(nx,ny);
  if(d<1){sec.style.clipPath='';fl.style.display='none';return}
@@ -694,7 +764,7 @@ function curl(sec,fl,W,H,C,P){const mx=(C[0]+P[0])/2,my=(C[1]+P[1])/2;let nx=C[0
  if(F.length<3){fl.style.display='none';return}
  const B=F.map(([x,y])=>{const k=2*side(x,y);return [x-k*nx,y-k*ny]});
  Object.assign(fl.style,{display:'block',left:-W+'px',top:-H+'px',width:3*W+'px',height:3*H+'px'});fl.firstChild.style.clipPath=poly(B,W,H)}
-async function go(i,up=false){i=Math.max(0,Math.min(PAGES.length-1,i));if(i===cur||busy||!PAGES.length)return;busy=true;audio();flip();
+async function go(i,up=false){if(i>=PAGES.length&&PAGES.length){if(!busy)finale();return}i=Math.max(0,Math.min(PAGES.length-1,i));if(i===cur||busy||!PAGES.length)return;busy=true;audio();flip();
  if(!turnedOnce&&i>cur){turnedOnce=true;$('pNext').classList.remove('hint')}
  const fwd=i>cur,top=fwd?PAGES[cur]:PAGES[i],under=fwd?PAGES[i]:PAGES[cur],L=$('letter');
  top.classList.remove('gone');under.classList.remove('gone');top.style.zIndex=2;under.style.zIndex=1;
@@ -724,6 +794,59 @@ function wirePages(){$('pNext').onclick=()=>go(cur+1);$('pPrev').onclick=()=>go(
  document.addEventListener('touchcancel',()=>{sw=null},{passive:true});
  L.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')start(e.clientX,e.clientY,e.target)});
  L.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')end(e.clientX,e.clientY)})}
+
+/* ---------- the ending: fold the letter, seal it, and leave it on the desk ---------- */
+let FIN=null,finBusy=false;
+function deskSVG(){let w='';const tones=['#d8b78e','#d2af85','#dcbc94','#cfab80','#d5b389'];let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+ for(let y=-600,i=0;y<1320;y+=92,i++){w+=`<rect x="-800" y="${y}" width="2000" height="92" fill="${tones[i%5]}"/><rect x="-800" y="${y+90.5}" width="2000" height="1.5" fill="#a98258" opacity=".55"/>`;
+  for(let x=-800+rnd()*400;x<1200;x+=420+rnd()*300)w+=`<rect x="${x.toFixed(0)}" y="${y}" width="1.5" height="92" fill="#a98258" opacity=".5"/>`;
+  for(let k=0;k<4;k++){const gy=y+12+rnd()*68,x0=-800+rnd()*600;w+=`<path d="M${x0.toFixed(0)} ${gy.toFixed(0)} q300 ${(rnd()*10-5).toFixed(0)} 600 0 t600 0 t600 0" stroke="#b8925f" stroke-width="1" fill="none" opacity=".35"/>`}}
+ const cup=`<g transform="translate(70 118)"><ellipse cx="7" cy="9" rx="44" ry="44" fill="rgba(90,60,30,.16)"/><circle r="44" fill="#fbf7ee"/><circle r="36" fill="none" stroke="#e6dccb" stroke-width="1.5"/><circle r="44" fill="none" stroke="#7d8f6a" stroke-width="2" stroke-dasharray="2 5"/>
+  <rect x="24" y="-6" width="20" height="12" rx="6" fill="#fff"/><circle r="27" fill="#fff"/><circle r="22" fill="#b98352"/><circle r="22" fill="url(#tea)"/><ellipse cx="-6" cy="-8" rx="7" ry="3" fill="#fff" opacity=".25"/></g>`;
+ const pen=`<g transform="translate(366 600) rotate(-64) scale(.85)"><rect x="-82" y="-4" width="170" height="11" rx="5" fill="rgba(90,60,30,.16)"/><rect x="-86" y="-7" width="120" height="13" rx="6.5" fill="#2b3a55"/><rect x="30" y="-6" width="34" height="11" rx="2" fill="#1d2840"/>
+  <rect x="26" y="-7" width="5" height="13" fill="#c9a24a"/><path d="M64 -5 L86 0 L64 5Z" fill="#d9b25a"/><path d="M68 0 H84" stroke="#8a6a2a" stroke-width=".8"/><rect x="-80" y="-10" width="50" height="3" rx="1.5" fill="#c9a24a"/></g>`;
+ let fl='';const stems=[[-38,-150],[-20,-165],[0,-158],[18,-170],[34,-150],[-50,-128],[48,-130]];
+ stems.forEach(([dx,dy],i)=>{const x=dx,y=dy;fl+=`<path d="M0 0 Q${x*.3} ${y*.5} ${x} ${y}" stroke="#8c8a5c" stroke-width="1.6" fill="none"/>`;
+  if(i%2){for(let k=0;k<6;k++){const t=.62+k*.07;fl+=`<ellipse cx="${(x*t).toFixed(1)}" cy="${(y*t).toFixed(1)}" rx="2.4" ry="4" fill="#8e7aa8" transform="rotate(${(Math.atan2(y,x)*57+90).toFixed(0)} ${(x*t).toFixed(1)} ${(y*t).toFixed(1)})"/>`}}
+  else{for(let k=0;k<7;k++){const a=k*0.9,rr=6+((k*5)%7);fl+=`<circle cx="${(x+Math.cos(a)*rr).toFixed(1)}" cy="${(y+Math.sin(a)*rr).toFixed(1)}" r="2.6" fill="#fffaf0"/>`}fl+=`<circle cx="${x}" cy="${y}" r="3" fill="#f3e6c8"/>`}});
+ const flowers=`<g transform="translate(24 716) rotate(12) scale(.8)"><g transform="translate(5 6)" opacity=".16">${fl.replace(/fill="[^"]+"/g,'fill="#5a3c1e"').replace(/stroke="[^"]+"/g,'stroke="#5a3c1e"')}</g>${fl}
+  <path d="M-10 -40 Q0 -30 10 -40 L8 -30 Q0 -24 -8 -30Z" fill="#c9a77a"/><path d="M-6 -36 q-14 -10 -10 4 M6 -36 q14 -10 10 4 M-2 -31 L-8 -16 M2 -31 L9 -14" stroke="#b8322f" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`;
+ const petals=[[150,450,'#e8a7b0'],[268,212,'#e8a7b0'],[60,300,'#c9b2d6'],[352,410,'#e8a7b0'],[120,230,'#fffaf0']].map(([x,y,c])=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="3" fill="${c}" opacity=".85" transform="rotate(${x%90} ${x} ${y})"/>`).join('');
+ return `<defs><radialGradient id="tea" cx="40%" cy="40%" r="70%"><stop offset="0" stop-color="#d8a26c" stop-opacity=".6"/><stop offset="1" stop-color="#8a5a32" stop-opacity=".4"/></radialGradient></defs>${w}${cup}${pen}${flowers}${petals}`}
+function calHTML(td){if(!td)return '';const y=td.getFullYear(),m=td.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+ const mon=L==='ms'?BULAN[m]:td.toLocaleDateString('en-GB',{month:'long'});let g=T.hariP.map(h=>`<i>${h}</i>`).join('')+'<span></span>'.repeat(first);
+ for(let d=1;d<=n;d++)g+=d===td.getDate()?`<span class="d">${d}<svg viewBox="0 0 26 22" aria-hidden="true"><path pathLength="100" d="M19 3.5C12 0 2 3 2.5 11.5S16 21.5 22 15 22 3 13 2.6" fill="none" stroke="${RED}" stroke-width="1.6" stroke-linecap="round"/></svg></span>`:`<span>${d}</span>`;
+ return `<b>${esc(mon)} ${y}</b><div class="g">${g}</div>`}
+function setupFinale(names,ini,td,dts){FIN={names,td};
+ $('fdesk').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-800 -600 2000 1920">${deskSVG()}</svg>`);
+ $('fcal').innerHTML=calHTML(td);$('fcal').hidden=!td;$('fseal').innerHTML=sealSVG(ini);
+ $('fH').textContent=T.rub;$('fYb').textContent=T.yangBenar;$('fSg').textContent=names;
+ $('fTy').textContent=T.akhir;$('fNm').textContent=names;$('fDt').textContent=dts||'';$('fBy').textContent=T.olehTR;
+ $('fAgain').textContent='↺ '+T.ulang;$('fClose').textContent=T.tutup;
+ $('fAgain').onclick=()=>closeFinale(true);$('fClose').onclick=()=>closeFinale(false)}
+// place the desk: 400x720 scene units, whole scene in view; z>1 zooms in on (fx,fy)
+function finAt(z,fx=200,fy=360){const k=Math.min(innerWidth/400,innerHeight/720),s=k*z;return `translate(${(innerWidth/2-fx*s).toFixed(1)}px,${(innerHeight/2-fy*s).toFixed(1)}px) scale(${s.toFixed(4)})`}
+async function finale(){if(finBusy||!FIN)return;finBusy=true;audio();
+ const f=$('fin'),st=$('fst'),lt=$('flet'),ev=$('fenv');
+ [lt,ev,$('fseal'),$('fty'),$('fbrand'),$('fbtns')].forEach(e=>e.className=e.className.split(' ')[0]);f.classList.remove('circled');
+ st.classList.remove('zoom');st.style.transform=finAt(1.6,200,262);f.hidden=false;$('pnav').hidden=true;
+ await wait(30);f.classList.add('on');await wait(700);
+ lt.classList.add('on');await wait(900);
+ // fold it in three, the way it came
+ lt.classList.add('f3');rustle();await wait(850);
+ lt.classList.add('f1');rustle();await wait(950);
+ lt.classList.add('inside');whoosh();await wait(1150);
+ ev.classList.add('shut');rustle();await wait(850);
+ $('fseal').classList.add('on');thud();await wait(900);
+ // and step back from the desk
+ st.classList.add('zoom');st.style.transform=finAt(1);
+ await wait(2600);f.classList.add('circled');crackle();setTimeout(crackle,350);setTimeout(crackle,800);
+ await wait(1800);$('fty').classList.add('on');
+ await wait(1300);$('fbrand').classList.add('on');
+ await wait(700);$('fbtns').classList.add('on');finBusy=false}
+function closeFinale(again){const f=$('fin');f.classList.remove('on');setTimeout(()=>{f.hidden=true},800);$('pnav').hidden=false;finBusy=false;
+ if(again){cur=0;PAGES.forEach((x,k)=>{x.classList.toggle('gone',k!==cur);x.style.zIndex=1});fitH();navUI();scrollTo({top:0})}}
+addEventListener('resize',()=>{const f=$('fin');if(f.hidden)return;const st=$('fst');st.classList.remove('zoom');st.style.transform=finAt(1)});
 
 /* ---------- posting the reply card ---------- */
 async function postAnim(r){if(reduce)return;const o=document.createElement('div');o.id='post';
@@ -791,7 +914,7 @@ function render(D,media){
  if((D.faq||[]).length)$('faq').innerHTML=D.faq.map(f=>`<details><summary>${esc(f.s)}</summary><p>${esc(f.j)}</p></details>`).join('');else $('sFaq').hidden=true;
  const ct=(D.hubungi||[]).filter(c=>c.nama);
  if(ct.length)$('ct').innerHTML=ct.map(c=>`<div class="ct"><div><b>${esc(c.nama)}</b><span>${esc(c.peranan)}${c.tel?' · '+esc(c.tel):''}</span></div>${c.tel?`<a class="btn b" href="https://wa.me/${waNum(c.tel)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div>`).join('');else $('sCt').hidden=true;
- $('doaT').textContent=D.doa?`“${D.doa}”`:'';$('sgN').textContent=names;$('seal').innerHTML=sealSVG(ini);
+ $('doaT').textContent=D.doa?`“${D.doa}”`:'';$('sgN').textContent=names;setupFinale(names,ini,td,dt(D.tarikh,'long'));$('seal').innerHTML=sealSVG(ini);
  const s=toDate(D.tarikh,D.mula),e=toDate(D.tarikh,D.tamat||D.mula),f=d=>d?d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00':'';
  $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(T.kick+' '+names)+'&dates='+f(s)+'/'+f(e)+'&ctz='+encodeURIComponent(D.zon||'Asia/Kuala_Lumpur')+'&location='+q;
  const tick=()=>{const ms=Math.max(0,(s||new Date())-new Date());$('cdD').textContent=Math.floor(ms/864e5);$('cdH').textContent=Math.floor(ms/36e5)%24;$('cdM').textContent=Math.floor(ms/6e4)%60;$('cdS').textContent=Math.floor(ms/1e3)%60};
