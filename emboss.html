@@ -303,6 +303,11 @@ body.on #emb{--z:1.07;transform:translate3d(calc(var(--px,0)*-12px),calc(var(--p
 .hero .in,.gframe,main{translate:calc(var(--px,0)*6px) calc(var(--py,0)*6px)}
 #petals{translate:calc(var(--px,0)*24px) calc(var(--py,0)*24px)}
 @media (prefers-reduced-motion:reduce){#emb,body.on #emb{transform:none}.hero .in,.gframe,main,#petals{translate:none}}
+/* gentler parallax */
+body.on #emb{--z:1.04;transform:translate3d(calc(var(--px,0)*-6px),calc(var(--py,0)*-6px),0) scale(var(--z))}
+.hero .in,.gframe,main{translate:calc(var(--px,0)*3px) calc(var(--py,0)*3px)}
+#petals{translate:calc(var(--px,0)*10px) calc(var(--py,0)*10px)}
+@media (prefers-reduced-motion:reduce){body.on #emb{transform:none}.hero .in,.gframe,main,#petals{translate:none}}
 </style>
 <link rel="preload" as="image" href="/img/emboss-bg.jpg">
 </head>
@@ -567,10 +572,10 @@ function onTilt(e){if(e.gamma==null)return;onPar(e);tiltX=tgX*.8;tiltY=tgY*.6;if
 // the rest position drifts slowly to however the phone is held, so only the movement counts
 let bG=null,bB=null,tgX=0,tgY=0,cpX=0,cpY=0,pxRaf=0;
 function onPar(e){if(bG===null){bG=e.gamma;bB=e.beta}bG+=(e.gamma-bG)*.012;bB+=(e.beta-bB)*.012;
- tgX=Math.max(-1,Math.min(1,(e.gamma-bG)/16));tgY=Math.max(-1,Math.min(1,(e.beta-bB)/16));parK()}
+ tgX=Math.max(-1,Math.min(1,(e.gamma-bG)/26));tgY=Math.max(-1,Math.min(1,(e.beta-bB)/26));parK()}
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!lit)return;tgX=(e.clientX/innerWidth-.5)*2;tgY=(e.clientY/innerHeight-.5)*2;parK()},{passive:true});
 function parK(){if(!pxRaf&&!reduce)pxRaf=requestAnimationFrame(parStep)}
-function parStep(){pxRaf=0;cpX+=(tgX-cpX)*.08;cpY+=(tgY-cpY)*.08;const r=document.documentElement.style;r.setProperty('--px',cpX.toFixed(3));r.setProperty('--py',cpY.toFixed(3));
+function parStep(){pxRaf=0;cpX+=(tgX-cpX)*.06;cpY+=(tgY-cpY)*.06;const r=document.documentElement.style;r.setProperty('--px',cpX.toFixed(3));r.setProperty('--py',cpY.toFixed(3));
  if(Math.abs(tgX-cpX)>.002||Math.abs(tgY-cpY)>.002)parK()}
 let askedTilt=false;
 function wantTilt(){if(askedTilt)return;askedTilt=true;const D=window.DeviceOrientationEvent;if(!D)return;
