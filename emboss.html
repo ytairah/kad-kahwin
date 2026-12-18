@@ -338,139 +338,191 @@ main{padding-bottom:10svh}
 <div style="height:8svh"></div>
 
 <script>
-/* ================= blind emboss: a height map of paper flowers, lit by a moving light ================= */
+/* ================= blind emboss: a height map of paper flowers, lit on the GPU ================= */
 const EMB=(()=>{
- let W=0,H=0,S=1,h=null,nx=null,ny=null,nz=null,ao=null,grn=null,mask=null,PB=[240,237,232],MW=0,MH=0,cv=null,ctx=null,out=null,strength=1;
+ let W=0,H=0,S=1,h=null,hb=null,mask=null,PB=[245,240,229],MW=0,MH=0,cv=null,gl=null,ctx=null,prog=null,texH=null,texM=null,U={},maskDirty=true;
+ let cpu=null;// fallback for phones without WebGL
  let sd=7;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;
- // ---- drawing the relief: brighter = higher ----
- const gray=v=>`rgb(${v},${v},${v})`;
- function petalPath(g,len,wid,kind){g.beginPath();
-  if(kind==='point'){g.moveTo(0,0);g.bezierCurveTo(wid*1.1,-len*.25,wid*.9,-len*.75,0,-len);g.bezierCurveTo(-wid*.9,-len*.75,-wid*1.1,-len*.25,0,0)}
-  else if(kind==='round'){g.moveTo(0,0);g.bezierCurveTo(wid*1.3,-len*.2,wid*1.2,-len*1.02,0,-len);g.bezierCurveTo(-wid*1.2,-len*1.02,-wid*1.3,-len*.2,0,0)}
-  else{g.moveTo(0,0);g.bezierCurveTo(wid,-len*.1,wid*.8,-len*.95,0,-len);g.bezierCurveTo(-wid*.8,-len*.95,-wid,-len*.1,0,0)}}
- function petal(g,len,wid,kind,lv,veins){petalPath(g,len,wid,kind);
-  const gr=g.createLinearGradient(0,0,0,-len);gr.addColorStop(0,gray(lv-40));gr.addColorStop(.45,gray(lv));gr.addColorStop(1,gray(lv-18));g.fillStyle=gr;g.fill();
-  g.lineWidth=1.6*S;g.strokeStyle=gray(lv-70);g.stroke();
-  g.strokeStyle=gray(lv-45);g.lineWidth=.9*S;for(let i=0;i<veins;i++){const t=(i-(veins-1)/2)/(veins);g.beginPath();g.moveTo(0,-len*.12);g.quadraticCurveTo(wid*t*1.4,-len*.55,wid*t*1.1,-len*.88);g.stroke()}}
- function centre(g,r,lv){const gr=g.createRadialGradient(-r*.2,-r*.2,0,0,0,r);gr.addColorStop(0,gray(lv+20));gr.addColorStop(1,gray(lv-20));g.fillStyle=gr;g.beginPath();g.arc(0,0,r,0,7);g.fill();
-  g.lineWidth=1.4*S;g.strokeStyle=gray(lv-80);g.stroke();
-  const n=Math.round(r*r/(9*S*S));for(let i=0;i<n;i++){const a=i*2.39996,d=Math.sqrt(i/n)*r*.86;g.fillStyle=gray(255);g.beginPath();g.arc(Math.cos(a)*d,Math.sin(a)*d,Math.max(1.2*S,r*.09),0,7);g.fill();g.strokeStyle=gray(lv-60);g.lineWidth=.8*S;g.stroke()}}
- function flower(g,x,y,r,type,rot){g.save();g.translate(x,y);g.rotate(rot);
-  if(type===0){// daisy: two rings of long narrow petals
-   for(const [k,lv,off] of [[0,150,0],[1,185,.5]]){const n=16;for(let i=0;i<n;i++){g.save();g.rotate((i+off)/n*6.2832);petal(g,r*(k?.92:1),r*.16,'long',lv,1);g.restore()}}
-   centre(g,r*.33,215)}
-  else if(type===1){// five pointed petals with veins, like a lily
-   for(let i=0;i<5;i++){g.save();g.rotate(i/5*6.2832);petal(g,r,r*.42,'point',175,3);g.restore()}
-   for(let i=0;i<5;i++){g.save();g.rotate((i+.5)/5*6.2832);petal(g,r*.62,r*.26,'point',205,1);g.restore()}
-   centre(g,r*.2,230)}
-  else{// a soft cupped bloom, petals in rings
-   for(const [k,n,lv] of [[1,8,150],[.78,7,175],[.56,6,198],[.36,5,220]]){for(let i=0;i<n;i++){g.save();g.rotate(i/n*6.2832+k*1.7);petal(g,r*k,r*k*.55,'round',lv,k>.5?2:0);g.restore()}}
-   centre(g,r*.16,235)}
+ const gray=v=>{v=Math.max(0,Math.min(255,Math.round(v)));return `rgb(${v},${v},${v})`};
+
+ /* ---------- drawing the relief: brighter = higher ---------- */
+ // fill the current path with a gradient along the petal, then shade its sides by multiplying
+ function shade(g,len,w,lv,cup=0){
+  const a=g.createLinearGradient(0,0,0,-len);a.addColorStop(0,gray(lv-55));a.addColorStop(.35,gray(lv-10+cup*-20));a.addColorStop(.8,gray(lv+cup*15));a.addColorStop(1,gray(lv-15));
+  g.fillStyle=a;g.fill();
+  const b=g.createLinearGradient(-w,0,w,0);b.addColorStop(0,gray(150));b.addColorStop(.3,gray(235));b.addColorStop(.5,gray(255));b.addColorStop(.7,gray(235));b.addColorStop(1,gray(150));
+  g.globalCompositeOperation='multiply';g.fillStyle=b;g.fill();g.globalCompositeOperation='source-over'}
+ // a crisp groove round the edge, so overlapping petals stay separate
+ function edge(g,lv,lw=1.15){g.lineJoin='round';g.lineWidth=lw*S;g.strokeStyle=gray(lv*.42);g.stroke()}
+ function grooves(g,len,w,n,lv,from=.1,to=.88){g.save();g.clip();g.lineCap='round';g.strokeStyle=gray(lv-48);g.lineWidth=.7*S;
+  for(let k=0;k<n;k++){const t=n>1?(k/(n-1)-.5)*2:0;g.beginPath();g.moveTo(t*w*.08,-len*from);g.quadraticCurveTo(t*w*.45,-len*.5,t*w*.62,-len*to);g.stroke()}g.restore()}
+
+ // cosmos petal: long, widening, with a toothed tip
+ function cosmosPath(g,len,w){g.beginPath();g.moveTo(0,0);
+  g.bezierCurveTo(w*.3,-len*.12,w*.66,-len*.48,w*.56,-len*.84);
+  g.quadraticCurveTo(w*.46,-len*.98,w*.3,-len*.92);g.quadraticCurveTo(w*.2,-len*1.02,w*.1,-len*.94);g.quadraticCurveTo(0,-len*1.05,-w*.1,-len*.94);
+  g.quadraticCurveTo(-w*.2,-len*1.02,-w*.3,-len*.92);g.quadraticCurveTo(-w*.46,-len*.98,-w*.56,-len*.84);
+  g.bezierCurveTo(-w*.66,-len*.48,-w*.3,-len*.12,0,0);g.closePath()}
+ function cosmos(g,x,y,r,rot,tilt=1){g.save();g.translate(x,y);g.rotate(rot);g.scale(1,tilt);const n=8,off=rr()*.3;
+  for(const pass of [1,0])for(let i=pass;i<n;i+=2){g.save();g.rotate(i/n*6.2832+off+(rr()-.5)*.12);const L=r*(.9+rr()*.14),w=r*.5,lv=pass?170:198;
+   cosmosPath(g,L,w);shade(g,L,w*.62,lv);cosmosPath(g,L,w);grooves(g,L,w,5,lv,.22,.86);cosmosPath(g,L,w);edge(g,lv);g.restore()}
+  // the centre: a dome of tiny florets
+  const c=r*.2,gr=g.createRadialGradient(-c*.25,-c*.25,0,0,0,c);gr.addColorStop(0,gray(250));gr.addColorStop(1,gray(190));
+  g.fillStyle=gr;g.beginPath();g.arc(0,0,c,0,7);g.fill();edge(g,190,1);
+  const m=Math.round(c*c/(5.5*S*S));for(let i=0;i<m;i++){const a=i*2.39996,d=Math.sqrt((i+.5)/m)*c*.9;g.beginPath();g.arc(Math.cos(a)*d,Math.sin(a)*d,Math.max(.9*S,c*.075),0,7);g.fillStyle=gray(255);g.fill();g.lineWidth=.6*S;g.strokeStyle=gray(150);g.stroke()}
+  for(let i=0;i<20;i++){const a=i/20*6.2832,d=c*1.22;g.beginPath();g.arc(Math.cos(a)*d,Math.sin(a)*d,.95*S,0,7);g.fillStyle=gray(240);g.fill();g.lineWidth=.5*S;g.strokeStyle=gray(120);g.stroke()}
   g.restore()}
- function leaf(g,x,y,len,rot){g.save();g.translate(x,y);g.rotate(rot);petal(g,len,len*.3,'point',120,0);
-  g.strokeStyle=gray(70);g.lineWidth=1.2*S;g.beginPath();g.moveTo(0,-len*.05);g.lineTo(0,-len*.92);g.stroke();
-  g.lineWidth=.8*S;for(let i=1;i<6;i++){const t=i/6;g.beginPath();g.moveTo(0,-len*t);g.lineTo(len*.17,-len*(t+.12));g.moveTo(0,-len*t);g.lineTo(-len*.17,-len*(t+.12));g.stroke()}g.restore()}
- // small blossoms: five round petals and a bead in the middle
- function blossom(g,x,y,r,lv=215){g.save();g.translate(x,y);g.rotate(rr()*6.28);for(let i=0;i<5;i++){g.save();g.rotate(i/5*6.2832);petal(g,r,r*.55,'round',lv,0);g.restore()}
-  g.fillStyle=gray(250);g.beginPath();g.arc(0,0,r*.22,0,7);g.fill();g.restore()}
- // a curving stem with leaves along it and buds at its tip
- function spray(g,x,y,len,rot){g.save();g.translate(x,y);g.rotate(rot);g.strokeStyle=gray(130);g.lineWidth=2.2*S;g.lineCap='round';
-  const bend=(rr()-.5)*len*.5;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(bend,-len*.5,0,-len);g.stroke();
-  for(let k=1;k<6;k++){const t=k/6,px=bend*2*t*(1-t),py=-len*t;g.save();g.translate(px,py);g.rotate((k%2?1:-1)*(.7+rr()*.4));petal(g,len*.2,len*.065,'point',150,0);g.restore()}
-  for(let k=0;k<3;k++){g.save();g.translate((rr()-.5)*len*.18,-len-rr()*len*.12);g.beginPath();g.arc(0,0,len*.035,0,7);g.fillStyle=gray(205);g.fill();g.strokeStyle=gray(150);g.lineWidth=S;g.stroke();g.restore()}
+
+ // peony petal: broad, rounded, with a ruffled rim
+ function ruffPath(g,len,w,wav=3){g.beginPath();g.moveTo(0,0);g.bezierCurveTo(w*.85,-len*.1,w*1.08,-len*.6,w*.78,-len*.9);
+  const pts=[];for(let k=0;k<=wav*2;k++){const t=k/(wav*2),x=w*.78*(1-2*t),yy=-len*(.9+Math.sin(t*Math.PI)*.1)-(k%2?len*.05:0);pts.push([x,yy])}
+  for(let k=1;k<pts.length;k++){const p=pts[k-1],q=pts[k];g.quadraticCurveTo((p[0]+q[0])/2,Math.min(p[1],q[1])-len*.03,q[0],q[1])}
+  g.bezierCurveTo(-w*1.08,-len*.6,-w*.85,-len*.1,0,0);g.closePath()}
+ function peony(g,x,y,r,rot,tilt=1){g.save();g.translate(x,y);g.rotate(rot);g.scale(1,tilt);
+  const rings=[[1,7,150,.62],[.8,6,172,.56],[.6,6,195,.5],[.4,5,218,.46]];
+  rings.forEach(([k,n,lv,wf],ri)=>{const o=ri*.45+rr()*.3;for(let i=0;i<n;i++){g.save();g.rotate(i/n*6.2832+o+(rr()-.5)*.15);const L=r*k*(.92+rr()*.12),w=r*k*wf;
+   ruffPath(g,L,w,2+(ri<2?1:0));shade(g,L,w,lv,ri>1?1:0);ruffPath(g,L,w,2+(ri<2?1:0));grooves(g,L,w,ri<2?7:4,lv,.15,.85);ruffPath(g,L,w,2+(ri<2?1:0));edge(g,lv);g.restore()}});
+  // a cupped heart of curled petals
+  for(let i=0;i<4;i++){g.save();g.rotate(i*1.6+rr());g.beginPath();g.ellipse(r*.05,-r*.06,r*.16,r*.09,0,0,7);const gr=g.createLinearGradient(0,-r*.15,0,r*.05);gr.addColorStop(0,gray(250));gr.addColorStop(1,gray(205));g.fillStyle=gr;g.fill();edge(g,230,1);g.restore()}
   g.restore()}
- // ---- botanical sprays, like a letterpress plate ----
- // a broad petal with a ruffled, scalloped tip
- function ruffle(g,len,w){g.beginPath();g.moveTo(0,0);g.bezierCurveTo(w*.9,-len*.15,w*1.18,-len*.62,w*.86,-len*.9);
-  g.quadraticCurveTo(w*.62,-len*1.06,w*.32,-len*.96);g.quadraticCurveTo(0,-len*1.1,-w*.32,-len*.96);g.quadraticCurveTo(-w*.62,-len*1.06,-w*.86,-len*.9);
-  g.bezierCurveTo(-w*1.18,-len*.62,-w*.9,-len*.15,0,0)}
- function rpetal(g,len,w,lv){ruffle(g,len,w);const gr=g.createLinearGradient(0,0,0,-len);gr.addColorStop(0,gray(lv-60));gr.addColorStop(.55,gray(lv));gr.addColorStop(1,gray(Math.min(255,lv+18)));
-  g.fillStyle=gr;g.fill();g.lineWidth=1.5*S;g.strokeStyle=gray(lv-75);g.stroke();
-  g.save();g.clip();g.strokeStyle=gray(lv-24);g.lineWidth=.8*S;for(let k=0;k<7;k++){const t=(k-3)/3.4;g.beginPath();g.moveTo(0,-len*.08);g.quadraticCurveTo(w*t*.7,-len*.5,w*t*.95,-len*1.02);g.stroke()}
-  // a fold down the middle catches the light
-  g.strokeStyle=gray(Math.min(255,lv+25));g.lineWidth=1.4*S;g.beginPath();g.moveTo(w*.06,-len*.2);g.quadraticCurveTo(w*.14,-len*.6,w*.08,-len*.96);g.stroke();g.restore()}
- // an open wild rose: five ruffled petals and a crown of stamens
- function bloom(g,x,y,r,rot,tilt=1){g.save();g.lineJoin='round';g.translate(x,y);g.rotate(rot);g.scale(1,tilt);
-  for(let i=0;i<5;i++){g.save();g.rotate(i/5*6.2832+(rr()-.5)*.25);rpetal(g,r*(.94+rr()*.1),r*.5,178+Math.floor(rr()*20));g.restore()}
-  for(let i=0;i<5;i++){g.save();g.rotate((i+.5)/5*6.2832);rpetal(g,r*.5,r*.26,212);g.restore()}
-  g.lineCap='round';for(let i=0;i<22;i++){const a=i/22*6.2832+rr()*.2,l=r*(.2+rr()*.1);g.strokeStyle=gray(150);g.lineWidth=1*S;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*l,Math.sin(a)*l);g.stroke();
-   g.fillStyle=gray(245);g.beginPath();g.arc(Math.cos(a)*l,Math.sin(a)*l,1.8*S,0,7);g.fill()}
-  g.fillStyle=gray(235);g.beginPath();g.arc(0,0,r*.09,0,7);g.fill();g.strokeStyle=gray(150);g.lineWidth=1*S;g.stroke();g.restore()}
+
  // a closed bud with two sepals
  function bud(g,x,y,r,rot){g.save();g.translate(x,y);g.rotate(rot);
-  g.beginPath();g.moveTo(0,0);g.bezierCurveTo(r*.75,-r*.3,r*.5,-r*1.2,0,-r*1.5);g.bezierCurveTo(-r*.5,-r*1.2,-r*.75,-r*.3,0,0);
-  const gr=g.createLinearGradient(-r*.6,0,r*.6,0);gr.addColorStop(0,gray(160));gr.addColorStop(.5,gray(225));gr.addColorStop(1,gray(170));g.fillStyle=gr;g.fill();g.strokeStyle=gray(110);g.lineWidth=1.3*S;g.stroke();
-  g.strokeStyle=gray(150);g.lineWidth=.9*S;g.beginPath();g.moveTo(0,-r*.1);g.quadraticCurveTo(r*.2,-r*.8,0,-r*1.45);g.stroke();
-  for(const sd_ of [1,-1]){g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(sd_*r*.7,-r*.25,sd_*r*.35,-r*.85);g.quadraticCurveTo(sd_*r*.25,-r*.3,0,0);g.fillStyle=gray(135);g.fill();g.strokeStyle=gray(95);g.lineWidth=S;g.stroke()}
+  const P=()=>{g.beginPath();g.moveTo(0,0);g.bezierCurveTo(r*.7,-r*.25,r*.55,-r*1.15,0,-r*1.55);g.bezierCurveTo(-r*.55,-r*1.15,-r*.7,-r*.25,0,0)};
+  P();shade(g,r*1.55,r*.6,220);P();g.save();g.clip();g.strokeStyle=gray(160);g.lineWidth=.7*S;for(const t of [-.3,0,.3]){g.beginPath();g.moveTo(t*r*.2,-r*.15);g.quadraticCurveTo(t*r*.7,-r*.8,0,-r*1.5);g.stroke()}g.restore();P();edge(g,220);
+  for(const s of [1,-1]){g.beginPath();g.moveTo(0,r*.05);g.bezierCurveTo(s*r*.75,-r*.1,s*r*.5,-r*.7,s*r*.18,-r*1.05);g.quadraticCurveTo(s*r*.2,-r*.4,0,r*.05);shade(g,r,r*.5,175);g.beginPath();g.moveTo(0,r*.05);g.bezierCurveTo(s*r*.75,-r*.1,s*r*.5,-r*.7,s*r*.18,-r*1.05);g.quadraticCurveTo(s*r*.2,-r*.4,0,r*.05);edge(g,175)}
   g.restore()}
- // a serrated leaf with a midrib and side veins
- function sleaf(g,x,y,len,rot){g.save();g.lineJoin='round';g.translate(x,y);g.rotate(rot);const w=len*.28,n=11,pts=[];
-  for(let k=0;k<=n;k++){const t=k/n,wd=w*Math.pow(Math.sin(Math.PI*Math.pow(t,.8)),.9)*(k%2?1:.86);pts.push([wd,-len*t])}
-  g.beginPath();g.moveTo(0,0);pts.forEach(p=>g.lineTo(p[0],p[1]));for(let k=n;k>=0;k--)g.lineTo(-pts[k][0]*(k%2?.86:1),pts[k][1]);g.closePath();
-  const gr=g.createLinearGradient(-w,0,w,0);gr.addColorStop(0,gray(120));gr.addColorStop(.5,gray(165));gr.addColorStop(1,gray(125));g.fillStyle=gr;g.fill();g.strokeStyle=gray(80);g.lineWidth=1.3*S;g.stroke();g.clip();
-  g.strokeStyle=gray(200);g.lineWidth=1.4*S;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(w*.1,-len*.5,0,-len*.96);g.stroke();
-  g.strokeStyle=gray(95);g.lineWidth=.8*S;for(let k=1;k<8;k++){const t=k/9;for(const sd_ of [1,-1]){g.beginPath();g.moveTo(0,-len*t);g.quadraticCurveTo(sd_*w*.4,-len*(t+.04),sd_*w*.75,-len*(t+.1));g.stroke()}}
-  g.restore()}
- // a stem: a rounded ridge
- function stem(g,pts,wd){g.lineCap='round';g.lineJoin='round';for(const [lw,lv] of [[wd,105],[wd*.55,160],[wd*.2,205]]){g.lineWidth=lw;g.strokeStyle=gray(lv);g.beginPath();pts.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()}}
+
+ // a slender leaf, folded along the midrib
+ function leaf(g,x,y,len,rot,wf=.24){g.save();g.translate(x,y);g.rotate(rot);const w=len*wf,bend=(rr()-.5)*w*.6;
+  const P=()=>{g.beginPath();g.moveTo(0,0);g.bezierCurveTo(w*1.15,-len*.2,w*.9+bend,-len*.72,bend,-len);g.bezierCurveTo(-w*.9+bend,-len*.72,-w*1.15,-len*.2,0,0)};
+  P();shade(g,len,w,165);P();g.save();g.clip();
+  g.globalCompositeOperation='multiply';g.fillStyle=gray(205);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(bend*.3,-len*.5,bend,-len);g.lineTo(-w*2,-len);g.lineTo(-w*2,0);g.fill();g.globalCompositeOperation='source-over';
+  g.lineCap='round';g.strokeStyle=gray(95);g.lineWidth=1.1*S;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(bend*.3,-len*.5,bend,-len);g.stroke();
+  g.lineWidth=.6*S;g.strokeStyle=gray(120);for(let k=1;k<9;k++){const t=k/10,mx=bend*t*t;for(const s of [1,-1]){g.beginPath();g.moveTo(mx,-len*t);g.quadraticCurveTo(mx+s*w*.45,-len*(t+.05),mx+s*w*.95,-len*(t+.14));g.stroke()}}
+  g.restore();P();edge(g,165,1);g.restore()}
+ // little five-petal blossoms on a sprig
+ function blossom(g,x,y,r){g.save();g.translate(x,y);g.rotate(rr()*6.28);for(let i=0;i<5;i++){g.save();g.rotate(i/5*6.2832);g.beginPath();g.ellipse(0,-r*.55,r*.34,r*.5,0,0,7);shade(g,r,r*.34,215);g.beginPath();g.ellipse(0,-r*.55,r*.34,r*.5,0,0,7);edge(g,215,.9);g.restore()}
+  g.beginPath();g.arc(0,0,r*.2,0,7);g.fillStyle=gray(255);g.fill();edge(g,200,.8);g.restore()}
+ function stem(g,pts,wd){g.lineCap='round';g.lineJoin='round';for(const [lw,lv] of [[wd,95],[wd*.62,165],[wd*.25,225]]){g.lineWidth=lw;g.strokeStyle=gray(lv);g.beginPath();pts.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()}}
  const bez=(a,b,c,d,t)=>{const m=1-t;return [m*m*m*a[0]+3*m*m*t*b[0]+3*m*t*t*c[0]+t*t*t*d[0],m*m*m*a[1]+3*m*m*t*b[1]+3*m*t*t*c[1]+t*t*t*d[1]]};
- const curve=(a,b,c,d,n=40)=>Array.from({length:n+1},(_,k)=>bez(a,b,c,d,k/n));
+ const curve=(a,b,c,d,n=50)=>Array.from({length:n+1},(_,k)=>bez(a,b,c,d,k/n));
  const ang=(p,q)=>Math.atan2(q[1]-p[1],q[0]-p[0]);
- // one branch: a stem, leaves along it, a bloom or bud at the tip
+ // one branch: stem, leaves along it, something at the tip (drawn last, on top)
  function branch(g,a,b,c,d,o){const P=curve(a,b,c,d),late=[];stem(g,P,o.w);
-  for(let k=0;k<(o.leaves||0);k++){const t=.15+k*(.7/(o.leaves)),p=bez(a,b,c,d,t),q=bez(a,b,c,d,t+.02),sd_=k%2?1:-1;
-   sleaf(g,p[0],p[1],o.leaf*(.8+rr()*.35),ang(p,q)+1.5708+sd_*(.75+rr()*.3))}
+  for(let k=0;k<(o.leaves||0);k++){const t=(o.from??.12)+k*((o.to??.8)-(o.from??.12))/Math.max(1,o.leaves-1),p=bez(a,b,c,d,t),q=bez(a,b,c,d,Math.min(1,t+.02)),s=k%2?1:-1;
+   const ln=o.leaf*(.8+rr()*.35),at=ang(p,q)+1.5708+s*(.65+rr()*.35);
+   // a short leaf stalk
+   stem(g,[p,[p[0]+Math.sin(at)*ln*.08,p[1]-Math.cos(at)*ln*.08]],o.w*.5);leaf(g,p[0]+Math.sin(at)*ln*.08,p[1]-Math.cos(at)*ln*.08,ln,at)}
   const tip=P[P.length-1],dir=ang(P[P.length-3],tip)+1.5708;
-  if(o.bloom)late.push(()=>bloom(g,tip[0],tip[1],o.bloom,rr()*6.28,o.tilt||1));
-  if(o.bud)bud(g,tip[0],tip[1],o.bud,dir);
+  if(o.tip==='peony')late.push(()=>peony(g,tip[0],tip[1],o.r,rr()*6.28,o.tilt||1));
+  if(o.tip==='cosmos')late.push(()=>cosmos(g,tip[0],tip[1],o.r,rr()*6.28,o.tilt||1));
+  if(o.tip==='bud')bud(g,tip[0],tip[1],o.r,dir);
+  if(o.tip==='sprig')for(let k=0;k<6;k++){const t=.3+k*.13,p=bez(a,b,c,d,Math.min(1,t)),s=k%2?1:-1,q=[p[0]+s*o.r*1.5,p[1]-o.r*2];stem(g,[p,q],o.w*.45);late.push(()=>blossom(g,q[0],q[1],o.r*(.8+rr()*.4)))}
   return late}
- function layout(g){sd=29;const u=Math.min(W,H*.62),R=W,late=[];
+ function layout(g){sd=31;const u=Math.min(W,H*.62),R=W,late=[];
   const B=(a,b,c,d,o)=>late.push(...branch(g,a,b,c,d,o));
   // the main spray climbs the right edge
-  const m0=[R+u*.02,H+u*.02],m1=[R-u*.26,H*.8],m2=[R-u*.02,H*.5],m3=[R-u*.18,H*.16];
-  B(m0,m1,m2,m3,{w:5*S,leaves:9,leaf:u*.15,bud:u*.06});
+  const m0=[R+u*.03,H+u*.02],m1=[R-u*.24,H*.8],m2=[R-u*.02,H*.5],m3=[R-u*.17,H*.17];
   const on=t=>bez(m0,m1,m2,m3,t);
-  {const p=on(.2);B(p,[p[0]-u*.12,p[1]-u*.02],[p[0]-u*.16,p[1]-u*.1],[p[0]-u*.18,p[1]-u*.22],{w:3.6*S,leaves:2,leaf:u*.13,bloom:u*.17})}
-  {const p=on(.42);B(p,[p[0]+u*.05,p[1]-u*.05],[p[0]+u*.06,p[1]-u*.1],[p[0]+u*.02,p[1]-u*.17],{w:3.2*S,leaves:1,leaf:u*.12,bloom:u*.14,tilt:.8})}
-  {const p=on(.6);B(p,[p[0]-u*.06,p[1]-u*.03],[p[0]-u*.1,p[1]-u*.05],[p[0]-u*.13,p[1]-u*.11],{w:3*S,leaves:2,leaf:u*.11,bloom:u*.11})}
-  {const p=on(.78);B(p,[p[0]+u*.04,p[1]-u*.04],[p[0]+u*.07,p[1]-u*.08],[p[0]+u*.08,p[1]-u*.14],{w:2.4*S,leaves:1,leaf:u*.09,bud:u*.05})}
-  {const p=on(.88);B(p,[p[0]-u*.04,p[1]-u*.03],[p[0]-u*.08,p[1]-u*.05],[p[0]-u*.11,p[1]-u*.1],{w:2.2*S,leaves:0,leaf:0,bud:u*.045})}
+  B(m0,m1,m2,m3,{w:3.4*S,leaves:7,leaf:u*.17,from:.1,to:.82,tip:'bud',r:u*.05});
+  {const p=on(.9);B(p,[p[0]-u*.03,p[1]-u*.03],[p[0]-u*.06,p[1]-u*.05],[p[0]-u*.1,p[1]-u*.09],{w:1.8*S,tip:'bud',r:u*.04})}
+  {const p=on(.74);B(p,[p[0]+u*.04,p[1]-u*.03],[p[0]+u*.06,p[1]-u*.07],[p[0]+u*.06,p[1]-u*.12],{w:2*S,leaves:1,leaf:u*.1,tip:'bud',r:u*.045})}
+  {const p=on(.62);B(p,[p[0]-u*.05,p[1]-u*.03],[p[0]-u*.1,p[1]-u*.05],[p[0]-u*.14,p[1]-u*.1],{w:2.4*S,leaves:1,leaf:u*.11,tip:'cosmos',r:u*.12,tilt:.82})}
+  {const p=on(.44);B(p,[p[0]+u*.05,p[1]-u*.04],[p[0]+u*.07,p[1]-u*.08],[p[0]+u*.04,p[1]-u*.15],{w:2.6*S,leaves:1,leaf:u*.12,tip:'cosmos',r:u*.13})}
+  {const p=on(.22);B(p,[p[0]-u*.1,p[1]-u*.02],[p[0]-u*.15,p[1]-u*.1],[p[0]-u*.17,p[1]-u*.2],{w:3*S,leaves:2,leaf:u*.14,tip:'peony',r:u*.2,tilt:.9})}
+  
   // a smaller spray falls from the top-left corner
-  const t0=[-u*.04,-u*.02],t1=[u*.12,H*.04],t2=[u*.18,H*.1],t3=[u*.32,H*.13];
-  B(t0,t1,t2,t3,{w:3.6*S,leaves:5,leaf:u*.11,bloom:u*.11,tilt:.85});
-  {const p=bez(t0,t1,t2,t3,.45);B(p,[p[0]+u*.02,p[1]+u*.05],[p[0]+u*.04,p[1]+u*.08],[p[0]+u*.03,p[1]+u*.13],{w:2.4*S,leaves:1,leaf:u*.08,bud:u*.04})}
+  const t0=[-u*.05,-u*.02],t1=[u*.1,H*.03],t2=[u*.17,H*.09],t3=[u*.3,H*.125];
+  B(t0,t1,t2,t3,{w:2.6*S,leaves:4,leaf:u*.12,from:.15,to:.7,tip:'cosmos',r:u*.1,tilt:.85});
+  {const p=bez(t0,t1,t2,t3,.45);B(p,[p[0]+u*.02,p[1]+u*.05],[p[0]+u*.04,p[1]+u*.08],[p[0]+u*.03,p[1]+u*.13],{w:1.8*S,leaves:1,leaf:u*.08,tip:'bud',r:u*.04})}
+  {const p=bez(t0,t1,t2,t3,.35);B(p,[p[0]+u*.06,p[1]+u*.05],[p[0]+u*.1,p[1]+u*.08],[p[0]+u*.16,p[1]+u*.12],{w:1.4*S,tip:'sprig',r:u*.024})}
   // and a sprig of leaves in the bottom-left corner
-  B([-u*.03,H+u*.02],[u*.06,H-u*.06],[u*.1,H-u*.1],[u*.2,H-u*.13],{w:2.6*S,leaves:4,leaf:u*.09,bud:u*.04});
+  B([-u*.04,H+u*.02],[u*.06,H-u*.06],[u*.1,H-u*.1],[u*.22,H-u*.14],{w:2*S,leaves:4,leaf:u*.1,from:.2,to:.85,tip:'bud',r:u*.04});
   late.forEach(f=>f())}
- function blur(a,r){const t=new Float32Array(a.length),d=2*r+1;
+
+ function blur(a,r){if(r<1)return;const t=new Float32Array(a.length),d=2*r+1;
   for(let y=0;y<H;y++){let s=0;const o=y*W;for(let x=-r;x<=r;x++)s+=a[o+Math.min(W-1,Math.max(0,x))];for(let x=0;x<W;x++){t[o+x]=s/d;s+=a[o+Math.min(W-1,x+r+1)]-a[o+Math.max(0,x-r)]}}
   for(let x=0;x<W;x++){let s=0;for(let y=-r;y<=r;y++)s+=t[Math.min(H-1,Math.max(0,y))*W+x];for(let y=0;y<H;y++){a[y*W+x]=s/d;s+=t[Math.min(H-1,y+r+1)*W+x]-t[Math.max(0,y-r)*W+x]}}}
- function build(canvas,cssW,cssH,clear){cv=canvas;S=Math.min(1.25,Math.max(1,(window.devicePixelRatio||1)*.5));W=Math.round(cssW*S);H=Math.round(cssH*S);cv.width=W;cv.height=H;ctx=cv.getContext('2d');
+
+ /* ---------- the GPU light ---------- */
+ const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+ const FS=`precision highp float;varying vec2 v;uniform sampler2D uH,uM;uniform vec2 uPx,uG;uniform vec3 uL,uP;uniform float uStr,uK,uSh,uGo;
+ float H(vec2 q){vec4 t=texture2D(uH,q);return t.r+t.g/255.;}
+ float hs(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
+ float vn(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
+ void main(){float h=H(v);
+  float hx=H(v+vec2(uPx.x,0.))-H(v-vec2(uPx.x,0.)),hy=H(v+vec2(0.,uPx.y))-H(v-vec2(0.,uPx.y));
+  vec3 n=normalize(vec3(-hx*uK,-hy*uK,1.));
+  float m=texture2D(uM,v).r*uStr,val=1.;
+  vec2 fp=v/uPx;
+  float paper=(vn(fp*.18)-.5)*.022+(vn(fp*.9)-.5)*.014+(hs(fp)-.5)*.012;
+  if(m>.002){vec2 ld=normalize(uL.xy+vec2(1e-4));
+   float hl=max(H(v+ld*uSh*uPx),H(v+ld*uSh*.5*uPx));float s=max(0.,hl-h-.02)*.4;
+   float occ=max(0.,texture2D(uH,v).b-h)*1.6;
+   float d=dot(n,uL)-uL.z;val=1.+(d*.9-s-occ+h*.06)*m;
+   if(uGo>0.){vec2 dg=(fp-uG)/(150.*uSh/4.);float q=dot(dg,dg);if(q<1.)val+=(1.-q)*.05*m;}}
+  val+=paper;
+  vec3 c=uP*val+vec3(max(val-1.,0.)*.12);
+  gl_FragColor=vec4(min(c,vec3(1.)),1.);}`;
+ function initGL(){try{gl=cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:true,alpha:false})}catch(e){gl=null}
+  if(!gl)return false;const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
+  try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('link')}catch(e){gl=null;return false}
+  gl.useProgram(prog);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  ['uH','uM','uPx','uG','uL','uP','uStr','uK','uSh','uGo'].forEach(k=>U[k]=gl.getUniformLocation(prog,k));
+  const tex=(unit,filter)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,filter);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filter);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t};
+  texH=tex(0,gl.NEAREST);texM=tex(1,gl.LINEAR);gl.uniform1i(U.uH,0);gl.uniform1i(U.uM,1);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);return true}
+
+ function build(canvas,cssW,cssH){const dpr=window.devicePixelRatio||1;
+  if(cv!==canvas){cv=canvas;gl=null;ctx=null;if(!initGL())ctx=cv.getContext('2d')}
+  S=gl?Math.min(2,Math.max(1,dpr)):Math.min(1.25,Math.max(1,dpr*.5));
+  if(gl){const mx=gl.getParameter(gl.MAX_TEXTURE_SIZE)||4096;S=Math.min(S,mx/Math.max(cssW,cssH))}
+  W=Math.round(cssW*S);H=Math.round(cssH*S);cv.width=W;cv.height=H;
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);
   layout(g);
   const px=g.getImageData(0,0,W,H).data;h=new Float32Array(W*H);for(let i=0;i<W*H;i++)h[i]=px[i*4]/255;
-  blur(h,Math.max(1,Math.round(1.8*S)));blur(h,Math.max(1,Math.round(1.2*S)));
-  {const hb=Float32Array.from(h);blur(hb,Math.round(7*S));blur(hb,Math.round(5*S));ao=new Uint8Array(W*H);for(let i=0;i<W*H;i++)ao[i]=Math.min(255,Math.max(0,(hb[i]-h[i])*900))}
-  grn=new Int8Array(W*H);{let q=0;for(let i=0;i<W*H;i++){q=q*.55+(Math.random()-.5)*.9;grn[i]=Math.round(q*90)}}
-  nx=new Int8Array(W*H);ny=new Int8Array(W*H);nz=new Uint8Array(W*H);const k=6;
-  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;let a=(h[i-1]-h[i+1])*k,b=(h[i-W]-h[i+W])*k;const l=Math.sqrt(a*a+b*b+1);nx[i]=Math.round(a/l*127);ny[i]=Math.round(b/l*127);nz[i]=Math.round(255/l)}for(let i=0;i<W;i++){nz[i]=255;nz[W*H-1-i]=255}for(let y=0;y<H;y++){nz[y*W]=255;nz[y*W+W-1]=255}
-  MW=Math.ceil(W/4);MH=Math.ceil(H/4);mask=new Float32Array(MW*MH);out=ctx.createImageData(W,H)}
- // paint the reveal mask with a soft brush (css px)
- function brush(x,y,rad,amt=.35){const cx=x*S/4,cy=y*S/4,r=rad*S/4;let got=0;
-  for(let j=Math.max(0,Math.floor(cy-r));j<Math.min(MH,Math.ceil(cy+r));j++)for(let i=Math.max(0,Math.floor(cx-r));i<Math.min(MW,Math.ceil(cx+r));i++){const d=Math.hypot(i-cx,j-cy)/r;if(d<1){const k=j*MW+i;mask[k]=Math.min(1,mask[k]+amt*(1-d*d))}}}
- const revealed=()=>{let s=0;for(let i=0;i<mask.length;i++)s+=mask[i];return s/mask.length};
- const fillMask=(v,k)=>{if(v<0){for(let i=0;i<mask.length;i++)if(mask[i]<k)mask[i]=k}else mask.fill(v)};
- // light: a direction {ax,ay} (from the top-left by default) and, optionally, a glow {gx,gy} in css px
- function render(L={},str=1){if(!out)return;const d=out.data,sh=Math.round(4*S);
+  blur(h,Math.max(1,Math.round(.9*S)));blur(h,Math.round(.6*S));
+  hb=Float32Array.from(h);blur(hb,Math.round(6*S));blur(hb,Math.round(4*S));
+  MW=Math.ceil(W/8);MH=Math.ceil(H/8);mask=new Float32Array(MW*MH);maskDirty=true;
+  if(gl){const d=new Uint8Array(W*H*4);for(let i=0;i<W*H;i++){const v=h[i]*255,hi=Math.floor(v);d[i*4]=hi;d[i*4+1]=Math.round((v-hi)*255);d[i*4+2]=Math.round(hb[i]*255);d[i*4+3]=255}
+   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texH);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,d);gl.viewport(0,0,W,H)}
+  else cpuPrep()}
+
+ /* ---------- the CPU fallback, coarser ---------- */
+ function cpuPrep(){const nx=new Int8Array(W*H),ny=new Int8Array(W*H),nz=new Uint8Array(W*H),k=6;
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;let a=(h[i-1]-h[i+1])*k,b=(h[i-W]-h[i+W])*k;const l=Math.sqrt(a*a+b*b+1);nx[i]=Math.round(a/l*127);ny[i]=Math.round(b/l*127);nz[i]=Math.round(255/l)}
+  for(let i=0;i<W;i++){nz[i]=255;nz[W*H-1-i]=255}for(let y=0;y<H;y++){nz[y*W]=255;nz[y*W+W-1]=255}
+  const grn=new Int8Array(W*H);{let q=0;for(let i=0;i<W*H;i++){q=q*.55+(Math.random()-.5)*.9;grn[i]=Math.round(q*90)}}
+  cpu={nx,ny,nz,grn,out:ctx.createImageData(W,H)}}
+ function cpuRender(L,str){const {nx,ny,nz,grn,out}=cpu,d=out.data,sh=Math.round(4*S);
   let lx=L.ax??-.55,ly=L.ay??-.65,lz=.62;const l=Math.hypot(lx,ly,lz);lx/=l;ly/=l;lz/=l;
-  const ka=lx/127,kb=ly/127,kc=lz/255,sx=Math.round(-lx/Math.hypot(lx,ly)*sh),sy=Math.round(-ly/Math.hypot(lx,ly)*sh),so=sx+sy*W,N=W*H;
-  const glow=L.gx!==undefined,gx=(L.gx||0)*S,gy=(L.gy||0)*S,gr=1/((150*S)**2);
-  for(let y=0;y<H;y++){const my=(y>>2)*MW,dy2=(y-gy)*(y-gy);for(let x=0;x<W;x++){const i=y*W+x,m=mask[my+(x>>2)]*str;let v=1;
-   if(m>.002){const dot=nx[i]*ka+ny[i]*kb+nz[i]*kc-lz;let s=0;const j=i+so;if(j>=0&&j<N){const dh=h[j]-h[i];if(dh>.03)s=dh*.4}
-    v=1+(dot*.85-s-ao[i]*.0011+h[i]*.07)*m;if(glow){const q=((x-gx)*(x-gx)+dy2)*gr;if(q<1)v+=(1-q)*.05*m}}
-   v+=grn[i]*.00016;const o=i*4,hi=v>1?(v-1)*30:0;d[o]=Math.min(255,PB[0]*v+hi);d[o+1]=Math.min(255,PB[1]*v+hi);d[o+2]=Math.min(255,PB[2]*v+hi*1.1);d[o+3]=255}}
+  const ka=lx/127,kb=ly/127,kc=lz/255,dl=Math.hypot(lx,ly)||1,so=Math.round(lx/dl*sh)+Math.round(ly/dl*sh)*W,N=W*H;
+  for(let y=0;y<H;y++){const my=(y>>3)*MW;for(let x=0;x<W;x++){const i=y*W+x,m=mask[my+(x>>3)]*str;let v=1;
+   if(m>.002){const dot=nx[i]*ka+ny[i]*kb+nz[i]*kc-lz;let s=0;const j=i+so;if(j>=0&&j<N){const dh=h[j]-h[i];if(dh>.02)s=dh*.55}
+    v=1+(dot*.9-s-Math.max(0,hb[i]-h[i])*1.6+h[i]*.06)*m}
+   v+=grn[i]*.00016;const o=i*4,hi=v>1?(v-1)*30:0;d[o]=Math.min(255,PB[0]*v+hi);d[o+1]=Math.min(255,PB[1]*v+hi);d[o+2]=Math.min(255,PB[2]*v+hi);d[o+3]=255}}
   ctx.putImageData(out,0,0)}
- return {paper(c){PB=c},build,brush,revealed,fillMask,render,get size(){return [W,H,S]}}})();
+
+ // paint the reveal mask with a soft brush (css px)
+ function brush(x,y,rad,amt=.35){const cx=x*S/8,cy=y*S/8,r=rad*S/8;
+  for(let j=Math.max(0,Math.floor(cy-r));j<Math.min(MH,Math.ceil(cy+r));j++)for(let i=Math.max(0,Math.floor(cx-r));i<Math.min(MW,Math.ceil(cx+r));i++){const d=Math.hypot(i-cx,j-cy)/r;if(d<1){const k=j*MW+i;mask[k]=Math.min(1,mask[k]+amt*(1-d*d))}}
+  maskDirty=true}
+ const revealed=()=>{let s=0;for(let i=0;i<mask.length;i++)s+=mask[i];return s/mask.length};
+ const fillMask=(v,k)=>{if(v<0){for(let i=0;i<mask.length;i++)if(mask[i]<k)mask[i]=k}else mask.fill(v);maskDirty=true};
+ // light: a direction {ax,ay} (screen axes, from the top-left by default) and, optionally, a glow {gx,gy} in css px
+ function render(L={},str=1){if(!h)return;
+  if(!gl)return cpuRender(L,str);
+  if(maskDirty){const m=new Uint8Array(MW*MH);for(let i=0;i<m.length;i++)m[i]=Math.round(mask[i]*255);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,texM);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,MW,MH,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,m);maskDirty=false}
+  let lx=L.ax??-.55,ly=L.ay??-.65,lz=.62;const l=Math.hypot(lx,ly,lz);
+  gl.uniform3f(U.uL,lx/l,ly/l,lz/l);gl.uniform3f(U.uP,PB[0]/255,PB[1]/255,PB[2]/255);gl.uniform2f(U.uPx,1/W,1/H);
+  gl.uniform1f(U.uStr,str);gl.uniform1f(U.uK,4.2*S);gl.uniform1f(U.uSh,4*S);
+  gl.uniform1f(U.uGo,L.gx!==undefined?1:0);gl.uniform2f(U.uG,(L.gx||0)*S,(L.gy||0)*S);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+ return {paper(c){PB=c},build,brush,revealed,fillMask,render,get size(){return [W,H,S,!!gl]}}})();
 
 </script>
 <script type="module">
