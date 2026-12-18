@@ -47,6 +47,7 @@ export const DEMO={
   pakaian:{on:true,tajuk:'',ket:'Kami amat menghargai jika tetamu dapat memadankan busana dengan palet lembut ini.',warna:[{hex:'#56622c',nama:'Zaitun'},{hex:'#6a1729',nama:'Anggur'},{hex:'#a4505f',nama:'Mawar'},{hex:'#dcb8ad',nama:'Blush'},{hex:'#ece0c8',nama:'Krim'}]},
   hubungi:[{nama:'Encik Hakim',peranan:'Bapa pengantin perempuan',tel:'012-345 6789'},{nama:'Puan Salmah',peranan:'Ibu pengantin perempuan',tel:'013-987 6543'},{nama:'Aiman',peranan:'Abang pengantin',tel:'017-123 4567'}],
   salam:{on:true,bank:'Maybank',akaun:'1234 5678 9012',nama:'Nadia binti Hakim'},
+  hadiah:{on:true,penerima:'Nadia Hakim',tel:'012-345 6789',alamat:'No. 8, Jalan Melur 3,\nTaman Seri Melur,\n43000 Kajang, Selangor',item:[{id:'h1',nama:'Periuk nasi 1.8L',harga:'± RM 229',ikon:'dapur',link:'https://shopee.com.my/search?keyword=periuk%20nasi%201.8L',gambar:''},{id:'h2',nama:'Set cadar king',harga:'± RM 159',ikon:'tidur',link:'https://shopee.com.my/search?keyword=set%20cadar%20king',gambar:''},{id:'h3',nama:'Set pinggan mangkuk 24 keping',harga:'± RM 189',ikon:'pinggan',link:'https://shopee.com.my/search?keyword=set%20pinggan%20mangkuk',gambar:''},{id:'h4',nama:'Air fryer 5L',harga:'± RM 259',ikon:'elektrik',link:'https://shopee.com.my/search?keyword=air%20fryer%205L',gambar:''},{id:'h5',nama:'Vakum tanpa wayar',harga:'± RM 299',ikon:'rumah',link:'https://shopee.com.my/search?keyword=vacuum%20cordless',gambar:''}]},
   faq:[{s:'Pukul berapa sebaiknya saya tiba?',j:'Jamuan bermula jam 11:00 pagi. Pengantin dijangka tiba sekitar 12:30 tengah hari.'},{s:'Adakah tempat letak kereta disediakan?',j:'Ya, di dalam kawasan dewan. Tempat agak terhad, jadi digalakkan berkongsi kenderaan.'},{s:'Bolehkah saya membawa anak-anak?',j:'Boleh, anak-anak dialu-alukan. Sila masukkan mereka dalam bilangan orang semasa RSVP.'},{s:'Bila tarikh akhir RSVP?',j:'Mohon maklumkan kehadiran sebelum tarikh akhir supaya kami dapat membuat persiapan.'}],
   doa:"Ya Allah, berkatilah majlis ini. Kurniakanlah kepada kedua mempelai ini kebahagiaan, ketenangan dan kasih sayang yang berpanjangan. Jadikanlah mereka pasangan yang saling melengkapi di dunia dan di akhirat. Amin ya Rabbal 'Alamin.",
   lagu:'its-you'
@@ -54,5 +55,5 @@ export const DEMO={
 // A blank card for a new customer: structure of DEMO, wording kept, personal details cleared
 export const BLANK=()=>{const d=JSON.parse(JSON.stringify(DEMO));
   d.lelaki={panggilan:'',penuh:'',bin:''};d.perempuan={panggilan:'',penuh:'',bin:''};d.bapa='';d.ibu='';d.tarikh='';d.hijrah='';
-  d.tempat={nama:'',kawasan:'',alamat:'',peta:''};d.hubungi=[{nama:'',peranan:'',tel:''}];d.salam={on:false,bank:'',akaun:'',nama:''};d.rsvp={akhir:'',maks:5};
+  d.tempat={nama:'',kawasan:'',alamat:'',peta:''};d.hubungi=[{nama:'',peranan:'',tel:''}];d.salam={on:false,bank:'',akaun:'',nama:''};d.hadiah={on:false,penerima:'',tel:'',alamat:'',item:[]};d.rsvp={akhir:'',maks:5};
   d.faq=d.faq.slice(1,3);return d};

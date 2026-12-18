@@ -57,6 +57,22 @@ service cloud.firestore {
         allow delete: if isOwner(slug) || isAdmin();
       }
 
+      // gift list: one document per reserved item (id = the item's id). A guest
+      // reserves an item only if nobody has; they can undo it within 15 minutes;
+      // the couple can reopen any item
+      match /hadiah/{id} {
+        allow read: if isLive(slug) || isOwner(slug) || isAdmin();
+        allow create: if isLive(slug)
+          && request.resource.data.keys().hasOnly(['name', 'at'])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 60
+          && request.resource.data.at == request.time;
+        allow update: if false;
+        allow delete: if isOwner(slug) || isAdmin()
+          || (isLive(slug) && request.time < resource.data.at + duration.value(15, 'm'));
+      }
+
       // RSVP: guests can only send; the couple reads them in their account page
       match /rsvp/{id} {
         allow create: if isLive(slug)

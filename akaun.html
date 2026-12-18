@@ -80,11 +80,11 @@ async function manage(slug){
   <div class="row" style="justify-content:space-between"><div><span class="badge ${w.status}">${STATUS[w.status]||w.status}</span><h1 style="font-size:38px;margin-top:6px" id="mT"></h1><div class="muted small">${esc(location.host)}/${esc(slug)}</div></div>
   <a class="btn" href="/${esc(slug)}" target="_blank" rel="noopener">Pratonton kad ↗</a></div>
   ${w.status==='draf'?'<div class="msg info">Kad ini masih <b>draf</b>. Hanya anda boleh melihatnya. Selepas pembayaran disahkan, Titik Rintik Creation akan mengaktifkan kad ini supaya tetamu boleh membuka, RSVP dan menghantar ucapan.</div>':''}
-  <div class="tabs" role="tablist"><button role="tab" data-t="butiran" aria-selected="true">Butiran kad</button><button role="tab" data-t="rsvp">RSVP</button><button role="tab" data-t="ucapan">Ucapan</button><button role="tab" data-t="kongsi">Kongsi</button></div>
+  <div class="tabs" role="tablist"><button role="tab" data-t="butiran" aria-selected="true">Butiran kad</button><button role="tab" data-t="rsvp">RSVP</button><button role="tab" data-t="ucapan">Ucapan</button><button role="tab" data-t="hadiah">Hadiah</button><button role="tab" data-t="kongsi">Kongsi</button></div>
   <div id="pane"></div>`;
   const setT=()=>document.getElementById('mT').textContent=`${D.lelaki.panggilan||'?'} & ${D.perempuan.panggilan||'?'}`;setT();
   const tabs=[...app.querySelectorAll('.tabs button')];
-  const show=t=>{clean();tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));({butiran:editForm,rsvp:rsvpTab,ucapan:wishTab,kongsi:shareTab})[t](slug,D,setT)};
+  const show=t=>{clean();tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));({butiran:editForm,rsvp:rsvpTab,ucapan:wishTab,hadiah:giftTab,kongsi:shareTab})[t](slug,D,setT)};
   tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));show('butiran');
 }
 
@@ -107,6 +107,10 @@ const SECTIONS=[
   ['Gambar',[{media:'photo',label:'Gambar dalam bingkai oval',hint:'Gambar pasangan atau pelamin. Jika tiada, gambar pelamin asal digunakan.',max:900,q:.82}]],
   ['Salam kaut',[F_('salam.on','Paparkan bahagian salam kaut','check',{full:1}),F_('salam.bank','Bank','text',{ph:'Maybank'}),F_('salam.akaun','No. akaun','text',{ph:'1234 5678 9012'}),F_('salam.nama','Nama pemegang akaun','text',{full:1}),
     {media:'qr',label:'Kod QR (DuitNow atau bank)',hint:'Muat naik tangkapan skrin kod QR. Ia dikecilkan secara automatik.',max:600,q:.92}]],
+  ['Senarai hadiah (Shopee)',[F_('hadiah.on','Paparkan senarai hadiah','check',{full:1}),
+    F_('hadiah.penerima','Nama penerima','text',{ph:'Nadia Hakim'}),F_('hadiah.tel','No. telefon penerima','tel',{ph:'012-345 6789'}),
+    F_('hadiah.alamat','Alamat penghantaran','textarea',{full:1,hint:'Tetamu nampak alamat ini selepas menempah hadiah. Sesiapa yang ada link kad boleh mendapatkannya, jadi gunakan alamat yang anda selesa kongsi.'}),
+    {rep:'hadiah.item',add:'+ Tambah hadiah',max:20,blank:{id:'',nama:'',harga:'',link:'',ikon:'hadiah'},fields:[F_('nama','Nama barang','text',{ph:'Periuk nasi 1.8L'}),F_('harga','Anggaran harga','text',{ph:'± RM 229'}),F_('link','Link Shopee','url',{ph:'https://shopee.com.my/…'}),F_('ikon','Ikon','select',{opts:[['hadiah','Hadiah'],['dapur','Dapur'],['tidur','Bilik tidur'],['pinggan','Pinggan mangkuk'],['elektrik','Elektrik'],['rumah','Rumah']]})]}]],
   ['Hubungi',[{rep:'hubungi',add:'+ Tambah orang',max:6,blank:{nama:'',peranan:'',tel:''},fields:[F_('nama','Nama','text'),F_('peranan','Peranan','text',{ph:'Bapa pengantin'}),F_('tel','No. telefon (WhatsApp)','tel')]}]],
   ['Soalan lazim',[{rep:'faq',add:'+ Tambah soalan',max:10,blank:{s:'',j:''},fields:[F_('s','Soalan','text'),F_('j','Jawapan','textarea')]}]],
   ['Doa dan muzik',[F_('doa','Doa pengantin','textarea',{full:1}),F_('lagu','Muzik latar','select',{opts:Object.entries(MUSIC).map(([k,v])=>[k,v[0]])})]]
@@ -134,7 +138,7 @@ async function editForm(slug,D,setT){
   function bind(){
     pane.querySelectorAll('[data-p]').forEach(el=>el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input',()=>{set(D,el.dataset.p,val(el));mark();if(el.dataset.p.endsWith('panggilan'))setT()}));
     pane.querySelectorAll('[data-r]').forEach(el=>el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{get(D,el.dataset.r)[+el.dataset.i][el.dataset.k]=val(el);mark()}));
-    pane.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const r=SECTIONS.flatMap(s=>s[1]).find(f=>f.rep===b.dataset.add);if(!get(D,r.rep))set(D,r.rep,[]);get(D,r.rep).push({...r.blank});mark();redraw()});
+    pane.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const r=SECTIONS.flatMap(s=>s[1]).find(f=>f.rep===b.dataset.add);if(!get(D,r.rep))set(D,r.rep,[]);get(D,r.rep).push({...r.blank,...('id' in r.blank?{id:'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}:{})});mark();redraw()});
     pane.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{get(D,b.dataset.del).splice(+b.dataset.i,1);mark();redraw()});
     pane.querySelectorAll('[data-media]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;try{media[inp.dataset.media]=await shrink(f,+inp.dataset.max,+inp.dataset.q);mediaDirty=true;mark();redraw()}catch(e){alert('Gambar tidak dapat dibaca. Cuba fail lain (JPG atau PNG).')}});
     pane.querySelectorAll('[data-mdel]').forEach(b=>b.onclick=()=>{media[b.dataset.mdel]='';mediaDirty=true;mark();redraw()});
@@ -176,6 +180,18 @@ function wishTab(slug){
     pane.innerHTML=s.empty?'<div class="box muted">Belum ada ucapan.</div>':`<p class="muted small">${s.size} ucapan. Anda boleh membuang ucapan yang tidak sesuai.</p><div class="cards">${s.docs.map(d=>{const w=d.data();return `<div class="cardi"><div style="flex:1"><b>${esc(w.name)}</b><p style="margin:4px 0 0;white-space:pre-wrap">${esc(w.msg)}</p></div><button class="btn sm danger" data-x="${d.id}">Buang</button></div>`}).join('')}</div>`;
     pane.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{if(confirm('Buang ucapan ini?'))try{await F.deleteDoc(F.doc(F.db,'weddings',slug,'wishes',b.dataset.x))}catch(e){alert('Tidak dapat dibuang.')}})},
     e=>pane.innerHTML=`<div class="msg bad">Ucapan tidak dapat dimuatkan (${esc(e.code)}).</div>`));
+}
+
+// ---------- gift list: who reserved what
+function giftTab(slug,D){
+  const pane=document.getElementById('pane'),items=((D.hadiah||{}).item||[]).filter(x=>x.nama);
+  if(!(D.hadiah||{}).on||!items.length){pane.innerHTML='<div class="box muted">Senarai hadiah belum diisi. Buka tab Butiran kad, bahagian Senarai hadiah.</div>';return}
+  pane.innerHTML='<p class="muted">Memuatkan…</p>';
+  unsub.push(F.onSnapshot(F.collection(F.db,'weddings',slug,'hadiah'),s=>{const c={};s.docs.forEach(d=>c[d.id]=d.data({serverTimestamps:'estimate'}));
+    const n=items.filter(x=>c[x.id]).length;
+    pane.innerHTML=`<p class="muted small">${n} daripada ${items.length} hadiah sudah ditempah · dikemas kini secara langsung</p><div class="cards">${items.map(x=>{const r=c[x.id];return `<div class="cardi"><div style="flex:1"><b>${esc(x.nama)}</b><div class="muted small">${esc(x.harga||'')}${r?` · ditempah oleh <b>${esc(r.name)}</b>${r.at&&r.at.toDate?' pada '+r.at.toDate().toLocaleString('ms-MY',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):''}`:' · belum ditempah'}</div></div>${r?`<button class="btn sm danger" data-x="${esc(x.id)}">Buka semula</button>`:''}</div>`}).join('')}</div>`;
+    pane.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{if(confirm('Buka semula hadiah ini supaya tetamu lain boleh menempahnya?'))try{await F.deleteDoc(F.doc(F.db,'weddings',slug,'hadiah',b.dataset.x))}catch(e){alert('Tidak dapat dibuka semula.')}})},
+    e=>pane.innerHTML=`<div class="msg bad">Senarai tempahan tidak dapat dimuatkan (${esc(e.code)}). Peraturan Firestore untuk hadiah mungkin belum dikemas kini.</div>`));
 }
 
 // ---------- share: link, WhatsApp message, per-guest links
