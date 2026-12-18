@@ -38,35 +38,40 @@ a{color:inherit}
 .playing .spin{animation-play-state:running}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ---------- 1. choose a record: a hand of three sleeves ---------- */
-#pick{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;padding:calc(30px + env(safe-area-inset-top)) 20px calc(34px + env(safe-area-inset-bottom));background:var(--ink);transition:opacity 1s .2s}
-#pick::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 70% at 50% 0%,rgba(201,164,92,.16),transparent 60%),radial-gradient(90% 60% at 50% 110%,rgba(106,22,38,.25),transparent 70%)}
-#pick header{text-align:center;position:relative;z-index:2}
-#pick h1{font:italic 700 clamp(30px,9vw,46px)/1.05 "Bodoni Moda",serif;margin:12px 0 8px}
-#pick h1 b{color:var(--gold);font-weight:700}
-#pick .sub{font-style:italic;color:var(--mute);font-size:17px}
-#pick .to{margin-top:14px;font-size:17px}#pick .to b{font:italic 600 19px "Bodoni Moda",serif;color:var(--goldl)}
-.crate{position:relative;flex:1;width:100%;max-width:460px}
-.rec{position:absolute;left:50%;top:50%;width:min(58vw,250px,32svh);transform-origin:50% 120%;transition:transform 1s cubic-bezier(.3,1.3,.5,1),opacity .7s}
-.rec{margin:calc(min(58vw,250px,32svh)/-2 + 14px) 0 0 calc(min(58vw,250px,32svh)/-2)}
-.rec .disc{position:absolute;width:90%;left:5%;top:-30%;transition:transform 1.1s cubic-bezier(.3,.9,.3,1)}
-.rec:nth-child(1){transform:rotate(-15deg) translateX(-8%)}
-.rec:nth-child(2){transform:translateY(-6%);z-index:2}
-.rec:nth-child(3){transform:rotate(15deg) translateX(8%)}
-.rec:nth-child(1):hover{transform:rotate(-15deg) translate(-8%,-6%)}
-.rec:nth-child(3):hover{transform:rotate(15deg) translate(8%,-6%)}
-.rec:nth-child(2):hover{transform:translateY(-11%)}
-.rec:hover .disc{transform:translateY(-10%)}
-.slv{position:relative;display:block;aspect-ratio:1;box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04);border-radius:2px;overflow:hidden}
+/* ---------- 1. the opening: an empty turntable, three sleeves beneath ---------- */
+.dhead,.dfoot{display:grid;width:100%;justify-items:center}
+.dhead>*,.dfoot>*{grid-area:1/1;width:100%;transition:opacity .8s,translate .9s cubic-bezier(.2,.7,.2,1)}
+.hB,.fB{opacity:0;translate:0 14px;pointer-events:none}
+.chosen .hA,.chosen .fA{opacity:0;translate:0 -10px;pointer-events:none}
+.chosen .hB,.chosen .fB{opacity:1;translate:0 0;pointer-events:auto}
+.dhead h1{font:italic 700 clamp(30px,9vw,42px)/1.05 "Bodoni Moda",serif;margin:10px 0 6px}
+.dhead h1 b{color:var(--gold);font-weight:700}
+.dhead .sub{font-style:italic;color:var(--mute);font-size:17px}
+.dhead .to{margin-top:6px;font-size:17px}.dhead .to b{font:italic 600 19px "Bodoni Moda",serif;color:var(--goldl)}
+.fB{display:flex;flex-direction:column;align-items:center;gap:20px}
+.row{display:flex;gap:12px;justify-content:center;align-items:flex-start;width:100%;padding-top:22px}
+.rec{position:relative;width:calc((100% - 24px)/3);max-width:128px;text-align:left;transition:opacity .6s,transform .6s}
+.rec .disc{position:absolute;width:86%;left:7%;top:-18%;transition:transform .6s cubic-bezier(.3,.9,.3,1)}
+.rec:hover .disc,.rec:focus-visible .disc{transform:translateY(-12%)}
+.slv{position:relative;display:block;aspect-ratio:1;box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04);border-radius:2px;overflow:hidden}
 .slv svg{display:block;width:100%;height:100%}
 .slv::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.12),transparent 30%,transparent 70%,rgba(0,0,0,.25))}
-#pick .hint{font:600 10px/1 "Bodoni Moda",serif;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);animation:pulse 2.4s ease-in-out infinite}
+.meta{display:block;margin-top:10px}
+.meta small{display:block;margin-bottom:4px;font:600 8px/1.2 "Bodoni Moda",serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.meta b{display:block;font:italic 700 14px/1.15 "Bodoni Moda",serif;color:var(--cream)}
+.fA .hint{margin-top:16px;font:600 10px/1 "Bodoni Moda",serif;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
-#pick.go .rec:not(.on){opacity:0;transform:translateY(60px) scale(.9)}
-#pick.go .rec.on .disc{transform:translateY(-150%) rotate(220deg)}
-#pick.go .rec.on{transform:translateY(30px)}
-#pick.go header,#pick.go .hint{opacity:0;transition:opacity .6s}
-#pick.gone{opacity:0;pointer-events:none}
+.going .rec:not(.on){opacity:0;transform:translateY(24px)}
+.going .rec.on .disc{transform:translateY(-55%)}
+.going .fA .hint{opacity:0}
+.going .rec.on>.slv,.going .rec.on>.meta{opacity:0;transition:opacity .6s .9s}
+.fly{position:fixed;z-index:40;pointer-events:none;margin:0}
+/* before a record is chosen the rest of the album waits out of sight */
+.trk{transition:opacity 1.2s .3s}
+#rail.locked .trk:not(.deck){opacity:0;visibility:hidden}
+.trk.deck{transition:flex-basis 1.4s cubic-bezier(.4,0,.2,1)}
+.trk.deck{padding-top:calc(26px + env(safe-area-inset-top))}
+#rail.locked .trk.deck{flex-basis:100vw}
 
 /* ---------- 2. the album: tracks laid side by side ---------- */
 #rail{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
@@ -92,15 +97,16 @@ a{color:inherit}
 .in .wrap>:nth-child(3){transition-delay:.15s}.in .wrap>:nth-child(4){transition-delay:.3s}.in .wrap>:nth-child(5){transition-delay:.45s}.in .wrap>:nth-child(n+6){transition-delay:.6s}
 
 /* the deck (track 0) */
-.deck .wrap{display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;max-width:420px}
+.deck .wrap{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;max-width:420px}
 .deck .wrap>*{opacity:1!important;translate:0 0!important}
-.tt{position:relative;aspect-ratio:1;width:min(84vw,380px,52svh);border-radius:18px;background:linear-gradient(150deg,#1d1a17,#0b0a09 60%),#111;box-shadow:0 30px 60px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(201,164,92,.35)}
+.tt{position:relative;aspect-ratio:1;width:min(80vw,380px,38svh);border-radius:18px;background:linear-gradient(150deg,#1d1a17,#0b0a09 60%),#111;box-shadow:0 30px 60px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(201,164,92,.35)}
 .tt::before{content:"";position:absolute;inset:7px;border-radius:13px;border:1px solid rgba(201,164,92,.18)}
 .plat{position:absolute;left:4%;top:10%;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#2a2622 0 3%,#141210 3.5% 60%,#1c1916 61% 100%);box-shadow:0 0 0 3px #26221d,0 6px 16px rgba(0,0,0,.6)}
 .plat .spin{position:absolute;inset:2.5%;border-radius:50%}
 .plat .disc{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .6s}
 .plat .sheen{inset:2.5%}
 .deck:not(.landed) .plat .disc{transform:translateY(-55%) scale(1.12);opacity:0}
+.deck.instant .plat .disc{transition:none}
 .deck.swap .plat .disc{transform:translateX(70%) scale(.96);opacity:0;transition-duration:.6s}
 .arm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .arm g.a{transition:transform 1.4s cubic-bezier(.45,0,.2,1);transform-origin:88px 14px}
@@ -242,23 +248,16 @@ form .btn{width:100%;margin-top:6px}
 <div id="load"><div><span class="disc"></span><p class="note" id="loadT">Memuatkan…</p></div></div>
 <p id="draft" hidden></p>
 
-<!-- 1. choose a record -->
-<main id="pick">
-  <header>
-    <p class="cap" id="kick"></p>
-    <h1 id="ttl"></h1>
-    <p class="sub" id="sub"></p>
-    <p class="to" id="toW" hidden><span id="toL"></span> <b id="guest"></b></p>
-  </header>
-  <div class="crate" id="crate"></div>
-  <p class="hint" id="hint"></p>
-</main>
 <a id="lang" hidden></a>
 
 <!-- 2. the album, read to the right -->
 <div id="rail" class="locked">
   <section class="trk deck" id="deck" data-k="mula">
     <div class="wrap">
+      <div class="dhead">
+        <div class="hA"><p class="cap" id="kick"></p><h1 id="ttl"></h1><p class="sub" id="sub"></p><p class="to" id="toW" hidden><span id="toL"></span> <b id="guest"></b></p></div>
+        <div class="hB"><p class="cap" id="kick2"></p><h1 id="hNames"></h1></div>
+      </div>
       <div class="tt">
         <div class="plat"><div class="spin"><span class="disc" id="pdisc"></span></div><div class="sheen"></div></div>
         <svg class="arm" viewBox="0 0 100 100" aria-hidden="true">
@@ -276,12 +275,16 @@ form .btn{width:100%;margin-top:6px}
         </svg>
         <span class="knob">33⅓ · RPM</span>
       </div>
+      <div class="dfoot">
+      <div class="fA"><div class="row" id="crate"></div><p class="hint" id="hint"></p></div>
+      <div class="fB">
       <div class="now"><p class="cap" data-t="now"></p><b class="nT"></b><i class="nS"></i></div>
       <div class="ctl">
         <button class="bPlay" data-a="toggle"><svg class="ic-pause" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg><svg class="ic-play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></button>
         <button data-a="next"><svg viewBox="0 0 16 16"><path d="M2 2l8 6-8 6zM11 2h3v12h-3z"/></svg></button>
       </div>
       <div class="swipe" id="swipe"><span class="cap" id="swipeT"></span><i></i></div>
+      </div></div>
     </div>
   </section>
 
@@ -402,7 +405,7 @@ let F=null;
 /* ---------- words ---------- */
 const HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],BULAN=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
 const W={
- ms:{kick:'Walimatul Urus',pilih:'Pilih <b>sekeping</b><br>piring hitam',sub:'Setiap satu memainkan lagu kami',sentuh:'Sentuh untuk dimainkan',klik:'Klik untuk dimainkan',kepada:'Kepada',now:'Sedang dimainkan',leret:'Leret ke kanan',skrol:'Skrol ke kanan',track:'Track',bonus:'Bonus Track',sisi:'Side A',ulang:'Main semula',mula:'Mula',
+ ms:{kick:'Walimatul Urus',pilih:'Pilih <b>lagu</b> kami',sub:'Sentuh sampul untuk memainkan piringnya',sentuh:'Sentuh untuk dimainkan',klik:'Klik untuk dimainkan',kepada:'Kepada',now:'Sedang dimainkan',leret:'Leret ke kanan',skrol:'Skrol ke kanan',track:'Track',bonus:'Bonus Track',sisi:'Side A',ulang:'Main semula',mula:'Mula',
   undangan:'Undangan',tarikh:'Tarikh & Masa',aturcara:'Aturcara',pakaian:'Kod Pakaian',lokasi:'Lokasi',rsvp:'Kehadiran',ucapan:'Ucapan',salam:'Salam Kaut',soalan:'Soalan Lazim',hubungi:'Hubungi',doa:'Doa',akhir:'Terima Kasih',
   hari:'Hari',jam:'Jam',minit:'Minit',saat:'Saat',simpan:'Simpan Tarikh',namaPenuh:'Nama penuh',telefon:'No. telefon',hadir:'Hadir',tidak:'Tidak hadir',bilangan:'Bilangan orang',hantar:'Hantar',terima:'Terima kasih',ubah:'Ubah jawapan',nama:'Nama',ucapanL:'Ucapan',hantarU:'Hantar ucapan',salin:'Salin No. Akaun',disalin:'Disalin',contohQR:'QR dan nombor akaun ini contoh sahaja',
   penutup:'Kehadiran dan doa restu anda amat kami hargai.',fMasa:'Masa',fTempat:'Tempat',
@@ -414,7 +417,7 @@ const W={
   errNama:'Sila isi nama penuh.',errU:'Sila isi nama dan ucapan.',errHantar:'Tidak dapat dihantar. Sila cuba lagi.',
   tiada:'Kad jemputan ini tidak dijumpai atau belum diaktifkan.',memuat:'Memuatkan jemputan…',draf:'Pratonton · kad ini belum diaktifkan',
   main:'Mainkan',jeda:'Jeda',seterus:'Lagu seterusnya',sebelum:'Track sebelum',lepas:'Track seterusnya'},
- en:{kick:'The Wedding of',pilih:'Choose <b>a</b><br>record',sub:'Each one plays a song we love',sentuh:'Tap to play',klik:'Click to play',kepada:'To',now:'Now playing',leret:'Swipe right',skrol:'Scroll right',track:'Track',bonus:'Bonus Track',sisi:'Side A',ulang:'Play again',mula:'Start',
+ en:{kick:'The Wedding of',pilih:'Choose <b>our</b> song',sub:'Tap a sleeve to play its record',sentuh:'Tap to play',klik:'Click to play',kepada:'To',now:'Now playing',leret:'Swipe right',skrol:'Scroll right',track:'Track',bonus:'Bonus Track',sisi:'Side A',ulang:'Play again',mula:'Start',
   undangan:'Invitation',tarikh:'Date & Time',aturcara:'Programme',pakaian:'Dress Code',lokasi:'Venue',rsvp:'RSVP',ucapan:'Wishes',salam:'Gifts',soalan:'Questions',hubungi:'Contact',doa:'A Prayer',akhir:'Thank You',
   hari:'Days',jam:'Hours',minit:'Mins',saat:'Secs',simpan:'Save the Date',namaPenuh:'Full name',telefon:'Phone number',hadir:'Attending',tidak:'Not attending',bilangan:'Number of guests',hantar:'Send',terima:'Thank you',ubah:'Change reply',nama:'Name',ucapanL:'Your wishes',hantarU:'Send wishes',salin:'Copy account no.',disalin:'Copied',contohQR:'This QR code and account number are examples only',
   penutup:'Your presence and blessings mean the world to us.',fMasa:'Time',fTempat:'Venue',
@@ -504,7 +507,8 @@ function render(D,media){
   RECS=(Array.isArray(D.piring)&&D.piring.length===3?D.piring:DEF_RECS).map(r=>({t:r.t,src:r.src,sub:typeof r.s==='object'?(r.s[L]||r.s.ms):(r.s||'')}));
   // the pick screen
   $('kick').textContent=T.kick;$('ttl').innerHTML=T.pilih;$('sub').textContent=T.sub;$('hint').textContent=matchMedia('(pointer:fine)').matches?T.klik:T.sentuh;
-  $('crate').innerHTML=RECS.map((r,i)=>`<button class="rec" data-i="${i}" aria-label="${T.main}: ${esc(r.t)}"><span class="disc">${label(i)}</span><span class="slv">${SLV[i](r)}</span></button>`).join('');
+  $('crate').innerHTML=RECS.map((r,i)=>`<button class="rec" data-i="${i}" aria-label="${T.main}: ${esc(r.t)}"><span class="disc">${label(i)}</span><span class="slv">${SLV[i](r)}</span><span class="meta"><small>${NUM[i]} · ${esc(r.sub)}</small><b>${esc(r.t)}</b></span></button>`).join('');
+  $('kick2').textContent=T.kick;$('hNames').textContent=names;
   const hk=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ').trim();if(hk&&hk.length<50){$('guest').textContent=hk;$('toL').textContent=T.kepada;$('toW').hidden=false}
   $('swipeT').textContent=matchMedia('(pointer:fine)').matches?T.skrol:T.leret;
   $$('.bPlay').forEach(b=>b.setAttribute('aria-label',T.jeda));$$('[data-a=next]').forEach(b=>b.setAttribute('aria-label',T.seterus));
@@ -579,14 +583,20 @@ function play(){au.volume=0;au.play().then(()=>{document.body.classList.remove('
 function pausedUI(){document.body.classList.remove('playing');document.body.classList.add('paused');setArm(4);$$('.bPlay').forEach(b=>b.setAttribute('aria-label',T.main))}
 function choose(i){if(started)return;started=true;setRec(i);
   au.volume=0;au.play().then(()=>au.pause()).catch(()=>{});  // the tap unlocks sound on phones
-  $$('.rec').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));$('pick').classList.add('go');crackle(true);
-  const k=reduce?0:1;
-  setTimeout(()=>{$('pick').classList.add('gone');$('lang').hidden=true},900*k);
-  setTimeout(()=>deck.classList.add('landed'),1300*k);
-  setTimeout(()=>{setArm(20);thump(1.2*k)},2200*k);
-  setTimeout(()=>{play();document.body.classList.add('started');rail.classList.remove('locked');$('prog').classList.add('on');sync(true);$('gmap').src=$('gmap').dataset.src},3600*k);
+  const k=reduce?0:1,btn=$$('.rec')[i];
+  $$('.rec').forEach(b=>b.classList.toggle('on',b===btn));deck.classList.add('going');crackle(true);$('lang').hidden=true;
+  setTimeout(()=>{// lift the record out of its sleeve and carry it to the platter
+    const src=btn.querySelector('.disc'),a=src.getBoundingClientRect(),b=deck.querySelector('.plat .spin').getBoundingClientRect();
+    const fly=document.createElement('span');fly.className='disc fly';fly.innerHTML=label(i);
+    Object.assign(fly.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});document.body.appendChild(fly);src.style.visibility='hidden';
+    const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2),sc=b.width/a.width;
+    const done=()=>{deck.classList.add('instant','landed');void deck.offsetWidth;deck.classList.remove('instant');fly.style.display='none'};
+    if(!k||!fly.animate)return done();
+    fly.animate([{transform:'none'},{transform:`translate(${dx*.55}px,${dy*.55-40}px) scale(${1+(sc-1)*.6}) rotate(140deg)`,offset:.6},{transform:`translate(${dx}px,${dy}px) scale(${sc}) rotate(240deg)`}],{duration:1300,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'}).onfinish=done},600*k);
+  setTimeout(()=>deck.classList.add('chosen'),2000*k);
+  setTimeout(()=>{setArm(20);thump(1.2*k)},2300*k);
+  setTimeout(()=>{play();document.body.classList.add('started');rail.classList.remove('locked');$('prog').classList.add('on');sync(true);$('gmap').src=$('gmap').dataset.src;setTimeout(()=>sync(true),1600)},3700*k);
   setTimeout(()=>$('swipe').classList.add('on'),4800*k);
-  setTimeout(()=>{$('pick').hidden=true},5000*k);
   startData()}
 $('crate').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b)choose(+b.dataset.i)});
 function toggle(){if(au.paused){play();crackle(true)}else{au.pause();pausedUI();crackle(false)}}
