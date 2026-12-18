@@ -461,7 +461,7 @@ function strip(){return Z(G([[-800,343],[1200,341],[1200,379],[-800,381]],CRM,{s
 function clock(h,m=0){const ha=(h%12+m/60)*30,ma=m*6;return Z(at(200,360,1,E(0,0,27,27,'#e0b866')+E(0,0,22,22,RIM,{sh:0,rim:0})+[...Array(12)].map((_,i)=>`<circle cx="${f1(Math.sin(i*.5236)*17)}" cy="${f1(-Math.cos(i*.5236)*17)}" r="${i%3?1:1.8}" fill="${INK}"/>`).join('')
  +`<path d="M0 0 L${f1(Math.sin(ha*Math.PI/180)*10)} ${f1(-Math.cos(ha*Math.PI/180)*10)}" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><path d="M0 0 L${f1(Math.sin(ma*Math.PI/180)*15)} ${f1(-Math.cos(ma*Math.PI/180)*15)}" stroke="${INK}" stroke-width="1.7" stroke-linecap="round"/><g class="tick"><path d="M0 2 V-17" stroke="#c76f6c" stroke-width="1"/></g><circle r="2" fill="${INK}"/>`))}
 // a scene is two halves: hers on top, his below
-const half=(b,inner)=>`<g class="half ${b?'b':'t'}"><g transform="translate(0 ${b?368:0})"><g clip-path="url(#cpH)">${inner}</g></g></g>`;
+const half=(b,inner)=>`<g class="half ${b?'b':'t'}"><svg x="-800" y="${b?368:0}" width="2000" height="352" viewBox="-800 0 2000 352" overflow="hidden">${inner}</svg></g>`;
 const TC=()=>{const w=(CUR&&CUR.pakaian&&CUR.pakaian.warna)||[];return hex(w[0]&&w[0].hex)||'#c76f6c'};
 let CUR=null;
 
@@ -520,7 +520,7 @@ SC.sarapan={draw(){
  const top=Z(WALL('#f3e2a9'))+Z(R(-800,170,2000,50,'#fbf6ec',{sh:0,rim:0,a:0})+[...Array(30)].map((_,i)=>R(-760+i*70,176,32,38,i%2?'#9fb98f':'#e3a59d',{sh:0,rim:0,a:.6})).join(''))
   +Z(win(250,30,100,110,'#c6d7e4',E(320,60,14,14,'#e0b866',{sh:0})))+Z(R(30,58,120,10,'#a88356')+G([[46,58],[64,58],[62,34],[48,34]],'#87a7c4')+G([[80,58],[100,58],[98,40],[82,40]],'#e3a59d')+G([[116,58],[132,58],[130,30],[118,30]],'#f0cfae'))
   +Z(FLOOR('#c9a67b'))
-  +Z(at(200,330,1.15,doll({w:'n',baju:'#b9a3c9',tud:'#e3a59d',aR:26,aRc:'sip',hR:mug('#c76f6c')+steamP(0,-14),aL:-38})))
+  +Z(at(200,330,1.15,doll({w:'n',baju:'#9fb98f',aR:26,aRc:'sip',hR:mug('#c76f6c')+steamP(0,-14),aL:-38})))
   +Z(R(40,262,320,14,'#a88356')+G([[46,272],[354,272],[350,352],[50,352]],'#e3a59d',{st:10})+[...Array(9)].map((_,i)=>`<circle cx="${70+i*34}" cy="${296+(i%2)*22}" r="4" fill="${RIM}" opacity=".7"/>`).join(''))
   +Z(at(110,262,1,E(0,-4,24,6,RIM)+R(-14,-14,28,10,'#e0b866',{sh:0,rw:1.6})))+Z(at(300,262,1,G([[-14,0],[14,0],[11,-22],[-11,-22]],'#87a7c4')+`<path d="M11 -16 l12 -8" stroke="#87a7c4" stroke-width="4"/>`+steamP(0,-24)));
  const bot=Z(WALL('#d2dfc4'))+Z([...Array(26)].map((_,i)=>G([[-800+i*80,-20],[-720+i*80,-20],[-720+i*80,40],[-760+i*80,58],[-800+i*80,40]],i%2?RIM:'#3f5f86',{st:9,sh:i%2})).join(''))
@@ -540,7 +540,7 @@ SC.jalan={draw(){
   +Z(`<path d="M-800 60 H1200" stroke="#6d6470" stroke-width="4"/>`+[60,120,300,350].map(x=>`<g transform="translate(${x} 60)"><g class="swing"><path d="M0 0 V46" stroke="#6d6470" stroke-width="2.6"/><circle cy="54" r="8" fill="none" stroke="#e0b866" stroke-width="4"/></g></g>`).join(''))
   +Z(R(-800,262,2000,40,'#e3a59d',{a:2})+R(-800,296,2000,70,'#6d6470',{sh:0}))
   +Z(`<path d="M196 60 V200" stroke="#6d6470" stroke-width="2.6"/><circle cx="196" cy="207" r="8" fill="none" stroke="#e0b866" stroke-width="4"/>`)
-  +Z(at(172,334,1.15,doll({w:'n',baju:'#f0cfae',tud:'#87a7c4',sel:'#c76f6c',aR:-170,aL:-6,hL:R(-12,-2,22,24,'#c76f6c',{rw:1.6})})));
+  +Z(at(172,334,1.15,doll({w:'n',baju:'#f0cfae',sel:'#c76f6c',aR:-170,aL:-6,hL:R(-12,-2,22,24,'#c76f6c',{rw:1.6})})));
  let trees='';for(let x=-800;x<1440;x+=120)trees+=leafy(x+40,252,.9+((x/120)%2)*.2,(x/120)%2?'#9fb98f':'#7f9a70');
  let dash='';for(let x=-800;x<1300;x+=60)dash+=`<rect x="${x}" y="306" width="30" height="5" fill="${RIM}"/>`;
  const bot=Z(WALL('#f3e2a9',260))+Z(E(330,70,24,24,'#e8907a'))+Z(cloud(80,90,110,34)+cloud(260,140,80,26))+Z(hill(200,30,'#c9a67b',{bot:300}))+Z(`<g class="rollF">${trees}</g>`)
@@ -553,7 +553,7 @@ SC.jalan={draw(){
 SC.kerja={draw(){
  const top=Z(WALL('#d2dfc4'))+Z(R(20,70,150,8,'#a88356')+pot(50,70,'#e3a59d')+pot(110,70,'#87a7c4','#7f9a70')+pot(150,70,'#e0b866'))+Z(R(250,120,150,8,'#a88356')+pot(280,120,'#b9a3c9')+pot(340,120,'#c76f6c','#7f9a70'))
   +Z(`<path d="M300 -20 V20" stroke="${INK}" stroke-width="1.5"/>`+at(300,40,1,E(0,0,16,12,'#9fb98f')+G([[-11,-2],[11,-2],[8,14],[-8,14]],'#f0cfae')))+Z(FLOOR('#c9a67b'))
-  +Z(at(156,318,1.15,doll({w:'n',baju:'#9fb98f',tud:'#f0cfae',sel:'#e3a59d',aR:-48,aRc:'sw1',aL:16,hR:stem(0,0,18)+flower(0,-20,6,'#e3a59d')})))
+  +Z(at(156,318,1.15,doll({w:'n',baju:'#9fb98f',sel:'#e3a59d',aR:-48,aRc:'sw1',aL:16,hR:stem(0,0,18)+flower(0,-20,6,'#e3a59d')})))
   +Z(R(40,280,330,16,'#a88356')+R(48,294,314,60,'#c9a67b',{st:10}))
   +Z(at(262,280,1,G([[-14,0],[14,0],[18,-34],[-18,-34]],'#87a7c4')+stem(-6,-34,26)+stem(2,-34,34)+stem(9,-34,22)+`<g class="fl1">${flower(-7,-62,8,'#e3a59d')}</g><g class="fl2">${flower(3,-70,8,'#f3e2a9','#c76f6c')}</g><g class="fl3">${flower(10,-56,7,'#b9a3c9')}</g>`))
   +Z(at(340,280,1,G([[-16,-30],[16,-30],[0,4]],'#f0cfae')+flower(-6,-34,6,'#e3a59d')+flower(6,-36,6,'#fbf6ec','#e0b866')));
@@ -566,7 +566,7 @@ SC.kerja={draw(){
 SC.kedai={draw(){const tc=TC();
  let rolls='';const rc=['#e3a59d','#87a7c4','#f3e2a9','#9fb98f','#b9a3c9',tc,'#f0cfae','#c76f6c'];for(let r=0;r<3;r++)for(let i=0;i<8;i++)rolls+=R(-40+i*56,40+r*66,48,52,rc[(i+r*3)%8],{rw:2,a:1});
  const top=Z(WALL('#f0cfae'))+Z(R(-60,30,520,210,'#a88356',{sh:0})+rolls)+Z(FLOOR('#c9a67b'))
-  +Z(at(176,326,1.15,doll({w:'n',baju:'#fbf6ec',tud:'#e3a59d',sel:'#87a7c4',aL:-52,aR:52,extra:G([[-24,-58],[24,-58],[28,-6],[0,-2],[-28,-6]],tc,{st:6})+`<path d="M-12 -56 V-8 M8 -56 V-4" stroke="rgba(255,255,255,.3)" stroke-width="2"/>`})))
+  +Z(at(176,326,1.15,doll({w:'n',baju:'#fbf6ec',sel:'#87a7c4',aL:-52,aR:52,extra:G([[-24,-58],[24,-58],[28,-6],[0,-2],[-28,-6]],tc,{st:6})+`<path d="M-12 -56 V-8 M8 -56 V-4" stroke="rgba(255,255,255,.3)" stroke-width="2"/>`})))
   +Z(`<g transform="translate(240 230)">${heart(0,0,1,'#c76f6c','hup')}${heart(14,10,.7,'#e3a59d','hup b')}${heart(-10,6,.8,'#c76f6c','hup c')}</g>`);
  const bot=Z(WALL('#efc9c3'))+Z([...Array(24)].map((_,i)=>R(-790+i*84,-20,42,320,'#f6dcd6',{sh:0,rim:0,a:.8})).join(''))+Z(FLOOR('#a88356'))
   +Z(`<path d="M20 60 H150" stroke="#a88356" stroke-width="4"/>`+[0,1,2].map(i=>at(40+i*44,60,.55,`<path d="M0 0 V8" stroke="${INK}" stroke-width="3"/>`+G([[-20,8],[20,8],[24,70],[-24,70]],['#87a7c4','#9fb98f',tc][i]))).join(''))
@@ -579,7 +579,7 @@ const rainG=()=>{let s='';for(let x=-700;x<=1100;x+=26)for(let y=-60;y<=330;y+=4
 SC.hujan={draw(){
  const top=Z(WALL('#9fb1c4'))+Z(skyline(260,'#87a7c4'))+Z(cloud(80,50,160,40,'#c6d7e4')+cloud(320,70,140,36,'#c6d7e4'))+Z(FLOOR('#6d6470',290))
   +Z(G([[50,150],[350,140],[360,164],[40,172]],'#c76f6c')+R(62,166,8,130,'#6d6470',{sh:0})+R(330,160,8,136,'#6d6470',{sh:0})+R(90,262,120,10,'#a88356')+R(98,270,6,24,'#6d6470',{sh:0})+R(196,270,6,24,'#6d6470',{sh:0}))
-  +Z(at(250,322,1.15,doll({w:'n',baju:'#f3e2a9',tud:'#9fb98f',sel:'#3f5f86',aR:-166,aL:12,hR:brolly('#e3a59d')})))
+  +Z(at(250,322,1.15,doll({w:'n',baju:'#f3e2a9',sel:'#3f5f86',aR:-166,aL:12,hR:brolly('#e3a59d')})))
   +Z(rainG())+Z(`<g transform="translate(300 318)"><g class="ripple"><ellipse rx="14" ry="3" fill="none" stroke="#c6d7e4" stroke-width="1.6"/></g></g>`);
  const bot=Z(WALL('#8ea3b8'))+Z(cloud(300,40,170,40,'#c6d7e4'))+Z(R(-60,70,170,220,'#e3a59d')+R(-60,60,180,22,'#3f5f86')+win(-20,110,50,60,'#f3e2a9')+R(130,90,150,200,'#f0cfae')+R(124,80,162,22,'#9fb98f')+win(160,120,60,60,'#f3e2a9')+R(300,60,160,230,'#b9a3c9')+R(294,50,172,22,'#c76f6c')+win(330,100,50,60,'#f3e2a9'))
   +Z(FLOOR('#6d6470',288))+Z(`<path d="M110 300 V120" stroke="${INK}" stroke-width="4"/>`+E(110,116,12,9,'#e0b866'))
@@ -589,7 +589,7 @@ SC.hujan={draw(){
 // 7. the same moon over both of them
 SC.bulan={draw(){let st='';[[30,40],[90,120],[150,30],[260,60],[340,140],[380,30],[-40,90],[440,100],[200,110],[310,10]].forEach(([x,y])=>st+=star(x,y,3+(x%3)));
  const top=Z(WALL('#3f5f86'))+Z(`<g>${st}</g>`)+Z(hill(240,24,'#4c5b78',{bot:420,w:90}))+Z(R(-800,262,2000,100,'#ddd0e3',{sh:0})+win(230,180,70,70,'#f3e2a9'))
-  +Z(at(120,318,1.15,doll({w:'n',baju:'#e3a59d',tud:'#fbf6ec',sel:'#b9a3c9',up:1,aL:-40,aR:40})))
+  +Z(at(120,318,1.15,doll({w:'n',baju:'#e3a59d',sel:'#b9a3c9',up:1,aL:-40,aR:40})))
   +Z(R(-800,262,2000,8,'#a88356')+[...Array(40)].map((_,i)=>R(-790+i*50,270,7,60,'#a88356',{sh:0,a:.6})).join('')+R(-800,326,2000,10,'#a88356'))+Z(pot(40,262,'#c76f6c'));
  const bot=Z(WALL('#3f5f86'))+Z(`<g>${st}</g>`)+Z(hill(140,26,'#c9a67b',{bot:420,w:60,ph:2})+hill(190,20,'#a88356',{bot:420,w:80}))+Z(leafy(40,200,.8,'#7f9a70')+leafy(360,186,.7,'#7f9a70'))
   +Z(G([[180,262],[340,262],[340,150],[260,96],[180,150]],'#f0cfae')+G([[164,156],[260,86],[356,156],[340,160],[260,104],[180,160]],'#c76f6c')+win(290,180,34,40,'#f3e2a9')+R(170,262,180,90,'#a88356',{st:10}))
@@ -600,7 +600,7 @@ SC.bulan={draw(){let st='';[[30,40],[90,120],[150,30],[260,60],[340,140],[380,30
 SC.malam={draw(){
  const top=Z(WALL('#9d87ad'))+Z(win(270,40,90,100,'#3f5f86',E(330,70,12,12,'#efe6cf',{sh:0})+star(290,110,3)))+Z(frame(40,40,60,70,'#efc9c3',heart(70,75,1.2,'#c76f6c')))+Z(FLOOR('#a88356'))
   +Z(`<path d="M86 262 L60 120 L200 262Z" fill="#fbe7b0" opacity=".35"/>`)
-  +Z(at(206,322,1.15,doll({w:'n',baju:'#efc9c3',tud:'#fbf6ec',sel:'#87a7c4',aR:30,aL:-24,aRc:'wrt',hR:`<path d="M0 0 l10 -14" stroke="${INK}" stroke-width="2.4"/>`})))
+  +Z(at(206,322,1.15,doll({w:'n',baju:'#efc9c3',sel:'#87a7c4',aR:30,aL:-24,aRc:'wrt',hR:`<path d="M0 0 l10 -14" stroke="${INK}" stroke-width="2.4"/>`})))
   +Z(R(30,262,340,14,'#c9a67b')+R(40,276,320,80,'#a88356',{st:10}))
   +Z(G([[150,262],[196,256],[196,250],[150,254]],RIM,{rw:1.6})+G([[198,256],[244,262],[244,254],[198,250]],RIM,{rw:1.6}))
   +Z(at(80,262,1,R(-3,-80,6,80,INK,{sh:0})+G([[-30,-78],[16,-78],[8,-104],[-20,-104]],'#e0b866',{t:'rotate(-14 0 -90)'})+E(-30,0,20,5,INK,{sh:0})))
@@ -620,10 +620,10 @@ SC.jumpa={draw(){const T2=(s)=>Z(s,'pz2');
   +T2(R(118,330,16,250,'#a88356')+R(266,330,16,250,'#a88356')+arch(200,336,90,72,'#9fb98f')+[...Array(9)].map((_,i)=>{const a=3.1416+i*.3927;return flower(200+Math.cos(a)*81,336+Math.sin(a)*81,9,PASTEL[i%6==3?0:i%6])}).join(''))
   +T2(G([[150,760],[250,760],[214,600],[186,600]],'#c9a67b',{st:9}))
   +T2(flower(40,640,10,'#e3a59d')+flower(80,690,9,'#fbf6ec')+flower(330,650,10,'#b9a3c9')+flower(370,700,8,'#e3a59d'))
-  +T2(`<g id="ji" style="transform:translate(96px,600px) scale(1.25)">${doll({w:'i',baju:'#87a7c4',aR:-20,hR:stem(0,0,16)+flower(0,-18,7,'#e3a59d')})}</g><g id="jn" style="transform:translate(304px,600px) scale(1.25)">${doll({w:'n',baju:'#e3a59d',tud:'#fbf6ec'})}</g>`)
+  +T2(`<g id="ji" style="transform:translate(96px,600px) scale(1.25)">${doll({w:'i',baju:'#87a7c4',aR:-20,hR:stem(0,0,16)+flower(0,-18,7,'#e3a59d')})}</g><g id="jn" style="transform:translate(304px,600px) scale(1.25)">${doll({w:'n',baju:'#e3a59d'})}</g>`)
   +`<g id="jh" style="opacity:0">${heart(200,430,2.4,'#c76f6c','hup')}${heart(176,450,1.4,'#e3a59d','hup b')}${heart(226,448,1.6,'#e3a59d','hup c')}</g>`;
  const top=Z(WALL('#efc9c3'))+Z(hill(250,26,'#e3a59d',{bot:400,w:70}))+Z(FLOOR('#9fb98f',296))+Z(flower(60,290,9,'#fbf6ec')+flower(340,286,10,'#b9a3c9')+leafy(320,290,.9))
-  +Z(at(190,324,1.15,doll({w:'n',baju:'#e3a59d',tud:'#fbf6ec',aL:-40,aR:40})))+Z(`<g transform="translate(232 200)">${heart(0,0,1,'#c76f6c','hup')}</g>`);
+  +Z(at(190,324,1.15,doll({w:'n',baju:'#e3a59d',aL:-40,aR:40})))+Z(`<g transform="translate(232 200)">${heart(0,0,1,'#c76f6c','hup')}</g>`);
  const bot=Z(WALL('#c6d7e4'))+Z(hill(240,30,'#9fb98f',{bot:400,w:90}))+Z(FLOOR('#d2dfc4',296))+Z(leafy(60,296,1)+flower(320,300,9,'#e3a59d'))
   +Z(at(210,326,1.15,doll({w:'i',baju:'#87a7c4',cls:'hop',aR:-20,hR:stem(0,0,16)+flower(0,-18,7,'#e3a59d')})));
  const tear=Z(`<g class="stripL">${G([[-800,343],[200,342],[194,350],[204,358],[195,366],[203,373],[200,380],[-800,381]],CRM,{st:9,a:2.2,sy:4})}</g><g class="stripR">${G([[200,342],[1200,341],[1200,379],[200,380],[203,373],[195,366],[204,358],[194,350]],CRM,{st:9,a:2.2,sy:4})}</g>`
@@ -647,7 +647,7 @@ SC.pelamin={auto0:1,draw(){const tc=TC();
   +Z([...Array(13)].map((_,i)=>{const a=3.1416+i*.2618;return flower(200+Math.cos(a)*156,520+Math.sin(a)*310,10,PASTEL[(i*2)%6])}).join(''))
   +Z(manggar(36)+manggar(364))+Z(R(50,500,300,54,'#e0b866')+R(60,548,280,10,'#a88356',{sh:0}))
   +Z(R(128,392,64,112,'#e0b866')+E(160,392,32,26,'#e0b866')+R(208,392,64,112,'#e0b866')+E(240,392,32,26,'#e0b866'))
-  +Z(at(162,520,1.3,doll({w:'i',baju:tc,samp:'#e0b866',songkok:1,aR:20,aL:-6})))+Z(at(240,520,1.3,doll({w:'n',baju:tc,tud:RIM,sel:tc,bride:1,aL:-20,aR:6})))
+  +Z(at(162,520,1.3,doll({w:'i',baju:tc,samp:'#e0b866',songkok:1,aR:20,aL:-6})))+Z(at(240,520,1.3,doll({w:'n',baju:tc,sel:tc,bride:1,aL:-20,aR:6})))
   +Z([70,120,170,230,280,330].map((x,i)=>flower(x,552,10,PASTEL[i%6])).join(''))
   +Z(`<g transform="translate(200 170)">${heart(0,0,1.4,'#c76f6c','hup')}${heart(-30,20,1,'#e3a59d','hup b')}${heart(30,16,1.1,'#e3a59d','hup c')}</g>`)},
  play(){const w=$('confw');if(w.childElementCount)return;let s='';for(let i=0;i<22;i++)s+=`<i class="conf" style="left:${(2+i*4.5).toFixed(1)}%;background-color:${PASTEL[i%6]};--d:${(3+(i%5)*.5).toFixed(1)}s;--dl:${((i%7)*.4).toFixed(1)}s;--dx:${(i%2?1:-1)*(10+(i*13)%40)}px"></i>`;w.innerHTML=s;SFX.sparkle()}};
@@ -661,7 +661,7 @@ function bedroom(w){const N=w==='n',wall=N?'#efc9c3':'#c6d7e4',bl=N?'#e3a59d':'#
   +Z(N?frame(270,46,70,56,'#f3e2a9',heart(305,74,1.2,'#c76f6c')):frame(150,52,64,52,'#f0cfae',star(182,78,8,'#e3a59d')))+Z(FLOOR(N?'#c9a67b':'#a88356'))
   +Z(R(bx,170,210,80,N?'#b9a3c9':'#9fb98f'))+Z(R(bx-8,236,226,44,RIM)+R(bx,276,10,30,'#a88356',{sh:0})+R(bx+200,276,10,30,'#a88356',{sh:0}))
   +Z(E(bx+36,234,30,12,'#fbf6ec')+`<g id="${w}Sleep">${at(bx+36,222,1,`<g transform="rotate(-78)">${sleepHead(w,'#b9a3c9')}</g>`)}</g>`)
-  +Z(`<g id="${w}Sit" class="sitd" style="opacity:0">${at(bx+70,300,1,doll({w,baju:N?'#f3e2a9':'#f0cfae',tud:'#b9a3c9',nolegs:1,aL:150,aR:-150}))}</g>`)
+  +Z(`<g id="${w}Sit" class="sitd" style="opacity:0">${at(bx+70,300,1,doll({w,baju:N?'#f3e2a9':'#f0cfae',nolegs:1,aL:150,aR:-150}))}</g>`)
   +Z(G([[bx+54,226],[bx+222,224],[bx+226,284],[bx+50,286]],bl,{st:8})+(N?[0,1,2].map(i=>heart(bx+90+i*44,252+(i%2)*14,.9,RIM)).join(''):[0,1,2,3].map(i=>`<path d="M${bx+70+i*40} 230 V282" stroke="${RIM}" stroke-width="5" opacity=".5"/>`).join('')))
   +Z(R(tx-30,244,60,50,'#a88356')+R(tx-26,290,8,20,'#a88356',{sh:0})+R(tx+18,290,8,20,'#a88356',{sh:0}))+Z(alarm(tx,226))+zz(bx+52,196)}
 let woke=false;
