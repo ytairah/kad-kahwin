@@ -102,7 +102,7 @@ const SECTIONS=[
   ['Tempat',[F_('tempat.nama','Nama tempat','text',{ph:'Dewan Taman Rimba',req:1}),F_('tempat.kawasan','Kawasan ringkas','text',{ph:'Hulu Langat'}),F_('tempat.alamat','Alamat penuh','textarea',{full:1}),F_('tempat.peta','Pautan Google Maps (pilihan)','url',{ph:'https://maps.app.goo.gl/…',full:1,hint:'Jika kosong, peta dicari menggunakan nama tempat dan alamat.'})]],
   ['Aturcara',[{rep:'aturcara',add:'+ Tambah acara',blank:{masa:'',acara:'',ket:'',ikon:'heart'},fields:[F_('masa','Masa','time'),F_('acara','Acara','text'),F_('ket','Keterangan','text'),F_('ikon','Ikon','select',{opts:Object.entries(ICONS)})]}]],
   ['RSVP',[F_('rsvp.akhir','Tarikh akhir RSVP','date'),F_('rsvp.maks','Bilangan maksimum orang bagi setiap RSVP','number',{min:1,max:10})]],
-  ['Kod pakaian',[F_('pakaian.on','Paparkan bahagian kod pakaian','check',{full:1}),F_('pakaian.tajuk','Tajuk','text',{ph:'Tona Hutan'}),F_('pakaian.ket','Keterangan','textarea',{full:1}),
+  ['Kod pakaian',[F_('pakaian.on','Paparkan bahagian kod pakaian','check',{full:1}),F_('pakaian.tajuk','Tajuk','text',{ph:'cth. Pastel Lembut'}),F_('pakaian.ket','Keterangan','textarea',{full:1}),
     {rep:'pakaian.warna',add:'+ Tambah warna',max:6,blank:{hex:'#6a1729',nama:''},fields:[F_('hex','Warna','color'),F_('nama','Nama warna','text')]}]],
   ['Gambar',[{media:'photo',label:'Gambar dalam bingkai oval',hint:'Gambar pasangan atau pelamin. Jika tiada, gambar pelamin asal digunakan.',max:900,q:.82}]],
   ['Salam kaut',[F_('salam.on','Paparkan bahagian salam kaut','check',{full:1}),F_('salam.bank','Bank','text',{ph:'Maybank'}),F_('salam.akaun','No. akaun','text',{ph:'1234 5678 9012'}),F_('salam.nama','Nama pemegang akaun','text',{full:1}),
