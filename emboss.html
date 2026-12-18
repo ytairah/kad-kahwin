@@ -253,6 +253,48 @@ html.k-putih{--paper:#e6e5e1;--card:#f8f7f4;--ink:#2f2a27;--mute:#6f6862;--line:
 .end .names{font:400 clamp(40px,13vw,58px)/1.05 "Pinyon Script",cursive;letter-spacing:0;text-transform:none;color:#1f1b19}
 .end .names i{font-size:clamp(20px,6vw,26px);margin:6px 0}
 @media (max-height:700px){.hero .nm{font-size:clamp(38px,12vw,52px);margin:12px 0 16px}.hero .nm i{margin:8px 0 6px}.dt{margin-bottom:16px}.wu{font-size:22px}}
+
+/* ---------- v4: gold touches and movement ---------- */
+.gframe{position:absolute;left:9vw;right:9vw;top:calc(9svh + env(safe-area-inset-top));bottom:calc(13svh + env(safe-area-inset-bottom));pointer-events:none;
+ opacity:0;clip-path:inset(50% 50% 50% 50%);transition:clip-path 2.2s .5s cubic-bezier(.6,0,.2,1),opacity .6s .5s}
+@media (min-aspect-ratio:4/5){.gframe{left:50%;right:auto;width:min(46vh,420px);transform:translateX(-50%)}}
+.hero.lit .gframe{opacity:1;clip-path:inset(0 0 0 0)}
+.gframe::before,.gframe::after{content:"";position:absolute;border-radius:2px}
+.gframe::before{inset:0;border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--gold) border-box;background-size:auto,300% 300%;background-position:0 0,var(--gp);
+ -webkit-mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
+.gframe::after{inset:6px;border:1px solid rgba(184,134,43,.38)}
+.gframe i{position:absolute;width:30px;height:30px;z-index:1}.gframe i svg{width:100%;height:100%;display:block}
+.gframe .c1{left:-4px;top:-4px}.gframe .c2{right:-4px;top:-4px;transform:scaleX(-1)}.gframe .c3{left:-4px;bottom:-4px;transform:scaleY(-1)}.gframe .c4{right:-4px;bottom:-4px;transform:scale(-1)}
+.hero .hm{width:min(24vw,104px);margin-bottom:6px}
+.lit .hero .hm .fl,.hero.lit .hm .fl{animation:flood 1.4s 1.6s ease forwards}
+.hero.lit .hm .ln{animation:draw 2.4s .4s cubic-bezier(.4,0,.2,1) forwards}
+.hero .nm i{background:var(--deep);background-size:300% 300%;background-position:var(--gp);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:clamp(26px,8vw,36px)}
+.orn{width:min(40vw,160px);height:auto;margin:-8px 0 20px}
+.dt b{display:inline-block;margin:0 .5em;font-weight:300;color:var(--g3)}
+.hero .t:nth-of-type(1){transition-delay:0s}
+#sweep{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 2s 2s;mix-blend-mode:soft-light;
+ background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.9) 48%,rgba(255,240,210,.7) 52%,transparent 65%) no-repeat;background-size:300% 100%;background-position:150% 0;animation:sweep2 7s ease-in-out 3s infinite}
+body.on #sweep{opacity:1}
+@keyframes sweep2{0%{background-position:150% 0}55%,100%{background-position:-50% 0}}
+#emb{transform:scale(1.06);transition:transform 3s cubic-bezier(.2,.7,.2,1)}
+body.on #emb{transform:none}
+#petals i.g{border-radius:50%;background:radial-gradient(circle,#fff8dc 0,#e3bd62 45%,rgba(214,170,80,0) 72%);box-shadow:0 0 6px 1px rgba(232,196,110,.65);opacity:.9;
+ animation:fall var(--d) linear var(--w) infinite,tw 1.4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+#petals i:not(.g){background:radial-gradient(circle at 30% 30%,#fff,#ece8e2);opacity:.85;box-shadow:1px 2px 3px rgba(60,50,40,.12)}
+.card::before{border-color:rgba(184,134,43,.32)}
+.card{box-shadow:0 1px 2px rgba(80,60,40,.05),0 18px 40px -14px rgba(80,60,40,.25)}
+@media (max-height:700px){.hero .hm{display:none}.orn{margin:-4px 0 12px}}
+@media (prefers-reduced-motion:reduce){.gframe{clip-path:none}#sweep{display:none}}
+.gframe{left:13vw;right:13vw;top:calc(11svh + env(safe-area-inset-top));bottom:calc(15svh + env(safe-area-inset-bottom))}
+.gframe i{width:40px;height:40px}
+.hero .nm i{font-size:clamp(32px,10vw,44px);margin:8px 0 4px}
+.hero .hm{width:min(28vw,118px)}
+@media (max-height:700px){.gframe{top:calc(8svh + env(safe-area-inset-top));bottom:calc(14svh + env(safe-area-inset-bottom))}.hero .nm i{margin:2px 0 0}}
+.gframe::before{background:rgba(250,249,246,.5);border:1px solid #c9a04a;-webkit-mask:none;mask:none;box-shadow:0 10px 30px -12px rgba(80,60,40,.18)}
+.hero .nm i{font:italic 400 clamp(30px,9vw,40px)/1 var(--serif)}
+.hero .in{position:relative;z-index:1}
+@media (min-aspect-ratio:4/5){.gframe{left:50%;right:auto;width:42vh;transform:translateX(-50%);top:9svh;bottom:12svh}}
 </style>
 <link rel="preload" as="image" href="/img/emboss-bg.jpg">
 </head>
@@ -265,9 +307,12 @@ html.k-putih{--paper:#e6e5e1;--card:#f8f7f4;--ink:#2f2a27;--mute:#6f6862;--line:
 
 <!-- the cover: blank paper until a finger brings the flowers to light -->
 <header id="open" class="hero">
+  <div class="gframe" aria-hidden="true"><i class="c1"><svg viewBox="0 0 40 40"><path d="M2 38V14Q2 2 14 2H38" fill="none" stroke="url(#gold)" stroke-width="1.2"/><path d="M8 38V18Q8 8 18 8H38" fill="none" stroke="url(#gold)" stroke-width=".7"/><path d="M14 14l3.5 3.5L14 21l-3.5-3.5z" fill="url(#gold)"/></svg></i><i class="c2"><svg viewBox="0 0 40 40"><path d="M2 38V14Q2 2 14 2H38" fill="none" stroke="url(#gold)" stroke-width="1.2"/><path d="M8 38V18Q8 8 18 8H38" fill="none" stroke="url(#gold)" stroke-width=".7"/><path d="M14 14l3.5 3.5L14 21l-3.5-3.5z" fill="url(#gold)"/></svg></i><i class="c3"><svg viewBox="0 0 40 40"><path d="M2 38V14Q2 2 14 2H38" fill="none" stroke="url(#gold)" stroke-width="1.2"/><path d="M8 38V18Q8 8 18 8H38" fill="none" stroke="url(#gold)" stroke-width=".7"/><path d="M14 14l3.5 3.5L14 21l-3.5-3.5z" fill="url(#gold)"/></svg></i><i class="c4"><svg viewBox="0 0 40 40"><path d="M2 38V14Q2 2 14 2H38" fill="none" stroke="url(#gold)" stroke-width="1.2"/><path d="M8 38V18Q8 8 18 8H38" fill="none" stroke="url(#gold)" stroke-width=".7"/><path d="M14 14l3.5 3.5L14 21l-3.5-3.5z" fill="url(#gold)"/></svg></i></div>
   <div class="in">
+    <svg class="mono hm t" viewBox="0 0 240 200" aria-hidden="true"><text class="fl m1" x="22" y="128"></text><text class="fl m2" x="102" y="178"></text><text class="ln m1" x="22" y="128"></text><text class="ln m2" x="102" y="178"></text></svg>
     <p class="wu t" id="oKick"></p>
     <h1 class="nm t" id="oNm"><span id="n1"></span><i id="nAnd"></i><span id="n2"></span></h1>
+    <svg class="orn t" viewBox="0 0 160 14" aria-hidden="true"><path d="M4 7H62M98 7H156" stroke="url(#gold)" stroke-width="1"/><path d="M80 1l6 6-6 6-6-6z M68 7l3-3 3 3-3 3z M86 7l3-3 3 3-3 3z" fill="url(#gold)"/></svg>
     <p class="day t" id="hDay"></p>
     <p class="dt t" id="hDt"></p>
     <p class="ven t" id="hVen"></p>
@@ -278,6 +323,7 @@ html.k-putih{--paper:#e6e5e1;--card:#f8f7f4;--ink:#2f2a27;--mute:#6f6862;--line:
   <a id="lang" class="tag" hidden></a>
   <button id="skip" class="tag" type="button"></button>
 </header>
+<div id="sweep" aria-hidden="true"></div>
 <div id="petals" aria-hidden="true"></div>
 
 <nav class="nav" id="nav" aria-label="Menu"><a href="#sTar" data-go="sTar"><svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 13h2M14 13h2M8 16.5h2"/></svg><span data-t="n_kal"></span></a><a href="#sSalam" data-go="sSalam"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C10 3 6 3 6.5 5.5 7 7 12 7 12 7zM12 7c2-4 6-4 5.5-1.5C17 7 12 7 12 7z"/></svg><span data-t="n_had"></span></a><a href="#sLok" data-go="sLok"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-t="n_lok"></span></a><a href="#sCt" data-go="sCt"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span data-t="n_hub"></span></a><a href="#sUc" data-go="sUc"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span data-t="n_uc"></span></a><a href="#sRsvp" data-go="sRsvp"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg><span data-t="n_rs"></span></a></nav>
@@ -543,7 +589,7 @@ function fitNames(){const h=$('oNm');h.style.fontSize='';const box=h.parentEleme
  for(let k=0;k<20&&h.scrollWidth>box+1&&fs>16;k++){fs-=1.5;h.style.fontSize=fs+'px'}}
 
 /* ---------- petals ---------- */
-function petals(){if(reduce)return;const n=innerWidth>700?12:7;$('petals').innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${(i*97%100)}%;--s:${8+(i*7%9)}px;--d:${14+(i*5%9)}s;--w:${-(i*2.3%14).toFixed(1)}s;--x:${(i%2?1:-1)*(20+i*7%30)}px"></i>`).join('')}
+function petals(){if(reduce)return;const n=innerWidth>700?22:14;$('petals').innerHTML=Array.from({length:n},(_,i)=>{const g=i%2===0;return `<i class="${g?'g':''}" style="left:${(i*37%100)}%;--s:${g?3+(i%3):8+(i*7%9)}px;--d:${(g?10:14)+(i*5%9)}s;--w:${-(i*2.3%14).toFixed(1)}s;--x:${(i%2?1:-1)*(20+i*7%30)}px"></i>`}).join('')}
 
 /* ---------- menu bar ---------- */
 $$('#nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$(a.dataset.go);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}));
@@ -571,7 +617,7 @@ function initEmb(D,A,B,host,other){
  paperOf(D);
  const td=toDate(D.tarikh),p2=n=>String(n).padStart(2,'0');
  $('oKick').textContent=T.kick;$('n1').textContent=host.panggilan;$('n2').textContent=other.panggilan;$('nAnd').textContent='&';
- if(td){$('hDay').textContent=L==='ms'?HARI[td.getDay()]:td.toLocaleDateString('en-GB',{weekday:'long'});$('hDt').textContent=`${p2(td.getDate())} | ${p2(td.getMonth()+1)} | ${td.getFullYear()}`}
+ if(td){$('hDay').textContent=L==='ms'?HARI[td.getDay()]:td.toLocaleDateString('en-GB',{weekday:'long'});$('hDt').innerHTML=`${p2(td.getDate())}<b>|</b>${p2(td.getMonth()+1)}<b>|</b>${td.getFullYear()}`}
  $('hVen').textContent=D.tempat.nama||'';$('hAr').textContent=D.tempat.kawasan||'';
  $('hintT').textContent=T.hint;
  const i1=(host.panggilan||'?').trim()[0].toUpperCase(),i2=(other.panggilan||'?').trim()[0].toUpperCase();
