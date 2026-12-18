@@ -51,7 +51,7 @@ a{color:inherit}
 #iscene.gopen .gl{transform:scaleX(.15)}
 #iscene .wv{transform-box:fill-box;transform-origin:50% 95%;animation:iwave .4s ease-in-out infinite alternate}
 @keyframes iwave{to{transform:rotate(22deg)}}
-#thumb{transform-origin:0 0;transition:transform .35s ease-out}
+#thumb{transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
 #iscene .bub{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:scale(.6);transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
 #iscene .bub.on{opacity:1;transform:none}
 #iscene .glow{animation:glow 1.4s ease-in-out infinite}
@@ -92,11 +92,16 @@ a{color:inherit}
 #lang{right:16px;top:calc(16px + env(safe-area-inset-top))}
 
 /* ---------- 2. the letter, unfolding fold by fold ---------- */
-#letter{width:min(620px,calc(100% - 24px));margin:22px auto 70px}
-.sec{perspective:1700px;perspective-origin:50% 0}
-.pg{position:relative;background:linear-gradient(rgba(90,70,40,.07),transparent 16px),var(--noise),var(--paper);padding:46px 28px 44px;text-align:center;transform-origin:50% 0;box-shadow:0 22px 30px -28px rgba(70,50,30,.55),0 1px 0 rgba(90,70,40,.06);--sh:0}
-.sec:first-child .pg{background:var(--noise),var(--paper);border-radius:3px 3px 0 0;padding-top:34px}
-.sec:last-child .pg{border-radius:0 0 3px 3px}
+#letter{position:relative;width:min(620px,calc(100% - 24px));height:calc(100svh - 136px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:calc(60px + env(safe-area-inset-top)) auto 0;perspective:2200px;touch-action:pan-y}
+#letter::before,#letter::after{content:"";position:absolute;inset:0;border-radius:3px;background:var(--paper);box-shadow:0 10px 24px -14px rgba(70,50,30,.5)}
+#letter::before{transform:translate(7px,7px) rotate(.8deg)}#letter::after{transform:translate(3px,3px) rotate(-.5deg)}
+.sec{position:absolute;inset:0;z-index:1;transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .85s cubic-bezier(.45,.05,.25,1)}
+.sec.turned{transform:rotateY(-180deg);pointer-events:none}
+#letter .pg{-webkit-user-select:none;user-select:none}#letter :is(input,textarea){-webkit-user-select:text;user-select:text}
+.sec.turned .pg{--sh:.55}
+.pg::after{transition:opacity .85s}
+.pg{position:relative;height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:3px;background:linear-gradient(rgba(90,70,40,.07),transparent 16px),var(--noise),var(--paper);padding:46px 28px 44px;text-align:center;transform-origin:50% 0;box-shadow:0 22px 30px -28px rgba(70,50,30,.55),0 1px 0 rgba(90,70,40,.06);--sh:0}
+.sec:first-child .pg{background:var(--noise),var(--paper);padding-top:34px}
 .pg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(60,40,20,.5),rgba(60,40,20,.12));opacity:var(--sh)}
 .lh{display:flex;align-items:center;gap:14px;margin-bottom:22px}
 .lh::before,.lh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
@@ -213,6 +218,14 @@ form .btn{width:100%;margin-top:4px}
 .ty{font:italic 600 clamp(38px,11vw,52px)/1 "Cormorant Garamond",serif;color:var(--red);margin-top:26px}
 .note{color:var(--mute);font-style:italic;margin:8px 0 20px}
 .credit{margin:30px 0 0;font:400 10px/1 "Special Elite",monospace;letter-spacing:.2em;text-transform:uppercase;color:#aaa69c}
+#pnav{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:center;gap:14px;transition:opacity .6s}
+#pnav[hidden]{display:flex;opacity:0;pointer-events:none}
+#pnav button{height:44px;min-width:44px;padding:0 16px;border-radius:99px;background:rgba(251,247,238,.95);box-shadow:0 3px 10px -4px rgba(0,0,0,.35);font:400 12px/1 "Special Elite",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+#pnav button:disabled{opacity:.35}
+#pNext{background:var(--red)!important;color:#fff!important}
+#pNext.hint{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,60%,100%{transform:none}30%{transform:translateX(6px)}}
+#pNo{font:400 12px/1 "Special Elite",monospace;letter-spacing:.18em;color:var(--mute);min-width:62px;text-align:center}
 #mus{position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:40;width:42px;height:42px;border-radius:50%;background:rgba(251,247,238,.9);display:grid;place-items:center;box-shadow:0 3px 10px -4px rgba(0,0,0,.35)}
 #mus svg{width:18px;height:18px;fill:var(--ink)}
 #mus .off{display:none}#mus.muted .on{display:none}#mus.muted .off{display:block}
@@ -370,6 +383,7 @@ form .btn{width:100%;margin-top:4px}
     <p class="credit">Titik Rintik Creation</p>
   </div></section>
 </main>
+<nav id="pnav" hidden><button id="pPrev" type="button" aria-label="‹">‹</button><span id="pNo"></span><button id="pNext" type="button"></button></nav>
 
 <script type="module">
 import {firestore,authLib,DEMO,MUSIC,esc,toDate,waNum} from '/js/lib.js';
@@ -391,7 +405,7 @@ const W={
   undangan:'Undangan',tarikh:'Tarikh & Masa',aturcara:'Aturcara Majlis',lokasi:'Alamat Majlis',pakaian:'Kod Pakaian',rsvp:'Kad Balasan',ucapan:'Catatan Ucapan',salam:'Salam Kaut',soalan:'Soalan Lazim',hubungi:'Hubungi Kami',doa:'Doa',akhir:'Terima Kasih',
   lbl:{tarikh:'Cap Pos',aturcara:'Jadual',lokasi:'Alamat',pakaian:'Lampiran',rsvp:'Balasan',ucapan:'Catatan',salam:'Kiriman Wang',soalan:'P.S.',hubungi:'Pertanyaan',doa:'Penutup'},
   hari:'Hari',jam:'Jam',minit:'Minit',saat:'Saat',simpan:'Simpan Tarikh',namaPenuh:'Nama penuh',telefon:'No. telefon',hadir:'Hadir',tidak:'Tidak hadir',bilangan:'Bilangan orang',poskan:'Poskan balasan',terima:'Terima kasih!',ubah:'Ubah jawapan',nama:'Nama',ucapanL:'Ucapan',hantarU:'Hantar ucapan',salin:'Salin No. Akaun',disalin:'Disalin',contohQR:'QR dan nombor akaun ini contoh sahaja',
-  penutup:'Kehadiran dan doa restu anda amat kami hargai.',fMasa:'Masa',fTempat:'Tempat',fTarikh:'Tarikh',ulang:'Baca semula',warnaTema:'Warna Tema',alamatL:'Alamat',balasan:'Kad Balasan',setem:'Setem',terhantar:'Terhantar',kiriman:'Kiriman Wang',yangBenar:'Yang benar,',orang:'orang',
+  penutup:'Kehadiran dan doa restu anda amat kami hargai.',fMasa:'Masa',fTempat:'Tempat',fTarikh:'Tarikh',ulang:'Baca semula',selak:'Selak',warnaTema:'Warna Tema',alamatL:'Alamat',balasan:'Kad Balasan',setem:'Setem',terhantar:'Terhantar',kiriman:'Kiriman Wang',yangBenar:'Yang benar,',orang:'orang',
   bism:'Assalamualaikum warahmatullahi wabarakatuh',
   inv:p=>`Dengan sukacitanya kami menjemput Dato' | Datin | Tuan | Puan | Encik | Cik seisi keluarga ke majlis perkahwinan ${p==='lelaki'?'putera':'puteri'} kami`,
   rsvpBy:d=>`Sila poskan balasan sebelum ${d}.`,rsvpAny:'Sila maklumkan kehadiran anda.',
@@ -405,7 +419,7 @@ const W={
   undangan:'Invitation',tarikh:'Date & Time',aturcara:'Programme',lokasi:'Venue',pakaian:'Dress Code',rsvp:'Reply Card',ucapan:'Notes & Wishes',salam:'Gifts',soalan:'Questions',hubungi:'Contact',doa:'A Prayer',akhir:'Thank You',
   lbl:{tarikh:'Postmark',aturcara:'Schedule',lokasi:'Address',pakaian:'Enclosure',rsvp:'Reply',ucapan:'Notes',salam:'Money Order',soalan:'P.S.',hubungi:'Enquiries',doa:'Closing'},
   hari:'Days',jam:'Hours',minit:'Mins',saat:'Secs',simpan:'Save the Date',namaPenuh:'Full name',telefon:'Phone number',hadir:'Attending',tidak:'Not attending',bilangan:'Number of guests',poskan:'Post your reply',terima:'Thank you!',ubah:'Change reply',nama:'Name',ucapanL:'Your wishes',hantarU:'Send wishes',salin:'Copy account no.',disalin:'Copied',contohQR:'This QR code and account number are examples only',
-  penutup:'Your presence and blessings mean the world to us.',fMasa:'Time',fTempat:'Venue',fTarikh:'Date',ulang:'Read again',warnaTema:'Theme Colours',alamatL:'Address',balasan:'Reply Card',setem:'Stamp',terhantar:'Posted',kiriman:'Money Order',yangBenar:'With love,',orang:'guests',
+  penutup:'Your presence and blessings mean the world to us.',fMasa:'Time',fTempat:'Venue',fTarikh:'Date',ulang:'Read again',selak:'Next',warnaTema:'Theme Colours',alamatL:'Address',balasan:'Reply Card',setem:'Stamp',terhantar:'Posted',kiriman:'Money Order',yangBenar:'With love,',orang:'guests',
   bism:'',
   inv:p=>`together with their families request the honour of your presence at the wedding of their ${p==='lelaki'?'son':'daughter'}`,
   rsvpBy:d=>`Kindly post your reply by ${d}.`,rsvpAny:'Kindly let us know if you can attend.',
@@ -505,28 +519,10 @@ function motorbike(){const wh=x=>`<g class="spin" transform="translate(${x} -13)
   <rect x="-14" y="-104" width="21" height="11" rx="3.5" fill="${NAVY}"/><path d="M5 -96 H15" stroke="#1d2233" stroke-width="3.5" stroke-linecap="round"/><rect x="-14" y="-98" width="21" height="2.6" fill="${RED}"/></g>`}
 // the hand that takes the letter (our own), holding an envelope centred on 0,0
 // our own right hand, palm up and open to receive the letter (thumb on the right, little finger on the left)
-function povHand(){const P='#dca486',FL='#e3b093',SH='#c58a69',CR='#a8694c',SL='#f2e7d4';
- const fing=(x,w,top,base)=>{const len=base-top;return `<rect x="${x}" y="${top}" width="${w}" height="${len+14}" rx="${w/2}" fill="${FL}" stroke="${CR}" stroke-width=".9"/>
-  <path d="M${x+2.5} ${top+len*.34} q${w/2-2.5} 2.5 ${w-5} 0 M${x+2.5} ${top+len*.66} q${w/2-2.5} 2.5 ${w-5} 0" stroke="${CR}" stroke-width="1.1" fill="none" opacity=".75" stroke-linecap="round"/>`};
- const hand=`<g transform="translate(5 -4) rotate(-5) scale(.7)">
-  <path d="M-24 100 L-27 460 H32 L29 100Z" fill="${P}"/><path d="M-24 100 L-27 460 H-12 L-10 100Z" fill="${SH}" opacity=".5"/>
-  <path d="M-31 132 L-34 470 H38 L35 132 Q2 124 -31 132Z" fill="${SL}"/><path d="M-31 132 Q2 124 35 132 L35 142 Q2 134 -31 142Z" fill="#e3d3b6"/><path d="M-10 148 V470 M14 148 V470" stroke="#e8dcc6" stroke-width="2"/>
-  ${fing(-31,14,-40,4)}${fing(-17,15,-60,2)}${fing(-2,15.5,-69,2)}${fing(13.5,15,-59,4)}
-  <path d="M-31 -2 Q-34 40 -26 80 L-24 104 L29 104 L31 80 Q37 52 35 20 Q34 3 29 -3 Q0 7 -31 -2Z" fill="${P}" stroke="${CR}" stroke-width=".9"/>
-  <path d="M-31 -2 Q-34 40 -26 80 L-24 104 L-17 104 Q-25 50 -24 0Z" fill="${SH}" opacity=".45"/>
-  <ellipse cx="20" cy="56" rx="12" ry="22" fill="${FL}" opacity=".55"/>
-  <path d="M-26 1 Q-21 4 -17 1 M-14 0 Q-9 3 -3 0 M1 0 Q6 3 12 0 M16 1 Q21 4 27 0" stroke="${CR}" stroke-width="1.2" fill="none" opacity=".8" stroke-linecap="round"/>
-  <path d="M-28 16 Q-6 9 19 3" stroke="${CR}" stroke-width="1.5" fill="none" opacity=".75" stroke-linecap="round"/>
-  <path d="M31 20 Q6 26 -16 41" stroke="${CR}" stroke-width="1.4" fill="none" opacity=".7" stroke-linecap="round"/>
-  <path d="M31 20 Q11 40 15 84" stroke="${CR}" stroke-width="1.5" fill="none" opacity=".75" stroke-linecap="round"/>
-  <path d="M-20 92 Q2 96 24 92" stroke="${CR}" stroke-width="1.1" fill="none" opacity=".5"/>
-  </g>`;
- // the thumb sits in front, open at first, then closes over the letter
- const thumb=`<g transform="translate(5 -4) rotate(-5) scale(.7)"><g transform="translate(30 72)"><g id="thumb"><g transform="translate(-30 -72)">
-  <path d="M24 84 C38 70 47 42 51 12 C53 -5 65 -5 64 9 C63 32 56 62 38 86Z" fill="${FL}" stroke="${CR}" stroke-width=".9"/>
-  <path d="M51 22 q6 3 11 0" stroke="${CR}" stroke-width="1.1" fill="none" opacity=".75" stroke-linecap="round"/>
-  <path d="M38 86 C50 66 58 40 60 14" stroke="${SH}" stroke-width="3" fill="none" opacity=".35"/></g></g></g></g>`;
- return `${hand}<g id="hEnv" style="opacity:0">${envArt(64,42,3.2)}</g>${thumb}`}
+function povHand(){const SL='#f2e7d4';
+ return `<g><rect x="-12" y="14" width="30" height="300" rx="15" fill="${SL}"/><rect x="-12" y="26" width="30" height="5" fill="#e3d3b6"/></g>
+ <g id="hEnv" style="opacity:0">${envArt(64,42,3.2)}</g>
+ <g id="thumb" style="transform:translate(0px,16px)"><circle cx="3" cy="18" r="11" fill="${SKIN}"/><path d="M-3 13 q5 -3 10 0" stroke="#d9a883" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>`}
 function drawIntro(){let houses='',fence='',trees='';
  for(let x=-1100;x<1500;x+=118){const c=['#c98f7b','#9fb3a0','#d9a56a','#8ea7c2'][Math.abs(x/118|0)%4];houses+=`<g transform="translate(${x} 430)"><rect x="0" y="-46" width="96" height="46" fill="#efe3cf"/><path d="M-8 -44 L48 -74 L104 -44Z" fill="${c}"/><rect x="14" y="-34" width="18" height="16" fill="#bcd4dc"/><rect x="62" y="-34" width="18" height="16" fill="#bcd4dc"/><rect x="40" y="-28" width="16" height="28" fill="#b98d6a"/></g>`}
  for(let x=-1060;x<1500;x+=236)trees+=`<g transform="translate(${x} 430)"><rect x="-3" y="-40" width="6" height="40" fill="#8a6a4a"/><circle cx="0" cy="-50" r="20" fill="#9cb894"/><circle cx="-12" cy="-40" r="13" fill="#8fae86"/><circle cx="12" cy="-42" r="14" fill="#a7c19f"/></g>`;
@@ -598,13 +594,13 @@ async function takeIt(){$('iTake').classList.remove('on');audio();startMusic();
  $('pEnv').style.opacity=0;he.style.opacity=1;h.style.opacity=1;
  await Promise.all([anim(h,[{transform:`translate(${ex+60}px,${ey+520}px) scale(${hs})`},{transform:`translate(${ex}px,${H}px) scale(${hs})`}],800,ez),
   anim(he,[{transform:`translate(${-60/hs}px,${-520/hs}px)`},{transform:`translate(0px,${-60/hs}px)`}],800,ez)]);
- await wait(150);$('thumb').style.transform='rotate(-34deg)';rustle();
+ await wait(150);$('thumb').style.transform='translate(0px,0px)';rustle();
  await anim(he,[{transform:`translate(0px,${-60/hs}px)`},{transform:'translate(0px,0px)'}],350,'ease-out');
  const pm=$('pm'),pw=$('pmW');pw.style.transform=pm.style.transform;pm.style.opacity=0;pw.style.opacity=1;
  const by=ibubble(118,640,T.terimaKasih,15);await wait(800);unib(by);
  ibubble(200,PY-PS*118,T.samaSama,15);await wait(1000);
  // bring the letter close, then look down at it
- await anim(h,[{transform:`translate(${ex}px,${H}px) scale(${hs})`},{transform:`translate(200px,${ey+150}px) scale(${hs*2.2})`}],900,'cubic-bezier(.5,0,.3,1)');
+ await anim(h,[{transform:`translate(${ex}px,${H}px) scale(${hs})`},{transform:`translate(200px,${ey+70}px) scale(${hs*1.45})`}],900,'cubic-bezier(.5,0,.3,1)');
  endIntro()}
 function endIntro(){if(introDone)return;introDone=true;const i=$('intro');i.classList.add('gone');$('env').classList.add('go');setTimeout(()=>{i.hidden=true},900)}
 
@@ -639,7 +635,7 @@ async function open(){const e=$('env');e.classList.add('opened');rustle();scroll
  const from={transform:`translate(${x0-to.left}px,${y0-to.top}px) scale(${sc}) rotate(-1.5deg)`,clipPath:`inset(0 0 ${cut}px 0)`};
  if(!reduce&&pk.animate)await new Promise(r=>{pk.animate([from,{transform:'none',clipPath:'inset(0 0 0 0)'}],{duration:1100,easing:'cubic-bezier(.3,0,.2,1)',fill:'forwards'}).onfinish=r});
  // the real letter is underneath, in the same place: hand over to it
- $('letter').classList.remove('pre');document.body.classList.remove('locked');introAt=performance.now();startData();
+ $('letter').classList.remove('pre');$('pnav').hidden=false;$('pNext').classList.add('hint');startData();
  await wait(250);e.classList.add('gone');setTimeout(()=>{e.hidden=true},900)}
 function fitPeek(){if(opened)return;const pg=document.querySelector('.sec .pg'),k=$('pkin'),pk=document.querySelector('.peek');
  if(!k.firstChild){k.innerHTML=pg.innerHTML;k.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'))}
@@ -653,14 +649,23 @@ function wireEnvelope(){const tab=$('tab');
  $('envel').addEventListener('click',e=>{if(e.target.closest('#tab'))return;audio();tearAll()});
  $('skip').addEventListener('click',()=>{if(opened)return;opened=true;startMusic();setP(1);open()})}
 
-/* ---------- the letter unfolds as it is read ---------- */
-let PG=[],introAt=0;
-function folds(){const vh=innerHeight,now=performance.now(),intro=introAt?clamp((now-introAt-200)/1300):0;
- for(const o of PG){if(o.sec.hidden)continue;const r=o.sec.getBoundingClientRect();
-  let k=reduce?1:clamp((vh-r.top)/(vh*.55));k=Math.min(k,reduce||o===PG[0]?1:intro);const e=1-Math.pow(1-k,3);
-  if(Math.abs(e-o.e)<.001)continue;o.e=e;
-  o.pg.style.transform=e>=.999?'none':`rotateX(${(-78*(1-e)).toFixed(2)}deg)`;o.pg.style.setProperty('--sh',((1-e)*.9).toFixed(3))}
- requestAnimationFrame(folds)}
+/* ---------- the letter, read page by page ---------- */
+let PAGES=[],cur=0,turnedOnce=false;
+const flip=()=>{noise(.45,{f:2200,q:.5,g:.5,decay:.45,grain:.3});setTimeout(()=>noise(.09,{f:400,q:.7,g:.5,type:'lowpass',decay:.3}),380)};
+function layPages(){PAGES=$$('.sec').filter(x=>!x.hidden);PAGES.forEach((x,i)=>{x.style.zIndex=PAGES.length-i;x.classList.toggle('turned',i<cur)});navUI()}
+function navUI(){const n=PAGES.length;$('pNo').textContent=`${String(cur+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}`;$('pPrev').disabled=cur===0;$('pNext').disabled=cur>=n-1;$('pNext').textContent=T.selak+' ›'}
+function go(i){i=Math.max(0,Math.min(PAGES.length-1,i));if(i===cur)return;audio();flip();
+ if(!turnedOnce&&i>cur){turnedOnce=true;$('pNext').classList.remove('hint')}
+ const back=i<cur;cur=i;PAGES.forEach((x,k)=>x.classList.toggle('turned',k<cur));
+ // a page coming back lies on top while it turns in
+ if(back){const x=PAGES[cur];x.style.zIndex=PAGES.length+1;setTimeout(()=>{x.style.zIndex=PAGES.length-cur},900)}
+ const pg=PAGES[cur].querySelector('.pg');if(pg)pg.scrollTop=0;navUI()}
+function wirePages(){$('pNext').onclick=()=>go(cur+1);$('pPrev').onclick=()=>go(cur-1);
+ addEventListener('keydown',e=>{if(!opened||e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+ let sw=null;const L=$('letter');
+ L.addEventListener('pointerdown',e=>{if(e.target.closest('input,textarea,select,iframe,button,a,label'))return;sw={x:e.clientX,y:e.clientY}});
+ const end=e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)go(cur+(dx<0?1:-1))};
+ L.addEventListener('pointerup',end);L.addEventListener('pointercancel',()=>{sw=null})}
 
 /* ---------- posting the reply card ---------- */
 async function postAnim(r){if(reduce)return;const o=document.createElement('div');o.id='post';
@@ -735,7 +740,7 @@ function render(D,media){
  tick();setInterval(tick,1000);
  // section headings, numbered like the pages of a letter
  let n=1;$$('.sec').forEach(sec=>{const k=sec.dataset.k,h=sec.querySelector('h2');if(h)h.textContent=T[k];const no=sec.querySelector('.no');if(!sec.hidden&&k!=='undangan'){n++;if(no)no.textContent=`— ${String(n).padStart(2,'0')} · ${T.lbl[k]||''} —`}});
- PG=$$('.sec').map(sec=>({sec,pg:sec.querySelector('.pg'),e:-1}));
+ layPages();
 }
 function fakeQR(){let r='',seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;const INK='#2b3a55',fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="${INK}"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="${INK}"/>`;
  for(let y=0;y<29;y++)for(let x=0;x<29;x++){const inF=(x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20);if(!inF&&rnd()<.48)r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${INK}"/>`}
@@ -770,7 +775,7 @@ let busyR=false;const RK='kr:'+slug;
 $('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$('rerr').textContent='';const name=$('rn').value.trim();if(!name){$('rerr').textContent=T.errNama;$('rn').focus();return}
  const r={name:name.slice(0,80),phone:$('rp').value.trim().slice(0,20),att:attIn(),pax:attIn()==='hadir'?+$('rx').value:0};
  busyR=true;audio();try{await ready;await F.addDoc(col('rsvp'),{...r,at:F.serverTimestamp()});local(RK,r);await postAnim(r);showOk(r)}catch(err){$('rerr').textContent=T.errHantar}busyR=false});
-$('again').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+$('again').onclick=()=>go(0);
 
 /* ---------- boot ---------- */
 (async()=>{
@@ -782,7 +787,7 @@ $('again').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
  if(c.status!=='aktif'){$('draft').textContent=T.draf;$('draft').hidden=false}
  if(demo){const l=$('lang');l.hidden=false;l.textContent=L==='en'?'BM':'EN';l.href='?lang='+(L==='en'?'ms':'en')+location.hash}
  fitPeek();addEventListener('resize',fitPeek);if(document.fonts)document.fonts.ready.then(fitPeek);
- wireEnvelope();requestAnimationFrame(folds);
+ wireEnvelope();wirePages();
  drawIntro();
  $('iTake').addEventListener('click',()=>{if(takeReady){const r=takeReady;takeReady=null;r()}});
  $('iscene').addEventListener('click',e=>{if(takeReady&&e.target.closest('#pm')){const r=takeReady;takeReady=null;r()}});
