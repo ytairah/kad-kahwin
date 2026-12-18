@@ -441,7 +441,7 @@ const hex=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v:null;
 
 const DEMO_EN={...DEMO,bapa:'Mr Hakim Rahman',ibu:'Mrs Salmah Yusof',hijrah:'',
   aturcara:[{masa:'11:00',acara:'Guests Arrive',ket:'Lunch is served'},{masa:'12:30',acara:'Arrival of the Couple',ket:'With the kompang procession'},{masa:'13:00',acara:'Bersanding Ceremony',ket:'Blessings and prayers'},{masa:'14:00',acara:'Photo Session',ket:'With family and friends'},{masa:'16:00',acara:'Farewell',ket:'Thank you for coming'}],
-  pakaian:{on:true,tajuk:'Forest Tones',ket:'We would love our guests to dress in this soft palette.',warna:DEMO.pakaian.warna.map((w,i)=>({hex:w.hex,nama:['Olive','Wine','Rose','Blush','Cream'][i]}))},
+  pakaian:{on:true,tajuk:'',ket:'We would love our guests to dress in this soft palette.',warna:DEMO.pakaian.warna.map((w,i)=>({hex:w.hex,nama:['Olive','Wine','Rose','Blush','Cream'][i]}))},
   hubungi:[{nama:'Mr Hakim',peranan:'Father of the bride',tel:'012-345 6789'},{nama:'Mrs Salmah',peranan:'Mother of the bride',tel:'013-987 6543'}],
   faq:[{s:'What time should I arrive?',j:'Lunch starts at 11:00 AM. The couple will arrive at about 12:30 PM.'},{s:'Is parking available?',j:'Yes, inside the hall grounds. Space is limited, so please share rides if you can.'},{s:'Can I bring my children?',j:'Of course. Please include them in your number of guests when you reply.'}],
   doa:'May this union be blessed with love, patience and joy, and may the couple grow together in faith and kindness for all their days.'};
@@ -486,7 +486,7 @@ function label(i){const [bg,fg,ac]=LAB[i],id='L'+(lid++);return `<svg viewBox="0
 
 /* ---------- load the card ---------- */
 async function loadCard(){
-  if(demo){L=qs.get('lang')==='en'?'en':'ms';return {d:{...(L==='en'?DEMO_EN:DEMO),tpl:'piring',bahasa:L},media:{},status:'aktif'}}
+  if(demo){L=qs.get('lang')==='en'?'en':'ms';return {d:{...(L==='en'?DEMO_EN:{...DEMO,pakaian:{...DEMO.pakaian,tajuk:''}}),tpl:'piring',bahasa:L},media:{},status:'aktif'}}
   F=await firestore();
   const ref=F.doc(F.db,'weddings',slug),get=async()=>{const s=await F.getDoc(ref);return s.exists()?s.data():null};
   let w=null,denied=false;try{w=await get()}catch(e){denied=true}
@@ -527,7 +527,7 @@ function render(D,media){
   const ac=[...(D.aturcara||[])].filter(a=>a.acara).sort((a,b)=>String(a.masa).localeCompare(String(b.masa)));
   if(ac.length)$('tl').innerHTML=ac.map((a,i)=>`<li><span class="sd">A${i+1}</span><div><strong>${esc(a.acara)}</strong>${a.ket?`<small>${esc(a.ket)}</small>`:''}</div><time>${esc(tmS(a.masa))}</time></li>`).join('');else $('sAtur').hidden=true;
   // dress code: each colour is a record label
-  if(D.pakaian&&D.pakaian.on){$('pkT').textContent=D.pakaian.tajuk||'';$('pkK').textContent=D.pakaian.ket||'';
+  if(D.pakaian&&D.pakaian.on){$('pkT').textContent=D.pakaian.tajuk||'';$('pkT').hidden=!D.pakaian.tajuk;$('pkK').textContent=D.pakaian.ket||'';
     $('pkW').innerHTML=(D.pakaian.warna||[]).map(w=>`<div><span class="disc" style="--c:${hex(w.hex)||'#888'}"></span>${esc(w.nama)}</div>`).join('')}else $('sPk').hidden=true;
   // venue
   const place=[D.tempat.nama,...String(D.tempat.alamat||'').split('\n')].filter(Boolean).join(', '),q=encodeURIComponent(place);
