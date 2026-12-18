@@ -205,6 +205,20 @@ form .btn{width:100%}
 .fin .btn{margin-top:22px}
 .credit{margin:34px 0 10px;font:800 10px/1 Overpass,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#b3b9c6}
 .end{height:30svh}
+#finale{position:fixed;inset:0;z-index:70;--H:100vh;background:linear-gradient(#ffc9a3,#ffe7c4 62%);opacity:0;transition:opacity .9s;overflow:hidden}
+#finale.on{opacity:1}
+#finale svg{position:absolute;inset:0;width:100%;height:100%}
+#finale .ui{position:absolute;left:0;right:0;top:calc(30px + env(safe-area-inset-top));text-align:center;padding:0 22px;opacity:0;transform:translateY(10px);transition:opacity .9s,transform .9s}
+#finale.done .ui{opacity:1;transform:none}
+#finale .kick{color:var(--coral)}
+#finale h2{font:400 clamp(34px,9.5vw,50px)/1.05 "DM Serif Display",serif;margin:10px 0 16px}
+#finale .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:var(--ink);font:700 22px/1 Nunito,sans-serif;cursor:pointer;z-index:2}
+#finale .crowd .arm{transform-box:fill-box;transform-origin:50% 90%}
+#finale.done .crowd .arm{animation:wave .45s ease-in-out infinite alternate}
+#finale.done .crowd .fig:nth-child(2n) .arm{animation-delay:.22s}
+#finale.done .petal{animation:fall var(--d,3s) linear var(--dl,0s) infinite}
+#fcar.drive .wh{transform-box:fill-box;transform-origin:center;animation:roll .5s linear infinite}
+#fcar .tail{transition:fill .2s}#fcar.brake .tail{fill:#ff4d4d}
 .rv>*{opacity:0;translate:0 16px;transition:opacity .8s,translate .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in>*{opacity:1;translate:0 0}
 .rv.in>:nth-child(2){transition-delay:.12s}.rv.in>:nth-child(3){transition-delay:.24s}.rv.in>:nth-child(n+4){transition-delay:.36s}
@@ -353,7 +367,7 @@ const W={
   undangan:'Undangan',tarikh:'Tarikh & Masa',aturcara:'Aturcara',lokasi:'Lokasi',pakaian:'Kod Pakaian',rsvp:'Kehadiran',ucapan:'Ucapan',salam:'Salam Kaut',soalan:'Soalan Lazim',hubungi:'Hubungi',doa:'Doa',akhir:'Terima Kasih',
   sDatang:'Selamat Datang',sMajlis:'Majlis',sLagi:'hari lagi',sKeluar:'Keluar',sRR:'Hentian R&R',sIsi:'Sila isi borang',sTol:'Plaza Tol',sKasih:'Kasih',sTiba:'Sudah tiba!',km:'km lagi',
   hari:'Hari',jam:'Jam',minit:'Minit',saat:'Saat',simpan:'Simpan Tarikh',namaPenuh:'Nama penuh',telefon:'No. telefon',hadir:'Hadir',tidak:'Tidak hadir',bilangan:'Bilangan orang',hantar:'Hantar',terima:'Terima kasih!',ubah:'Ubah jawapan',nama:'Nama',ucapanL:'Ucapan',hantarU:'Hantar ucapan',salin:'Salin No. Akaun',disalin:'Disalin',contohQR:'QR dan nombor akaun ini contoh sahaja',
-  penutup:'Kehadiran dan doa restu anda amat kami hargai.',fMasa:'Masa',fTempat:'Tempat',ulang:'Ulang perjalanan',
+  penutup:'Kehadiran dan doa restu anda amat kami hargai.',fMasa:'Masa',fTempat:'Tempat',ulang:'Ulang perjalanan',warnaTema:'Warna Tema',finKick:'Selamat Pengantin Baru',tutup:'Tutup',
   bism:'Assalamualaikum warahmatullahi wabarakatuh',
   inv:p=>`dengan sukacitanya menjemput Dato' | Datin | Tuan | Puan | Encik | Cik seisi keluarga ke majlis perkahwinan ${p==='lelaki'?'putera':'puteri'} kami`,
   rsvpBy:d=>`Sila maklumkan kehadiran sebelum ${d}`,rsvpAny:'Sila maklumkan kehadiran anda',
@@ -366,7 +380,7 @@ const W={
   undangan:'Invitation',tarikh:'Date & Time',aturcara:'Programme',lokasi:'Venue',pakaian:'Dress Code',rsvp:'RSVP',ucapan:'Wishes',salam:'Gifts',soalan:'Questions',hubungi:'Contact',doa:'A Prayer',akhir:'Thank You',
   sDatang:'Welcome',sMajlis:'Wedding',sLagi:'days to go',sKeluar:'Exit',sRR:'Rest Stop',sIsi:'Please reply',sTol:'Toll Plaza',sKasih:'Kasih',sTiba:'We have arrived!',km:'km to go',
   hari:'Days',jam:'Hours',minit:'Mins',saat:'Secs',simpan:'Save the Date',namaPenuh:'Full name',telefon:'Phone number',hadir:'Attending',tidak:'Not attending',bilangan:'Number of guests',hantar:'Send',terima:'Thank you!',ubah:'Change reply',nama:'Name',ucapanL:'Your wishes',hantarU:'Send wishes',salin:'Copy account no.',disalin:'Copied',contohQR:'This QR code and account number are examples only',
-  penutup:'Your presence and blessings mean the world to us.',fMasa:'Time',fTempat:'Venue',ulang:'Ride again',
+  penutup:'Your presence and blessings mean the world to us.',fMasa:'Time',fTempat:'Venue',ulang:'Ride again',warnaTema:'Theme Colours',finKick:'Just Married',tutup:'Close',
   bism:'',
   inv:p=>`together with their families request the honour of your presence at the wedding of their ${p==='lelaki'?'son':'daughter'}`,
   rsvpBy:d=>`Kindly reply by ${d}`,rsvpAny:'Kindly let us know if you can attend',
@@ -423,15 +437,14 @@ function car(id){return `<svg viewBox="0 0 160 72"><g class="bodyg">
  <ellipse cx="82" cy="69" rx="74" ry="3.6" fill="rgba(0,0,0,.14)"/>
  <circle class="puff" cx="0" cy="52" r="4" fill="#fff" opacity="0"/><circle class="puff" cx="0" cy="52" r="4" fill="#fff" opacity="0"/>
  <circle cx="38" cy="57" r="14" fill="#efe2d0"/><circle cx="126" cy="57" r="14" fill="#efe2d0"/>
- <path d="M6 50 Q5 36 20 34 L46 31 Q58 12 80 10 L104 10 Q122 10 132 28 L150 32 Q158 34 157 46 L157 54 Q157 58 152 58 L10 58 Q6 58 6 54 Z" fill="#fffaf2"/>
+ <g transform="translate(163 0) scale(-1 1)"><path d="M6 50 Q5 36 20 34 L46 31 Q58 12 80 10 L104 10 Q122 10 132 28 L150 32 Q158 34 157 46 L157 54 Q157 58 152 58 L10 58 Q6 58 6 54 Z" fill="#fffaf2"/>
  <path d="M6 47 H157 V54 Q157 58 152 58 H10 Q6 58 6 54 Z" fill="#f3e7d7"/>
- <path d="M53 30 Q61 15 79 14 H90 V30 Z" fill="#bfe4f2"/><path d="M95 14 H104 Q118 14 127 30 H95 Z" fill="#bfe4f2"/>
- <g class="heads"><circle cx="106" cy="24" r="5.6" fill="${SKIN}"/><rect x="100.5" y="15.4" width="11" height="5.4" rx="1" fill="#2f3a56"/>
+ <path d="M53 30 Q61 15 79 14 H90 V30 Z" fill="#bfe4f2"/><path d="M95 14 H104 Q118 14 127 30 H95 Z" fill="#bfe4f2"/><path d="M92.5 31 V55" stroke="#eadccb" stroke-width="1.2"/><rect x="83" y="36" width="6" height="2" rx="1" fill="#cfc4b5"/></g>
+ <g class="heads" transform="translate(-24 0)"><circle cx="106" cy="24" r="5.6" fill="${SKIN}"/><rect x="100.5" y="15.4" width="11" height="5.4" rx="1" fill="#2f3a56"/>
   <path d="M112 30 Q111 17 117 17 Q123 17 122 30 Z" fill="#fffaf3"/><circle cx="117" cy="24" r="3.9" fill="${SKIN}"/></g>
- <path d="M66 22 Q70 18 76 20 L72 30 L62 30 Z" fill="#f6b8c5" opacity=".9"/><circle cx="70" cy="24" r="2.4" fill="#fff"/><circle cx="75" cy="25" r="2.4" fill="#ffd6a5"/>
- <path d="M92.5 31 V55" stroke="#eadccb" stroke-width="1.2"/><rect x="83" y="36" width="6" height="2" rx="1" fill="#cfc4b5"/>
- <path d="M128 30 Q142 29 156 36" stroke="#f6b8c5" stroke-width="3" fill="none" stroke-linecap="round"/>
- <g transform="translate(140 30)"><ellipse cx="-5" cy="-3" rx="5.5" ry="3.2" fill="#f6b8c5" transform="rotate(-25 -5 -3)"/><ellipse cx="5" cy="-3" rx="5.5" ry="3.2" fill="#f6b8c5" transform="rotate(25 5 -3)"/><circle r="2.4" fill="#ee8d8d"/></g>
+ <g transform="translate(-20 0)"><path d="M66 22 Q70 18 76 20 L72 30 L62 30 Z" fill="#f6b8c5" opacity=".9"/><circle cx="70" cy="24" r="2.4" fill="#fff"/><circle cx="75" cy="25" r="2.4" fill="#ffd6a5"/></g>
+ <path d="M118 31 Q140 30 155 40" stroke="#f6b8c5" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <g transform="translate(134 31)"><ellipse cx="-5" cy="-3" rx="5.5" ry="3.2" fill="#f6b8c5" transform="rotate(-25 -5 -3)"/><ellipse cx="5" cy="-3" rx="5.5" ry="3.2" fill="#f6b8c5" transform="rotate(25 5 -3)"/><circle r="2.4" fill="#ee8d8d"/></g>
  <circle cx="154" cy="41" r="3" fill="#ffe7a3"/><rect class="tail" x="6" y="38" width="4" height="7" rx="1.5" fill="#ee8d8d"/>
  <rect x="149" y="50" width="10" height="4" rx="2" fill="#cfd5de"/><rect x="2" y="50" width="10" height="4" rx="2" fill="#cfd5de"/>
  <g class="wh"><circle cx="38" cy="58" r="11" fill="${INK}"/><circle cx="38" cy="58" r="6" fill="#ece6dc"/><path d="M38 52 V64 M32 58 H44" stroke="#bdb5a8" stroke-width="1.4"/><circle cx="38" cy="58" r="1.8" fill="${INK}"/></g>
@@ -531,6 +544,7 @@ async function opening(){$('gUi').classList.add('hide');$('skip').hidden=true;co
  await wait(1300);unbub('b3');g.classList.remove('bow');d.classList.remove('bow','r');
  await moveTo(d,276,512,700);                       // the father steps aside
  const b=fig('bride');b.style.opacity=1;await wait(500);
+ $('scene').insertBefore(b,$('groom'));
  await moveTo(b,230,512,800);
  await wait(300);
  // down the steps together, out to the car
@@ -582,6 +596,7 @@ function frame(force){const x=Math.max(0,scrollY),p=Math.min(1,x/maxS),t=(perfor
  $('sun').style.top=(16+p*22)+'%';
  const km=(12*(1-p)).toFixed(1);$('odoT').innerHTML=p>.985?esc(T.sTiba):`${esc(VENUE)}<span style="margin:0 6px;opacity:.5">·</span>${km} ${esc(T.km)}`;
  document.body.classList.toggle('arrive',p>.985);
+ if(p>.985&&!finSeen&&!force&&!document.body.classList.contains('locked')&&maxS>200){finSeen=true;setTimeout(()=>{if(scrollY/maxS>.95)showFin();else finSeen=false},700)}
  if(x!==lastX&&lastX>=0&&!force){car_.classList.add('go');car_.classList.remove('brake');clearTimeout(stopT);stopT=setTimeout(()=>{car_.classList.remove('go');car_.classList.add('brake');setTimeout(()=>car_.classList.remove('brake'),700)},160)}
  lastX=x}
 let VENUE='';
@@ -601,6 +616,68 @@ function drawPel(){let fl='';for(let i=0;i<14;i++){const a=Math.PI*(i/13),x=115-
  let pt='';for(let i=0;i<12;i++)pt+=`<i class="petal" style="left:${(8+i*7.5).toFixed(1)}%;background:${['#f6b8c5','#ffd6a5','#ee8d8d','#fff'][i%4]};--d:${(2.6+(i%4)*.5).toFixed(1)}s;--dl:${(i*.27).toFixed(2)}s;--dx:${(i%2?-1:1)*(10+i*2)}px"></i>`;
  $('pel').insertAdjacentHTML('beforeend',pt)}
 
+/* the arrival, full screen: the car pulls up, the couple walk the carpet to the dais */
+let finSeen=false,NAMES='';
+const go=(el,x,y,sc,ms,walk=true)=>new Promise(res=>{const to=`translate(${x}px,${y}px) scale(${sc})`;if(reduce||!el.animate){el.style.transform=to;return res()}
+ const from=getComputedStyle(el).transform;if(walk)el.classList.add('walk');
+ const a=el.animate([{transform:from},{transform:to}],{duration:ms,easing:'ease-in-out',fill:'forwards'});
+ a.onfinish=()=>{el.style.transform=to;a.cancel();el.classList.remove('walk');res()}});
+function closeFin(){const f=$('finale');if(!f)return;f.classList.remove('on');document.body.style.overflow='';setTimeout(()=>f.remove(),900)}
+async function showFin(){if($('finale'))return;
+ let fl='';for(let i=0;i<14;i++){const a=Math.PI*(i/13),x=115-70*Math.cos(a),y=95-62*Math.sin(a);fl+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${['#f6b8c5','#ffd6a5','#fff','#ee8d8d'][i%4]}"/>`}
+ const manggar=x=>{let o=`<path d="M${x} 196 V64" stroke="#c9a26b" stroke-width="3"/>`;for(let i=0;i<11;i++){const a=-Math.PI/2+(i-5)*.26,l=26+(i%3)*6;o+=`<path d="M${x} 70 L${(x+l*Math.cos(a)).toFixed(1)} ${(70+l*Math.sin(a)).toFixed(1)}" stroke="#c9a26b" stroke-width="1"/><circle cx="${(x+l*Math.cos(a)).toFixed(1)}" cy="${(70+l*Math.sin(a)).toFixed(1)}" r="3.4" fill="${['#ee8d8d','#f4c95d','#8fcfc4','#f6b8c5','#9cc1ec'][i%5]}"/>`}return o};
+ const guest=(x,y,sc,w,c1,c2,c3,o={})=>`<g class="fig" style="transform:translate(${x}px,${y}px) scale(${sc})">${w?woman(c1,c2,c3,o):man(c1,c2,o)}</g>`;
+ let dash='';for(let x=-400;x<800;x+=60)dash+=`<rect x="${x}" y="700" width="34" height="5" rx="2.5" fill="#fff8ef"/>`;
+ let kerb='';for(let x=-400;x<800;x+=20)kerb+=`<rect x="${x}" y="672" width="20" height="7" fill="${(x/20)%2?INK:'#fff'}"/>`;
+ let pt='';for(let i=0;i<18;i++)pt+=`<i class="petal" style="left:${(3+i*5.5).toFixed(1)}%;background:${['#f6b8c5','#ffd6a5','#ee8d8d','#fff'][i%4]};--d:${(3.4+(i%4)*.6).toFixed(1)}s;--dl:${(i*.31).toFixed(2)}s;--dx:${(i%2?-1:1)*(20+i*3)}px"></i>`;
+ const f=document.createElement('div');f.id='finale';f.setAttribute('role','dialog');
+ f.innerHTML=`<svg viewBox="0 0 400 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <rect x="-600" y="-900" width="1600" height="1500" fill="transparent"/><circle cx="330" cy="330" r="62" fill="#ffb98a" opacity=".3"/><circle cx="330" cy="330" r="40" fill="#ffb98a"/>
+  ${cloud(30,290,.9)}${cloud(250,240,.7)}${cloud(-160,330,.8)}${cloud(470,300,.8)}
+  <path d="M-400 520 Q-60 440 100 500 T420 470 T800 490 V900 H-400Z" fill="#d6ecdf"/>
+  <rect x="-400" y="560" width="1200" height="120" fill="#b5dfc0"/>
+  ${palm(-6,566,.9)}${palm(420,566,.9)}${palm(-120,566,1)}${palm(520,566,1)}
+  <g transform="translate(102 337) scale(1.2)">${manggar(14)}${manggar(216)}
+   <path d="M48 152 V72 Q48 30 115 30 Q182 30 182 72 V152Z" fill="#fff3ea"/><path d="M60 152 V78 Q60 44 115 44 Q170 44 170 78 V152Z" fill="#f9d3dc"/>${fl}
+   <rect x="84" y="100" width="26" height="42" rx="8" fill="#f4c95d"/><rect x="120" y="100" width="26" height="42" rx="8" fill="#f4c95d"/><rect x="88" y="104" width="18" height="30" rx="6" fill="#fff"/><rect x="124" y="104" width="18" height="30" rx="6" fill="#fff"/>
+   <rect x="34" y="146" width="162" height="22" rx="4" fill="#f6b8c5"/><path d="M34 152 H196" stroke="#f4c95d" stroke-width="2"/>
+   <rect x="68" y="168" width="94" height="10" fill="#f9cbd5"/><rect x="80" y="178" width="70" height="8" fill="#fbdde4"/></g>
+  <path d="M118 676 L182 676 L268 560 L224 560Z" fill="#ee8d8d"/><path d="M118 676 L224 560 M182 676 L268 560" stroke="#f4c95d" stroke-width="2.5"/>
+  <g class="crowd">
+   ${guest(40,570,.5,1,'#cfe8db','#b9dccb','#e7d8f3',{specs:1})}${guest(78,572,.52,0,'#efe0c8','#8a6a4a',{tache:1,specs:1})}${guest(112,574,.44,1,'#ffd6a5','#f4c95d','#fff3df')}
+   ${guest(340,572,.5,0,'#d6e8f3','#2f3a56')}${guest(376,570,.48,1,'#e7d8f3','#cfe8db','#f9cbd5')}
+   ${guest(22,628,.58,0,'#d6e8f3','#2f3a56')}${guest(62,632,.54,1,'#e7d8f3','#cfe8db','#f9cbd5')}${guest(98,636,.4,0,'#ffd6a5','#ee8d8d')}
+   ${guest(298,650,.6,1,'#bfe2c9','#8fcca0','#fff3df')}${guest(338,654,.64,0,'#fde2c8','#c45f78')}${guest(378,650,.56,1,'#d6e8f3','#9cc1ec','#ffd6a5')}
+  </g>
+  <rect x="-400" y="679" width="1200" height="60" fill="#9aa1ad"/>${kerb}${dash}
+  <g id="fcar" style="transform:translate(-220px,646px) scale(.9)">${car().replace('<svg viewBox="0 0 160 72">','').replace('</svg>','')}</g>
+  <g class="fig" id="fGroom" style="opacity:0;transform:translate(150px,690px) scale(.56)">${man('#fce1e6','#c45f78',{flowers:1})}</g>
+  <g class="fig" id="fBride" style="opacity:0;transform:translate(176px,692px) scale(.56)">${woman('#f9cbd5','#f6b8c5','#fffaf3',{bride:1})}</g>
+ </svg>${pt}
+ <div class="ui"><p class="kick">${esc(T.finKick)}</p><h2>${esc(NAMES)}</h2>
+  <div class="btns"><button class="btn c" type="button" id="finAgain">${esc(T.ulang)}</button><button class="btn o" type="button" id="finClose">${esc(T.tutup)}</button></div></div>
+ <button class="x" type="button" id="finX" aria-label="${esc(T.tutup)}">×</button>`;
+ document.body.appendChild(f);document.body.style.overflow='hidden';
+ $('finX').onclick=closeFin;$('finClose').onclick=closeFin;
+ $('finAgain').onclick=()=>{closeFin();finSeen=false;scrollTo({top:0,behavior:reduce?'auto':'smooth'})};
+ requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.add('on')));
+ const c=$('fcar'),g=$('fGroom'),b=$('fBride'),sv=f.querySelector('svg');
+ const cam={cx:170,w:330};const setCam=()=>{const minW=(innerWidth>innerHeight?470:330)*innerWidth/innerHeight,w=Math.max(cam.w,minW),h=w*innerHeight/innerWidth;sv.setAttribute('viewBox',`${(cam.cx-w/2).toFixed(1)} ${(724-h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`)};
+ const camTo=(cx,w,ms)=>new Promise(res=>{const a={...cam},t0=performance.now();if(reduce){cam.cx=cx;cam.w=w;setCam();return res()}
+  const st=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam.cx=a.cx+(cx-a.cx)*e;cam.w=a.w+(w-a.w)*e;setCam();if(k<1&&document.body.contains(f))requestAnimationFrame(st);else res()};requestAnimationFrame(st)});
+ setCam();addEventListener('resize',setCam);
+ await wait(600);c.classList.add('drive');
+ if(!reduce&&c.animate)await new Promise(r=>{c.animate([{transform:'translate(-220px,646px) scale(.9)'},{transform:'translate(-6px,646px) scale(.9)'}],{duration:2300,easing:'cubic-bezier(.2,.6,.3,1)',fill:'forwards'}).onfinish=r});
+ c.style.transform='translate(-6px,646px) scale(.9)';c.classList.remove('drive');c.classList.add('brake');
+ await wait(600);c.querySelector('.heads').style.opacity=0;g.style.opacity=1;await wait(350);b.style.opacity=1;await wait(400);
+ // up the carpet together, then onto the dais
+ camTo(205,290,2800);
+ await Promise.all([go(g,152,640,.52,1300),go(b,178,642,.52,1300)]);
+ await Promise.all([go(g,212,568,.47,1300),go(b,238,569,.47,1300)]);
+ camTo(240,220,2000);
+ await Promise.all([go(g,219,514,.45,900),go(b,262,514,.45,900)]);await wait(500);
+ f.classList.add('done');g.classList.add('bow');b.classList.add('bow','r');await wait(900);g.classList.remove('bow');b.classList.remove('bow','r')}
+
 /* ================= the card ================= */
 async function loadCard(){
  if(demo){L=qs.get('lang')==='en'?'en':'ms';return {d:{...(L==='en'?DEMO_EN:DEMO),tpl:'jalan',bahasa:L},media:{},status:'aktif'}}
@@ -617,7 +694,7 @@ function render(D,media){
  L=D.bahasa==='en'?'en':'ms';T=W[L];document.documentElement.lang=L;
  $$('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(typeof v==='string')e.textContent=v});
  const A=D.lelaki,B=D.perempuan,host=D.pihak==='lelaki'?A:B,other=D.pihak==='lelaki'?B:A,names=`${host.panggilan} & ${other.panggilan}`;
- document.title=`${T.kick} ${names}`;VENUE=D.tempat.nama||'';
+ document.title=`${T.kick} ${names}`;NAMES=names;VENUE=D.tempat.nama||'';
  // the door
  $('gKick').textContent=T.kick;$('gSub').textContent=T.bantuS;$('skip').textContent=T.langkau;drawGate(D);
  $('gTtl').innerHTML=T.bantu(esc(A.panggilan));
@@ -633,7 +710,7 @@ function render(D,media){
  const ac_=[...(D.aturcara||[])].filter(a=>a.acara).sort((a,b)=>String(a.masa).localeCompare(String(b.masa)));
  if(ac_.length)$('tl').innerHTML=ac_.map(a=>`<li><time>${esc(tm(a.masa))}</time><strong>${esc(a.acara)}</strong>${a.ket?`<small>${esc(a.ket)}</small>`:''}</li>`).join('');else $('sAtur').hidden=true;
  const pk=D.pakaian&&D.pakaian.on;
- if(pk){$('pkT').textContent=D.pakaian.tajuk||'';$('pkK').textContent=D.pakaian.ket||'';$('pkW').innerHTML=(D.pakaian.warna||[]).map(w=>`<div><i style="background:${hex(w.hex)||'#ccc'}"></i>${esc(w.nama)}</div>`).join('')}else $('sPk').hidden=true;
+ if(pk){$('pkT').textContent=T.warnaTema;$('pkK').textContent=D.pakaian.ket||'';$('pkW').innerHTML=(D.pakaian.warna||[]).map(w=>`<div><i style="background:${hex(w.hex)||'#ccc'}"></i>${esc(w.nama)}</div>`).join('')}else $('sPk').hidden=true;
  const place=[D.tempat.nama,...String(D.tempat.alamat||'').split('\n')].filter(Boolean).join(', '),q=encodeURIComponent(place);
  $('lVenue').textContent=D.tempat.nama;$('lAddr').innerHTML=esc(D.tempat.alamat).replace(/\n/g,'<br>');
  $('gmap').dataset.src='https://maps.google.com/maps?q='+q+'&output=embed';$('waze').href='https://waze.com/ul?q='+q+'&navigate=yes';
@@ -700,7 +777,7 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$
  const r={name:name.slice(0,80),phone:$('rp').value.trim().slice(0,20),att:attIn(),pax:attIn()==='hadir'?+$('rx').value:0};
  busyR=true;try{await ready;await F.addDoc(col('rsvp'),{...r,at:F.serverTimestamp()});local(RK,r);showOk(r)}catch(err){$('rerr').textContent=T.errHantar}busyR=false});
 
-$('again').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+$('again').onclick=()=>{finSeen=false;scrollTo({top:0,behavior:reduce?'auto':'smooth'})};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 
 /* ---------- boot ---------- */
