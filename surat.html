@@ -506,7 +506,7 @@ function motorbike(){const wh=x=>`<g class="spin" transform="translate(${x} -13)
 function povHand(){const arm=`<g transform="translate(14 19) rotate(-26)">`;
  return `${arm}<rect x="-15" y="20" width="30" height="330" rx="14" fill="${SKIN}"/><rect x="-19" y="62" width="38" height="300" rx="6" fill="#f2e7d4"/><rect x="-19" y="62" width="38" height="8" fill="#e2d2b7"/><path d="M-8 80 V360 M8 80 V360" stroke="#e8dcc6" stroke-width="2"/>
   <rect x="-17" y="-6" width="34" height="40" rx="14" fill="${SKIN}"/>${[-12,-4,4,12].map(x=>`<rect x="${x-3.6}" y="-26" width="7.2" height="26" rx="3.6" fill="#ebb894"/>`).join('')}</g>
- <g id="hEnv">${envArt(64,42,3.2)}</g>
+ <g id="hEnv" style="opacity:0">${envArt(64,42,3.2)}</g>
  ${arm}<ellipse cx="-15" cy="-2" rx="6.5" ry="14" fill="${SKIN}" stroke="#e0a982" stroke-width="1" transform="rotate(-28 -15 -2)"/></g>`}
 function drawIntro(){let houses='',fence='',trees='';
  for(let x=-1100;x<1500;x+=118){const c=['#c98f7b','#9fb3a0','#d9a56a','#8ea7c2'][Math.abs(x/118|0)%4];houses+=`<g transform="translate(${x} 430)"><rect x="0" y="-46" width="96" height="46" fill="#efe3cf"/><path d="M-8 -44 L48 -74 L104 -44Z" fill="${c}"/><rect x="14" y="-34" width="18" height="16" fill="#bcd4dc"/><rect x="62" y="-34" width="18" height="16" fill="#bcd4dc"/><rect x="40" y="-28" width="16" height="28" fill="#b98d6a"/></g>`}
@@ -575,7 +575,7 @@ async function takeIt(){$('iTake').classList.remove('on');audio();startMusic();
  const h=$('hand'),ex=200,ey=PY-56.5*PS,hs=30*PS/64;
  $$('#ibubs .bub').forEach(unib);
  h.style.opacity=1;await anim(h,[{transform:`translate(${ex+170}px,${ey+520}px) scale(${hs})`},{transform:`translate(${ex}px,${ey}px) scale(${hs})`}],750,'cubic-bezier(.2,.7,.3,1)');
- $('pEnv').style.opacity=0;rustle();
+ $('pEnv').style.opacity=0;$('hEnv').style.opacity=1;rustle();
  const pm=$('pm'),pw=$('pmW');pw.style.transform=pm.style.transform;pm.style.opacity=0;pw.style.opacity=1;
  const by=ibubble(118,640,T.terimaKasih,15);await wait(800);unib(by);
  ibubble(200,PY-PS*118,T.samaSama,15);await wait(1000);
