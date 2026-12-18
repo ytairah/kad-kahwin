@@ -73,6 +73,7 @@ a{color:inherit}
 #hall.on{opacity:1}
 #hall.out{opacity:0;transition:opacity 1.1s}
 #scr{position:absolute;left:50%;top:max(19svh,86px);translate:-50% 0;width:min(84vw,560px,calc(56svh*4/3));aspect-ratio:4/3;background:#0d0b0a;box-shadow:0 0 0 3px #000,0 0 70px rgba(0,0,0,.9);overflow:hidden;z-index:1}
+#hall.zoom #scr{opacity:0;transition:opacity 1s .2s}
 #scr.lit{animation:flk 3.2s steps(1) infinite}
 @keyframes flk{0%,100%{filter:brightness(1)}41%{filter:brightness(.9)}43%{filter:brightness(1.04)}71%{filter:brightness(.94)}}
 #scr::after{content:"";position:absolute;inset:-20%;pointer-events:none;opacity:.14;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .5s steps(4) infinite}
@@ -118,7 +119,11 @@ a{color:inherit}
 .reel::before{left:0}.reel::after{right:0}
 .sc{position:relative;padding:76px 0 70px;border-top:6px solid #050404}
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-top:0;padding-top:90px}
-.hero h1{font:400 clamp(34.4px,10.3vw,55px)/1.02 Limelight,serif;color:var(--cream);margin:14px 0 12px}
+.hero h1{font:400 clamp(40px,12.5vw,62px)/1 Limelight,serif;color:var(--cream);margin:18px 0 18px}
+.hero h1 span{display:block}
+.hero h1 i{display:block;font:italic 400 .46em/1.3 Lora,serif;color:var(--gold);margin:.12em 0}
+.hero.flick{animation:hflk 1.3s steps(1) both}
+@keyframes hflk{0%{opacity:0}8%{opacity:.85}12%{opacity:.1}20%{opacity:1}26%{opacity:.4}34%,100%{opacity:1}}
 .hero .ln{font:400 15px/1 "Bebas Neue",sans-serif;letter-spacing:.3em;color:var(--mute)}
 .hero .to{margin-top:22px;font-size:18px}.hero .to b{font:400 18.1px Limelight,serif;color:var(--goldl)}
 .down{margin-top:46px;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -225,6 +230,17 @@ form .btn{width:100%;margin-top:6px}
 .fin{padding:80px 0 110px;text-align:center;border-top:6px solid #050404}
 .fin p{font:400 16px/1 "Bebas Neue",sans-serif;letter-spacing:.36em;color:var(--mute);margin-bottom:24px}
 .fin .btn svg{width:13px;height:13px;fill:currentColor}
+
+/* old-film glitches, only while scrolling */
+#fx{position:fixed;inset:0;z-index:12;pointer-events:none;opacity:0;transition:opacity .25s;overflow:hidden}
+#fx.on{opacity:1}
+#fx i{position:absolute;left:0;top:0;display:block;will-change:transform,opacity}
+#fx .fl{inset:0;width:100%;height:100%;background:#fff1cf;opacity:0}
+#fx .x1{height:100%;width:1.5px;background:linear-gradient(transparent,rgba(255,246,220,.7) 15%,rgba(255,246,220,.35) 60%,transparent 92%);opacity:0}
+#fx .x1:nth-child(3){width:1px;background:linear-gradient(transparent 10%,rgba(0,0,0,.7) 30%,rgba(0,0,0,.5) 80%,transparent)}
+#fx .dt{width:4px;height:4px;border-radius:50%;background:rgba(10,8,6,.85);opacity:0}
+#fx .dt.h{width:18px;height:1.5px;border-radius:2px;background:rgba(255,244,214,.75)}
+#fx .bar{left:0;right:0;width:100%;height:12px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.7) 40%,rgba(0,0,0,.7) 60%,rgba(0,0,0,0));transform:translateY(-30px)}
 
 /* HUD: which scene, and the music reel */
 #hud{position:fixed;z-index:25;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 16px 26px;pointer-events:none;background:linear-gradient(rgba(11,9,8,.92) 45%,rgba(11,9,8,0));opacity:0;transform:translateY(-100%);transition:opacity .7s,transform .7s}
@@ -420,6 +436,9 @@ body:not(.playing) #mus::after{opacity:1}
   <div class="fin"><p data-t="tamatT"></p><div class="btns"><button class="btn" id="toEnd" type="button"></button><button class="btn ghost" id="again" type="button"><svg viewBox="0 0 16 16"><path d="M8 1a7 7 0 1 0 7 7h-2a5 5 0 1 1-1.5-3.6L9 7h6V1l-2.1 2.1A7 7 0 0 0 8 1z"/></svg><span data-t="ulang"></span></button></div></div>
 </div></div>
 
+<!-- old-film glitches while the reel moves -->
+<div id="fx" aria-hidden="true"><i class="fl"></i><i class="x1"></i><i class="x1"></i><i class="x1"></i><i class="dt"></i><i class="dt h"></i><i class="dt"></i><i class="dt h"></i><i class="dt"></i><i class="dt h"></i><i class="bar"></i></div>
+
 <!-- 4. the end -->
 <div id="end" hidden aria-live="polite">
   <div id="ecol"></div>
@@ -439,7 +458,7 @@ body:not(.playing) #mus::after{opacity:1}
 </div>
 
 <script type="module">
-import {firestore,authLib,DEMO,MUSIC,esc,toDate,waNum} from '/js/lib.js';
+import {firestore,authLib,DEMO,MUSIC,songFor,esc,toDate,waNum} from '/js/lib.js';
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qs=new URLSearchParams(location.search);
@@ -526,7 +545,7 @@ function render(D,media){
   $('hintB').textContent=T.koyak;$('tk').setAttribute('aria-label',T.koyak);$('iskip').textContent=T.langkau;
   // the screen and the opening frame of the feature
   $('tcK').textContent=T.kick;$('tcN').textContent=names;$('tcL').textContent=`${T.perdana} · ${dd}`;
-  $('hK').textContent=T.kick;$('hN').textContent=names;$('hL').textContent=`${T.perdana} · ${dd}`;$('hDown').textContent=T.skrol;
+  $('hK').textContent=T.kick;$('hN').innerHTML=`<span>${esc(host.panggilan)}</span><i>&amp;</i><span>${esc(other.panggilan)}</span>`;$('hL').textContent=`${T.perdana} · ${dd}`;$('hDown').textContent=T.skrol;
   if(GUEST){$('hG').textContent=GUEST;$('hTo').hidden=false}
   $('mus').setAttribute('aria-label',T.muzik);$('toEnd').textContent=T.kredit;
   // scene: the invitation
@@ -574,7 +593,7 @@ function render(D,media){
   // the end
   $('eNames').textContent=names;$('eDate').textContent=dd;$('eYr').textContent=`© ${td?td.getFullYear():new Date().getFullYear()} · TITIK RINTIK CREATION`;
   // the music
-  const tr=(media.lagu&&/^https:\/\//.test(media.lagu))?[null,media.lagu]:(MUSIC[D.lagu]||MUSIC['its-you']);
+  const tr=(media.lagu&&/^https:\/\//.test(media.lagu))?[null,media.lagu]:songFor(D.lagu,'selamat-pengantin-baru',demo);
   if(tr&&tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto'}else $('mus').hidden=true;
 }
 function setPax(n){pax=n;$$('#seats .seat').forEach(b=>{const on=+b.dataset.n<=n;b.classList.toggle('on',on);b.style.transitionDelay=on?((+b.dataset.n-1)*60)+'ms':'0ms';b.setAttribute('aria-checked',+b.dataset.n===n)});$('seatsN').textContent=T.kerusiN(n)}
@@ -589,7 +608,10 @@ const actx=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)(
 const noise=(sec,fn)=>{const n=Math.floor(ac.sampleRate*sec),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=fn(i,n);return b};
 function tearSnd(){if(!actx())return;try{const b=noise(.5,(i,n)=>(Math.random()*2-1)*Math.min(1,i/(ac.sampleRate*.008))*Math.pow(1-i/n,1.4)*(Math.random()<.07?1:.3));
   const s=ac.createBufferSource();s.buffer=b;const h=ac.createBiquadFilter();h.type='highpass';h.frequency.value=1400;const g=ac.createGain();g.gain.value=.8;s.connect(h).connect(g).connect(ac.destination);s.start()}catch(e){}}
-function beep(){if(!ac)return;try{const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=1000;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.01);g.gain.setValueAtTime(.12,t+.09);g.gain.exponentialRampToValueAtTime(.0001,t+.13);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.15)}catch(e){}}
+function beep(f=1000,len=.1,v=.12){if(!ac)return;try{const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.setValueAtTime(v,t+len-.01);g.gain.exponentialRampToValueAtTime(.0001,t+len+.03);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.05)}catch(e){}}
+// each number of the leader: a frame clack and a tone, the last one higher and longer
+function tick(n){if(!ac)return;try{const b=noise(.05,(i,m)=>(Math.random()*2-1)*Math.pow(1-i/m,3)),s=ac.createBufferSource();s.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=2400;const g=ac.createGain();g.gain.value=.6;s.connect(f).connect(g).connect(ac.destination);s.start()}catch(e){}
+ n===1?beep(1320,.32,.13):beep(n===2?1000:880,.1,.11)}
 function swish(sec=2.4){if(!ac)return;try{const b=noise(sec,()=>Math.random()*2-1),s=ac.createBufferSource();s.buffer=b;const f=ac.createBiquadFilter();f.type='lowpass';const g=ac.createGain(),t=ac.currentTime;
   f.frequency.setValueAtTime(300,t);f.frequency.linearRampToValueAtTime(1500,t+sec*.4);f.frequency.linearRampToValueAtTime(260,t+sec);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+sec*.35);g.gain.exponentialRampToValueAtTime(.0001,t+sec);s.connect(f).connect(g).connect(ac.destination);s.start(t)}catch(e){}}
@@ -624,7 +646,7 @@ function enter(){if(entered)return;entered=true;actx();tearSnd();
   at(2300*k,()=>{H.classList.add('dim');proj(true,.3)});
   at(3300*k,()=>{H.classList.add('open');swish(2.6)});
   at(5600*k,()=>{$('scr').classList.add('lit');$('ldr').classList.add('on')});
-  for(let i=0;i<5;i++)at((5600+i*900)*k,()=>{$('lnum').textContent=5-i;if(5-i===2)beep()});
+  for(let i=0;i<5;i++)at((5600+i*900)*k,()=>{const n=5-i;$('lnum').textContent=n;tick(n)});
   at(10100*k,()=>{$('ldr').classList.remove('on');$('ttlc').classList.add('on');playSong();proj(true,.08)});
   at(13600*k,zoomIn);
 }
@@ -632,13 +654,10 @@ function beamClip(){const h=$('hall').getBoundingClientRect(),r=$('scr').getBoun
   const p=(x,y)=>`${(x/h.width*100).toFixed(2)}% ${(y/h.height*100).toFixed(2)}%`;
   $('beam').style.clipPath=`polygon(${p(h.width/2-5,h.height)},${p(r.left+4,r.bottom)},${p(r.right-4,r.bottom)},${p(h.width/2+5,h.height)})`}
 addEventListener('resize',beamClip);
-function zoomIn(){const H=$('hall'),S=$('scr'),r=S.getBoundingClientRect();H.classList.add('zoom');proj(false,0,true);
-  const sc=Math.max(innerWidth/r.width,innerHeight/r.height)*1.04,dx=innerWidth/2-(r.left+r.width/2),dy=innerHeight/2-(r.top+r.height/2);
-  if(!reduce&&S.animate)S.animate([{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${sc})`}],{duration:1500,easing:'cubic-bezier(.6,0,.25,1)',fill:'forwards'});
-  setTimeout(showFilm,reduce?0:1250)}
+function zoomIn(){const H=$('hall');H.classList.add('zoom');$('ttlc').classList.remove('on');proj(false,0,true);setTimeout(showFilm,reduce?0:1100)}
 let filmOn=false;
 function showFilm(){if(filmOn)return;filmOn=true;tl.forEach(clearTimeout);const H=$('hall');
-  $('film').classList.add('on');H.classList.add('out');setTimeout(()=>{H.hidden=true},1200);$('lobby').hidden=true;proj(false);
+  $('film').classList.add('on');$('hero').classList.add('flick');H.classList.add('out');setTimeout(()=>{H.hidden=true},1200);$('lobby').hidden=true;proj(false);
   if(song&&song.paused)playSong();
   $('gmap').src=$('gmap').dataset.src;startData();onScroll()}
 $('iskip').onclick=()=>{$('ttlc').classList.add('on');showFilm()};
@@ -657,7 +676,18 @@ function onScroll(){const h=film.clientHeight;let c=-1;
   secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<h*.82)s.classList.add('in');if(r.top<h*.42)c=i});
   if(c!==cur){cur=c;$('hlbl').innerHTML=c<0?'':`${esc(T.babak)} <b>${String(c+1).padStart(2,'0')}</b> / ${String(secs.length).padStart(2,'0')}`}
   $('hud').classList.toggle('on',filmOn&&film.scrollTop>innerHeight*.5)}
-film.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(onScroll)},{passive:true});
+film.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(onScroll);glitch()},{passive:true});
+// old film: scratches, dust, a flicker, the frame jumping in the gate, now and then a frame line rolling past
+const fx=$('fx'),xs=[...fx.querySelectorAll('.x1')],ds=[...fx.querySelectorAll('.dt')],fl=fx.querySelector('.fl'),fbar=fx.querySelector('.bar'),reel=document.querySelector('.reel');
+let fxT=0,fxI=0,barGo=false;
+function glitch(){if(reduce||!filmOn)return;fx.classList.add('on');if(!fxI){fxTick();fxI=setInterval(fxTick,75)}
+  clearTimeout(fxT);fxT=setTimeout(()=>{fx.classList.remove('on');clearInterval(fxI);fxI=0;reel.style.transform=''},240)}
+function fxTick(){const R=Math.random,W=innerWidth,H=innerHeight;
+  xs.forEach(x=>{x.style.opacity=R()<.55?(.35+R()*.65).toFixed(2):0;x.style.transform=`translateX(${(R()*W)|0}px)`});
+  ds.forEach(d=>{d.style.opacity=R()<.4?1:0;d.style.transform=`translate(${(R()*W)|0}px,${(R()*H)|0}px) rotate(${(R()*180)|0}deg) scale(${(.6+R()*1.6).toFixed(2)})`});
+  const dark=R()<.45;fl.style.background=dark?'#000':'#fff1cf';fl.style.opacity=(dark?R()*.22:R()*.07).toFixed(3);
+  reel.style.transform=R()<.2?`translateY(${((R()<.5?-1:1)*(2+R()*5))|0}px)`:'';
+  if(!barGo&&R()<.1&&fbar.animate){barGo=true;fbar.animate([{transform:'translateY(-30px)'},{transform:`translateY(${H+30}px)`}],{duration:280,easing:'linear'}).onfinish=()=>{barGo=false}}}
 $('again').onclick=()=>film.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 
 /* ---------- 4. the end: credits roll, THE END, the film burns out, the curtains close ---------- */
@@ -681,9 +711,9 @@ function roll(){if(ending||!CD)return;const E=$('end'),col=$('ecol');
  E.hidden=false;void E.offsetWidth;E.classList.add('on');
  ending={was:!!(song&&!song.paused),stage:'roll'};
  if(ending.was)fadeV(song.volume,.5,1500);proj(true,.14);
- const tm=$('etamat'),start=innerHeight,end=innerHeight/2-(tm.offsetTop+tm.offsetHeight/2),ms=reduce?0:Math.max(14000,(start-end)/50*1000);
+ const tm=$('etamat'),start=innerHeight,end=innerHeight/2-(tm.offsetTop+tm.offsetHeight/2),ms=reduce?0:Math.max(8000,(start-end)/90*1000);
  col.style.transform=`translateY(${start}px)`;
- const a=(!reduce&&col.animate)?col.animate([{transform:`translateY(${start}px)`},{transform:`translateY(${end}px)`}],{duration:ms,easing:'cubic-bezier(.25,0,.35,1)',fill:'forwards',delay:900}):null;
+ const a=(!reduce&&col.animate)?col.animate([{transform:`translateY(${start}px)`},{transform:`translateY(${end}px)`}],{duration:ms,easing:'cubic-bezier(.3,0,.4,1)',fill:'forwards',delay:500}):null;
  ending.a=a;ending.end=end;
  if(a)a.onfinish=theEnd;else{col.style.transform=`translateY(${end}px)`;theEnd()}}
 function theEnd(){if(!ending||ending.stage!=='roll')return;ending.stage='end';const E=$('end'),Hh=$('ehall'),k=reduce?.05:1;

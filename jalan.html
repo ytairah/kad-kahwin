@@ -351,7 +351,7 @@ form .btn{width:100%}
 </main>
 
 <script type="module">
-import {firestore,authLib,DEMO,MUSIC,esc,toDate,waNum} from '/js/lib.js';
+import {firestore,authLib,DEMO,MUSIC,songFor,esc,toDate,waNum} from '/js/lib.js';
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qs=new URLSearchParams(location.search);
@@ -789,7 +789,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
  if(!c||c.blocked){$('load').innerHTML=`${W.ms.tiada}<br><small>${W.en.tiada}</small>`;return}
  render(c.d,c.media||{});
  const saved=local(RK);if(saved)showOk(saved);
- const tr=MUSIC[c.d.lagu]||MUSIC['its-you'];if(tr&&tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto';$('mus').hidden=false;$('mus').setAttribute('aria-label',T.muzik);$('mus').classList.add('muted')}
+ const tr=songFor(c.d.lagu,'senja-sudut-kota',demo);if(tr&&tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto';$('mus').hidden=false;$('mus').setAttribute('aria-label',T.muzik);$('mus').classList.add('muted')}
  if(c.status!=='aktif'){$('draft').textContent=T.draf;$('draft').hidden=false}
  if(demo){const l=$('lang');l.hidden=false;l.textContent=L==='en'?'BM':'EN';l.href='?lang='+(L==='en'?'ms':'en')+location.hash}
  $('doorHit').addEventListener('click',knock);$('groom').addEventListener('click',knock);
