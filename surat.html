@@ -53,14 +53,11 @@ a{color:inherit}
 .to b{display:block;font:700 7.2cqw/1.05 Caveat,cursive;border-bottom:.3cqw solid rgba(43,58,85,.25);padding-bottom:.6cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .to span{display:block;font:500 4.4cqw/1.3 Caveat,cursive;border-bottom:.3cqw solid rgba(43,58,85,.25);padding:.4cqw 0}
 .rub{position:absolute;left:5cqw;bottom:6cqw;border:.5cqw double var(--red);color:var(--red);font:400 2.6cqw/1 "Special Elite",monospace;letter-spacing:.2em;padding:1.2cqw 1.6cqw;transform:rotate(-8deg);opacity:.7}
-.peek{position:absolute;left:6%;right:6%;top:6%;height:88%;z-index:0;background:var(--noise),var(--paper);border-radius:.6cqw;box-shadow:0 0 0 .2cqw rgba(0,0,0,.05);padding:5cqw 7cqw;transition:transform 1.1s cubic-bezier(.3,0,.2,1)}
-.peek .mono{width:12cqw;height:12cqw;margin:0 auto 3cqw;border:.3cqw solid var(--gold);border-radius:50%;display:grid;place-items:center;font:italic 600 4.6cqw/1 "Cormorant Garamond",serif;color:var(--gold)}
-.peek i{display:block;height:.5cqw;margin:2.6cqw 0;background:rgba(43,58,85,.14);border-radius:1cqw}
-.peek i:nth-child(3){width:80%}.peek i:nth-child(5){width:60%}
+.peek{position:absolute;left:6%;right:6%;top:6%;height:88%;z-index:0;background:var(--noise),var(--paper);border-radius:.6cqw;box-shadow:0 0 0 .2cqw rgba(0,0,0,.05);padding:0;overflow:hidden;transition:transform 1.1s cubic-bezier(.3,0,.2,1)}
+.peek .pkin{transform-origin:0 0;padding-top:34px;box-shadow:none}
 .opened .peek{transform:translateY(-62%)}
 .opened .envw{transform:translateY(12svh) rotate(-1.5deg)}
 #env.out .env,#env.out .eh,#env.out #skip,#env.out #lang{opacity:0;transition:opacity .7s}
-.peek.fly>*{opacity:0;transition:opacity .35s}
 #letter.pre .sec:first-child .pg>*{opacity:0}
 #letter .sec:first-child .pg>*{transition:opacity .8s}
 .opened .peel{transition:transform .7s ease-in,opacity .7s;transform:translate(-8cqw,-30cqw) rotate(-28deg);opacity:0!important}
@@ -225,7 +222,7 @@ form .btn{width:100%;margin-top:4px}
 <div id="env" class="idle">
   <div class="eh"><p class="k" id="eK"></p><p id="eP"></p></div>
   <div class="envw" id="envw">
-    <div class="peek" aria-hidden="true"><div class="mono" id="pkMono"></div><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="peek" aria-hidden="true"><div class="pg pkin" id="pkin"></div></div>
     <div class="env" id="envel">
       <div class="in" id="envIn">
         <div class="slit"></div>
@@ -454,14 +451,20 @@ async function tearAll(){if(opened)return;opened=true;$('env').classList.remove(
 async function open(){const e=$('env');e.classList.add('opened');rustle();scrollTo(0,0);
  await wait(1200);
  // lift the letter out of the envelope and lay it where it will be read
- const pk=document.querySelector('.peek'),r0=pk.getBoundingClientRect(),pg=document.querySelector('.sec .pg').getBoundingClientRect();
- const to={left:pg.left,top:pg.top,width:pg.width,height:Math.min(pg.height,innerHeight-pg.top+30)};
- pk.style.cssText=`position:fixed;left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;height:${r0.height}px;right:auto;bottom:auto;margin:0;padding:24px;z-index:5;transition:none;transform:rotate(-1.5deg);border-radius:3px`;
- e.appendChild(pk);pk.classList.add('fly');e.classList.add('out');
- if(!reduce&&pk.animate)await new Promise(r=>{pk.animate([{left:r0.left+'px',top:r0.top+'px',width:r0.width+'px',height:r0.height+'px',transform:'rotate(-1.5deg)'},{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px',transform:'none'}],{duration:1000,easing:'cubic-bezier(.3,0,.2,1)',fill:'forwards'}).onfinish=r});
+ const pk=document.querySelector('.peek'),k=$('pkin'),r0=pk.getBoundingClientRect(),w=pk.offsetWidth,h=pk.offsetHeight,pg=document.querySelector('.sec .pg').getBoundingClientRect();
+ const x0=r0.left+r0.width/2-w/2,y0=r0.top+r0.height/2-h/2;
+ const to={left:pg.left,top:pg.top,width:pg.width,height:Math.min(pg.height,innerHeight-pg.top+30)},sc=w/to.width,cut=Math.max(0,to.height-h/sc);
+ // the same page, now at full size in its final place, started from where it sits in the envelope
+ pk.style.cssText=`position:fixed;left:${to.left}px;top:${to.top}px;width:${to.width}px;height:${to.height}px;right:auto;bottom:auto;margin:0;z-index:5;transition:none;transform-origin:0 0;border-radius:3px`;
+ k.style.transform='none';e.appendChild(pk);e.classList.add('out');
+ const from={transform:`translate(${x0-to.left}px,${y0-to.top}px) scale(${sc}) rotate(-1.5deg)`,clipPath:`inset(0 0 ${cut}px 0)`};
+ if(!reduce&&pk.animate)await new Promise(r=>{pk.animate([from,{transform:'none',clipPath:'inset(0 0 0 0)'}],{duration:1100,easing:'cubic-bezier(.3,0,.2,1)',fill:'forwards'}).onfinish=r});
  // the real letter is underneath, in the same place: hand over to it
  $('letter').classList.remove('pre');document.body.classList.remove('locked');introAt=performance.now();startData();
  await wait(250);e.classList.add('gone');setTimeout(()=>{e.hidden=true},900)}
+function fitPeek(){if(opened)return;const pg=document.querySelector('.sec .pg'),k=$('pkin'),pk=document.querySelector('.peek');
+ if(!k.firstChild){k.innerHTML=pg.innerHTML;k.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'))}
+ k.style.width=pg.offsetWidth+'px';k.style.transform=`scale(${pk.clientWidth/pg.offsetWidth})`}
 function wireEnvelope(){const tab=$('tab');
  tab.addEventListener('pointerdown',e=>{if(opened)return;e.preventDefault();audio();startMusic();drag={x:e.clientX,p0:p,moved:false};$('env').classList.remove('idle');try{tab.setPointerCapture(e.pointerId)}catch(_){}});
  tab.addEventListener('pointermove',e=>{if(!drag)return;const w=document.querySelector('.strip').getBoundingClientRect().width*.86;const dx=e.clientX-drag.x;if(Math.abs(dx)>5)drag.moved=true;setP(drag.p0+dx/w)});
@@ -515,7 +518,7 @@ function render(D,media){
  $('eStamp').innerHTML=stampSVG();
  const pmMid=td?(L==='ms'?`${td.getDate()} ${BULAN[td.getMonth()].slice(0,3).toUpperCase()}`:td.toLocaleDateString('en-GB',{day:'numeric',month:'short'}).toUpperCase()):'';
  $('ePm').innerHTML=postmarkSVG(T.pejabat,pmMid,td?String(td.getFullYear()):'');
- $('pkMono').textContent=ini;
+ 
  // letterhead
  $('mono').textContent=ini;
  const now=new Date();$('dline').textContent=[D.tempat.kawasan,L==='ms'?`${now.getDate()} ${BULAN[now.getMonth()]} ${now.getFullYear()}`:now.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})].filter(Boolean).join(', ');
@@ -599,6 +602,7 @@ $('again').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
  const tr=MUSIC[c.d.lagu]||MUSIC['its-you'];if(tr&&tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto';$('mus').hidden=false;$('mus').setAttribute('aria-label',T.muzik);$('mus').classList.add('muted')}
  if(c.status!=='aktif'){$('draft').textContent=T.draf;$('draft').hidden=false}
  if(demo){const l=$('lang');l.hidden=false;l.textContent=L==='en'?'BM':'EN';l.href='?lang='+(L==='en'?'ms':'en')+location.hash}
+ fitPeek();addEventListener('resize',fitPeek);if(document.fonts)document.fonts.ready.then(fitPeek);
  wireEnvelope();requestAnimationFrame(folds);
  $('load').classList.add('done');
 })();
