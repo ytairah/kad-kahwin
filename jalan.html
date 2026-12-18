@@ -6,7 +6,7 @@
 <title>Kad Kahwin</title>
 <meta name="theme-color" content="#cfeaf5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;600;700;800&family=Overpass:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;600;700;800&family=Overpass:wght@700;800;900&family=Pinyon+Script&display=swap">
 <style>
 :root{--ink:#34405a;--mute:#7c869b;--cream:#fff8ef;--paper:#fffdf9;--pink:#f6b8c5;--coral:#ee8d8d;--peach:#ffd6a5;--mint:#a9dcc5;--teal:#5fb3a6;--sky:#cfeaf5;
   --sg:#3f9a6e;--sb:#4a7fc1;--sbr:#a0704c;--sy:#f4c95d;--st:#5fb3a6;--H:340px}
@@ -212,6 +212,11 @@ form .btn{width:100%}
 #finale.done .ui{opacity:1;transform:none}
 #finale .kick{color:var(--coral)}
 #finale h2{font:400 clamp(34px,9.5vw,50px)/1.05 "DM Serif Display",serif;margin:10px 0 16px}
+#finale .lg{position:absolute;z-index:2;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));translate:-50% 0;display:block;padding:9px 26px 11px;border-radius:18px;background:rgba(255,253,249,.98);box-shadow:0 4px 0 rgba(0,0,0,.12);text-align:center;white-space:nowrap;color:var(--ink);text-decoration:none;opacity:0;transform:translateY(10px);transition:opacity 1.2s 1.2s,transform 1.2s 1.2s}
+#finale.done .lg{opacity:1;transform:none}
+#finale .lg small{display:block;font:600 11px/1 Nunito,sans-serif;color:var(--mute)}
+#finale .lg b{display:block;font:400 34px/1.25 "Pinyon Script",cursive;color:var(--coral)}
+#finale .lg em{display:block;font:800 9px/1 Overpass,sans-serif;font-style:normal;letter-spacing:.6em;margin-left:.6em;color:var(--ink)}
 #finale .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:var(--ink);font:700 22px/1 Nunito,sans-serif;cursor:pointer;z-index:2}
 #finale.done .petal{animation:fall var(--d,3s) linear var(--dl,0s) infinite}
 #fcar.drive .wh{transform-box:fill-box;transform-origin:center;animation:roll .5s linear infinite}
@@ -364,7 +369,7 @@ const W={
   undangan:'Undangan',tarikh:'Tarikh & Masa',aturcara:'Aturcara',lokasi:'Lokasi',pakaian:'Kod Pakaian',rsvp:'Kehadiran',ucapan:'Ucapan',salam:'Salam Kaut',soalan:'Soalan Lazim',hubungi:'Hubungi',doa:'Doa',akhir:'Terima Kasih',
   sDatang:'Selamat Datang',sMajlis:'Majlis',sLagi:'hari lagi',sKeluar:'Keluar',sRR:'Hentian R&R',sIsi:'Sila isi borang',sTol:'Plaza Tol',sKasih:'Kasih',sTiba:'Sudah tiba!',km:'km lagi',
   hari:'Hari',jam:'Jam',minit:'Minit',saat:'Saat',simpan:'Simpan Tarikh',namaPenuh:'Nama penuh',telefon:'No. telefon',hadir:'Hadir',tidak:'Tidak hadir',bilangan:'Bilangan orang',hantar:'Hantar',terima:'Terima kasih!',ubah:'Ubah jawapan',nama:'Nama',ucapanL:'Ucapan',hantarU:'Hantar ucapan',salin:'Salin No. Akaun',disalin:'Disalin',contohQR:'QR dan nombor akaun ini contoh sahaja',
-  penutup:'Kehadiran dan doa restu anda amat kami hargai.',fMasa:'Masa',fTempat:'Tempat',ulang:'Ulang perjalanan',warnaTema:'Warna Tema',finKick:'Selamat Pengantin Baru',tutup:'Tutup',
+  penutup:'Kehadiran dan doa restu anda amat kami hargai.',fMasa:'Masa',fTempat:'Tempat',ulang:'Ulang perjalanan',warnaTema:'Warna Tema',finKick:'Selamat Pengantin Baru',oleh:'Dihasilkan dengan kasih oleh',tutup:'Tutup',
   bism:'Assalamualaikum warahmatullahi wabarakatuh',
   inv:p=>`dengan sukacitanya menjemput Dato' | Datin | Tuan | Puan | Encik | Cik seisi keluarga ke majlis perkahwinan ${p==='lelaki'?'putera':'puteri'} kami`,
   rsvpBy:d=>`Sila maklumkan kehadiran sebelum ${d}`,rsvpAny:'Sila maklumkan kehadiran anda',
@@ -377,7 +382,7 @@ const W={
   undangan:'Invitation',tarikh:'Date & Time',aturcara:'Programme',lokasi:'Venue',pakaian:'Dress Code',rsvp:'RSVP',ucapan:'Wishes',salam:'Gifts',soalan:'Questions',hubungi:'Contact',doa:'A Prayer',akhir:'Thank You',
   sDatang:'Welcome',sMajlis:'Wedding',sLagi:'days to go',sKeluar:'Exit',sRR:'Rest Stop',sIsi:'Please reply',sTol:'Toll Plaza',sKasih:'Kasih',sTiba:'We have arrived!',km:'km to go',
   hari:'Days',jam:'Hours',minit:'Mins',saat:'Secs',simpan:'Save the Date',namaPenuh:'Full name',telefon:'Phone number',hadir:'Attending',tidak:'Not attending',bilangan:'Number of guests',hantar:'Send',terima:'Thank you!',ubah:'Change reply',nama:'Name',ucapanL:'Your wishes',hantarU:'Send wishes',salin:'Copy account no.',disalin:'Copied',contohQR:'This QR code and account number are examples only',
-  penutup:'Your presence and blessings mean the world to us.',fMasa:'Time',fTempat:'Venue',ulang:'Ride again',warnaTema:'Theme Colours',finKick:'Just Married',tutup:'Close',
+  penutup:'Your presence and blessings mean the world to us.',fMasa:'Time',fTempat:'Venue',ulang:'Ride again',warnaTema:'Theme Colours',finKick:'Just Married',oleh:'Made with love by',tutup:'Close',
   bism:'',
   inv:p=>`together with their families request the honour of your presence at the wedding of their ${p==='lelaki'?'son':'daughter'}`,
   rsvpBy:d=>`Kindly reply by ${d}`,rsvpAny:'Kindly let us know if you can attend',
@@ -653,6 +658,7 @@ async function showFin(){if($('finale'))return;
  </svg>${pt}
  <div class="ui"><p class="kick">${esc(T.finKick)}</p><h2>${esc(NAMES)}</h2>
   <div class="btns"><button class="btn c" type="button" id="finAgain">${esc(T.ulang)}</button><button class="btn o" type="button" id="finClose">${esc(T.tutup)}</button></div></div>
+ <a class="lg" href="/" target="_blank" rel="noopener"><small>${esc(T.oleh)}</small><b>Titik Rintik</b><em>CREATION</em></a>
  <button class="x" type="button" id="finX" aria-label="${esc(T.tutup)}">×</button>`;
  document.body.appendChild(f);document.body.style.overflow='hidden';
  $('finX').onclick=closeFin;$('finClose').onclick=closeFin;
