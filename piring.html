@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Piring Hitam — Kad Kahwin</title>
+<meta name="theme-color" content="#0f0d0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+:root{--ink:#0f0d0b;--gold:#c9a45c;--goldl:#e6cd92;--cream:#efe4cc;--ox:#6a1626;--mute:#a89d88}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ink);color:var(--cream);font:400 18px/1.5 "Cormorant Garamond",serif;-webkit-tap-highlight-color:transparent;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;mix-blend-mode:screen;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 70% at 50% 0%,rgba(201,164,92,.16),transparent 60%),radial-gradient(90% 60% at 50% 110%,rgba(106,22,38,.25),transparent 70%)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.cap{font:600 11px/1 "Bodoni Moda",serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.bd{font-family:"Bodoni Moda",serif}
+
+/* ---------- vinyl ---------- */
+.disc{aspect-ratio:1;border-radius:50%;position:relative;
+  background:radial-gradient(circle,transparent 0 33.5%,#070707 34% 35.2%,transparent 35.6% 95.5%,#050505 96.2%),
+  repeating-radial-gradient(circle,#111 0 1px,#1d1d1d 1.6px,#0e0e0e 2.6px),#121212;
+  box-shadow:0 14px 34px rgba(0,0,0,.65),inset 0 0 0 1px #000}
+.disc>svg{position:absolute;inset:33%;width:34%;height:34%}
+.sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 20deg,transparent 0,rgba(255,255,255,.13) 7%,transparent 15%,transparent 50%,rgba(255,255,255,.09) 57%,transparent 65%);
+  -webkit-mask:radial-gradient(circle,transparent 35%,#000 36%,#000 95%,transparent 96%);mask:radial-gradient(circle,transparent 35%,#000 36%,#000 95%,transparent 96%)}
+
+/* ---------- pick screen ---------- */
+#pick{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(28px + env(safe-area-inset-top)) 20px 78px;transition:opacity .9s,transform 1.2s}
+#pick header{text-align:center;position:relative;z-index:2}
+#pick h1{font:italic 700 34px/1.05 "Bodoni Moda",serif;margin:12px 0 6px;color:var(--cream)}
+#pick h1 b{color:var(--gold);font-weight:700}
+#pick header p:not(.cap){font-style:italic;color:var(--mute);font-size:17px}
+.crate{position:relative;flex:1;width:100%;max-width:460px}
+.rec{position:absolute;display:block;text-align:left}
+.rec .disc{position:absolute;transition:transform 1.1s cubic-bezier(.3,.9,.3,1)}
+.slv{position:relative;display:block;aspect-ratio:1;box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04);border-radius:2px;overflow:hidden}
+.slv svg{display:block;width:100%;height:100%}
+.slv::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.12),transparent 30%,transparent 70%,rgba(0,0,0,.25))}
+.meta{display:block;margin-top:10px}
+.meta b{display:block;font:italic 700 18px/1.15 "Bodoni Moda",serif;color:var(--cream)}
+.meta small{display:block;margin-bottom:5px;font:600 9.5px/1 "Bodoni Moda",serif;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.hint{font:600 10px/1 "Bodoni Moda",serif;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+/* chosen / not chosen */
+#pick.go .rec:not(.on){opacity:0;transform:translateY(40px) scale(.9)!important;transition:all .7s}
+#pick.go .rec.on .disc{transform:translateY(-140%) rotate(220deg)!important}
+#pick.gone{opacity:0;pointer-events:none}
+
+/* V1: kipas — a hand of three sleeves */
+.v1 .crate{margin-top:2vh}
+.v1 .rec{left:50%;top:50%;margin-top:calc(min(58vw,250px)/-2 + 30px);width:min(58vw,250px);margin-left:calc(min(58vw,250px)/-2);transform-origin:50% 120%;transition:transform 1s cubic-bezier(.3,1.3,.5,1)}
+.v1 .rec:nth-child(1){transform:rotate(-15deg) translateX(-8%)}
+.v1 .rec:nth-child(2){transform:translateY(-6%);z-index:2}
+.v1 .rec:nth-child(3){transform:rotate(15deg) translateX(8%)}
+.v1 .rec .disc{width:90%;left:5%;top:-30%}
+.v1 .meta{display:none}
+.v1 .rec:hover,.v1 .rec:focus-visible{z-index:3}
+.v1 .rec:nth-child(1):hover{transform:rotate(-15deg) translate(-8%,-8%)}.v1 .rec:nth-child(3):hover{transform:rotate(15deg) translate(8%,-8%)}
+.v1 .lab{position:absolute;left:0;right:0;bottom:2%;text-align:center}
+.v1 .lab b{font:italic 700 22px/1.1 "Bodoni Moda",serif;display:block;color:var(--cream)}
+
+/* V2: rak — three sleeves stacked, each record half out */
+.v2 .crate{display:flex;flex-direction:column;justify-content:center;gap:22px;margin-top:2vh}
+.v2 .rec{position:relative;display:grid;grid-template-columns:min(34vw,150px) 1fr;width:100%;align-items:center;gap:0}
+.v2 .slv{z-index:2}
+.v2 .rec .disc{width:min(30vw,134px);left:min(14vw,62px);top:50%;margin-top:calc(min(30vw,134px)/-2)}
+.v2 .rec:hover .disc,.v2 .rec:focus-visible .disc{transform:translateX(18%) rotate(40deg)}
+.v2 .meta{margin:0 0 0 min(19vw,80px);z-index:2}
+.v2 .meta b{font-size:19px}
+.v2 .meta i{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+
+/* V3: pemain dahulu, sampul di bawah */
+.v3 .crate{display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.v3 .deckmini{width:min(76vw,330px);margin-top:3vh}
+.v3 .row{display:flex;gap:12px;justify-content:center;align-items:flex-start;width:100%;margin-top:40px}
+.v3 .rec{position:relative;width:calc((100% - 24px)/3);max-width:132px}
+.v3 .rec .disc{width:86%;left:7%;top:-18%}
+.v3 .rec:hover .disc,.v3 .rec:focus-visible .disc{transform:translateY(-14%)}
+.v3 .meta b{font-size:14px}.v3 .meta small{font-size:8px;letter-spacing:.2em}
+
+/* ---------- turntable ---------- */
+.tt{position:relative;aspect-ratio:1;width:100%;border-radius:18px;
+  background:linear-gradient(150deg,#1d1a17,#0b0a09 60%),#111;box-shadow:0 30px 60px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(201,164,92,.35)}
+.tt::before{content:"";position:absolute;inset:7px;border-radius:13px;border:1px solid rgba(201,164,92,.18)}
+.plat{position:absolute;left:4%;top:10%;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#2a2622 0 3%,#141210 3.5% 60%,#1c1916 61% 100%);box-shadow:0 0 0 3px #26221d,0 6px 16px rgba(0,0,0,.6)}
+.plat .disc{position:absolute;inset:2.5%}
+.plat .spin{position:absolute;inset:0;border-radius:50%;animation:spin 1.8s linear infinite;animation-play-state:paused}
+.playing .plat .spin{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.arm g.a{transition:transform 1.6s cubic-bezier(.45,0,.2,1);transform-origin:88px 14px}
+.knob{position:absolute;left:7%;bottom:5%;font:600 8px/1 "Bodoni Moda",serif;letter-spacing:.2em;color:var(--gold);opacity:.8}
+
+/* ---------- deck screen ---------- */
+#deck{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;opacity:0;pointer-events:none;transition:opacity 1s .2s}
+#deck.on{opacity:1;pointer-events:auto}
+#deck .tt{width:min(84vw,380px)}
+#deck .now{text-align:center}
+#deck .now b{display:block;font:italic 700 28px/1.1 "Bodoni Moda",serif;margin:10px 0 4px}
+#deck .now i{color:var(--mute)}
+.ctl{display:flex;gap:14px;align-items:center}
+.ctl button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,164,92,.5);color:var(--gold);display:grid;place-items:center}
+.ctl svg{width:16px;height:16px;fill:currentColor}
+.swipe{display:flex;align-items:center;gap:12px;opacity:0;transition:opacity 1s}
+.swipe.on{opacity:1}
+.swipe i{display:block;width:40px;height:1px;background:var(--gold);position:relative;animation:nudge 1.6s ease-in-out infinite}
+.swipe i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);transform:rotate(45deg)}
+@keyframes nudge{50%{transform:translateX(8px)}}
+#drop{transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .6s}
+#deck:not(.landed) #drop{transform:translateY(-55%) scale(1.12);opacity:0}
+
+#ver{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;display:flex;gap:6px;font:600 10px/1 "Bodoni Moda",serif;letter-spacing:.15em}
+#ver a{color:var(--mute);text-decoration:none;padding:7px 10px;border:1px solid rgba(201,164,92,.3);border-radius:99px}
+#ver a.on{color:var(--ink);background:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main id="pick">
+  <header>
+    <p class="cap" id="kpd">Walimatul Urus</p>
+    <h1 id="ttl">Pilih <b>sekeping</b><br>piring hitam</h1>
+    <p id="sub">Setiap satu memainkan lagu kami</p>
+  </header>
+  <div class="crate" id="crate"></div>
+  <p class="hint" id="hint">Sentuh untuk dimainkan</p>
+</main>
+
+<section id="deck" aria-live="polite">
+  <div class="tt" id="tt">
+    <div class="plat"><div class="spin" id="drop"><div class="disc" id="pdisc"></div></div><div class="sheen" style="inset:2.5%"></div></div>
+    <svg class="arm" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="88" cy="14" r="8" fill="#1a1714" stroke="#c9a45c" stroke-width=".5"/>
+      <circle cx="88" cy="14" r="4.6" fill="#2a2520" stroke="#8c7442" stroke-width=".4"/>
+      <g class="a" id="arm">
+        <rect x="85" y="1" width="6" height="8" rx="1.2" fill="#2b2622" stroke="#c9a45c" stroke-width=".4"/>
+        <path d="M88 14 L88 74 Q88 77 86.5 79" fill="none" stroke="#d9bf86" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M88 14 L88 74 Q88 77 86.5 79" fill="none" stroke="#fff3d6" stroke-width=".4" stroke-linecap="round" opacity=".6"/>
+        <g transform="rotate(22 86.5 81)"><rect x="83.5" y="78" width="6" height="8.5" rx="1" fill="#1f1b18" stroke="#c9a45c" stroke-width=".45"/><rect x="85.8" y="86" width="1.4" height="1.6" fill="#c9a45c"/></g>
+        <circle cx="88" cy="14" r="2" fill="#c9a45c"/>
+      </g>
+      <circle cx="92" cy="90" r="3" fill="#1a1714" stroke="#c9a45c" stroke-width=".4"/>
+      <circle cx="84" cy="92" r="1.6" fill="#1a1714" stroke="#c9a45c" stroke-width=".35"/>
+    </svg>
+    <span class="knob">33⅓ · RPM</span>
+  </div>
+  <div class="now"><p class="cap">Sedang dimainkan</p><b id="nT"></b><i id="nS"></i></div>
+  <div class="ctl">
+    <button id="bPlay" aria-label="Jeda"><svg viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg></button>
+    <button id="bBack" aria-label="Tukar piring"><svg viewBox="0 0 16 16"><path d="M8 1a7 7 0 1 0 7 7h-2a5 5 0 1 1-1.5-3.6L9 7h6V1l-2.1 2.1A7 7 0 0 0 8 1z"/></svg></button>
+  </div>
+  <div class="swipe" id="swipe"><span class="cap">Leret ke kanan</span><i></i></div>
+</section>
+
+<nav id="ver"></nav>
+<audio id="au" preload="none"></audio>
+
+<script type="module">
+import {DEMO} from '/js/lib.js';
+const $=id=>document.getElementById(id);
+const P=new URLSearchParams(location.search),V=['1','2','3'].includes(P.get('v'))?P.get('v'):'1';
+document.body.classList.add('v'+V);
+$('ver').innerHTML=[['1','Kipas'],['2','Rak'],['3','Pemain']].map(([k,n])=>`<a href="?v=${k}" class="${k===V?'on':''}">${n}</a>`).join('');
+const D=DEMO,A=D.pihak==='lelaki'?[D.lelaki,D.perempuan]:[D.perempuan,D.lelaki];
+const names=`${A[0].panggilan} & ${A[1].panggilan}`;
+const td=new Date(D.tarikh),dd=`${String(td.getDate()).padStart(2,'0')} · ${String(td.getMonth()+1).padStart(2,'0')} · ${td.getFullYear()}`;
+
+/* three records: song, sleeve art, label colours */
+const RECS=[
+ {t:'Beautiful in White',s:'Versi Orkestra',n:'I',src:'/muzik/beautiful-in-white.mp3',lab:['#efe4cc','#0f0d0b','#6a1626'],art:sleeve1},
+ {t:'A Thousand Years',s:'Piano & Selo',n:'II',src:'/muzik/a-thousand-years.mp3',lab:['#c9a45c','#0f0d0b','#0f0d0b'],art:sleeve2},
+ {t:'Anugerah Terindah',s:'Saksofon',n:'III',src:'/muzik/anugerah-terindah.mp3',lab:['#6a1626','#efe4cc','#c9a45c'],art:sleeve3},
+];
+function sleeve1(){let a='';for(let i=0;i<7;i++){const r=34+i*19;a+=`<circle cx="150" cy="300" r="${r}" fill="none" stroke="${i%2?'#c9a45c':'#0f0d0b'}" stroke-width="${i%2?3:11}"/>`}
+ return `<svg viewBox="0 0 300 300"><rect width="300" height="300" fill="#efe4cc"/>${a}
+ <text x="24" y="46" font-family="Bodoni Moda" font-weight="600" font-size="10" letter-spacing="4" fill="#6a1626">NO. I · ORKESTRA</text>
+ <text x="22" y="98" font-family="Bodoni Moda" font-style="italic" font-weight="800" font-size="44" fill="#0f0d0b">Beautiful</text>
+ <text x="24" y="136" font-family="Bodoni Moda" font-style="italic" font-weight="500" font-size="30" fill="#0f0d0b">in White</text></svg>`}
+function sleeve2(){let a='';for(let i=0;i<48;i++){const g=i*7.5*Math.PI/180;a+=`<line x1="150" y1="128" x2="${150+260*Math.cos(g)}" y2="${128+260*Math.sin(g)}" stroke="#c9a45c" stroke-width="${i%2?.6:1.6}" opacity="${i%2?.5:.9}"/>`}
+ return `<svg viewBox="0 0 300 300"><rect width="300" height="300" fill="#0f0d0b"/>${a}
+ <circle cx="150" cy="128" r="62" fill="#0f0d0b" stroke="#c9a45c" stroke-width="2"/><circle cx="150" cy="128" r="54" fill="none" stroke="#c9a45c" stroke-width=".6"/>
+ <text x="150" y="146" text-anchor="middle" font-family="Bodoni Moda" font-weight="800" font-size="52" fill="#c9a45c">II</text>
+ <rect x="0" y="214" width="300" height="86" fill="#0f0d0b"/><line x1="24" y1="214" x2="276" y2="214" stroke="#c9a45c" stroke-width="1"/>
+ <text x="150" y="254" text-anchor="middle" font-family="Bodoni Moda" font-style="italic" font-weight="700" font-size="30" fill="#efe4cc">A Thousand Years</text>
+ <text x="150" y="280" text-anchor="middle" font-family="Bodoni Moda" font-weight="600" font-size="9.5" letter-spacing="4" fill="#c9a45c">PIANO &amp; SELO</text></svg>`}
+function sleeve3(){let a='';for(let i=0;i<9;i++)a+=`<line x1="${150+i*26}" y1="-20" x2="${320}" y2="${150-i*26}" stroke="#efe4cc" stroke-width="9"/>`;
+ return `<svg viewBox="0 0 300 300"><rect width="300" height="300" fill="#6a1626"/><g opacity=".95">${a}</g>
+ <path d="M60 196 l8 -22 8 22 -22 -14 h28z" fill="#c9a45c"/>
+ <text x="24" y="232" font-family="Bodoni Moda" font-style="italic" font-weight="800" font-size="40" fill="#efe4cc">Anugerah</text>
+ <text x="24" y="268" font-family="Bodoni Moda" font-style="italic" font-weight="500" font-size="30" fill="#efe4cc">Terindah</text>
+ <text x="24" y="40" font-family="Bodoni Moda" font-weight="600" font-size="10" letter-spacing="4" fill="#c9a45c">NO. III · SAKSOFON</text></svg>`}
+/* centre label: names arched over the top, date under */
+function label(r,id){const [bg,fg,ac]=r.lab;return `<svg viewBox="0 0 100 100"><defs>
+ <path id="t${id}" d="M14 50a36 36 0 0 1 72 0"/><path id="b${id}" d="M10 50a40 40 0 0 0 80 0"/></defs>
+ <circle cx="50" cy="50" r="50" fill="${bg}"/><circle cx="50" cy="50" r="46" fill="none" stroke="${ac}" stroke-width=".7"/>
+ <text font-family="Bodoni Moda" font-style="italic" font-weight="700" font-size="12.5" fill="${fg}" text-anchor="middle"><textPath href="#t${id}" startOffset="50%">${names}</textPath></text>
+ <text font-family="Bodoni Moda" font-weight="600" font-size="6.4" letter-spacing="1.6" fill="${ac}" text-anchor="middle"><textPath href="#b${id}" startOffset="50%">${dd}</textPath></text>
+ <text x="50" y="60" text-anchor="middle" font-family="Bodoni Moda" font-weight="600" font-size="4.2" letter-spacing="1.4" fill="${fg}">SIDE A · ${r.n}</text>
+ <line x1="30" y1="50" x2="42" y2="50" stroke="${ac}" stroke-width=".5"/><line x1="58" y1="50" x2="70" y2="50" stroke="${ac}" stroke-width=".5"/>
+ <circle cx="50" cy="50" r="3" fill="#0f0d0b"/></svg>`}
+
+const recHTML=(r,i)=>`<button class="rec" data-i="${i}" aria-label="Mainkan ${r.t}"><span class="disc">${label(r,'p'+i)}</span><span class="slv">${r.art()}</span><span class="meta"><small>${r.n} · ${r.s}</small><b>${r.t}</b>${V==='2'?'<i>Sentuh untuk dimainkan</i>':''}</span></button>`;
+if(V==='3'){$('crate').innerHTML=`<div class="deckmini"><div class="tt"><div class="plat"></div><svg class="arm" viewBox="0 0 100 100"><circle cx="88" cy="14" r="8" fill="#1a1714" stroke="#c9a45c" stroke-width=".5"/><path d="M88 14 L88 74 Q88 77 86.5 79" fill="none" stroke="#d9bf86" stroke-width="1.5" stroke-linecap="round"/><g transform="rotate(22 86.5 81)"><rect x="83.5" y="78" width="6" height="8.5" rx="1" fill="#1f1b18" stroke="#c9a45c" stroke-width=".45"/></g><circle cx="88" cy="14" r="2" fill="#c9a45c"/></svg><span class="knob">33⅓ · RPM</span></div></div><div class="row">${RECS.map(recHTML).join('')}</div>`;$('ttl').innerHTML='Pilih <b>lagu</b> kami';}
+else $('crate').innerHTML=RECS.map(recHTML).join('')+(V==='1'?'':'');
+if(V!=='1')$('hint').hidden=true;
+
+/* ---------- vinyl crackle + needle drop (synthesised, no file) ---------- */
+let ac,crk;
+function crackle(on){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+ if(on){const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()<.0009?(Math.random()*2-1)*.9:(Math.random()*2-1)*.012;
+  const s=ac.createBufferSource();s.buffer=b;s.loop=true;const g=ac.createGain();g.gain.value=.0001;g.gain.exponentialRampToValueAtTime(.5,ac.currentTime+.3);g.gain.exponentialRampToValueAtTime(.12,ac.currentTime+4);
+  const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=900;s.connect(f).connect(g).connect(ac.destination);s.start();crk={s,g};
+  const o=ac.createOscillator(),og=ac.createGain();o.frequency.setValueAtTime(90,ac.currentTime+1.4);o.frequency.exponentialRampToValueAtTime(40,ac.currentTime+1.6);og.gain.setValueAtTime(.0001,ac.currentTime);og.gain.setValueAtTime(.35,ac.currentTime+1.4);og.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.7);o.connect(og).connect(ac.destination);o.start();o.stop(ac.currentTime+1.8)}
+ else if(crk){crk.g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.4);crk.s.stop(ac.currentTime+.5);crk=null}}catch(e){}}
+
+/* ---------- choose → turntable → play ---------- */
+const au=$('au'),arm=$('arm');let cur=-1;
+const setArm=a=>arm.style.transform=`rotate(${a}deg)`;setArm(2);
+function choose(i){cur=i;const r=RECS[i];
+ au.src=r.src;au.load();au.volume=0;const pr=au.play();if(pr)pr.catch(()=>{});au.pause();au.currentTime=0;  // unlock audio inside the tap
+ document.querySelectorAll('.rec').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+ $('pick').classList.add('go');crackle(true);
+ $('pdisc').innerHTML=label(r,'d');$('nT').textContent=r.t;$('nS').textContent=r.s;
+ setTimeout(()=>{$('pick').classList.add('gone');$('deck').classList.add('on')},900);
+ setTimeout(()=>$('deck').classList.add('landed'),1300);
+ setTimeout(()=>setArm(20),2300);
+ setTimeout(()=>{$('deck').classList.add('playing');au.play().catch(()=>{});fade(0,.9,2200)},3700);
+ setTimeout(()=>$('swipe').classList.add('on'),5200);
+}
+function fade(a,b,ms){const t0=performance.now();const k=t=>{const p=Math.max(0,Math.min(1,(t-t0)/ms));au.volume=a+(b-a)*p;if(p<1)requestAnimationFrame(k)};requestAnimationFrame(k)}
+$('crate').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b&&cur<0)choose(+b.dataset.i)});
+$('bPlay').onclick=()=>{const d=$('deck');if(au.paused){au.play();d.classList.add('playing');setArm(20)}else{au.pause();d.classList.remove('playing');setArm(4)}};
+$('bBack').onclick=()=>{au.pause();crackle(false);setArm(2);cur=-1;$('deck').classList.remove('on','landed','playing');$('swipe').classList.remove('on');const p=$('pick');p.classList.remove('gone');setTimeout(()=>p.classList.remove('go'),50)};
+</script>
+</body>
+</html>
