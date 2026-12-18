@@ -36,25 +36,25 @@ a{color:inherit}
 /* ---------- 0. the postman at the gate ---------- */
 #intro{position:fixed;inset:0;z-index:55;background:#f3ead9;overflow:hidden;transition:opacity .8s}
 #intro.gone{opacity:0;pointer-events:none}
-#intro svg{position:absolute;inset:0;width:100%;height:100%}
+#intro .ilay{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform}
 #iTake{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:50px;padding:0 26px;border-radius:99px;background:var(--red);color:#fff;font:400 13px/1 "Special Elite",monospace;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 4px 0 rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .5s}
 #iTake.on{opacity:1;pointer-events:auto;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:translateX(-50%) scale(1.06)}}
 #iSkip{position:absolute;right:16px;top:calc(16px + env(safe-area-inset-top));font:400 11px/1 "Special Elite",monospace;letter-spacing:.16em;text-transform:uppercase;padding:10px 14px;border-radius:99px;background:rgba(255,255,255,.7)}
-#iscene .walk .bd{animation:iwalk .3s ease-in-out infinite alternate}
+#intro .walk .bd{animation:iwalk .3s ease-in-out infinite alternate}
 @keyframes iwalk{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-2.5px) rotate(1.5deg)}}
-#iscene .bd{transform-box:fill-box;transform-origin:50% 100%}
-#iscene .spin{transform-box:fill-box;transform-origin:center;animation:roll .45s linear infinite}
+#intro .bd{transform-box:fill-box;transform-origin:50% 100%}
+#intro .spin{transform-box:fill-box;transform-origin:center;animation:roll .45s linear infinite}
 @keyframes roll{to{transform:rotate(360deg)}}
-#iscene .gl{transform-box:fill-box;transition:transform .7s cubic-bezier(.5,0,.2,1)}
-#iscene .gl.l{transform-origin:left center}#iscene .gl.r{transform-origin:right center}
+#intro .gl{transform-box:fill-box;transition:transform .7s cubic-bezier(.5,0,.2,1)}
+#intro .gl.l{transform-origin:left center}#intro .gl.r{transform-origin:right center}
 #iscene.gopen .gl{transform:scaleX(.15)}
-#iscene .wv{transform-box:fill-box;transform-origin:50% 95%;animation:iwave .4s ease-in-out infinite alternate}
+#intro .wv{transform-box:fill-box;transform-origin:50% 95%;animation:iwave .4s ease-in-out infinite alternate}
 @keyframes iwave{to{transform:rotate(22deg)}}
 #thumb{transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
-#iscene .bub{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:scale(.6);transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
-#iscene .bub.on{opacity:1;transform:none}
-#iscene .glow{animation:glow 1.4s ease-in-out infinite}
+#intro .bub{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:scale(.6);transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+#intro .bub.on{opacity:1;transform:none}
+#intro .glow{animation:glow 1.4s ease-in-out infinite}
 @keyframes glow{50%{opacity:.25}}
 .env{position:absolute;inset:0;z-index:1;padding:2.2cqw;border-radius:1.2cqw;background:repeating-linear-gradient(-45deg,var(--red) 0 3.4cqw,#fbf5ea 3.4cqw 5cqw,var(--blue) 5cqw 8.4cqw,#fbf5ea 8.4cqw 10cqw);box-shadow:0 2cqw 4cqw -1.5cqw rgba(70,50,30,.45),0 .4cqw 0 rgba(70,50,30,.12);cursor:pointer}
 .env .in{position:relative;height:100%;background:var(--noise),#f8f0e2;border-radius:.4cqw;overflow:hidden;--p:0}
@@ -258,7 +258,10 @@ form .btn{width:100%;margin-top:4px}
 
 <!-- 0. the postman brings the letter -->
 <div id="intro">
-  <svg id="iscene" aria-hidden="true"></svg>
+  <img class="ilay" id="ibg1" alt="" aria-hidden="true">
+  <svg class="ilay" id="ibike" aria-hidden="true"></svg>
+  <img class="ilay" id="ibg2" alt="" aria-hidden="true">
+  <svg class="ilay" id="iscene" aria-hidden="true"></svg>
   <button id="iTake" type="button"></button>
   <button id="iSkip" type="button"></button>
 </div>
@@ -528,30 +531,33 @@ function drawIntro(){let houses='',fence='',trees='';
  for(let x=-1060;x<1500;x+=236)trees+=`<g transform="translate(${x} 430)"><rect x="-3" y="-40" width="6" height="40" fill="#8a6a4a"/><circle cx="0" cy="-50" r="20" fill="#9cb894"/><circle cx="-12" cy="-40" r="13" fill="#8fae86"/><circle cx="12" cy="-42" r="14" fill="#a7c19f"/></g>`;
  for(let x=-1200;x<1600;x+=13){if(x>164&&x<236)continue;fence+=`<rect x="${x}" y="452" width="4.5" height="26" rx="1.5" fill="#fbf7ee"/>`}
  const leaf=(x0,cls)=>{let b='';for(let x=x0+4;x<x0+34;x+=7)b+=`<rect x="${x}" y="448" width="3.6" height="30" fill="#2f3a56"/>`;return `<g class="gl ${cls}"><rect x="${x0}" y="446" width="36" height="4" fill="#2f3a56"/><rect x="${x0}" y="462" width="36" height="3" fill="#2f3a56"/>${b}</g>`};
- $('iscene').innerHTML=`<defs><linearGradient id="isky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd8e4"/><stop offset="1" stop-color="#f6ead6"/></linearGradient>
-  <pattern id="am1" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.4" height="4.5" fill="${RED}"/><rect x="2.25" width="1.4" height="4.5" fill="${BLUE}"/><rect x="1.4" width=".85" height="4.5" fill="#fff"/><rect x="3.65" width=".85" height="4.5" fill="#fff"/></pattern>
-  <pattern id="am2" width="9.6" height="9.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="9.6" fill="${RED}"/><rect x="4.8" width="3" height="9.6" fill="${BLUE}"/><rect x="3" width="1.8" height="9.6" fill="#fff"/><rect x="7.8" width="1.8" height="9.6" fill="#fff"/></pattern></defs>
+ const BG1=`<defs><linearGradient id="isky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd8e4"/><stop offset="1" stop-color="#f6ead6"/></linearGradient>
+  </defs>
  <rect x="-1400" y="-900" width="3200" height="1400" fill="url(#isky)"/>
  <circle cx="310" cy="160" r="70" fill="#fff1cc" opacity=".55"/><circle cx="310" cy="160" r="40" fill="#ffe3a6"/>
  <g fill="#fff"><ellipse cx="80" cy="190" rx="44" ry="15"/><ellipse cx="104" cy="178" rx="26" ry="16"/><ellipse cx="460" cy="120" rx="50" ry="15"/><ellipse cx="-180" cy="140" rx="50" ry="15"/></g>
  <path d="M-1400 410 Q-700 330 0 390 T900 370 T1800 400 V440 H-1400Z" fill="#c9dcc6"/>
  ${trees}${houses}
  <rect x="-1400" y="430" width="3200" height="40" fill="#a9a59d"/>${Array.from({length:60},(_,i)=>`<rect x="${-1400+i*54}" y="448" width="28" height="3" fill="#f3eee4"/>`).join('')}
- <g id="bike" transform="translate(-300 462) scale(.5)">${motorbike()}</g>
- <rect x="-1400" y="470" width="3200" height="8" fill="#d8d1c4"/>
+ `,BG2=`<rect x="-1400" y="470" width="3200" height="8" fill="#d8d1c4"/>
  <rect x="-1400" y="478" width="3200" height="260" fill="#bcd3a6"/>
  ${Array.from({length:8},(_,i)=>`<rect x="-1400" y="${490+i*20}" width="3200" height="9" fill="#c4d9b0"/>`).join('')}
  <path d="M178 478 L222 478 L300 662 L100 662Z" fill="#e9dcc4"/>${[505,540,580,625].map((y,i)=>`<path d="M${190-i*20} ${y} H${210+i*20}" stroke="#d9c9ac" stroke-width="2"/>`).join('')}
  ${fence}<rect x="-1200" y="456" width="1364" height="3.5" fill="#fbf7ee"/><rect x="236" y="456" width="1364" height="3.5" fill="#fbf7ee"/><rect x="-1200" y="468" width="1364" height="3" fill="#fbf7ee"/><rect x="236" y="468" width="1364" height="3" fill="#fbf7ee"/>
  <rect x="159" y="440" width="7" height="38" fill="#fbf7ee"/><rect x="234" y="440" width="7" height="38" fill="#fbf7ee"/>
- ${leaf(164,'l')}${leaf(200,'r')}
+ 
  <g transform="translate(276 478)"><rect x="-2" y="-34" width="4" height="34" fill="#8a6a4a"/><rect x="-12" y="-48" width="24" height="16" rx="7" fill="${RED}"/><rect x="11" y="-50" width="2.5" height="10" fill="#f4c95d"/></g>
  <g fill="#e8a7b0">${[-40,0,40,330,370,410,450].map(x=>`<circle cx="${x+10}" cy="482" r="12" fill="#8fb27e"/><circle cx="${x+4}" cy="477" r="3.5"/><circle cx="${x+16}" cy="480" r="3"/>`).join('')}</g>
  <rect x="-1400" y="662" width="3200" height="200" fill="#d6bf9f"/>${Array.from({length:40},(_,i)=>`<path d="M${-1400+i*80} 662 V862" stroke="#c7ae8b" stroke-width="2"/>`).join('')}<rect x="-1400" y="662" width="3200" height="6" fill="#c3a983"/>
- <rect x="130" y="690" width="140" height="40" rx="4" fill="#9b5a44"/><text x="200" y="716" text-anchor="middle" font-family="Special Elite,monospace" font-size="11" fill="#f3e3c8" letter-spacing="1.5">${esc(T.mat)}</text>
+ <rect x="130" y="690" width="140" height="40" rx="4" fill="#9b5a44"/>
  <g transform="translate(40 700)"><path d="M-22 0 L-18 -36 H18 L22 0Z" fill="#c97b5a"/><circle cx="0" cy="-52" r="20" fill="#7fa76c"/><circle cx="-14" cy="-40" r="12" fill="#8fb27e"/><circle cx="14" cy="-42" r="13" fill="#75a063"/></g>
  <g transform="translate(360 700)"><path d="M-22 0 L-18 -36 H18 L22 0Z" fill="#c97b5a"/><circle cx="0" cy="-52" r="20" fill="#7fa76c"/><circle cx="-14" cy="-40" r="12" fill="#8fb27e"/><circle cx="14" cy="-42" r="13" fill="#75a063"/></g>
- <g id="pm" style="opacity:0;transform:translate(150px,472px) scale(.42)">${postman(true)}</g>
+ `;
+ IBG=[[$('ibg1'),BG1],[$('ibg2'),BG2]];
+ $('ibike').innerHTML=`<g id="bike" transform="translate(-300 462) scale(.5)">${motorbike()}</g>
+ `;
+ $('iscene').innerHTML=`<defs><pattern id="am1" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.4" height="4.5" fill="${RED}"/><rect x="2.25" width="1.4" height="4.5" fill="${BLUE}"/><rect x="1.4" width=".85" height="4.5" fill="#fff"/><rect x="3.65" width=".85" height="4.5" fill="#fff"/></pattern>
+  <pattern id="am2" width="9.6" height="9.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="9.6" fill="${RED}"/><rect x="4.8" width="3" height="9.6" fill="${BLUE}"/><rect x="3" width="1.8" height="9.6" fill="#fff"/><rect x="7.8" width="1.8" height="9.6" fill="#fff"/></pattern></defs>${leaf(164,'l')}${leaf(200,'r')}<text x="200" y="716" text-anchor="middle" font-family="Special Elite,monospace" font-size="11" fill="#f3e3c8" letter-spacing="1.5">${esc(T.mat)}</text><g id="pm" style="opacity:0;transform:translate(150px,472px) scale(.42)">${postman(true)}</g>
  <g id="pmW" style="opacity:0">${postman(false)}</g>
  <g id="hand" style="opacity:0">${povHand()}</g>
  <g id="ibubs"></g>`;
@@ -563,7 +569,10 @@ function ibubble(x,y,text,size=15,down=true){const g=document.createElementNS('h
  requestAnimationFrame(()=>g.classList.add('on'));return g}
 const unib=g=>{if(!g)return;g.classList.remove('on');setTimeout(()=>g.remove(),400)};
 // keep the whole yard in view on any screen
-function fitIntro(){const sv=$('iscene'),a=innerWidth/innerHeight;let w,h;if(a>400/720){h=720;w=720*a}else{w=330;h=330/a}sv.setAttribute('viewBox',`${(200-w/2).toFixed(1)} ${(720-h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`)}
+let IBG=[];
+function fitIntro(){const a=innerWidth/innerHeight;let w,h;if(a>400/720){h=720;w=720*a}else{w=330;h=330/a}const vb=`${(200-w/2).toFixed(1)} ${(720-h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
+ $('iscene').setAttribute('viewBox',vb);$('ibike').setAttribute('viewBox',vb);
+ for(const [im,svg] of IBG)im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${svg}</svg>`)}
 const anim=(el,frames,ms,ease='ease-in-out')=>new Promise(r=>{if(reduce||!el.animate){Object.assign(el.style,frames[frames.length-1]);return r()}const a=el.animate(frames,{duration:ms,easing:ease,fill:'forwards'});a.onfinish=()=>{Object.assign(el.style,frames[frames.length-1]);a.cancel();r()}});
 let takeReady=null,introDone=false;
 const PS=4.6,PY=440+70*PS; // where the postman stops, close to us
