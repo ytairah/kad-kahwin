@@ -250,6 +250,7 @@ form .btn{width:100%;margin-top:6px}
 #rcol .cr small{display:block;font:600 9.5px/1.4 "Bodoni Moda",serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
 #rcol .cr p{font:italic 400 22px/1.35 "Cormorant Garamond",serif;color:var(--cream)}
 #rcol .cr p+p{margin-top:2px}
+#rcol .doa2{font:italic 400 23px/1.6 "Cormorant Garamond",serif;color:var(--cream);max-width:360px;margin:6px auto 0}
 #rcol .cr .sm{font-size:17px;color:var(--mute)}
 #rcol .tl2{display:grid;gap:8px;margin-top:4px}
 #rcol .tl2{max-width:300px;margin:4px auto 0}
@@ -271,7 +272,8 @@ form .btn{width:100%;margin-top:6px}
 #rbtn.on{opacity:1;transform:none;pointer-events:auto}
 #rskip{position:absolute;z-index:2;right:16px;top:calc(16px + env(safe-area-inset-top));font:600 9.5px/1 "Bodoni Moda",serif;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:10px 14px;transition:opacity .5s}
 #rskip.gone{opacity:0;pointer-events:none}
-.fin .btns{justify-content:flex-start;margin-top:24px}.fin .btns .btn{margin-top:0}
+.fin .sa{font:600 10px/1 "Bodoni Moda",serif;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.fin .btns{justify-content:flex-start;margin-top:20px}.fin .btns .btn{margin-top:0}
 .credit{margin-top:40px;font:600 9px/1 "Bodoni Moda",serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(168,157,136,.6)}
 
 #load{position:fixed;inset:0;z-index:60;background:var(--ink);display:grid;place-items:center;text-align:center;padding:30px;transition:opacity .6s}
@@ -408,14 +410,9 @@ form .btn{width:100%;margin-top:6px}
     <div id="ct"></div>
   </div></section>
 
-  <section class="trk" data-k="doa"><div class="wrap">
-    <div class="th"><span class="no"></span><span class="cap"></span><h2></h2></div>
-    <p class="doa" id="doaT"></p>
-    <div class="fin"><h3 data-t="akhir"></h3><p class="pr" id="fName"></p><p class="note" data-t="penutup"></p>
-<div class="btns"><button class="btn" id="toRoll" type="button"></button><button class="btn ghost" id="again" type="button"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M8 1a7 7 0 1 0 7 7h-2a5 5 0 1 1-1.5-3.6L9 7h6V1l-2.1 2.1A7 7 0 0 0 8 1z"/></svg><span data-t="ulang"></span></button></div>
-      <p class="credit">Titik Rintik Creation</p></div>
-  </div></section>
 </div>
+
+<div class="fin" id="fin"><p class="sa" id="finK"></p><div class="btns"><button class="btn" id="toRoll" type="button"></button><button class="btn ghost" id="again" type="button"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M8 1a7 7 0 1 0 7 7h-2a5 5 0 1 1-1.5-3.6L9 7h6V1l-2.1 2.1A7 7 0 0 0 8 1z"/></svg><span data-t="ulang"></span></button></div></div>
 
 <div id="roll" hidden aria-live="polite"><div id="rcol"></div><button id="rskip" type="button"></button>
   <div id="rbtn"><button class="btn" id="rAgain" type="button"></button><button class="btn ghost" id="rClose" type="button"></button></div></div>
@@ -446,7 +443,7 @@ let F=null;
 /* ---------- words ---------- */
 const HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],BULAN=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
 const W={
- ms:{kick:'Walimatul Urus',pilih:'Pilih <b>lagu</b> kami',sub:'Sentuh sampul untuk memainkan piringnya',sentuh:'Sentuh untuk dimainkan',klik:'Klik untuk dimainkan',kepada:'Kepada',now:'Sedang dimainkan',leret:'Leret ke kanan',skrol:'Skrol ke kanan',track:'Track',bonus:'Bonus Track',sisi:'Side A',ulang:'Main semula',kredit:'Tamat · Kredit',langkau:'Langkau',tutup:'Tutup',cSide:'Side B · Kredit Akhir',cL:'Pengantin Lelaki',cP:'Pengantin Perempuan',cRestu:'Dengan restu',cMajlis:'Majlis',cLokasi:'Lokasi',cLagu:'Lagu Tema',cAtur:'Senarai Trek',cTK:'Terima kasih khas',cTKt:'Keluarga, sahabat dan semua tetamu',cAnda:g=>`dan anda, ${g}`,cDoa:'Atas doa dan restu yang mengiringi kami',cOleh:'Dirakam dengan kasih oleh',mula:'Mula',
+ ms:{kick:'Walimatul Urus',pilih:'Pilih <b>lagu</b> kami',sub:'Sentuh sampul untuk memainkan piringnya',sentuh:'Sentuh untuk dimainkan',klik:'Klik untuk dimainkan',kepada:'Kepada',now:'Sedang dimainkan',leret:'Leret ke kanan',skrol:'Skrol ke kanan',track:'Track',bonus:'Bonus Track',sisi:'Side A',ulang:'Main semula',kredit:'Side B · Kredit Akhir',hujungA:'— Hujung Side A —',langkau:'Langkau',tutup:'Tutup',cSide:'Side B · Kredit Akhir',cL:'Pengantin Lelaki',cP:'Pengantin Perempuan',cRestu:'Dengan restu',cMajlis:'Majlis',cLokasi:'Lokasi',cLagu:'Lagu Tema',cAtur:'Senarai Trek',cTK:'Terima kasih khas',cTKt:'Keluarga, sahabat dan semua tetamu',cAnda:g=>`dan anda, ${g}`,cDoa:'Atas doa dan restu yang mengiringi kami',cOleh:'Dirakam dengan kasih oleh',mula:'Mula',
   undangan:'Undangan',tarikh:'Tarikh & Masa',aturcara:'Aturcara',pakaian:'Kod Pakaian',lokasi:'Lokasi',rsvp:'Kehadiran',ucapan:'Ucapan',salam:'Salam Kaut',soalan:'Soalan Lazim',hubungi:'Hubungi',doa:'Doa',akhir:'Terima Kasih',
   hari:'Hari',jam:'Jam',minit:'Minit',saat:'Saat',simpan:'Simpan Tarikh',namaPenuh:'Nama penuh',telefon:'No. telefon',hadir:'Hadir',tidak:'Tidak hadir',bilangan:'Bilangan orang',hantar:'Hantar',terima:'Terima kasih',ubah:'Ubah jawapan',nama:'Nama',ucapanL:'Ucapan',hantarU:'Hantar ucapan',salin:'Salin No. Akaun',disalin:'Disalin',contohQR:'QR dan nombor akaun ini contoh sahaja',
   penutup:'Kehadiran dan doa restu anda amat kami hargai.',fMasa:'Masa',fTempat:'Tempat',
@@ -458,7 +455,7 @@ const W={
   errNama:'Sila isi nama penuh.',errU:'Sila isi nama dan ucapan.',errHantar:'Tidak dapat dihantar. Sila cuba lagi.',
   tiada:'Kad jemputan ini tidak dijumpai atau belum diaktifkan.',memuat:'Memuatkan jemputan…',draf:'Pratonton · kad ini belum diaktifkan',
   main:'Mainkan',jeda:'Jeda',seterus:'Lagu seterusnya',sebelum:'Track sebelum',lepas:'Track seterusnya'},
- en:{kick:'The Wedding of',pilih:'Choose <b>our</b> song',sub:'Tap a sleeve to play its record',sentuh:'Tap to play',klik:'Click to play',kepada:'To',now:'Now playing',leret:'Swipe right',skrol:'Scroll right',track:'Track',bonus:'Bonus Track',sisi:'Side A',ulang:'Play again',kredit:'The End · Credits',langkau:'Skip',tutup:'Close',cSide:'Side B · End Credits',cL:'The Groom',cP:'The Bride',cRestu:'With the blessing of',cMajlis:'The Celebration',cLokasi:'Venue',cLagu:'Theme Song',cAtur:'Tracklist',cTK:'Special thanks',cTKt:'Our families, friends and every guest',cAnda:g=>`and you, ${g}`,cDoa:'For the prayers and love that carry us',cOleh:'Recorded with love by',mula:'Start',
+ en:{kick:'The Wedding of',pilih:'Choose <b>our</b> song',sub:'Tap a sleeve to play its record',sentuh:'Tap to play',klik:'Click to play',kepada:'To',now:'Now playing',leret:'Swipe right',skrol:'Scroll right',track:'Track',bonus:'Bonus Track',sisi:'Side A',ulang:'Play again',kredit:'Side B · End Credits',hujungA:'— End of Side A —',langkau:'Skip',tutup:'Close',cSide:'Side B · End Credits',cL:'The Groom',cP:'The Bride',cRestu:'With the blessing of',cMajlis:'The Celebration',cLokasi:'Venue',cLagu:'Theme Song',cAtur:'Tracklist',cTK:'Special thanks',cTKt:'Our families, friends and every guest',cAnda:g=>`and you, ${g}`,cDoa:'For the prayers and love that carry us',cOleh:'Recorded with love by',mula:'Start',
   undangan:'Invitation',tarikh:'Date & Time',aturcara:'Programme',pakaian:'Dress Code',lokasi:'Venue',rsvp:'RSVP',ucapan:'Wishes',salam:'Gifts',soalan:'Questions',hubungi:'Contact',doa:'A Prayer',akhir:'Thank You',
   hari:'Days',jam:'Hours',minit:'Mins',saat:'Secs',simpan:'Save the Date',namaPenuh:'Full name',telefon:'Phone number',hadir:'Attending',tidak:'Not attending',bilangan:'Number of guests',hantar:'Send',terima:'Thank you',ubah:'Change reply',nama:'Name',ucapanL:'Your wishes',hantarU:'Send wishes',salin:'Copy account no.',disalin:'Copied',contohQR:'This QR code and account number are examples only',
   penutup:'Your presence and blessings mean the world to us.',fMasa:'Time',fTempat:'Venue',
@@ -553,7 +550,7 @@ function render(D,media){
   const hk=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ').trim();if(hk&&hk.length<50){GUEST=hk;$('guest').textContent=hk;$('toL').textContent=T.kepada;$('toW').hidden=false}
   $('swipeT').textContent=matchMedia('(pointer:fine)').matches?T.skrol:T.leret;
   $$('.bPlay').forEach(b=>b.setAttribute('aria-label',T.jeda));$$('[data-a=next]').forEach(b=>b.setAttribute('aria-label',T.seterus));
-  $('pPrev').setAttribute('aria-label',T.sebelum);$('toRoll').textContent=T.kredit;$('pNext').setAttribute('aria-label',T.lepas);
+  $('pPrev').setAttribute('aria-label',T.sebelum);$('toRoll').textContent=T.kredit;$('finK').textContent=T.hujungA;$('pNext').setAttribute('aria-label',T.lepas);
   // track 01: the invitation
   $('bism').textContent=T.bism;$('bism').hidden=!T.bism;
   $('bPar').innerHTML=D.ibu?`${esc(D.bapa)}<i>&amp;</i>${esc(D.ibu)}`:esc(D.bapa);
@@ -586,7 +583,6 @@ function render(D,media){
   if((D.faq||[]).length)$('faq').innerHTML=D.faq.map(f=>`<details><summary>${esc(f.s)}</summary><p>${esc(f.j)}</p></details>`).join('');else $('sFaq').hidden=true;
   const ct=(D.hubungi||[]).filter(c=>c.nama);
   if(ct.length)$('ct').innerHTML=ct.map(c=>`<div class="ct"><div><b>${esc(c.nama)}</b><span>${esc(c.peranan)}${c.tel?' · '+esc(c.tel):''}</span></div>${c.tel?`<a class="btn ghost" href="https://wa.me/${waNum(c.tel)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div>`).join('');else $('sCt').hidden=true;
-  $('doaT').textContent=D.doa?`“${D.doa}”`:'';$('fName').textContent=names;
   // calendar + countdown
   const s=toDate(D.tarikh,D.mula),e=toDate(D.tarikh,D.tamat||D.mula),f=d=>d?d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00':'';
   $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(T.kick+' '+names)+'&dates='+f(s)+'/'+f(e)+'&ctz='+encodeURIComponent(D.zon||'Asia/Kuala_Lumpur')+'&location='+q;
@@ -595,8 +591,9 @@ function render(D,media){
   // number the tracks that are shown; the last one is the bonus track
   tracks=$$('.trk').filter(t=>!t.hidden);
   tracks.forEach((t,i)=>{if(!i)return;const last=i===tracks.length-1,th=t.querySelector('.th');
-    th.querySelector('.no').textContent=last?'B':String(i).padStart(2,'0');
-    th.querySelector('.cap').textContent=last?T.bonus:`${T.track} ${String(i).padStart(2,'0')} · ${T.sisi}`;
+    th.querySelector('.no').textContent=String(i).padStart(2,'0');
+    th.querySelector('.cap').textContent=`${T.track} ${String(i).padStart(2,'0')} · ${T.sisi}`;
+    if(last)t.querySelector('.wrap').appendChild($('fin'))
     th.querySelector('h2').textContent=T[t.dataset.k]});
   $('groove').insertAdjacentHTML('beforeend',tracks.map((t,i)=>`<button data-i="${i}" style="left:${(i/(tracks.length-1)*100).toFixed(2)}%" aria-label="${i?T[t.dataset.k]:T.mula}"></button>`).join(''));
 }
@@ -654,8 +651,8 @@ function go(i){if(i>=tracks.length&&tracks.length){rollCredits();return}i=Math.m
 function sync(force){const x=rail.scrollLeft;let best=0,bd=1e9;tracks.forEach((t,i)=>{const d=Math.abs(t.offsetLeft-x);if(d<bd){bd=d;best=i}});
   if(x>4&&x+rail.clientWidth>=rail.scrollWidth-4)best=tracks.length-1;
   if(best===idx&&!force)return;idx=best;const n=tracks.length-1,t=tracks[idx];
-  $('pl').innerHTML=idx?`<b>${idx===n?'B':String(idx).padStart(2,'0')}</b> / ${String(n).padStart(2,'0')} · ${esc(T[t.dataset.k])}`:`<b>${T.sisi}</b> · ${esc(RECS[cur]?RECS[cur].t:'')}`;
-  $('mTr').textContent=idx===n?T.bonus:`${T.track} ${String(idx).padStart(2,'0')}`;
+  $('pl').innerHTML=idx?`<b>${String(idx).padStart(2,'0')}</b> / ${String(n).padStart(2,'0')} · ${esc(T[t.dataset.k])}`:`<b>${T.sisi}</b> · ${esc(RECS[cur]?RECS[cur].t:'')}`;
+  $('mTr').textContent=`${T.track} ${String(idx).padStart(2,'0')}`;
   $('gfill').style.width=(idx/n*100)+'%';$$('#groove button').forEach((b,i)=>{b.classList.toggle('done',i<idx);b.classList.toggle('cur',i===idx)});
   $('pPrev').disabled=idx===0;$('pNext').disabled=false;$('mini').classList.toggle('on',idx>0&&!wide());
   if(!au.paused)armPlay();
@@ -670,21 +667,11 @@ let rolling=null;
 function creditsHTML(){const D=CD,A=D.lelaki,B=D.perempuan,td=toDate(D.tarikh),yr=td?td.getFullYear():new Date().getFullYear();
  const day=td?(L==='ms'?`${HARI[td.getDay()]}, ${td.getDate()} ${BULAN[td.getMonth()]} ${td.getFullYear()}`:td.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})):'';
  const cr=(k,...v)=>v.filter(Boolean).length?`<div class="cr"><small>${esc(k)}</small>${v.filter(Boolean).map(x=>`<p>${x}</p>`).join('')}</div>`:'';
- const ac=[...(D.aturcara||[])].filter(a=>a.acara).sort((a,b)=>String(a.masa).localeCompare(String(b.masa)));
- const rec=RECS[cur]||RECS[0]||{t:'',sub:''};
  return `<div class="rs">
   <div class="disc rd">${label(cur<0?0:cur)}</div>
-  <p class="k">${esc(T.cSide)}</p><h2>${esc(names)}</h2><p class="dt">${esc(dd)}</p>
+  <p class="k">${esc(T.cSide)}</p>
   <div class="rule"></div>
-  ${cr(T.cL,esc(A.penuh)+(A.bin?` <span class="sm">${esc(A.bin)}</span>`:''))}
-  ${cr(T.cP,esc(B.penuh)+(B.bin?` <span class="sm">${esc(B.bin)}</span>`:''))}
-  ${cr(T.cRestu,esc(D.bapa||''),esc(D.ibu||''))}
-  <div class="rule"></div>
-  ${cr(T.cMajlis,esc(day),esc(tm(D.mula))+(D.tamat?' – '+esc(tm(D.tamat)):''))}
-  ${cr(T.cLokasi,esc(D.tempat&&D.tempat.nama||''),`<span class="sm">${esc(D.tempat&&D.tempat.kawasan||'')}</span>`)}
-  ${cr(T.cLagu,`“${esc(rec.t)}”`,`<span class="sm">${esc(rec.sub)}</span>`)}
-  ${ac.length?`<div class="cr"><small>${esc(T.cAtur)}</small><div class="tl2">${ac.map((a,i)=>`<div><b>A${i+1}</b><span>${esc(a.acara)}</span><time>${esc(tmS(a.masa))}</time></div>`).join('')}</div></div>`:''}
-  <div class="rule"></div>
+  ${D.doa?`<div class="cr dw"><small>${esc(T.doa)}</small><p class="doa2">“${esc(D.doa)}”</p></div><div class="rule"></div>`:''}
   ${cr(T.cTK,esc(T.cTKt),GUEST?esc(T.cAnda(GUEST)):'',`<span class="sm">${esc(T.cDoa)}</span>`)}
   <div class="rule"></div>
   <p class="ty">${esc(T.akhir)}</p><p style="font:italic 700 24px/1.2 'Bodoni Moda',serif">${esc(names)}</p>
