@@ -295,6 +295,14 @@ body.on #emb{transform:none}
 .hero .nm i{font:italic 400 clamp(30px,9vw,40px)/1 var(--serif)}
 .hero .in{position:relative;z-index:1}
 @media (min-aspect-ratio:4/5){.gframe{left:50%;right:auto;width:42vh;transform:translateX(-50%);top:9svh;bottom:12svh}}
+
+/* ---------- parallax ---------- */
+@property --z{syntax:'<number>';inherits:false;initial-value:1.1}
+#emb{--z:1.1;transform:translate3d(calc(var(--px,0)*-12px),calc(var(--py,0)*-12px),0) scale(var(--z));transition:--z 3s cubic-bezier(.2,.7,.2,1);will-change:transform}
+body.on #emb{--z:1.07;transform:translate3d(calc(var(--px,0)*-12px),calc(var(--py,0)*-12px),0) scale(var(--z))}
+.hero .in,.gframe,main{translate:calc(var(--px,0)*6px) calc(var(--py,0)*6px)}
+#petals{translate:calc(var(--px,0)*24px) calc(var(--py,0)*24px)}
+@media (prefers-reduced-motion:reduce){#emb,body.on #emb{transform:none}.hero .in,.gframe,main,#petals{translate:none}}
 </style>
 <link rel="preload" as="image" href="/img/emboss-bg.jpg">
 </head>
@@ -429,7 +437,7 @@ const EMB=(()=>{
  function render(L={},str=1){last={L,str};if(!ctx)return;
   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
   if(!ready){ctx.fillStyle=rgb(BASE);ctx.fillRect(0,0,W,H);return}
-  const ax=L.ax??-.55,ay=L.ay??-.65,[x,y,w,h]=place(),px=(ax+.55)*5*S,py=(ay+.65)*5*S;
+  const ax=L.ax??-.55,ay=L.ay??-.65,[x,y,w,h]=place(),px=0,py=0;
   ctx.drawImage(img,x-px-6*S,y-py-6*S,w+12*S,h+12*S);
   // only what the light has reached shows; the rest is plain paper
   if(maskDirty){const d=mdata.data;for(let i=0;i<mask.length;i++){d[i*4]=d[i*4+1]=d[i*4+2]=255;d[i*4+3]=Math.round(Math.min(1,mask[i]*str)*255)}mx.putImageData(mdata,0,0);maskDirty=false}
@@ -554,11 +562,21 @@ let tiltX=0,tiltY=0,sweep=null;
 function aim(){if(sweep)return;const sy=scrollY/Math.max(600,innerHeight);
  LX=Math.max(-1,Math.min(1,-.5+tiltX*.9+Math.sin(sy*1.3)*.35));LY=Math.max(-1,Math.min(1,-.6+tiltY*.7+Math.cos(sy*1.1)*.15));frame()}
 addEventListener('scroll',()=>{if(lit)aim()},{passive:true});
-function onTilt(e){if(e.gamma==null)return;tiltX=Math.max(-1,Math.min(1,e.gamma/35));tiltY=Math.max(-1,Math.min(1,(e.beta-45)/35));if(lit)aim()}
+function onTilt(e){if(e.gamma==null)return;onPar(e);tiltX=tgX*.8;tiltY=tgY*.6;if(lit)aim()}
+/* ---------- parallax: flowers behind, frame and words in the middle, glitter in front ---------- */
+// the rest position drifts slowly to however the phone is held, so only the movement counts
+let bG=null,bB=null,tgX=0,tgY=0,cpX=0,cpY=0,pxRaf=0;
+function onPar(e){if(bG===null){bG=e.gamma;bB=e.beta}bG+=(e.gamma-bG)*.012;bB+=(e.beta-bB)*.012;
+ tgX=Math.max(-1,Math.min(1,(e.gamma-bG)/16));tgY=Math.max(-1,Math.min(1,(e.beta-bB)/16));parK()}
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!lit)return;tgX=(e.clientX/innerWidth-.5)*2;tgY=(e.clientY/innerHeight-.5)*2;parK()},{passive:true});
+function parK(){if(!pxRaf&&!reduce)pxRaf=requestAnimationFrame(parStep)}
+function parStep(){pxRaf=0;cpX+=(tgX-cpX)*.08;cpY+=(tgY-cpY)*.08;const r=document.documentElement.style;r.setProperty('--px',cpX.toFixed(3));r.setProperty('--py',cpY.toFixed(3));
+ if(Math.abs(tgX-cpX)>.002||Math.abs(tgY-cpY)>.002)parK()}
 let askedTilt=false;
-function wantTilt(){if(askedTilt)return;askedTilt=true;const D=window.DeviceOrientationEvent;
- if(D&&typeof D.requestPermission==='function'){D.requestPermission().then(r=>{if(r==='granted')addEventListener('deviceorientation',onTilt)}).catch(()=>{})}
- else if(D)addEventListener('deviceorientation',onTilt)}
+function wantTilt(){if(askedTilt)return;askedTilt=true;const D=window.DeviceOrientationEvent;if(!D)return;
+ // listen straight away; where the browser asks first (iPhone), events start once the guest allows it
+ addEventListener('deviceorientation',onTilt);
+ if(typeof D.requestPermission==='function')D.requestPermission().catch(()=>{})}
 let rw=0;addEventListener('resize',()=>{if(Math.abs(innerWidth-bootW)>40){clearTimeout(rw);rw=setTimeout(buildPaper,250)}});
 
 /* ---------- the opening: a finger is the light ---------- */
