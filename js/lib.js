@@ -18,6 +18,15 @@ export const RESERVED=['akaun','admin','kad','contoh','index','api','assets','js
 export const MUSIC={'its-you':["It's You (piano)",'/muzik/its-you.mp3'],'magical-mystery':['Magical Mystery','/muzik/magical-mystery.mp3'],'senja-sudut-kota':['Senja Sudut Kota (Samuel Cipta)','/muzik/senja-sudut-kota.mp3'],'selamat-pengantin-baru':['Selamat Pengantin Baru (Saloma)','/muzik/selamat-pengantin-baru.mp3'],'cinta-luar-biasa':['Cinta Luar Biasa (cover piano)','/muzik/cinta-luar-biasa.mp3'],'tiada':['Tiada muzik','']};
 // a template's own song: the demo always plays it; a card keeps the song its owner chose, unless that is still the form's default
 export const songFor=(lagu,tpl,demo)=>MUSIC[(demo||!lagu||lagu==='its-you')?tpl:lagu]||MUSIC[tpl];
+// the designs a customer can choose; a card with no tpl is Klasik
+export const TEMPLATES=[
+  ['klasik','Klasik','Sampul berlilin dan kad berenda, gaya tradisional.'],
+  ['piring','Piring Hitam','Jemputan dalam bentuk piring hitam: setiap trek satu bahagian majlis.'],
+  ['jalan','Jalan','Tetamu bantu pengantin ketuk pintu, kemudian berjalan ke majlis. Ada senarai hadiah Shopee.'],
+  ['surat','Surat','Sampul pos di peti surat depan rumah, dibuka seperti surat yang sampai.'],
+  ['bonceng','Bonceng','Pengantin naik kapcai berhias; jalan bergerak mengikut tatal skrin.']
+];
+export const tplName=k=>(TEMPLATES.find(t=>t[0]===k)||TEMPLATES[0])[1];
 export const ICONS={people:'Tetamu',ring:'Cincin',crown:'Mahkota',cam:'Kamera',heart:'Hati',food:'Hidangan',pray:'Doa',music:'Muzik',gift:'Hadiah',car:'Kereta'};
 
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

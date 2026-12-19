@@ -68,3 +68,14 @@ th{font-weight:500;color:var(--mute);font-size:12.5px;letter-spacing:.06em;text-
 .gbtn{width:100%;background:#fff;border-color:var(--line);color:var(--ink)}
 .gbtn svg{width:18px;height:18px}
 [hidden]{display:none!important}
+
+/* design picker */
+.tplp{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px}
+.tpl{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px 12px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-weight:400;transition:border-color .15s,box-shadow .15s}
+.tpl input{position:absolute;opacity:0;pointer-events:none}
+.tpl b{font:600 19px "Cormorant Garamond",Georgia,serif;color:var(--wine)}
+.tpl span{font-size:12.5px;color:var(--mute);line-height:1.4;flex:1}
+.tpl a{font-size:13px;margin-top:4px}
+.tpl:has(input:checked){border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine)}
+.tpl:has(input:checked)::after{content:"✓";position:absolute;top:9px;right:9px;width:20px;height:20px;border-radius:50%;background:var(--wine);color:#fff;font-size:13px;display:grid;place-items:center}
+.tpl:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
