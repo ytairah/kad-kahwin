@@ -42,6 +42,7 @@ img{display:block;max-width:100%}
 .hero .kick{color:var(--mute)}
 .hero h1{font:400 clamp(44px,11.5vw,104px)/.98 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:14px 0 0;max-width:15ch}
 .hero h1 em{color:var(--acc)}
+.hero h1 s{text-decoration-thickness:.06em;text-decoration-color:var(--acc);color:#9b9186}
 .hrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 40px;margin-top:22px}
 .lead{max-width:44ch;margin:0;color:#3d362f;font-size:16.5px}
 .walk{text-decoration:none;display:inline-flex;align-items:center;gap:10px;color:var(--ink)}
@@ -148,10 +149,7 @@ footer p a{color:var(--mute)}
 .fdots button.on{opacity:1;width:22px;border-radius:9px}
 .fhint{margin-top:10px;opacity:.7;font-size:10px}
 .oinfo h3{margin:6px 0 10px;opacity:.75}
-.osteps{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
-.osteps li{display:grid;grid-template-columns:46px 1fr;padding:13px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent);font-size:15.5px;line-height:1.45}
-.osteps li span{font:500 11px/1.9 "DM Mono",monospace;letter-spacing:.1em;opacity:.75}
-.otags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.otags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .otags i{font:normal 500 10px/1 "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border-radius:99px;border:1px solid color-mix(in srgb,currentColor 45%,transparent)}
 .oact{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .oact .btn{flex:1 1 200px}
@@ -187,10 +185,10 @@ footer p a{color:var(--mute)}
 
 <main>
 <section class="hero">
-  <p class="mono kick">Kad jemputan perkahwinan digital</p>
-  <h1>Kad jemputan <em>mana</em> yang tetamu anda buka dulu?</h1>
+  <p class="mono kick">Bukan kad jemputan biasa</p>
+  <h1>Kenapa pilih kad <s>biasa</s>, kalau boleh yang <em>luar biasa</em>?</h1>
   <div class="hrow">
-    <p class="lead">Lima reka bentuk interaktif. Tetamu ketuk pintu, mainkan piring hitam atau terima surat daripada posmen. RSVP, ucapan, peta dan muzik sudah sedia dalam setiap kad.</p>
+    <p class="lead">Kad biasa dibaca sekali, kemudian dilupakan. Kad Titik Rintik dimainkan: tetamu ketuk pintu, putar piring hitam, terima surat daripada posmen. RSVP, ucapan, peta dan muzik sudah sedia.</p>
     <a class="mono walk" href="#pameran">Leret untuk berjalan</a>
   </div>
 </section>
@@ -244,8 +242,6 @@ footer p a{color:var(--mute)}
         <p class="mono fhint">Sentuh atau leret untuk selak</p>
       </div>
       <div class="oinfo">
-        <h3 class="mono">Apa tetamu buat</h3>
-        <ol class="osteps" id="oS"></ol>
         <div class="otags" id="oT"></div>
         <div class="oact"><a class="btn" id="oDemo" href="#">Lihat demo ↗</a><a class="btn use" id="oUse" href="#">Guna reka bentuk ini</a></div>
       </div>
@@ -255,16 +251,11 @@ footer p a{color:var(--mute)}
 
 <script>
 const T=[
-  {k:'klasik',n:'Klasik',c:'#8C2A3B',f:'#F6EEDF',line:'Sampul berlilin dan kad berenda. Tradisional, tenang dan elegan.',tags:['Cop lilin','Renda','Elegan'],p:[49,59],
-   s:['Tekan cop lilin untuk membuka sampul.','Kad berenda terbuka, lengkap dengan nama tetamu.','Baca butiran majlis, aturcara dan peta lokasi.','Hantar RSVP dan tinggalkan ucapan.']},
-  {k:'piring',n:'Piring Hitam',c:'#E4AA30',f:'#1E1A16',line:'Jemputan dalam bentuk piring hitam. Setiap trek satu bahagian majlis.',tags:['Muzik','Trek','Gelap'],p:[69,89],
-   s:['Pilih satu piring daripada tiga sampul.','Piring berputar dan lagu tema dimainkan.','Leret dari trek ke trek: tarikh, aturcara, lokasi.','Side B: RSVP, ucapan dan kredit akhir.']},
-  {k:'jalan',n:'Jalan',c:'#8FAA86',f:'#1E1A16',line:'Tetamu bantu pengantin ketuk pintu, kemudian ikut kereta ke majlis.',tags:['Ketuk pintu','Perjalanan','Hadiah Shopee'],p:[69,89],
-   s:['Ketuk pintu tiga kali untuk memberi salam.','Kereta pengantin mula bergerak.','Tatal: papan tanda jalan membawa ke setiap bahagian majlis.','Sampai di dewan: RSVP, ucapan dan senarai hadiah Shopee.']},
-  {k:'surat',n:'Surat',c:'#3D6CB4',f:'#F6EEDF',line:'Posmen datang ke depan rumah membawa sepucuk surat jemputan.',tags:['Posmen','Tarik pita','Selak halaman'],p:[69,89],
-   s:['Posmen datang menghantar surat.','Tarik pita merah untuk membuka sampul.','Selak surat halaman demi halaman.','Hantar kad balasan (RSVP) dan catatan ucapan.']},
-  {k:'bonceng',n:'Bonceng',c:'#EE93B6',f:'#1E1A16',line:'Pengantin naik kapcai berhias. Jalan bergerak mengikut tatal skrin.',tags:['Kapcai','Tatal','Ceria'],p:[69,89],
-   s:['Ketuk pintu rumah teres pengantin perempuan.','Pengantin berdua naik kapcai berhias.','Tatal: jalan bergerak di bawah motosikal.','Sampai ke majlis: RSVP dan ucapan.']}
+  {k:'klasik',n:'Klasik',c:'#8C2A3B',f:'#F6EEDF',line:'Sampul berlilin dan kad berenda. Tradisional, tenang dan elegan.',tags:['Cop lilin','Renda','Elegan'],p:[49,59]},
+  {k:'piring',n:'Piring Hitam',c:'#E4AA30',f:'#1E1A16',line:'Jemputan dalam bentuk piring hitam. Setiap trek satu bahagian majlis.',tags:['Muzik','Trek','Gelap'],p:[69,89]},
+  {k:'jalan',n:'Jalan',c:'#8FAA86',f:'#1E1A16',line:'Tetamu bantu pengantin ketuk pintu, kemudian ikut kereta ke majlis.',tags:['Ketuk pintu','Perjalanan','Hadiah Shopee'],p:[69,89]},
+  {k:'surat',n:'Surat',c:'#3D6CB4',f:'#F6EEDF',line:'Posmen datang ke depan rumah membawa sepucuk surat jemputan.',tags:['Posmen','Tarik pita','Selak halaman'],p:[69,89]},
+  {k:'bonceng',n:'Bonceng',c:'#EE93B6',f:'#1E1A16',line:'Pengantin naik kapcai berhias. Jalan bergerak mengikut tatal skrin.',tags:['Kapcai','Tatal','Ceria'],p:[69,89]}
 ];
 const SHELVES=[['Elegan','#E59A3C',['klasik','surat']],['Interaktif','#5B97D6',['jalan','bonceng']],['Muzik','#8E7CC3',['piring']]];
 const $=id=>document.getElementById(id);
@@ -333,7 +324,6 @@ function openT(k,e,push=true){
   const i=T.findIndex(t=>t.k===k);if(i<0)return;const t=T[i];openK=k;opener=e&&e.target&&e.target.closest('button');
   $('oNo').textContent=`No. ${two(i)} / ${two(T.length-1)}`;$('oN').textContent=t.n;$('oL').textContent=t.line;
   $('oP').innerHTML=`${price(t)}<small>Harga pelancaran</small>`;
-  $('oS').innerHTML=t.s.map((x,j)=>`<li><span>${two(j)}</span>${esc(x)}</li>`).join('');
   $('oT').innerHTML=t.tags.map(x=>`<i>${esc(x)}</i>`).join('');
   $('oDemo').href=demo(k);$('oUse').href='/akaun?tpl='+k+'#baru';
   fan.innerHTML=[1,2,3,4].map(n=>`<img src="/img/tpl/${k}-${n}.webp" alt="Contoh skrin ${n} kad ${esc(t.n)}" width="390" height="780">`).join('');
