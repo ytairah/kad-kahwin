@@ -10,10 +10,36 @@ export const FB_CONFIG={
 const V='13.4.0',G=`https://www.gstatic.com/firebasejs/${V}/`;
 let appP=null;
 export const app=()=>appP||(appP=import(G+'firebase-app.js').then(m=>m.initializeApp(FB_CONFIG)));
-export const firestore=async()=>{const [a,fs]=await Promise.all([app(),import(G+'firebase-firestore.js')]);return {db:fs.getFirestore(a),...fs}};
+// The sample card (/contoh and every design's demo) uses the root 'wishes' and 'rsvp' collections.
+// Those stay inside the page: a visitor trying the demo sees sample wishes plus their own, and nothing is written.
+const DEMO_COL=['wishes','rsvp'];
+const SAMPLE_WISHES=[
+  ['Kak Long & keluarga','Selamat pengantin baru Irfan & Nadia! Semoga berkekalan hingga ke Jannah dan dikurniakan zuriat yang soleh dan solehah.',2],
+  ['Aiman, rakan sekerja','Tahniah bro! Jaga Nadia baik-baik. Semoga rumah tangga sentiasa dalam rahmat-Nya.',5],
+  ['Mak Ngah','Barakallahu lakuma wa baraka alaikuma wa jama\'a bainakuma fi khair. Tak sabar nak jumpa di majlis nanti.',27],
+  ['Sarah & Hafiz','Congratulations to the both of you! Semoga bahagia dunia akhirat.',51],
+  ['Geng sekolah lama','Akhirnya! Selamat pengantin baru, jumpa kat pelamin 💐',75]
+];
+const fakeTs=t=>({toMillis:()=>t,toDate:()=>new Date(t),seconds:Math.floor(t/1000),nanoseconds:0});
+let demoW=null,demoL=[];
+const demoWishes=()=>{if(!demoW){const now=Date.now();demoW=SAMPLE_WISHES.map(([name,msg,h])=>({name,msg,at:fakeTs(now-h*3600e3)}))}return demoW};
+const isDemoCol=c=>!!(c&&c.__demo);
+export const firestore=async()=>{const [a,fs]=await Promise.all([app(),import(G+'firebase-firestore.js')]);
+  return {db:fs.getFirestore(a),...fs,
+    collection:(db,...p)=>p.length===1&&DEMO_COL.includes(p[0])?{__demo:p[0]}:fs.collection(db,...p),
+    query:(c,...q)=>isDemoCol(c)?c:fs.query(c,...q),
+    onSnapshot:(q,...r)=>{if(!isDemoCol(q))return fs.onSnapshot(q,...r);const cb=r.find(x=>typeof x==='function');
+      const fire=()=>{const l=q.__demo==='wishes'?[...demoWishes()].sort((x,y)=>y.at.toMillis()-x.at.toMillis()):[];cb({docs:l.map((w,i)=>({id:'demo'+i,data:()=>w})),size:l.length,empty:!l.length})};
+      demoL.push(fire);setTimeout(fire,0);return()=>{demoL=demoL.filter(f=>f!==fire)}},
+    addDoc:async(c,v)=>{if(!isDemoCol(c))return fs.addDoc(c,v);if(c.__demo==='wishes'){demoWishes().push({...v,at:fakeTs(Date.now())});demoL.forEach(f=>f())}return {id:'demo'}}
+  }};
 export const authLib=async()=>{const [a,au]=await Promise.all([app(),import(G+'firebase-auth.js')]);return {auth:au.getAuth(a),...au}};
 
 export const BRAND='Titik Rintik Creation';
+// every visit to a demo starts fresh: forget any RSVP or gift a visitor made there before
+{const seg=decodeURIComponent(location.pathname.split('/')[1]||'').replace(/\.html$/,'').toLowerCase();
+ if(['','index','kad','contoh','songket','piring','jalan','surat','tiket','bonceng','jodoh','emboss'].includes(seg))
+  try{['kr','kr:contoh','kh:contoh'].forEach(k=>localStorage.removeItem(k))}catch(e){}}
 export const RESERVED=['akaun','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login','songket','piring','jalan','surat','tiket','bonceng','jodoh','emboss'];
 export const MUSIC={'its-you':["It's You (piano)",'/muzik/its-you.mp3'],'magical-mystery':['Magical Mystery','/muzik/magical-mystery.mp3'],'senja-sudut-kota':['Senja Sudut Kota (Samuel Cipta)','/muzik/senja-sudut-kota.mp3'],'selamat-pengantin-baru':['Selamat Pengantin Baru (Saloma)','/muzik/selamat-pengantin-baru.mp3'],'cinta-luar-biasa':['Cinta Luar Biasa (cover piano)','/muzik/cinta-luar-biasa.mp3'],'tiada':['Tiada muzik','']};
 // a template's own song: the demo always plays it; a card keeps the song its owner chose, unless that is still the form's default
