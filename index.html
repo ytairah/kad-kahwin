@@ -4,113 +4,364 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Titik Rintik Creation · Kad Jemputan Perkahwinan Digital</title>
-<meta name="description" content="Kad jemputan perkahwinan digital yang interaktif: sampul bercop, RSVP, ucapan secara langsung, peta, aturcara dan muzik.">
-<meta property="og:title" content="Titik Rintik Creation">
-<meta property="og:description" content="Kad jemputan perkahwinan digital yang interaktif.">
+<meta name="description" content="Kad jemputan perkahwinan digital yang interaktif: tetamu ketuk pintu, mainkan piring hitam atau terima surat. RSVP, ucapan, peta dan muzik sudah sedia.">
+<meta property="og:title" content="Titik Rintik Creation · Kad Jemputan Digital">
+<meta property="og:description" content="Lima reka bentuk kad jemputan perkahwinan yang interaktif.">
 <meta property="og:image" content="/bg.jpg">
-<meta name="theme-color" content="#4a0f1c">
+<meta name="theme-color" content="#F1EADC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Pinyon+Script&family=Jost:wght@400;500&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap">
+<link rel="preload" as="image" href="/img/tpl/klasik-poster.webp">
 <style>
-/* VOICE: warm, assured, a small atelier that makes heirloom-feeling digital invitations.
-   IDEA: the brand page is itself stationery — an olive-silk hero with the lace card, then ivory pages that explain the craft.
-   COLOUR and TYPE: ivory, burgundy, olive, antique gold; Pinyon Script for the brand mark, Cormorant Garamond for headings, Jost for plain text. */
-:root{--ivory:#f6efe2;--wine:#6a1729;--wdeep:#4f0f1d;--olive:#56622c;--olive2:#7c8a46;--gold:#a8844a;--ink:#3a2a24;--mute:#7a6a5f;--line:rgba(168,132,74,.38);--cream:#f3e6cc}
+/* IDEA: a small gallery of prints. Each design is a framed poster on a softly curved cream wall;
+   tapping one floods the screen with its colour and opens its page.
+   TYPE: Instrument Serif for display, DM Mono for labels, Jost for reading. COLOUR: cream, ink, one terracotta accent. */
+:root{--cream:#F1EADC;--paper:#F8F3EA;--ink:#1E1A16;--mute:#6E655B;--line:rgba(30,26,22,.14);--acc:#C9532C;--fw:min(58vw,290px);--gap:clamp(16px,4.5vw,64px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;color:var(--wine);line-height:1.15;margin:0}
-.script{font-family:"Pinyon Script",cursive;font-weight:400}
-.lbl{font:600 12.5px "Cormorant Garamond",serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 28px;border-radius:40px;border:1px solid var(--wine);color:var(--wine);background:transparent;font:600 13.5px "Cormorant Garamond",serif;letter-spacing:.24em;text-transform:uppercase;text-decoration:none}
-.btn.fill{background:var(--wine);color:#fbefe0;box-shadow:0 8px 20px rgba(106,23,41,.25)}
-.btn.lt{border-color:rgba(243,230,204,.8);color:#fbf0dc}
-.btn:focus-visible{outline:2px solid var(--olive2);outline-offset:3px}
-nav.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
-nav.top a{color:#f3e6cc;text-decoration:none;font:600 12.5px "Cormorant Garamond",serif;letter-spacing:.26em;text-transform:uppercase}
-.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:90px 18px 60px;text-align:center;color:var(--cream);background:#55602f url(/drape.jpg) center/cover;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 80% 60% at 50% 45%,rgba(30,36,12,.15),rgba(30,36,12,.6))}
-.card{width:min(88vw,400px);aspect-ratio:620/818;background:url(/lacecard.webp) center/100% 100% no-repeat;filter:drop-shadow(0 20px 30px rgba(25,30,8,.45));padding:calc(min(88vw,400px)*.24) calc(min(88vw,400px)*.21);margin:0 auto 26px}
-.card>div{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-5px;padding:8px}
-.card .brand{font-size:clamp(40px,12vw,56px);color:var(--wine);line-height:1}
-.card .sub{font:600 clamp(10px,2.8vw,12px) "Cormorant Garamond",serif;letter-spacing:.3em;color:var(--olive);margin-top:10px}
-.card p{font:italic 400 clamp(14px,3.8vw,17px)/1.4 "Cormorant Garamond",serif;color:var(--mute);margin:12px 0 0}
-.hero .tag{font:italic 400 clamp(20px,5vw,26px)/1.4 "Cormorant Garamond",serif;max-width:520px;margin:0 auto 24px;text-shadow:0 2px 10px rgba(20,24,6,.5)}
-.hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-section{padding:80px 22px;text-align:center}
-.in{max-width:900px;margin:0 auto}
-h2{font:400 clamp(44px,11vw,60px)/1.05 "Pinyon Script",cursive;margin:6px 0 10px}
-.div{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px auto 30px;color:var(--gold)}
-.div::before,.div::after{content:"";width:64px;height:1px;background:var(--line)}
-.div i{width:8px;height:8px;background:currentColor;transform:rotate(45deg)}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px 20px;text-align:center}
-.feat div{padding:6px}
-.feat svg{width:40px;height:40px;color:var(--wine)}
-.feat h3{font-size:21px;margin:8px 0 4px}
-.feat p{margin:0;color:var(--mute);font-size:15.5px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
-.steps div{background:rgba(255,253,247,.7);border:1px solid var(--line);border-radius:4px;padding:26px 20px;counter-increment:s}
-.steps div::before{content:counter(s);display:block;font:400 54px/1 "Pinyon Script",cursive;color:var(--gold)}
-.steps h3{font-size:21px;margin:8px 0 6px}
-.steps p{margin:0;color:var(--mute);font-size:15.5px}
-.wb{background:linear-gradient(var(--wine),var(--wdeep));color:var(--cream)}
-.wb h2{color:#fbf0dc}.wb p{color:#ead9c0}
-footer{padding:30px 20px 40px;text-align:center;font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img{display:block;max-width:100%}
+.mono{font-family:"DM Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* top */
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px clamp(18px,4vw,44px)}
+.logo{font:400 22px/1 "Instrument Serif",Georgia,serif;text-decoration:none;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.logo i{width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block;transform:translateY(2px)}
+.top nav{display:flex;gap:clamp(14px,3vw,30px)}
+.top nav a{text-decoration:none;font-size:11px}
+.top nav a:hover{color:var(--acc)}
+
+/* hero */
+.hero{padding:clamp(26px,7vw,70px) clamp(18px,4vw,44px) 8px;max-width:1240px;margin:0 auto}
+.hero .kick{color:var(--mute)}
+.hero h1{font:400 clamp(44px,11.5vw,104px)/.98 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:14px 0 0;max-width:15ch}
+.hero h1 em{color:var(--acc)}
+.hrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 40px;margin-top:22px}
+.lead{max-width:44ch;margin:0;color:#3d362f;font-size:16.5px}
+.walk{text-decoration:none;display:inline-flex;align-items:center;gap:10px;color:var(--ink)}
+.walk::after{content:"";width:44px;height:1px;background:currentColor}
+
+/* gallery */
+.gal{position:relative;margin-top:clamp(18px,4vw,34px);background:radial-gradient(120% 70% at 50% 34%,#F8F3EA 0,#F1EADC 62%,#E9E0CF 100%)}
+.gal::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(rgba(232,223,205,0),#e8dfcd 70%);z-index:0;pointer-events:none}
+.bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px clamp(18px,4vw,44px) 0}
+.bar .mono{color:var(--mute)}
+.tog{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:rgba(255,255,255,.5)}
+.tog button{font:500 10.5px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:7px 13px;border-radius:99px}
+.tog button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.arrows{display:none;gap:8px}
+.arrows button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(30,26,22,.3);display:grid;place-items:center;font-size:16px;background:rgba(255,255,255,.4)}
+.arrows button:hover{background:var(--ink);color:var(--cream)}
+.wall{position:relative;z-index:1;display:flex;gap:var(--gap);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:26px calc(50vw - var(--fw) / 2) 24px;overscroll-behavior-x:contain;cursor:grab}
+.wall::-webkit-scrollbar{display:none}
+.wall.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.fr{flex:0 0 var(--fw);scroll-snap-align:center;transform:perspective(1000px) rotateY(var(--r,0deg)) translateZ(var(--z,0px));will-change:transform}
+.pic{display:block;width:100%;aspect-ratio:3/4;border:5px solid #B88D58;background:#fff;box-shadow:0 22px 30px -16px rgba(60,40,20,.45),0 2px 4px rgba(60,40,20,.15);transition:transform .25s}
+.pic img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.pic:hover{transform:translateY(-4px)}
+.plac{padding:16px 2px 0}
+.plac .no{color:var(--mute);font-size:10.5px}
+.plac h3{font:400 30px/1.05 "Instrument Serif",Georgia,serif;margin:4px 0 4px}
+.plac p{margin:0;font-size:13.5px;line-height:1.45;color:#4a423a}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.tags i{font:normal 500 9.5px/1 "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 18%,#fff);color:color-mix(in srgb,var(--c) 70%,#000)}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:10px;font:500 12px "DM Mono",monospace;letter-spacing:.06em}
+.price b{font-weight:500;font-size:15px}
+.price s{color:var(--mute)}
+.tl{position:relative;z-index:1;width:min(86vw,640px);margin:4px auto 0;padding:0 0 30px}
+.tl .ln{position:relative;height:1px;background:rgba(30,26,22,.28);margin:0 6px}
+.tl .dot{position:absolute;top:-6px;left:0;width:13px;height:13px;border-radius:50%;background:var(--acc);transform:translateX(-50%);transition:left .12s linear}
+.tl .ticks{display:flex;justify-content:space-between;margin-top:12px}
+.tl .ticks button{font:500 10px "DM Mono",monospace;letter-spacing:.12em;color:var(--mute);padding:6px 0}
+.tl .ticks button.on{color:var(--acc)}
+.tl .ticks button span{display:none}
+.promo{position:relative;z-index:1;text-align:center;color:var(--mute);font-size:10px;padding:0 18px 30px;margin:0}
+
+/* list: shelves */
+.shelves{position:relative;z-index:1;padding:20px clamp(18px,4vw,44px) 40px;max-width:1100px;margin:0 auto;display:grid;gap:34px}
+.shelf .sh-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.shelf h3{font:400 26px/1 "Instrument Serif",Georgia,serif;margin:0}
+.shelf .sh-h .mono{color:var(--mute);font-size:10px}
+.stage{position:relative;display:flex;gap:16px;padding:0 14px}
+.stage .plank{position:absolute;left:0;right:0;top:118px;height:44px;border-radius:5px;background:color-mix(in srgb,var(--pc) 72%,transparent);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 18px -10px rgba(0,0,0,.35);pointer-events:none;z-index:2}
+.stage .plank::before,.stage .plank::after{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:rgba(255,255,255,.75);left:10px}
+.stage .plank::after{left:auto;right:10px}
+.sb{display:flex;flex-direction:column;align-items:flex-start;width:118px;text-align:left}
+.sb img{width:118px;height:157px;object-fit:cover;box-shadow:0 10px 16px -8px rgba(60,40,20,.4)}
+.sb b{font:400 20px/1.1 "Instrument Serif",Georgia,serif;margin-top:14px}
+.sb span{font-size:12px;color:var(--mute)}
+
+/* how */
+.how{max-width:1100px;margin:0 auto;padding:clamp(56px,10vw,110px) clamp(18px,4vw,44px)}
+.how>.mono{color:var(--mute)}
+.how h2{font:400 clamp(38px,8vw,64px)/1 "Instrument Serif",Georgia,serif;margin:10px 0 34px}
+.steps{display:grid;gap:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:64px 1fr;gap:8px 16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.step .n{font:400 46px/1 "Instrument Serif",Georgia,serif;color:var(--acc)}
+.step h3{font:400 27px/1.1 "Instrument Serif",Georgia,serif;margin:4px 0 6px}
+.step p{margin:0;color:#4a423a;font-size:15px;grid-column:2}
+.feat{margin-top:40px;display:flex;flex-wrap:wrap;gap:8px}
+.feat .mono{color:var(--mute);width:100%;margin-bottom:6px}
+.feat span{border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px;background:rgba(255,255,255,.4)}
+
+.cta{text-align:center;padding:clamp(60px,10vw,110px) 20px;background:var(--ink);color:var(--cream)}
+.cta h2{font:400 clamp(40px,9vw,76px)/1 "Instrument Serif",Georgia,serif;margin:0 auto 26px;max-width:14ch}
+.cta h2 em{color:#E9845F}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;text-decoration:none;font:500 11.5px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor}
+.btn.fill{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+footer{padding:40px 20px 50px;text-align:center}
+.mark{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink)}
+.mark .s{font:400 40px/1 "Pinyon Script",cursive}
+.mark .c{font:500 10px "DM Mono",monospace;letter-spacing:.42em;margin-top:6px;padding-left:.42em}
+footer p{margin:16px 0 0;color:var(--mute);font-size:12px}
+footer p a{color:var(--mute)}
+
+/* detail: the poster's colour floods the screen from where it was tapped */
+#ov{position:fixed;inset:0;z-index:60;background:var(--oc);color:var(--of);overflow-y:auto;overscroll-behavior:contain;clip-path:circle(0px at var(--x,50%) var(--y,50%));transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+#ov.open{clip-path:circle(var(--R,150vmax) at var(--x,50%) var(--y,50%))}
+#ov[hidden]{display:none}
+.ovin{max-width:1180px;margin:0 auto;padding:16px clamp(18px,4vw,44px) 50px;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .45s}
+#ov.open .ovin{opacity:1;transform:none;transition-delay:.32s}
+.ohd{display:flex;justify-content:space-between;align-items:center;padding:4px 0 12px}
+.ohd .mono{opacity:.8}
+#oX{display:inline-flex;align-items:center;gap:8px;font:500 11px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;border-radius:99px;padding:9px 14px}
+.obody{display:grid;gap:26px}
+.otitle h2{font:400 clamp(56px,15vw,120px)/.92 "Instrument Serif",Georgia,serif;margin:10px 0 10px}
+.otitle p{margin:0;font-size:17px;max-width:38ch;opacity:.92}
+.oprice{display:flex;align-items:baseline;gap:10px;margin-top:14px;font:500 13px "DM Mono",monospace;letter-spacing:.06em}
+.oprice b{font:400 34px/1 "Instrument Serif",Georgia,serif;letter-spacing:0}
+.oprice s{opacity:.65}
+.oprice small{opacity:.75;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.fanw{display:flex;flex-direction:column;align-items:center}
+.fan{position:relative;width:100%;height:min(62svh,540px);perspective:1400px;touch-action:pan-y;cursor:pointer}
+.fan img{position:absolute;left:50%;top:0;height:100%;width:auto;aspect-ratio:1/2;border-radius:16px;box-shadow:0 24px 40px -18px rgba(0,0,0,.55);transform-origin:0% 50%;transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity .5s;background:#ddd}
+.fdots{display:flex;gap:7px;margin-top:16px}
+.fdots button{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.3}
+.fdots button.on{opacity:1;width:22px;border-radius:9px}
+.fhint{margin-top:10px;opacity:.7;font-size:10px}
+.oinfo h3{margin:6px 0 10px;opacity:.75}
+.osteps{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.osteps li{display:grid;grid-template-columns:46px 1fr;padding:13px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent);font-size:15.5px;line-height:1.45}
+.osteps li span{font:500 11px/1.9 "DM Mono",monospace;letter-spacing:.1em;opacity:.75}
+.otags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.otags i{font:normal 500 10px/1 "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border-radius:99px;border:1px solid color-mix(in srgb,currentColor 45%,transparent)}
+.oact{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.oact .btn{flex:1 1 200px}
+.oact .use{background:var(--of);color:var(--oc);border-color:var(--of)}
+
+@media (min-width:760px){
+  :root{--fw:min(26vw,320px)}
+  .arrows{display:flex}
+  .tl .ticks button span{display:inline;margin-left:6px}
+  .step{grid-template-columns:110px 1fr 1.2fr;align-items:baseline}
+  .step .n{font-size:60px}
+  .step p{grid-column:3}
+  .step h3{grid-column:2;grid-row:1}
+}
+@media (min-width:960px){
+  .obody{grid-template-columns:1.05fr .95fr;grid-template-areas:"fan title" "fan rest";align-items:start;gap:26px 50px}
+  .otitle{grid-area:title}.oinfo{grid-area:rest}
+  .fanw{grid-area:fan;position:sticky;top:20px}
+  .shelves{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .fan{height:min(76svh,640px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #ov,.ovin,.fan img,.pic{transition:none!important}
+}
 </style>
 </head>
 <body>
-<nav class="top"><a href="/">Titik Rintik</a><a href="/akaun">Log masuk</a></nav>
-
-<header class="hero">
-  <div>
-    <div class="card"><div>
-      <div class="lbl" style="color:var(--olive)">Kad Jemputan</div>
-      <div class="brand script">Titik Rintik</div>
-      <div class="sub">CREATION</div>
-      <p>Setiap jemputan, dirai dengan indah</p>
-    </div></div>
-    <p class="tag">Kad perkahwinan digital yang dibuka seperti sampul sebenar, lengkap dengan RSVP, ucapan dan muzik.</p>
-    <div class="row"><a class="btn lt" href="/contoh">Lihat contoh</a><a class="btn fill" href="/akaun">Buat kad anda</a></div>
-  </div>
+<header class="top">
+  <a class="logo" href="/">Titik Rintik<i aria-hidden="true"></i></a>
+  <nav aria-label="Utama"><a class="mono" href="#pameran">Reka bentuk</a><a class="mono" href="#cara">Cara</a><a class="mono" href="/akaun">Akaun</a></nav>
 </header>
 
-<section>
-  <div class="in">
-    <div class="lbl">Apa yang anda dapat</div>
-    <h2>Lengkap &amp; Interaktif</h2>
-    <div class="div"><i></i></div>
-    <div class="feat">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg><h3>Sampul bercop</h3><p>Tetamu tekan cop lilin, sampul terbuka dan kad jemputan keluar bersama kelip-kelip.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 5h16v12H8l-4 3z"/><path d="M8 10h8M8 13h5"/></svg><h3>RSVP &amp; ucapan</h3><p>Tetamu sahkan kehadiran dan titip doa. Ucapan dipaparkan secara langsung.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="17" rx="1"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><h3>Kiraan detik</h3><p>Kiraan hari ke majlis, dengan butang simpan ke Google Calendar.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>Peta &amp; Waze</h3><p>Peta lokasi dan pautan terus ke Google Maps serta Waze.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><h3>Muzik latar</h3><p>Lagu bermain sebaik sahaja sampul dibuka.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><path d="M13 13h3v3h-3zM17 17h3v3h-3z"/></svg><h3>Salam kaut</h3><p>Kod QR dan nombor akaun untuk tetamu yang ingin memberi hadiah.</p></div>
-    </div>
+<main>
+<section class="hero">
+  <p class="mono kick">Kad jemputan perkahwinan digital</p>
+  <h1>Kad jemputan <em>mana</em> yang tetamu anda buka dulu?</h1>
+  <div class="hrow">
+    <p class="lead">Lima reka bentuk interaktif. Tetamu ketuk pintu, mainkan piring hitam atau terima surat daripada posmen. RSVP, ucapan, peta dan muzik sudah sedia dalam setiap kad.</p>
+    <a class="mono walk" href="#pameran">Leret untuk berjalan</a>
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="in">
-    <div class="lbl">Cara ia berfungsi</div>
-    <h2>Tiga Langkah</h2>
-    <div class="div"><i></i></div>
-    <div class="steps">
-      <div><h3>Daftar &amp; isi borang</h3><p>Log masuk dengan Google atau e-mel, kemudian isi butiran majlis anda sendiri.</p></div>
-      <div><h3>Pratonton</h3><p>Lihat kad anda serta-merta dan ubah apa sahaja sehingga anda berpuas hati.</p></div>
-      <div><h3>Aktif &amp; kongsi</h3><p>Selepas pembayaran disahkan, kad anda diaktifkan. Kongsi link di WhatsApp dan pantau RSVP dari akaun anda.</p></div>
+<section class="gal" id="pameran" aria-label="Pameran reka bentuk">
+  <div class="bar">
+    <span class="mono" id="passing">Anda sedang berjalan melepasi</span>
+    <div style="display:flex;gap:10px;align-items:center">
+      <div class="arrows"><button type="button" id="aPrev" aria-label="Sebelum">←</button><button type="button" id="aNext" aria-label="Seterusnya">→</button></div>
+      <div class="tog" role="group" aria-label="Paparan"><button type="button" id="vG" aria-pressed="true">Galeri</button><button type="button" id="vL" aria-pressed="false">Senarai</button></div>
     </div>
   </div>
+  <div id="gView">
+    <div class="wall" id="wall"></div>
+    <div class="tl" aria-hidden="false"><div class="ln"><span class="dot" id="dot"></span></div><div class="ticks" id="ticks"></div></div>
+  </div>
+  <div class="shelves" id="lView" hidden></div>
+  <p class="mono promo">Harga pelancaran · 20 pelanggan pertama atau sehingga 31 Januari 2027</p>
 </section>
 
-<section class="wb">
-  <div class="in">
-    <h2>Mulakan Kad Anda</h2>
-    <p style="max-width:480px;margin:0 auto 26px">Daftar sekarang dan buat pratonton kad anda secara percuma.</p>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn lt" href="/contoh">Lihat contoh</a><a class="btn lt" href="/akaun" style="background:#f3e6cc;color:var(--wine)">Buat kad anda</a></div>
+<section class="how" id="cara">
+  <p class="mono">Cara</p>
+  <h2>Tiga langkah, satu link.</h2>
+  <div class="steps">
+    <div class="step"><span class="n">1.</span><h3>Pilih reka bentuk</h3><p>Tengok demo setiap kad dahulu. Pilihan boleh ditukar bila-bila masa, link kekal sama.</p></div>
+    <div class="step"><span class="n">2.</span><h3>Isi butiran majlis</h3><p>Nama, tarikh, lokasi, aturcara, lagu dan nombor untuk dihubungi. Pratonton terus semasa mengisi.</p></div>
+    <div class="step"><span class="n">3.</span><h3>Kongsi di WhatsApp</h3><p>Satu link untuk semua tetamu, atau link dengan nama setiap tetamu. RSVP dan ucapan masuk terus ke akaun anda.</p></div>
   </div>
+  <div class="feat"><span class="mono">Setiap kad ada</span><span>RSVP &amp; senarai tetamu</span><span>Ucapan secara langsung</span><span>Peta, Waze &amp; Google Maps</span><span>Muzik latar</span><span>Simpan ke kalendar</span><span>Link nama tetamu</span><span>Salam kaut</span><span>Dwibahasa BM / EN</span></div>
 </section>
-<footer>© <span id="yr"></span> Titik Rintik Creation</footer>
-<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+
+<section class="cta">
+  <h2>Sedia untuk <em>menjemput</em>?</h2>
+  <div class="btns"><a class="btn fill" href="/akaun#baru">Buat kad anda</a><a class="btn" href="#pameran">Lihat reka bentuk</a></div>
+</section>
+</main>
+
+<footer>
+  <a class="mark" href="/"><span class="s">Titik Rintik</span><span class="c">CREATION</span></a>
+  <p>© 2026 Titik Rintik Creation · <a href="/akaun">Akaun</a></p>
+</footer>
+
+<div id="ov" role="dialog" aria-modal="true" aria-labelledby="oN" hidden>
+  <div class="ovin">
+    <div class="ohd"><span class="mono" id="oNo"></span><button type="button" id="oX">Tutup <span aria-hidden="true">✕</span></button></div>
+    <div class="obody">
+      <div class="otitle"><h2 id="oN"></h2><p id="oL"></p><div class="oprice" id="oP"></div></div>
+      <div class="fanw">
+        <div class="fan" id="fan" role="group" aria-label="Contoh skrin kad"></div>
+        <div class="fdots" id="fd"></div>
+        <p class="mono fhint">Sentuh atau leret untuk selak</p>
+      </div>
+      <div class="oinfo">
+        <h3 class="mono">Apa tetamu buat</h3>
+        <ol class="osteps" id="oS"></ol>
+        <div class="otags" id="oT"></div>
+        <div class="oact"><a class="btn" id="oDemo" href="#">Lihat demo ↗</a><a class="btn use" id="oUse" href="#">Guna reka bentuk ini</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const T=[
+  {k:'klasik',n:'Klasik',c:'#8C2A3B',f:'#F6EEDF',line:'Sampul berlilin dan kad berenda. Tradisional, tenang dan elegan.',tags:['Cop lilin','Renda','Elegan'],p:[49,59],
+   s:['Tekan cop lilin untuk membuka sampul.','Kad berenda terbuka, lengkap dengan nama tetamu.','Baca butiran majlis, aturcara dan peta lokasi.','Hantar RSVP dan tinggalkan ucapan.']},
+  {k:'piring',n:'Piring Hitam',c:'#E4AA30',f:'#1E1A16',line:'Jemputan dalam bentuk piring hitam. Setiap trek satu bahagian majlis.',tags:['Muzik','Trek','Gelap'],p:[69,89],
+   s:['Pilih satu piring daripada tiga sampul.','Piring berputar dan lagu tema dimainkan.','Leret dari trek ke trek: tarikh, aturcara, lokasi.','Side B: RSVP, ucapan dan kredit akhir.']},
+  {k:'jalan',n:'Jalan',c:'#8FAA86',f:'#1E1A16',line:'Tetamu bantu pengantin ketuk pintu, kemudian ikut kereta ke majlis.',tags:['Ketuk pintu','Perjalanan','Hadiah Shopee'],p:[69,89],
+   s:['Ketuk pintu tiga kali untuk memberi salam.','Kereta pengantin mula bergerak.','Tatal: papan tanda jalan membawa ke setiap bahagian majlis.','Sampai di dewan: RSVP, ucapan dan senarai hadiah Shopee.']},
+  {k:'surat',n:'Surat',c:'#3D6CB4',f:'#F6EEDF',line:'Posmen datang ke depan rumah membawa sepucuk surat jemputan.',tags:['Posmen','Tarik pita','Selak halaman'],p:[69,89],
+   s:['Posmen datang menghantar surat.','Tarik pita merah untuk membuka sampul.','Selak surat halaman demi halaman.','Hantar kad balasan (RSVP) dan catatan ucapan.']},
+  {k:'bonceng',n:'Bonceng',c:'#EE93B6',f:'#1E1A16',line:'Pengantin naik kapcai berhias. Jalan bergerak mengikut tatal skrin.',tags:['Kapcai','Tatal','Ceria'],p:[69,89],
+   s:['Ketuk pintu rumah teres pengantin perempuan.','Pengantin berdua naik kapcai berhias.','Tatal: jalan bergerak di bawah motosikal.','Sampai ke majlis: RSVP dan ucapan.']}
+];
+const SHELVES=[['Elegan','#E59A3C',['klasik','surat']],['Interaktif','#5B97D6',['jalan','bonceng']],['Muzik','#8E7CC3',['piring']]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const two=i=>String(i+1).padStart(2,'0');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const price=t=>`<b>RM${t.p[0]}</b><s>RM${t.p[1]}</s>`;
+const demo=k=>k==='klasik'?'/contoh':'/contoh?tpl='+k;
+
+// ---- the wall
+const wall=$('wall');
+wall.innerHTML=T.map((t,i)=>`<article class="fr" style="--c:${t.c}" data-i="${i}">
+  <button type="button" class="pic" data-k="${t.k}" aria-label="Buka ${esc(t.n)}"><img src="/img/tpl/${t.k}-poster.webp" alt="" width="300" height="400" ${i>1?'loading="lazy"':''}></button>
+  <div class="plac"><span class="mono no">No. ${two(i)}</span><h3>${esc(t.n)}</h3><p>${esc(t.line)}</p>
+  <div class="tags">${t.tags.map(x=>`<i>${esc(x)}</i>`).join('')}</div><div class="price">${price(t)}</div></div></article>`).join('');
+$('ticks').innerHTML=T.map((t,i)=>`<button type="button" data-i="${i}">${two(i)}<span>${esc(t.n)}</span></button>`).join('');
+const frames=[...wall.children],ticks=[...$('ticks').children];
+let cur=0;
+function lay(){
+  const mid=wall.scrollLeft+wall.clientWidth/2,step=frames[0].offsetWidth+parseFloat(getComputedStyle(wall).columnGap||0);
+  let best=0,bd=1e9;
+  frames.forEach((f,i)=>{const d=(f.offsetLeft+f.offsetWidth/2-mid)/step,a=Math.max(-2.2,Math.min(2.2,d));
+    f.style.setProperty('--r',(-a*26).toFixed(2)+'deg');f.style.setProperty('--z',(-Math.abs(a)*80).toFixed(1)+'px');
+    f.style.opacity=(1-Math.min(.5,Math.abs(a)*.22)).toFixed(3);if(Math.abs(d)<bd){bd=Math.abs(d);best=i}});
+  const max=wall.scrollWidth-wall.clientWidth;$('dot').style.left=(max>0?wall.scrollLeft/max*100:0)+'%';
+  if(best!==cur||!ticks[cur].classList.contains('on')){ticks.forEach((b,i)=>b.classList.toggle('on',i===best));cur=best}
+}
+let raf=0;const sched=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;lay()})};
+wall.addEventListener('scroll',sched,{passive:true});addEventListener('resize',sched);
+const go=i=>{i=Math.max(0,Math.min(T.length-1,i));const f=frames[i];wall.scrollTo({left:f.offsetLeft+f.offsetWidth/2-wall.clientWidth/2,behavior:reduce?'auto':'smooth'})};
+ticks.forEach(b=>b.onclick=()=>go(+b.dataset.i));
+$('aPrev').onclick=()=>go(cur-1);$('aNext').onclick=()=>go(cur+1);
+// a mouse wheel walks one print at a time, until the wall runs out
+let wheelT=0;
+wall.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const dir=Math.sign(e.deltaY);
+  if(!dir||(dir<0&&cur===0)||(dir>0&&cur===T.length-1))return;e.preventDefault();const now=Date.now();if(now-wheelT<420)return;wheelT=now;go(cur+dir)},{passive:false});
+// a mouse can drag the wall
+let dg=null,moved=false;
+wall.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;dg={x:e.clientX,s:wall.scrollLeft};moved=false});
+addEventListener('pointermove',e=>{if(!dg)return;const dx=e.clientX-dg.x;if(Math.abs(dx)>5&&!moved){moved=true;wall.classList.add('drag')}if(moved)wall.scrollLeft=dg.s-dx});
+addEventListener('pointerup',()=>{if(!dg)return;dg=null;if(moved){wall.classList.remove('drag');go(cur)}});
+wall.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;return}const b=e.target.closest('.pic');if(b)openT(b.dataset.k,e)},true);
+addEventListener('keydown',e=>{if(!$('ov').hidden)return;if(document.activeElement&&wall.contains(document.activeElement)){if(e.key==='ArrowRight'){go(cur+1)}if(e.key==='ArrowLeft'){go(cur-1)}}});
+
+// ---- the shelves
+$('lView').innerHTML=SHELVES.map(([n,c,ks])=>`<div class="shelf"><div class="sh-h"><h3>${n}</h3><span class="mono">${ks.length} reka bentuk</span></div>
+  <div class="stage" style="--pc:${c}"><span class="plank"></span>${ks.map(k=>{const t=T.find(x=>x.k===k);return `<button type="button" class="sb" data-k="${k}" aria-label="Buka ${esc(t.n)}"><img src="/img/tpl/${k}-poster.webp" alt="" loading="lazy"><b>${esc(t.n)}</b><span>RM${t.p[0]} · <s>RM${t.p[1]}</s></span></button>`}).join('')}</div></div>`).join('');
+$('lView').addEventListener('click',e=>{const b=e.target.closest('.sb');if(b)openT(b.dataset.k,e)});
+const view=g=>{$('vG').setAttribute('aria-pressed',g);$('vL').setAttribute('aria-pressed',!g);$('gView').hidden=!g;$('lView').hidden=g;$('passing').textContent=g?'Anda sedang berjalan melepasi':'Semua reka bentuk';document.querySelector('.arrows').style.visibility=g?'':'hidden';if(g)sched()};
+$('vG').onclick=()=>view(true);$('vL').onclick=()=>view(false);
+
+// ---- the detail page
+const ov=$('ov'),fan=$('fan');let fi=0,openK=null,opener=null;
+function layFan(){[...fan.children].forEach((im,j)=>{const o=j-fi;let tr,op=1;
+  if(o===0)tr='translateX(-50%)';
+  else if(o>0)tr=`translateX(calc(-50% + ${o*30}px)) translateZ(${-o*70}px) rotateY(${-o*9}deg)`;
+  else{tr=`translateX(calc(-50% - 6px)) rotateY(${o===-1?78:86}deg)`;op=o===-1?.55:0}
+  im.style.transform=tr;im.style.opacity=op;im.style.zIndex=10-Math.abs(o)});
+  [...$('fd').children].forEach((d,j)=>d.classList.toggle('on',j===fi))}
+const flipTo=j=>{fi=(j+4)%4;layFan()};
+fan.addEventListener('click',()=>{if(!swiped)flipTo(fi+1)});
+let sx=null,swiped=false;
+fan.addEventListener('pointerdown',e=>{sx=e.clientX;swiped=false});
+fan.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){swiped=true;flipTo(fi+(dx<0?1:-1));setTimeout(()=>swiped=false,50)}});
+function openT(k,e,push=true){
+  const i=T.findIndex(t=>t.k===k);if(i<0)return;const t=T[i];openK=k;opener=e&&e.target&&e.target.closest('button');
+  $('oNo').textContent=`No. ${two(i)} / ${two(T.length-1)}`;$('oN').textContent=t.n;$('oL').textContent=t.line;
+  $('oP').innerHTML=`${price(t)}<small>Harga pelancaran</small>`;
+  $('oS').innerHTML=t.s.map((x,j)=>`<li><span>${two(j)}</span>${esc(x)}</li>`).join('');
+  $('oT').innerHTML=t.tags.map(x=>`<i>${esc(x)}</i>`).join('');
+  $('oDemo').href=demo(k);$('oUse').href='/akaun?tpl='+k+'#baru';
+  fan.innerHTML=[1,2,3,4].map(n=>`<img src="/img/tpl/${k}-${n}.webp" alt="Contoh skrin ${n} kad ${esc(t.n)}" width="390" height="780">`).join('');
+  $('fd').innerHTML=[0,1,2,3].map(j=>`<button type="button" aria-label="Skrin ${j+1}"></button>`).join('');
+  [...$('fd').children].forEach((b,j)=>b.onclick=()=>flipTo(j));fi=0;layFan();
+  const x=e&&e.clientX!=null&&e.clientX?e.clientX:innerWidth/2,y=e&&e.clientY?e.clientY:innerHeight/2;
+  ov.style.setProperty('--oc',t.c);ov.style.setProperty('--of',t.f);ov.style.setProperty('--x',x+'px');ov.style.setProperty('--y',y+'px');
+  ov.style.setProperty('--R',Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+20+'px');
+  document.querySelector('meta[name=theme-color]').content=t.c;
+  ov.hidden=false;ov.scrollTop=0;document.documentElement.style.overflow='hidden';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('open')));
+  if(push)history.pushState({k},'','#'+k);
+  setTimeout(()=>$('oX').focus({preventScroll:true}),reduce?0:400);
+}
+function closeT(pop){if(ov.hidden)return;
+  if(!pop&&history.state&&history.state.k){history.back();return}
+  const b=opener;if(b){const r=b.getBoundingClientRect();ov.style.setProperty('--x',r.left+r.width/2+'px');ov.style.setProperty('--y',r.top+r.height/2+'px')}
+  ov.classList.remove('open');document.querySelector('meta[name=theme-color]').content='#F1EADC';
+  const done=()=>{ov.hidden=true;document.documentElement.style.overflow='';if(b)b.focus({preventScroll:true})};
+  reduce?done():setTimeout(done,700);openK=null;
+  if(!pop&&location.hash)history.replaceState(null,'',location.pathname+location.search);
+}
+$('oX').onclick=()=>closeT(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeT(false)});
+addEventListener('popstate',e=>{if(e.state&&e.state.k)openT(e.state.k,null,false);else closeT(true)});
+
+// start: centre the first print; a shared link to #jalan opens that design
+requestAnimationFrame(()=>{lay();const h=location.hash.slice(1);if(T.some(t=>t.k===h)){const i=T.findIndex(t=>t.k===h);wall.scrollLeft=frames[i].offsetLeft+frames[i].offsetWidth/2-wall.clientWidth/2;history.replaceState(null,'',location.pathname);openT(h,null,true)}});
+</script>
 </body>
 </html>
