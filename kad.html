@@ -526,6 +526,20 @@ async function loadCard(){
   return {d:w.d,media,status:w.status};
 }
 
+// ---- design: a card made with another design opens that design at this same link
+const TPLS=['piring','jalan','surat','bonceng'];
+const cardP=loadCard().catch(()=>null);
+{
+  const c=await cardP;
+  const t=demo?new URLSearchParams(location.search).get('tpl'):(c&&c.d&&c.d.tpl);
+  if(TPLS.includes(t)){
+    try{
+      const r=await fetch('/'+t+'.html');
+      if(r.ok){const h=await r.text();document.open();document.write(h);document.close();await new Promise(()=>{})}
+    }catch(e){}
+  }
+}
+
 function render(D,media){
   const L=D.lelaki,P=D.perempuan,hostChild=D.pihak==='lelaki'?L:P,other=D.pihak==='lelaki'?P:L;
   const pair=`${L.panggilan} & ${P.panggilan}`;
@@ -697,7 +711,7 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$
 
 // ---- boot
 (async()=>{
-  let c=null;try{c=await loadCard()}catch(e){}
+  const c=await cardP;
   if(!c||c.blocked){$('loadT').innerHTML='Kad jemputan ini tidak dijumpai atau belum diaktifkan.<br><small>Sila semak link anda. Jika anda pemilik kad, log masuk di <a href="/akaun">halaman akaun</a> untuk pratonton.</small>';$('load').classList.add('msg');return}
   render(c.d,c.media||{});
   const tr=MUSIC[c.d.lagu]||MUSIC['its-you'];
