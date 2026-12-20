@@ -499,6 +499,7 @@ body.opened #menuB{transform:translate(-50%,0)}
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <script type="module">
+import {warnakan,temaNo} from '/js/tema.js';
 import {firestore,authLib,DEMO,demoNama,MUSIC,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum} from '/js/lib.js';
 const $=id=>document.getElementById(id);
 // ---- language: a demo follows the site's language (English unless BM was picked); a real card follows its own setting
@@ -552,11 +553,14 @@ const TPLS=['piring','jalan','surat','bonceng'];
 const cardP=loadCard().catch(()=>null);
 {
   const c=await cardP;
-  const t=demo?new URLSearchParams(location.search).get('tpl'):(c&&c.d&&c.d.tpl);
-  if(TPLS.includes(t)){
+  const qs=new URLSearchParams(location.search);
+  const t=demo?qs.get('tpl'):(c&&c.d&&c.d.tpl);
+  const k=TPLS.includes(t)?t:'klasik',n=temaNo(k,demo?qs.get('tema'):(c&&c.d&&c.d.tema));
+  // another design, or Klasik in another colour: load that page (recoloured) at this same link
+  if(TPLS.includes(t)||(n>1&&!window.__trTema)){
     try{
-      const r=await fetch('/'+t+'.html');
-      if(r.ok){const h=await r.text();document.open();document.write(h);document.close();await new Promise(()=>{})}
+      const r=await fetch('/'+(k==='klasik'?'kad':k)+'.html');
+      if(r.ok){const h=warnakan(await r.text(),k,n);window.__trTema=1;document.open();document.write(h);document.close();await new Promise(()=>{})}
     }catch(e){}
   }
 }
