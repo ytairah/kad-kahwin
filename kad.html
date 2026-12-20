@@ -710,7 +710,7 @@ const local=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(
 const ms=t=>t&&t.toMillis?t.toMillis():(typeof t==='number'?t:Date.now());
 const fmt=t=>{const d=new Date(ms(t));return isNaN(d)?'':d.toLocaleDateString(tx('ms-MY','en-GB'),{day:'numeric',month:'short'})+', '+d.toLocaleTimeString(tx('ms-MY','en-GB'),{hour:'numeric',minute:'2-digit'})};
 let TRW=null;
-const renderW=list=>{TRW=TRW||ucapanBergilir({ready:()=>!document.body.classList.contains('locked'),bottom:84,acc:'var(--wine)',tutup:tx('Tutup','Close')});TRW.set(list.map(w=>({name:w.name,msg:w.msg,time:fmt(w.at)})));$('wl').innerHTML=list.length?`<p class="trwn" style="opacity:.7;font-size:13px;text-align:center">${tx(`${list.length} ucapan diterima · dipaparkan bergilir di skrin`,`${list.length} wishes so far · they pop up on screen`)}</p>`:`<p class="empty">${tx('Jadilah yang pertama menghantar ucapan.','Be the first to leave a wish.')}</p>`;};
+const renderW=list=>{TRW=TRW||ucapanBergilir({host:(()=>{const h=document.createElement('div');$('wl').before(h);return h})(),acc:'var(--wine)',tutup:tx('Tutup','Close')});TRW.set(list.map(w=>({name:w.name,msg:w.msg,time:fmt(w.at)})));$('wl').innerHTML=list.length?`<p class="trwn" style="opacity:.7;font-size:13px;text-align:center">${tx(`${list.length} ucapan diterima`,`${list.length} wishes so far`)}</p>`:`<p class="empty">${tx('Jadilah yang pertama menghantar ucapan.','Be the first to leave a wish.')}</p>`;};
 const setLive=(on,t)=>{$('live').classList.toggle('off',!on);$('livet').textContent=t};
 const col=name=>demo?F.collection(F.db,name):F.collection(F.db,'weddings',slug,name);
 let ready=null;

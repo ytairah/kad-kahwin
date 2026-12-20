@@ -11,22 +11,26 @@ font:inherit;font-size:13px;line-height:1.35;opacity:0;transform:translateY(14px
 .trw p{margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .trw small{display:block;margin-top:3px;font-size:11px;opacity:.6}
 .trw .x{position:absolute;top:4px;right:6px;width:22px;height:22px;border:0;background:none;color:inherit;opacity:.5;font-size:16px;line-height:1;cursor:pointer;padding:0}
+.trwh{min-height:96px;display:flex;justify-content:center;align-items:flex-start;margin:6px 0 4px}
+.trw.inl{padding-right:12px;position:relative;left:auto;top:auto;bottom:auto;width:100%;max-width:360px;text-align:left}
 @media (prefers-reduced-motion:reduce){.trw{transition:opacity .2s;transform:none}}`;
 
-export function ucapanBergilir({ready=()=>true,top=null,bottom=24,lead='',tutup='Tutup',acc,bg,fg}={}){
+// host: an element in the wishes section; the card sits there and only turns while that section is on screen
+export function ucapanBergilir({host=null,ready=()=>true,top=null,bottom=24,lead='',tutup='Tutup',acc,bg,fg}={}){
   const st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
   const el=document.createElement('div');el.className='trw';el.setAttribute('role','status');el.setAttribute('aria-live','polite');
-  if(top!=null)el.style.top=`calc(${top}px + env(safe-area-inset-top))`;else el.style.bottom=`calc(${bottom}px + env(safe-area-inset-bottom))`;
+  let seen=!host;
+  if(host){el.classList.add('inl');host.classList.add('trwh');new IntersectionObserver(es=>{seen=es.some(e=>e.isIntersecting);if(seen&&!el.classList.contains('on'))show()},{threshold:.2}).observe(host)}
+  else if(top!=null)el.style.top=`calc(${top}px + env(safe-area-inset-top))`;else el.style.bottom=`calc(${bottom}px + env(safe-area-inset-bottom))`;
   if(acc)el.style.setProperty('--trw-acc',acc);if(bg)el.style.setProperty('--trw-bg',bg);if(fg)el.style.setProperty('--trw-fg',fg);
-  document.body.appendChild(el);
+  (host||document.body).appendChild(el);
   let list=[],i=0,off=false;
   const show=()=>{
-    const end=document.scrollingElement.scrollHeight-innerHeight-scrollY<280&&document.scrollingElement.scrollHeight>innerHeight*1.5; // keep the page's ending (and the logo) clear
-    if(off||document.hidden||!list.length||!ready()||end){el.classList.remove('on');return}
+    if(off||document.hidden||!list.length||!ready()||!seen){el.classList.remove('on');return}
     const w=list[i%list.length];i++;
     const was=el.classList.contains('on');el.classList.remove('on');
-    setTimeout(()=>{el.innerHTML=`<span class="av" aria-hidden="true">${esc((w.name||'?').trim()[0]||'?').toUpperCase()}</span><span class="tx"><b>${esc(w.name)}</b><p>${esc(w.msg)}</p>${w.time||lead?`<small>${esc(lead)}${lead&&w.time?' · ':''}${esc(w.time||'')}</small>`:''}</span><button class="x" type="button" aria-label="${esc(tutup)}">×</button>`;
-      el.querySelector('.x').onclick=()=>{off=true;el.classList.remove('on')};
+    setTimeout(()=>{el.innerHTML=`<span class="av" aria-hidden="true">${esc((w.name||'?').trim()[0]||'?').toUpperCase()}</span><span class="tx"><b>${esc(w.name)}</b><p>${esc(w.msg)}</p>${w.time||lead?`<small>${esc(lead)}${lead&&w.time?' · ':''}${esc(w.time||'')}</small>`:''}</span>${host?'':`<button class="x" type="button" aria-label="${esc(tutup)}">×</button>`}`;
+      const x=el.querySelector('.x');if(x)x.onclick=()=>{off=true;el.classList.remove('on')};
       el.classList.add('on')},was?380:0)};
   setInterval(show,3000);
   return {
