@@ -16,32 +16,42 @@ service cloud.firestore {
 
     // One document per wedding card; the id is the card's link, e.g. irfan-nadia
     match /weddings/{slug} {
-      allow read: if resource.data.status == 'aktif'
+      // a link nobody has taken can be checked (it reads as empty)
+      allow read: if resource == null
+        || resource.data.status == 'aktif'
         || (signedIn() && resource.data.uid == request.auth.uid)
         || isAdmin();
       // a customer creates a draft; only an admin can make it live
       allow create: if signedIn()
         && slug.matches('^[a-z0-9][a-z0-9-]{2,39}$')
         && !(slug in ['akaun', 'admin', 'kad', 'contoh', 'index', 'api', 'assets', 'js', 'muzik', 'borang', 'daftar', 'login', 'songket', 'piring', 'jalan', 'surat', 'tiket', 'bonceng', 'jodoh', 'emboss', 'terma', 'soalan-lazim', 'hubungi', 'info', 'refund', 'privasi'])
-        && request.resource.data.keys().hasOnly(['uid', 'email', 'status', 'd', 'createdAt', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'status', 'd', 'createdAt', 'updatedAt', 'dari', 'hargaKhas'])
         && request.resource.data.uid == request.auth.uid
+        // moving a draft to its chosen link: a custom price may only come from the customer's own draft
+        && (!('hargaKhas' in request.resource.data)
+          || ('dari' in request.resource.data
+            && card(request.resource.data.dari).uid == request.auth.uid
+            && card(request.resource.data.dari).get('hargaKhas', 0) == request.resource.data.hargaKhas))
         && request.resource.data.status == 'draf'
         && request.resource.data.d is map;
       allow update: if isAdmin()
         || (signedIn() && resource.data.uid == request.auth.uid
-          && request.resource.data.keys().hasOnly(['uid', 'email', 'status', 'd', 'createdAt', 'updatedAt', 'hargaKhas'])
+          && request.resource.data.keys().hasOnly(['uid', 'email', 'status', 'd', 'createdAt', 'updatedAt', 'hargaKhas', 'dari'])
           && request.resource.data.get('hargaKhas', 0) == resource.data.get('hargaKhas', 0)
           && request.resource.data.uid == resource.data.uid
           && request.resource.data.status == resource.data.status
           && request.resource.data.d is map
           // the colour theme is fixed once the card is paid and live
           && (resource.data.status == 'draf' || request.resource.data.d.get('tema', 1) == resource.data.d.get('tema', 1)));
-      allow delete: if isAdmin();
+      // a temporary draft (draf-…) is removed when it moves to its chosen link
+      allow delete: if isAdmin()
+        || (signedIn() && resource.data.uid == request.auth.uid && resource.data.status == 'draf' && slug.matches('^draf-.*'));
 
       // couple photo and QR image (kept apart so the main document stays small)
       match /media/{m} {
         allow read: if isLive(slug) || isOwner(slug) || isAdmin();
-        allow write: if isOwner(slug) || isAdmin();
+        allow write: if isOwner(slug) || isAdmin()
+          || (signedIn() && getAfter(/databases/$(database)/documents/weddings/$(slug)).data.uid == request.auth.uid);
       }
 
       // guest wishes: anyone can post on a live card; the couple can remove one

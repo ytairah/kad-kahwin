@@ -35,8 +35,8 @@ export async function POST(request) {
         send_receipt: true,
         success_callback: `${origin}/api/chip`,
         success_redirect: balik,
-        failure_redirect: `${origin}/akaun?gagal=1#kad/${slug}`,
-        cancel_redirect: `${origin}/akaun?batal=1#kad/${slug}`,
+        failure_redirect: `${origin}/akaun?gagal=1#bayar/${slug}`,
+        cancel_redirect: `${origin}/akaun?batal=1#bayar/${slug}`,
       },
     });
   } catch (e) {

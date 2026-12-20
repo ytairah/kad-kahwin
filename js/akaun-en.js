@@ -23,6 +23,13 @@ const D={
   // payment
   'Terima kasih! Kad anda kini aktif.':'Thank you! Your card is now active.',' Resit telah dihantar ke e-mel anda. Kongsi link kad kepada tetamu melalui tab ':' A receipt has been sent to your email. Share the card link with your guests from the ',
   'Tempoh kad ini telah tamat (4 bulan selepas tarikh majlis). Tetamu tidak lagi boleh membukanya.':'This card has expired (4 months after the event date). Guests can no longer open it.',
+  'Menyediakan kad anda…':'Setting up your card…','Link belum dipilih':'Link not chosen yet','Link dipilih semasa bayaran':'You choose the link when you pay',
+  '. Isi butiran dan tekan ':'. Fill in the details and tap ','Simpan':'Save','. Bila siap, teruskan ke bayaran.':". When you're done, continue to payment.",
+  'Seterusnya: Bayar →':'Next: Pay →','Bayar dan aktifkan':'Pay and activate','Kad anda':'Your card','← Kembali ke butiran kad':'← Back to card details','Ubah butiran':'Edit details',
+  'Pilih link kad anda':'Choose your card link','Huruf kecil, nombor dan tanda sempang sahaja. Link ini dikongsi kepada tetamu dan tidak boleh ditukar selepas bayaran.':"Lowercase letters, numbers and hyphens only. You share this link with guests, and it can't be changed after payment.",
+  'Link perlu 3–40 aksara: huruf kecil, nombor atau tanda sempang.':'The link needs 3–40 characters: lowercase letters, numbers or hyphens.','Menyemak…':'Checking…',
+  'Link ini sudah digunakan. Cuba link lain.':'This link is taken. Try another one.','Link ini sudah digunakan. Sila pilih link lain.':'This link is taken. Please choose another one.',
+  'Sila pilih link kad yang sah.':'Please choose a valid card link.','Menyimpan link…':'Saving the link…',
   'Aktifkan kad anda':'Activate your card','Kad ini masih ':'This card is still a ','draf':'draft',
   ', jadi hanya anda boleh melihatnya. Selepas bayaran, kad terus aktif supaya tetamu boleh membuka, RSVP dan menghantar ucapan sehingga 4 bulan selepas majlis.':', so only you can see it. Once paid, it goes live right away so guests can open it, RSVP and send wishes until 4 months after the event.',
   'Saya setuju dengan ':'I agree to the ','Terma':'Terms',' dan ':' and ','Polisi refund':'Refund Policy',
@@ -97,6 +104,8 @@ const BLN3={Jan:'Jan',Feb:'Feb',Mac:'Mar',Apr:'Apr',Mei:'May',Jun:'Jun',Jul:'Jul
 const R=[
   [/^Sila isi: (.*)\.$/,(m,a)=>'Please fill in: '+a.split(', ').map(x=>tr(x)).join(', ')+'.'],
   [/^Ralat (\d+)$/,(m,a)=>'Error '+a],
+  [/^✓ (.*) boleh digunakan$/,(m,a)=>`✓ ${a} is available`],
+  [/^Link tidak dapat disimpan \((.*)\)\.$/,(m,a)=>`The link couldn't be saved (${a}).`],
   [/^Kad tidak dapat dibuat \((.*)\)\.$/,(m,a)=>`The card couldn't be created (${a}).`],
   [/^Senarai kad tidak dapat dimuatkan \((.*)\)\.$/,(m,a)=>`Your cards couldn't be loaded (${a}).`],
   [/^Tidak dapat disimpan \((.*)\)\. Jika gambar terlalu besar, cuba gambar yang lebih kecil\.$/,(m,a)=>`Couldn't save (${a}). If the picture is too big, try a smaller one.`],

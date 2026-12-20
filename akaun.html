@@ -44,7 +44,8 @@ addEventListener('hashchange',()=>USER&&route());
 
 function route(){clean();const h=location.hash.slice(1);
   if(h.startsWith('kad/'))return manage(h.slice(4));
-  if(h==='baru')return createView();
+  if(h==='baru')return newDraft();
+  if(h.startsWith('bayar/'))return payView(h.slice(6));
   listView()}
 
 // ---------- my cards
@@ -53,34 +54,25 @@ async function listView(){
   try{const s=await F.getDocs(F.query(F.collection(F.db,'weddings'),F.where('uid','==',USER.uid)));
     const el=document.getElementById('list');
     if(s.empty){el.innerHTML=`<div class="box"><h2>Selamat datang!</h2><p>Anda belum ada kad jemputan. Mulakan dengan menekan <b>Buat kad baharu</b>. Anda boleh isi butiran majlis, lihat pratonton dan ubah bila-bila masa.</p><a class="btn fill" href="#baru">+ Buat kad baharu</a></div>`;return}
-    el.innerHTML=s.docs.map(d=>{const w=d.data(),D=w.d||{};return `<div class="cardi"><div><span class="badge ${w.status}">${STATUS[w.status]||w.status}</span><h3 style="margin-top:6px">${esc((D.lelaki||{}).panggilan||'?')} &amp; ${esc((D.perempuan||{}).panggilan||'?')}</h3><div class="muted small">${esc(tarikhPanjang(D.tarikh)||'Tarikh belum diisi')} · ${esc(tplName(D.tpl))} · ${esc(location.host)}/${esc(d.id)}</div></div><div class="row"><a class="btn sm ghost" href="/${esc(d.id)}" target="_blank" rel="noopener">Lihat kad</a><a class="btn sm fill" href="#kad/${esc(d.id)}">Urus</a></div></div>`}).join('')}
+    el.innerHTML=s.docs.map(d=>{const w=d.data(),D=w.d||{};return `<div class="cardi"><div><span class="badge ${w.status}">${STATUS[w.status]||w.status}</span><h3 style="margin-top:6px">${esc((D.lelaki||{}).panggilan||'?')} &amp; ${esc((D.perempuan||{}).panggilan||'?')}</h3><div class="muted small">${esc(tarikhPanjang(D.tarikh)||'Tarikh belum diisi')} · ${esc(tplName(D.tpl))} · ${d.id.startsWith('draf-')?'Link belum dipilih':esc(location.host)+'/'+esc(d.id)}</div></div><div class="row"><a class="btn sm ghost" href="/${esc(d.id)}" target="_blank" rel="noopener">Lihat kad</a><a class="btn sm fill" href="#kad/${esc(d.id)}">Urus</a></div></div>`}).join('')}
   catch(e){document.getElementById('list').innerHTML=`<div class="msg bad">Senarai kad tidak dapat dimuatkan (${esc(e.code||e.message)}).</div>`}
 }
 
-// ---------- create a new card: names → link
-function createView(){
-  app.innerHTML=`<p><a href="#">← Kad Saya</a></p><div class="box"><h1 style="font-size:34px">Kad baharu</h1><p class="muted">Mula dengan nama panggilan pengantin. Butiran lain boleh diisi selepas ini.</p>
-  <form id="cf" class="grid" novalidate>
-    <label>Nama panggilan pengantin lelaki<input id="cL" maxlength="30" placeholder="cth. Irfan"></label>
-    <label>Nama panggilan pengantin perempuan<input id="cP" maxlength="30" placeholder="cth. Nadia"></label>
-    <label class="full">Link kad anda<span class="hint">Huruf kecil, nombor dan tanda sempang sahaja. Tidak boleh ditukar selepas dibuat.</span>
-      <div class="row" style="flex-wrap:nowrap"><span class="muted small" style="white-space:nowrap">${esc(location.host)}/</span><input id="cS" maxlength="40" placeholder="irfan-nadia"></div></label>
-    <div class="full"><label>Reka bentuk<span class="hint">Boleh ditukar bila-bila masa selepas ini.</span></label>${tplHTML(pickedTpl())}</div>
-    <div class="full row"><button class="btn fill" id="cB" type="submit">Buat kad</button></div>
-  </form><div id="cM"></div></div>`;
-  const $=id=>document.getElementById(id);let touched=false;
-  const auto=()=>{if(!touched)$('cS').value=slugify($('cL').value+' '+$('cP').value)};
-  $('cL').oninput=auto;$('cP').oninput=auto;$('cS').oninput=()=>{touched=true;$('cS').value=slugify($('cS').value)};
-  $('cf').onsubmit=async e=>{e.preventDefault();const L=$('cL').value.trim(),P=$('cP').value.trim(),s=$('cS').value.trim();const say=(t,k='bad')=>$('cM').innerHTML=`<div class="msg ${k}">${esc(t)}</div>`;
-    if(!L||!P)return say('Sila isi kedua-dua nama panggilan.');
-    if(!validSlug(s))return say('Link perlu 3–40 aksara: huruf kecil, nombor atau tanda sempang, dan bukan perkataan simpanan.');
-    $('cB').disabled=true;
-    const d=BLANK();d.lelaki.panggilan=L;d.perempuan.panggilan=P;d.tpl=(document.querySelector('#cf input[name=tpl]:checked')||{}).value||'klasik';d.tema=temaNo(d.tpl,new URLSearchParams(location.search).get('tema'));
-    try{const ref=F.doc(F.db,'weddings',s);
-      const mine=await F.getDoc(ref).then(x=>x.exists(),()=>false);if(mine){$('cB').disabled=false;return say('Anda sudah ada kad dengan link ini.')}
-      await F.setDoc(ref,{uid:USER.uid,email:USER.email||'',status:'draf',d,createdAt:F.serverTimestamp(),updatedAt:F.serverTimestamp()});
-      location.hash='kad/'+s}
-    catch(err){$('cB').disabled=false;say(err.code==='permission-denied'?'Link ini sudah digunakan. Sila pilih link lain.':'Kad tidak dapat dibuat ('+(err.code||err.message)+').')}};
+// ---------- a new card: made at once as a draft with a temporary link, then straight to the edit page.
+// The real link is chosen on the payment page. An untouched draft (d.baru) is reused, not duplicated.
+const isTmp=s=>String(s).startsWith('draf-');
+async function newDraft(){
+  app.innerHTML='<p class="muted">Menyediakan kad anda…</p>';
+  const tpl=pickedTpl(),tema=temaNo(tpl,new URLSearchParams(location.search).get('tema'));
+  try{const s=await F.getDocs(F.query(F.collection(F.db,'weddings'),F.where('uid','==',USER.uid)));
+    const old=s.docs.find(x=>isTmp(x.id)&&x.data().status==='draf'&&(x.data().d||{}).baru);let id;
+    if(old){id=old.id;const d=old.data().d;if(d.tpl!==tpl||d.tema!==tema)await F.updateDoc(old.ref,{d:{...d,tpl,tema},updatedAt:F.serverTimestamp()})}
+    else{id='draf-'+Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('');
+      const d=BLANK();d.lelaki={panggilan:'Irfan',penuh:'Irfan Zulkifli',bin:'bin Zulkifli'};d.perempuan={panggilan:'Nadia',penuh:'Nadia Hakim',bin:'binti Hakim'};
+      d.hashtag='#IrfanNadiaSelamanya';d.tpl=tpl;d.tema=tema;d.baru=true;
+      await F.setDoc(F.doc(F.db,'weddings',id),{uid:USER.uid,email:USER.email||'',status:'draf',d,createdAt:F.serverTimestamp(),updatedAt:F.serverTimestamp()})}
+    history.replaceState(null,'','/akaun#kad/'+id);route()}
+  catch(e){app.innerHTML=`<p><a href="#">← Kad Saya</a></p><div class="msg bad">Kad tidak dapat dibuat (${esc(e.code||e.message)}). Sila cuba lagi.</div>`}
 }
 
 // ---------- manage one card
@@ -90,7 +82,7 @@ async function manage(slug){
   try{const s=await F.getDoc(ref);if(!s.exists())throw {code:'not-found'};w=s.data()}catch(e){app.innerHTML=`<p><a href="#">← Kad Saya</a></p><div class="msg bad">Kad tidak dijumpai atau anda tiada akses.</div>`;return}
   const D=w.d;
   app.innerHTML=`<p><a href="#">← Kad Saya</a></p>
-  <div class="row" style="justify-content:space-between"><div><span class="badge ${w.status}">${STATUS[w.status]||w.status}</span><h1 style="font-size:38px;margin-top:6px" id="mT"></h1><div class="muted small">${esc(location.host)}/${esc(slug)}</div></div>
+  <div class="row" style="justify-content:space-between"><div><span class="badge ${w.status}">${STATUS[w.status]||w.status}</span><h1 style="font-size:38px;margin-top:6px" id="mT"></h1><div class="muted small">${isTmp(slug)?'Link dipilih semasa bayaran':esc(location.host)+'/'+esc(slug)}</div></div>
   <a class="btn" href="/${esc(slug)}" target="_blank" rel="noopener">Pratonton kad ↗</a></div>
   <div id="payW"></div>
   <div class="tabs" role="tablist"><button role="tab" data-t="butiran" aria-selected="true">Butiran kad</button><button role="tab" data-t="rsvp">RSVP</button><button role="tab" data-t="ucapan">Ucapan</button><button role="tab" data-t="hadiah">Hadiah</button><button role="tab" data-t="kongsi">Kongsi</button></div>
@@ -102,13 +94,38 @@ async function manage(slug){
   payBox(slug,w,D);
 }
 
+// ---------- payment page: choose the link (first time), then pay
+async function payView(slug,msg){
+  app.innerHTML='<p class="muted">Memuatkan…</p>';
+  let w;try{const s=await F.getDoc(F.doc(F.db,'weddings',slug));if(!s.exists())throw 0;w=s.data()}catch(e){app.innerHTML=`<p><a href="#">← Kad Saya</a></p><div class="msg bad">Kad tidak dijumpai atau anda tiada akses.</div>`;return}
+  if(w.status!=='draf'){location.hash='kad/'+slug;return}
+  const D=w.d||{};
+  app.innerHTML=`<p><a href="#kad/${esc(slug)}">← Kembali ke butiran kad</a></p><h1 style="font-size:38px">Bayar dan aktifkan</h1>
+  <div class="box"><div class="muted small">Kad anda</div><h2 style="font-size:26px;margin:4px 0">${esc(D.lelaki&&D.lelaki.panggilan||'?')} &amp; ${esc(D.perempuan&&D.perempuan.panggilan||'?')}</h2>
+  <div class="muted small">${esc(tarikhPanjang(D.tarikh)||'Tarikh belum diisi')} · ${esc(tplName(D.tpl))}</div>
+  <div class="row" style="margin-top:10px"><a class="btn sm ghost" href="/${esc(slug)}" target="_blank" rel="noopener">Pratonton kad ↗</a><a class="btn sm ghost" href="#kad/${esc(slug)}">Ubah butiran</a></div></div>
+  <div id="payW" style="margin-top:16px"></div>`;
+  payBox(slug,w,D,msg,true);
+}
+// A temporary draft link becomes the chosen link: the card and its media move in one batch
+async function pindah(from,to,w){
+  const b=F.writeBatch(F.db),mOld=F.doc(F.db,'weddings',from,'media','main');
+  const m=await F.getDoc(mOld).catch(()=>null);
+  const data={uid:w.uid,email:w.email||'',status:'draf',d:w.d,createdAt:w.createdAt||F.serverTimestamp(),updatedAt:F.serverTimestamp(),dari:from};
+  if(w.hargaKhas)data.hargaKhas=w.hargaKhas;
+  b.set(F.doc(F.db,'weddings',to),data);
+  if(m&&m.exists()){b.set(F.doc(F.db,'weddings',to,'media','main'),m.data());b.delete(mOld)}
+  b.delete(F.doc(F.db,'weddings',from));await b.commit()}
+// Is a link free? A missing card can be read (it is empty); someone else's draft cannot
+async function linkBebas(s){try{return !(await F.getDoc(F.doc(F.db,'weddings',s))).exists()}catch(e){return false}}
+
 // ---------- payment: a draft card is activated by paying through CHIP
 const rm=sen=>'RM'+(sen/100).toFixed(sen%100?2:0);
 const HARGA0={klasik:{sen:4900,biasa:5900,promo:true},interaktif:{sen:6900,biasa:8900,promo:true}};
 async function api(path,body){const t=await A.auth.currentUser.getIdToken();
   const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+t},body:JSON.stringify(body)});
   let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||'Ralat '+r.status);return j}
-function payBox(slug,w,D){
+function payBox(slug,w,D,msg,full){
   const el=document.getElementById('payW');if(!el)return;
   const q=new URLSearchParams(location.search);
   const tidyUrl=()=>history.replaceState(null,'','/akaun'+location.hash);
@@ -116,9 +133,18 @@ function payBox(slug,w,D){
     if(q.get('bayar')===slug){tidyUrl();el.innerHTML=`<div class="msg ok"><b>Terima kasih! Kad anda kini aktif.</b> Resit telah dihantar ke e-mel anda. Kongsi link kad kepada tetamu melalui tab <b>Kongsi</b>.</div>`}
     return}
   if(w.status==='tamat'){el.innerHTML=`<div class="msg info">Tempoh kad ini telah tamat (4 bulan selepas tarikh majlis). Tetamu tidak lagi boleh membukanya.</div>`;return}
+  // on the edit page a draft only shows a short note; payment has its own page
+  if(!full&&q.get('bayar')!==slug){
+    if(q.get('batal')||q.get('gagal')){location.hash='bayar/'+slug;return}
+    el.innerHTML=`<div class="msg info row" style="justify-content:space-between;gap:10px"><span>Kad ini masih <b>draf</b>. Isi butiran dan tekan <b>Simpan</b>. Bila siap, teruskan ke bayaran.</span><a class="btn sm fill" href="#bayar/${esc(slug)}" id="toPay">Seterusnya: Bayar →</a></div>`;
+    document.getElementById('toPay').onclick=async e=>{e.preventDefault();if(window.__simpan&&!(await window.__simpan()))return;location.hash='bayar/'+slug};
+    return}
+  const tmp=isTmp(slug);
   const k=(D.tpl&&D.tpl!=='klasik')?'interaktif':'klasik';
   el.innerHTML=`<div class="box pay"><h2 style="font-size:26px;margin:0">Aktifkan kad anda</h2>
     <p class="muted small" style="margin:6px 0 12px">Kad ini masih <b>draf</b>, jadi hanya anda boleh melihatnya. Selepas bayaran, kad terus aktif supaya tetamu boleh membuka, RSVP dan menghantar ucapan sehingga 4 bulan selepas majlis.</p>
+    ${tmp?`<label style="margin:4px 0 14px">Pilih link kad anda<span class="hint">Huruf kecil, nombor dan tanda sempang sahaja. Link ini dikongsi kepada tetamu dan tidak boleh ditukar selepas bayaran.</span>
+      <div class="row" style="flex-wrap:nowrap;margin-top:6px"><span class="muted small" style="white-space:nowrap;flex:none">${esc(location.host)}/</span><input id="pL" maxlength="40" placeholder="irfan-nadia"></div><div class="small" id="pLm" style="margin-top:6px"></div></label>`:''}
     <div class="row" style="align-items:baseline;gap:10px"><b id="pP" style="font:600 30px/1 'Cormorant Garamond',serif"></b><s class="muted" id="pS"></s><span class="small muted" id="pN"></span></div>
     <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin:14px 0 12px;font-weight:400"><input type="checkbox" id="pT" style="width:auto;margin-top:3px"> <span>Saya setuju dengan <a href="/terma" target="_blank" rel="noopener">Terma</a> dan <a href="/terma#refund" target="_blank" rel="noopener">Polisi refund</a>.</span></label>
     <div class="row"><button class="btn fill" id="pB" type="button">Bayar &amp; aktifkan</button></div>
@@ -133,12 +159,26 @@ function payBox(slug,w,D){
   fetch('/api/harga').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.klasik){H=j;showP(H[kOf(D.tpl)])}}).catch(()=>{});
   // the price follows the design picked in the form below (it is charged for the design that is saved)
   document.addEventListener('change',e=>{if(e.target.name==='tpl'&&$('pP'))showP(H[kOf(e.target.value)])})}
+  const okLink=v=>validSlug(v)&&!isTmp(v);let cekN=0;
+  const cek=async()=>{const v=$('pL').value,n=++cekN,m=$('pLm');
+    if(!okLink(v)){m.innerHTML=v?'<span style="color:#b3261e">Link perlu 3–40 aksara: huruf kecil, nombor atau tanda sempang.</span>':'';return false}
+    m.innerHTML='<span class="muted">Menyemak…</span>';const ok=await linkBebas(v);if(n!==cekN)return ok;
+    m.innerHTML=ok?`<span style="color:#1b6b3a">✓ ${esc(location.host)}/${esc(v)} boleh digunakan</span>`:'<span style="color:#b3261e">Link ini sudah digunakan. Cuba link lain.</span>';return ok};
+  if(tmp){let t;$('pL').value=slugify(((D.lelaki||{}).panggilan||'')+' '+((D.perempuan||{}).panggilan||''));
+    $('pL').oninput=()=>{const c=slugify($('pL').value);if($('pL').value!==c&&!/-$/.test($('pL').value))$('pL').value=c;clearTimeout(t);t=setTimeout(cek,400)};cek()}
+  if(msg)say(msg);
   $('pB').onclick=async()=>{say('');
     if(!D.tarikh)return say('Sila isi <b>tarikh majlis</b> dalam butiran kad dahulu.');
     if(!$('pT').checked)return say('Sila tandakan persetujuan dengan Terma dan Polisi refund.');
+    let s=slug;
+    if(tmp){const v=$('pL').value.replace(/-+$/,'');$('pL').value=v;if(!okLink(v))return say('Sila pilih link kad yang sah.');
+      $('pB').disabled=true;if(!(await cek())){$('pB').disabled=false;return say('Link ini sudah digunakan. Sila pilih link lain.')}
+      $('pB').textContent='Menyimpan link…';
+      try{await pindah(slug,v,w);s=v;history.replaceState(null,'','/akaun#bayar/'+v)}
+      catch(e){$('pB').disabled=false;$('pB').textContent='Bayar & aktifkan';return say(e.code==='permission-denied'?'Link ini sudah digunakan. Sila pilih link lain.':'Link tidak dapat disimpan ('+esc(e.code||e.message)+').')}}
     $('pB').disabled=true;$('pB').textContent='Membuka halaman bayaran…';
-    try{const j=await api('/api/bayar',{slug});location.href=j.url}
-    catch(e){$('pB').disabled=false;$('pB').textContent='Bayar & aktifkan';say(esc(e.message))}};
+    try{const j=await api('/api/bayar',{slug:s});location.href=j.url}
+    catch(e){if(s!==slug)return payView(s,esc(e.message));$('pB').disabled=false;$('pB').textContent='Bayar & aktifkan';say(esc(e.message))}};
   if(q.get('batal')||q.get('gagal')){tidyUrl();say(q.get('batal')?'Pembayaran dibatalkan. Anda boleh cuba semula bila-bila masa.':'Pembayaran tidak berjaya. Tiada caj dibuat; sila cuba semula.','info')}
   if(q.get('bayar')===slug){
     $('pB').disabled=true;say('Mengesahkan bayaran anda…','info');
@@ -195,7 +235,7 @@ async function editForm(slug,D,setT,st){
   const mediaHTML=m=>`<div class="full"><label>${esc(m.label)}<span class="hint">${esc(m.hint)}</span></label><div class="row" style="margin-top:8px">${media[m.media]?`<img class="thumb" src="${media[m.media]}" alt="">`:'<div class="thumb" style="display:grid;place-items:center;color:var(--mute);font-size:12px">Tiada</div>'}<div style="display:grid;gap:8px"><input type="file" accept="image/*" data-media="${m.media}" data-max="${m.max}" data-q="${m.q}">${media[m.media]?`<button type="button" class="btn sm danger" data-mdel="${m.media}">Buang gambar</button>`:''}</div></div></div>`;
   const secs=()=>SECTIONS.filter(([t])=>t!=='Gambar'||(window.__tplNow||'klasik')==='klasik');
   const draw=()=>{pane.innerHTML=secs().map(([t,fs,open])=>`<details class="sec" data-t="${t}" ${open?'open':''}><summary>${t}</summary><div class="in grid">${fs.map(f=>f.rep?`<div class="full rep" data-rep="${f.rep}">${repHTML(f)}</div>`:f.media?mediaHTML(f):fieldHTML(f,get(D,f.p),`data-p="${f.p}"`)).join('')}</div></details>`).join('')+
-    `<div class="save"><span class="small muted" id="sv"></span><a class="btn" href="/${esc(slug)}" target="_blank" rel="noopener">Pratonton ↗</a><button class="btn fill" id="saveB" type="button">Simpan</button></div><div id="sM"></div>`;
+    `<div class="save"><span class="small muted" id="sv"></span><a class="btn" href="/${esc(slug)}" target="_blank" rel="noopener">Pratonton ↗</a><button class="btn${st==='draf'?'':' fill'}" id="saveB" type="button">Simpan</button>${st==='draf'?`<button class="btn fill" id="nextB" type="button">Seterusnya: Bayar →</button>`:''}</div><div id="sM"></div>`;
     bind()};
   const openNow=()=>Object.fromEntries([...pane.querySelectorAll('details.sec')].map(d=>[d.dataset.t,d.open]));
   const redraw=()=>{const o=openNow();draw();pane.querySelectorAll('details.sec').forEach(d=>{if(d.dataset.t in o)d.open=o[d.dataset.t]})};
@@ -213,16 +253,19 @@ async function editForm(slug,D,setT,st){
       const upd=()=>{const a=nm(D.lelaki.panggilan),b=nm(D.perempuan.panggilan);hs.innerHTML=a&&b?[`#${a}${b}Selamanya`,`#Kisah${a}${b}`,`#${b}${a}Bersatu`,`#${a}Dan${b}`].map(t=>`<button type="button" class="chip" data-h="${esc(t)}">${esc(t)}</button>`).join(''):''};
       upd();pane.querySelectorAll('[data-p$="panggilan"]').forEach(x=>x.addEventListener('input',upd));
       hs.onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const i=pane.querySelector('[data-p="hashtag"]');i.value=b.dataset.h;i.dispatchEvent(new Event('input'))}}
-    document.getElementById('saveB').onclick=save}
+    document.getElementById('saveB').onclick=save;
+    const nx=document.getElementById('nextB');if(nx)nx.onclick=async()=>{if(await window.__simpan())location.hash='bayar/'+slug}}
   async function save(){const say=(t,k='bad')=>document.getElementById('sM').innerHTML=`<div class="msg ${k}">${t}</div>`;
     const miss=SECTIONS.flatMap(s=>s[1]).filter(f=>f.req&&!String(get(D,f.p)||'').trim()).map(f=>f.label);
-    if(miss.length)return say('Sila isi: '+miss.map(esc).join(', ')+'.');
+    if(miss.length){say('Sila isi: '+miss.map(esc).join(', ')+'.');return false}
+    let ok=false;delete D.baru;
     const b=document.getElementById('saveB');b.disabled=true;b.textContent='Menyimpan…';
     try{await F.updateDoc(F.doc(F.db,'weddings',slug),{d:D,updatedAt:F.serverTimestamp()});
       if(mediaDirty){await F.setDoc(mref,{photo:media.photo||'',qr:media.qr||''});mediaDirty=false}
-      dirty=false;document.getElementById('sv').textContent='Disimpan ✓';say('Butiran kad telah disimpan. Tekan <b>Pratonton</b> untuk melihat kad.','ok')}
+      dirty=false;document.getElementById('sv').textContent='Disimpan ✓';ok=true;say('Butiran kad telah disimpan. Tekan <b>Pratonton</b> untuk melihat kad.','ok')}
     catch(e){say('Tidak dapat disimpan ('+esc(e.code||e.message)+'). Jika gambar terlalu besar, cuba gambar yang lebih kecil.')}
-    b.disabled=false;b.textContent='Simpan'}
+    b.disabled=false;b.textContent='Simpan';return ok}
+  window.__simpan=()=>dirty||mediaDirty||D.baru?save():Promise.resolve(true);unsub.push(()=>{window.__simpan=null});
   const warn=e=>{if(dirty){e.preventDefault();e.returnValue=''}};addEventListener('beforeunload',warn);unsub.push(()=>removeEventListener('beforeunload',warn));
   draw();
 }
