@@ -16,12 +16,12 @@ async function bacaKad(slug) {
   return { uid: nilai(f.uid), status: nilai(f.status), galeri: nilai(f.galeri) === true, tarikh: (nilai(f.d) || {}).tarikh || '' };
 }
 
-// Guests can add photos from the wedding day (Malaysia time) until the end of the 7th day after it
+// Guests can add photos from the wedding day (Malaysia time) until the end of the day after it
 export function tempohGaleri(tarikh) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tarikh || '');
   if (!m) return null;
   const mula = Date.UTC(+m[1], +m[2] - 1, +m[3]) - 8 * 3600e3;
-  return { mula, tamat: mula + 8 * 86400e3 };
+  return { mula, tamat: mula + 2 * 86400e3 };
 }
 
 export async function POST(request) {

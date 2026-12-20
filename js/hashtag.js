@@ -15,9 +15,11 @@ export function hashtag(D,en){
 // "Share your photos" button under the names (and hashtag) when the couple has the guest gallery
 export function galeriBtn(c,slug,en){
   const at=document.getElementById('trhash')||document.getElementById('cpl');
-  if(!c||!c.galeri||c.status!=='aktif'||!at||document.getElementById('trgal'))return;
+  // live with the gallery → its page; a draft whose owner chose the gallery → the sample, so they see where it goes
+  const live=c&&c.galeri&&c.status==='aktif',mahu=c&&c.status!=='aktif'&&c.d&&c.d.mahuGaleri;
+  if(!(live||mahu)||!at||document.getElementById('trgal'))return;
   const p=document.createElement('p');p.id='trgal';p.style.cssText='margin:16px 0 0;text-align:center';
-  const a=document.createElement('a');a.href='/g/'+encodeURIComponent(slug);
+  const a=document.createElement('a');a.href=live?'/g/'+encodeURIComponent(slug):'/g/contoh';if(!live)a.target='_blank';
   a.textContent=en?'📷 Share your photos':'📷 Kongsi gambar majlis';
   a.style.cssText='display:inline-block;font:inherit;font-weight:600;color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:99px;padding:9px 18px';
   p.append(a);at.after(p);

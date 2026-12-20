@@ -64,16 +64,40 @@ button{font:inherit;cursor:pointer}
 .show .x{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:20px;padding:8px 14px;opacity:.3}
 .show .x:hover{opacity:1}
 /* printable poster */
-.poster{background:#fffdf8;color:#3a2a24;max-width:720px;margin:20px auto;padding:56px 40px;text-align:center;border-radius:6px}
-.poster .k{font:500 12px Jost;letter-spacing:.32em;text-transform:uppercase;color:#a8844a}
-.poster h1{font:italic 500 clamp(28px,8.5vw,56px)/1.05 "Cormorant Garamond",serif;color:#6a1729;margin:16px 0 4px;overflow-wrap:anywhere}
-.poster h2{font:500 30px "Cormorant Garamond",serif;margin:26px 0 4px}
-.poster .qrb{width:300px;max-width:80%;margin:22px auto 10px}
-.poster .qrb svg{width:100%;height:auto;display:block}
-.poster .u{font-size:15px;color:#7a6a5f;word-break:break-all}
-.poster .st{font-size:15px;color:#7a6a5f;margin-top:22px;line-height:1.7}
-.poster .ft{margin-top:34px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a8844a}
-@media print{body{background:#fff}.noprint{display:none!important}.poster{margin:0 auto;box-shadow:none}.wrap{padding:0}}
+/* printable QR poster and table cards: A4 (1 per sheet), A5 (2 per A4), A6 (4 per A4) */
+.pbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;margin:6px 0 16px}
+.pbar .sz{display:flex;border:1px solid var(--gold);border-radius:30px;overflow:hidden}
+.pbar .sz button{background:transparent;border:0;color:var(--cream);padding:9px 14px;font-size:13px}
+.pbar .sz button[aria-pressed=true]{background:var(--gold);color:#1b1513}
+.ptip{text-align:center;color:var(--mute);font-size:13px;margin:0 auto 14px;max-width:560px}
+.sheetw{overflow:hidden;margin:0 auto}
+.sheet{background:#fff;display:grid;box-shadow:0 10px 40px rgba(0,0,0,.4);transform-origin:top left}
+.sheet.a4{width:210mm;height:297mm;grid-template:1fr/1fr}
+.sheet.a5{width:297mm;height:210mm;grid-template:1fr/1fr 1fr}
+.sheet.a6{width:210mm;height:297mm;grid-template:1fr 1fr/1fr 1fr}
+.sheet.a5 .pc+.pc,.sheet.a6 .pc:nth-child(even){border-left:.2mm dashed #bbb}
+.sheet.a6 .pc:nth-child(n+3){border-top:.2mm dashed #bbb}
+.pc{--k:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#2e2724;font-family:Jost,sans-serif;padding:calc(var(--k)*22mm) calc(var(--k)*18mm);overflow:hidden}
+.sheet.a5 .pc{--k:.705}.sheet.a6 .pc{--k:.5}
+.pc::before{content:"";position:absolute;inset:calc(var(--k)*9mm);border:calc(var(--k)*.5mm) solid var(--c);pointer-events:none}
+.pc::after{content:"";position:absolute;inset:calc(var(--k)*11.5mm);border:calc(var(--k)*.25mm) solid var(--c);opacity:.45;pointer-events:none}
+.pc .kk{font-size:calc(var(--k)*3.6mm);letter-spacing:.34em;text-transform:uppercase;color:var(--c)}
+.pc h1{font:italic 500 calc(var(--k)*19mm)/1 "Cormorant Garamond",serif;margin:calc(var(--k)*3mm) 0 0;color:var(--c)}
+.pc .cam{width:calc(var(--k)*20mm);height:auto;margin:calc(var(--k)*6mm) 0 calc(var(--k)*4mm);color:var(--c)}
+.pc ol{list-style:none;padding:0;margin:0 0 calc(var(--k)*5mm);font-size:calc(var(--k)*4.4mm);line-height:1.5;letter-spacing:.04em;text-transform:uppercase}
+.pc ol b{color:var(--c);font-weight:500}
+.pc .qr{width:calc(var(--k)*62mm);margin:0 auto}
+.pc .qr svg{width:100%;height:auto;display:block}
+.pc .nm{font-size:calc(var(--k)*6mm);letter-spacing:.26em;text-transform:uppercase;margin-top:calc(var(--k)*6mm)}
+.pc .dt{font-size:calc(var(--k)*4mm);letter-spacing:.2em;color:#7a6a5f;margin-top:calc(var(--k)*1.5mm)}
+.pc .ht{font:italic 500 calc(var(--k)*7mm) "Cormorant Garamond",serif;color:var(--c);margin-top:calc(var(--k)*3mm)}
+.pc .lg{position:absolute;left:0;right:0;bottom:calc(var(--k)*14mm);display:flex;justify-content:center;align-items:center;gap:calc(var(--k)*2mm);font-size:calc(var(--k)*2.6mm);letter-spacing:.14em;color:#9a8b7f}
+.pc .lg img{height:calc(var(--k)*3.6mm);width:auto;opacity:.75}
+@media print{
+  body{background:#fff!important}.noprint{display:none!important}.wrap{padding:0;max-width:none}
+  .sheetw{overflow:visible;width:auto!important;height:auto!important}.sheet{box-shadow:none;transform:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -83,6 +107,7 @@ button{font:inherit;cursor:pointer}
 import {firestore,authLib,DEMO,demoNama,esc,toDate} from '/js/lib.js';
 import {cleanTag} from '/js/hashtag.js';
 import qrcode from '/js/qr.js';
+import {TEMA,temaNo} from '/js/tema.js';
 
 const $=id=>document.getElementById(id);
 const parts=location.pathname.split('/').filter(Boolean),qs=new URLSearchParams(location.search);
@@ -95,19 +120,19 @@ const W={
  ms:{k:'Galeri majlis',tiada:'Galeri ini tidak dijumpai.',kongsi:'📷 Kongsi gambar',belum:t=>`Galeri dibuka pada hari majlis, ${t}. Datang semula nanti untuk berkongsi gambar.`,tutup:'Galeri sudah ditutup untuk gambar baru. Terima kasih kerana berkongsi!',
   kosong:'Belum ada gambar. Jadilah yang pertama berkongsi!',nama:'Nama anda (pilihan)',namaPh:'cth. Aina, sepupu pengantin',pilih:'Pilih gambar',batal:'Batal',naik:(a,b)=>`Memuat naik ${a} daripada ${b}…`,siap:n=>`${n} gambar dikongsi. Terima kasih!`,
   gagal:'Gambar tidak dapat dimuat naik. Cuba lagi.',tayang:'▶ Tayangan slaid',poster:'🖨 Poster QR',zip:'⬇ Muat turun semua (ZIP)',zipJ:(a,b)=>`Menyediakan ZIP… ${a}/${b}`,padam:'Buang gambar ini?',
-  oleh:'oleh',tutupB:'Tutup',imbas:'Imbas untuk kongsi gambar',posterH:'Kongsi gambar majlis kami',posterS:'Imbas kod QR dengan kamera telefon,<br>kemudian tekan <b>Kongsi gambar</b>.<br>Gambar anda terus keluar dalam galeri.',cetak:'Cetak poster',
+  bukaPada:t=>`📷 Dibuka pada ${t}`,oleh:'oleh',tutupB:'Tutup',imbas:'Imbas untuk kongsi gambar',posterH:'Kongsi gambar majlis kami',posterS:'Imbas kod QR dengan kamera telefon,<br>kemudian tekan <b>Kongsi gambar</b>.<br>Gambar anda terus keluar dalam galeri.',cetak:'Cetak poster',
   demo:'Ini galeri contoh. Dalam galeri sebenar, tetamu boleh memuat naik gambar dan melihatnya serta-merta.',gambar:'Gambar tetamu',bil:n=>`${n} gambar`,milik:'Anda pemilik kad ini: anda boleh membuang gambar dan memuat turun semuanya.'},
  en:{k:'Wedding gallery',tiada:'This gallery could not be found.',kongsi:'📷 Share photos',belum:t=>`The gallery opens on the wedding day, ${t}. Come back then to share your photos.`,tutup:'The gallery is closed for new photos. Thank you for sharing!',
   kosong:'No photos yet. Be the first to share one!',nama:'Your name (optional)',namaPh:"e.g. Aina, the bride's cousin",pilih:'Choose photos',batal:'Cancel',naik:(a,b)=>`Uploading ${a} of ${b}…`,siap:n=>`${n} photo${n==1?'':'s'} shared. Thank you!`,
   gagal:"The photo couldn't be uploaded. Please try again.",tayang:'▶ Slideshow',poster:'🖨 QR poster',zip:'⬇ Download all (ZIP)',zipJ:(a,b)=>`Preparing ZIP… ${a}/${b}`,padam:'Remove this photo?',
-  oleh:'by',tutupB:'Close',imbas:'Scan to share your photos',posterH:'Share your photos with us',posterS:'Scan the QR code with your phone camera,<br>then tap <b>Share photos</b>.<br>Your photos appear in the gallery right away.',cetak:'Print poster',
+  bukaPada:t=>`📷 Opens on ${t}`,oleh:'by',tutupB:'Close',imbas:'Scan to share your photos',posterH:'Share your photos with us',posterS:'Scan the QR code with your phone camera,<br>then tap <b>Share photos</b>.<br>Your photos appear in the gallery right away.',cetak:'Print poster',
   demo:'This is a sample gallery. In a real one, guests upload photos and see them straight away.',gambar:'Guest photo',bil:n=>`${n} photo${n==1?'':'s'}`,milik:'You own this card: you can remove photos and download them all.'}};
 let T=W.ms;
 
 const BULAN={ms:['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
 const tarikh=ymd=>{const t=toDate(ymd);return t?`${t.getDate()} ${BULAN[L][t.getMonth()]} ${t.getFullYear()}`:''};
-// open from the wedding day (Malaysia time) to the end of the 7th day after it; the server checks the same
-const tempoh=ymd=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd||'');if(!m)return null;const mula=Date.UTC(+m[1],+m[2]-1,+m[3])-8*3600e3;return {mula,tamat:mula+8*86400e3}};
+// open from the wedding day (Malaysia time) to the end of the day after it; the server checks the same
+const tempoh=ymd=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd||'');if(!m)return null;const mula=Date.UTC(+m[1],+m[2]-1,+m[3])-8*3600e3;return {mula,tamat:mula+2*86400e3}};
 const keadaan=()=>{if(demo)return 'demo';const t=tempoh(card.d.tarikh),n=Date.now();return !t||n<t.mula?'belum':n>t.tamat?'tutup':'buka'};
 const pageUrl=()=>`${location.origin}/g/${slug}`;
 const qrSvg=(text,cell=6)=>{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:cell,margin:2,scalable:true})};
@@ -126,13 +151,30 @@ async function load(){
 
 const title=()=>{const D=card.d,tag=cleanTag(D.hashtag);return {tag,names:`${D.lelaki.panggilan} & ${D.perempuan.panggilan}`}};
 
+// the camera mark on the poster: a thin line drawing with a heart for a lens
+const CAM='<svg class="cam" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h11l4-6h22l4 6h11v28H6z"/><path d="M32 36c-6-4-10-7-10-11a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-4 7-10 11z"/><circle cx="52" cy="20" r="1.4" fill="currentColor"/></svg>';
 function poster(){
-  const {tag,names}=title();document.body.style.background='#eee5d6';
-  app.innerHTML=`<div class="noprint bar"><button class="btn fill" id="pr" style="color:#1b1513">${T.cetak}</button><a class="btn" style="color:#3a2a24;border-color:#a8844a" href="/g/${esc(slug)}">← ${esc(T.k)}</a></div>
-  <div class="poster"><div class="k">${esc(T.k)}</div><h1>${esc(tag||names)}</h1>${tag?`<div class="u" style="font-size:18px">${esc(names)}</div>`:''}
-  <h2>${esc(T.posterH)}</h2><div class="qrb">${qrSvg(pageUrl())}</div><div class="u">${esc(pageUrl().replace(/^https?:\/\//,''))}</div>
-  <p class="st">${T.posterS}</p><div class="ft">Titik Rintik Creation</div></div>`;
-  $('pr').onclick=()=>print()}
+  const {tag,names}=title(),D=card.d;
+  const t=(TEMA[D.tpl||'klasik']||[])[temaNo(D.tpl||'klasik',D.tema)-1],c=(t&&t.c)||'#6a1729';
+  const P=L==='en'?{kk:'Capture the love',h:'Share your photos',s1:'1. Scan the QR code with your phone camera',s2:'2. Tap <b>Share photos</b> and choose your pictures',
+      tip:'Print on thick paper (250 gsm or more). A5 and A6 sheets have dashed lines to cut along.',sz:['A4 poster','A5 · 2 per sheet','A6 · 4 per sheet']}
+    :{kk:'Abadikan kenangan',h:'Kongsi gambar anda',s1:'1. Imbas kod QR dengan kamera telefon',s2:'2. Tekan <b>Kongsi gambar</b> dan pilih gambar',
+      tip:'Cetak atas kertas tebal (250 gsm ke atas). Untuk A5 dan A6, gunting ikut garis putus-putus.',sz:['Poster A4','A5 · 2 sekeping','A6 · 4 sekeping']};
+  const one=`<div class="pc" style="--c:${esc(c)}"><div class="kk">${esc(P.kk)}</div><h1>${esc(P.h)}</h1>${CAM}
+    <ol><li>${P.s1}</li><li>${P.s2}</li></ol><div class="qr">${qrSvg(pageUrl())}</div>
+    <div class="nm">${esc(names)}</div>${D.tarikh?`<div class="dt">${esc(tarikh(D.tarikh))}</div>`:''}${tag?`<div class="ht">${esc(tag)}</div>`:''}
+    <div class="lg"><img src="/brand/logo-utama-tanpa-creation.svg" alt="Titik Rintik">titikrintik.com</div></div>`;
+  document.body.style.background='#3a302b';
+  app.innerHTML=`<div class="noprint"><div class="pbar"><div class="sz" role="group">${['a4','a5','a6'].map((k,i)=>`<button data-sz="${k}">${esc(P.sz[i])}</button>`).join('')}</div>
+    <button class="btn fill sm" id="pr">${esc(T.cetak)}</button><a class="btn sm" href="/g/${esc(slug)}">← ${esc(T.k)}</a></div><p class="ptip">${esc(P.tip)}</p></div>
+    <div class="sheetw" id="sw"><div class="sheet" id="sheet"></div></div><style id="pg"></style>`;
+  const set=sz=>{const n={a4:1,a5:2,a6:4}[sz],sh=$('sheet');sh.className='sheet '+sz;sh.innerHTML=one.repeat(n);
+    $('pg').textContent=`@page{size:A4 ${sz==='a5'?'landscape':'portrait'};margin:0}`;
+    document.querySelectorAll('[data-sz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sz===sz));fit()};
+  // on screen the sheet is scaled to fit; printing uses its real size
+  const fit=()=>{const sh=$('sheet'),w=sh.offsetWidth,h=sh.offsetHeight,k=Math.min(1,(app.clientWidth-8)/w);sh.style.transform=`scale(${k})`;$('sw').style.width=w*k+'px';$('sw').style.height=h*k+'px'};
+  document.querySelectorAll('[data-sz]').forEach(b=>b.onclick=()=>set(b.dataset.sz));addEventListener('resize',fit);
+  $('pr').onclick=()=>print();set(qs.get('saiz')||'a4')}
 
 function page(){
   const {tag,names}=title(),st=keadaan();
@@ -141,7 +183,7 @@ function page(){
   ${st==='demo'?`<div class="msg">${esc(T.demo)}</div>`:st==='belum'?`<div class="msg">${esc(T.belum(tarikh(card.d.tarikh)))}</div>`:st==='tutup'?`<div class="msg">${esc(T.tutup)}</div>`:''}
   <div class="bar">${st==='demo'?'':`<button class="btn sm" id="tyg">${T.tayang}</button>`}<a class="btn sm" href="/g/${esc(slug)}?poster=1">${T.poster}</a><span id="own"></span></div>
   <p class="note" id="bil"></p><div class="grid" id="grid"></div><div id="emp"></div>
-  ${st==='buka'?`<button class="btn fill fab" id="share">${T.kongsi}</button>`:''}`;
+  ${st==='buka'?`<button class="btn fill fab" id="share">${T.kongsi}</button>`:st==='belum'?`<button class="btn fab" disabled style="background:var(--card)">${esc(T.bukaPada(tarikh(card.d.tarikh)))}</button>`:''}`;
   if($('tyg'))$('tyg').onclick=slideshow;
   if($('share'))$('share').onclick=()=>$('file').click();
   draw()}
