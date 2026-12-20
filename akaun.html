@@ -120,7 +120,7 @@ function payBox(slug,w,D){
     <p class="muted small" style="margin:6px 0 12px">Kad ini masih <b>draf</b>, jadi hanya anda boleh melihatnya. Selepas bayaran, kad terus aktif supaya tetamu boleh membuka, RSVP dan menghantar ucapan sehingga 4 bulan selepas majlis.</p>
     <div class="row" style="align-items:baseline;gap:10px"><b id="pP" style="font:600 30px/1 'Cormorant Garamond',serif"></b><s class="muted" id="pS"></s><span class="small muted" id="pN"></span></div>
     <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin:14px 0 12px;font-weight:400"><input type="checkbox" id="pT" style="width:auto;margin-top:3px"> <span>Saya setuju dengan <a href="/terma" target="_blank" rel="noopener">Terma</a> dan <a href="/terma#refund" target="_blank" rel="noopener">Polisi refund</a>.</span></label>
-    <div class="row"><button class="btn fill" id="pB" type="button">Bayar &amp; aktifkan</button><span class="small muted">FPX, kad debit/kredit atau e-wallet melalui CHIP</span></div>
+    <div class="row"><button class="btn fill" id="pB" type="button">Bayar &amp; aktifkan</button></div>
     <div id="pM"></div></div>`;
   const $=id=>document.getElementById(id);
   const say=(t,c='bad')=>$('pM').innerHTML=t?`<div class="msg ${c}">${t}</div>`:'';
