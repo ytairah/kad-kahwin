@@ -29,7 +29,8 @@ service cloud.firestore {
         && request.resource.data.d is map;
       allow update: if isAdmin()
         || (signedIn() && resource.data.uid == request.auth.uid
-          && request.resource.data.keys().hasOnly(['uid', 'email', 'status', 'd', 'createdAt', 'updatedAt'])
+          && request.resource.data.keys().hasOnly(['uid', 'email', 'status', 'd', 'createdAt', 'updatedAt', 'hargaKhas'])
+          && request.resource.data.get('hargaKhas', 0) == resource.data.get('hargaKhas', 0)
           && request.resource.data.uid == resource.data.uid
           && request.resource.data.status == resource.data.status
           && request.resource.data.d is map

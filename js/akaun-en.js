@@ -26,7 +26,7 @@ const D={
   'Aktifkan kad anda':'Activate your card','Kad ini masih ':'This card is still a ','draf':'draft',
   ', jadi hanya anda boleh melihatnya. Selepas bayaran, kad terus aktif supaya tetamu boleh membuka, RSVP dan menghantar ucapan sehingga 4 bulan selepas majlis.':', so only you can see it. Once paid, it goes live right away so guests can open it, RSVP and send wishes until 4 months after the event.',
   'Saya setuju dengan ':'I agree to the ','Terma':'Terms',' dan ':' and ','Polisi refund':'Refund Policy',
-  'Bayar & aktifkan':'Pay & activate','FPX, kad debit/kredit atau e-wallet melalui CHIP':'FPX, debit/credit card or e-wallet via CHIP','Harga pelancaran':'Launch price',
+  'Bayar & aktifkan':'Pay & activate','FPX, kad debit/kredit atau e-wallet melalui CHIP':'FPX, debit/credit card or e-wallet via CHIP','Harga pelancaran':'Launch price','Harga design khas':'Custom design price',
   'Sila isi ':'Please fill in the ','tarikh majlis':'event date',' dalam butiran kad dahulu.':' in the card details first.',
   'Sila tandakan persetujuan dengan Terma dan Polisi refund.':'Please tick to agree to the Terms and Refund Policy.','Membuka halaman bayaran…':'Opening the payment page…',
   'Pembayaran dibatalkan. Anda boleh cuba semula bila-bila masa.':'Payment cancelled. You can try again any time.',

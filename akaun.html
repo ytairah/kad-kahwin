@@ -126,10 +126,12 @@ function payBox(slug,w,D){
   const say=(t,c='bad')=>$('pM').innerHTML=t?`<div class="msg ${c}">${t}</div>`:'';
   const showP=h=>{$('pP').textContent=rm(h.sen);$('pS').textContent=h.promo?rm(h.biasa):'';$('pN').textContent=h.promo?'Harga pelancaran':''};
   let H=HARGA0;const kOf=t=>(t&&t!=='klasik')?'interaktif':'klasik';
+  const khas=Math.round(+w.hargaKhas||0)>=100?{sen:Math.round(+w.hargaKhas),promo:false}:null;
+  if(khas){showP(khas);$('pN').textContent='Harga design khas'}else{
   showP(H[k]);
   fetch('/api/harga').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.klasik){H=j;showP(H[kOf(D.tpl)])}}).catch(()=>{});
   // the price follows the design picked in the form below (it is charged for the design that is saved)
-  document.addEventListener('change',e=>{if(e.target.name==='tpl'&&$('pP'))showP(H[kOf(e.target.value)])});
+  document.addEventListener('change',e=>{if(e.target.name==='tpl'&&$('pP'))showP(H[kOf(e.target.value)])})}
   $('pB').onclick=async()=>{say('');
     if(!D.tarikh)return say('Sila isi <b>tarikh majlis</b> dalam butiran kad dahulu.');
     if(!$('pT').checked)return say('Sila tandakan persetujuan dengan Terma dan Polisi refund.');

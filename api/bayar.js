@@ -17,8 +17,9 @@ export async function POST(request) {
 
   const tpl = (w.data().d && w.data().d.tpl) || 'klasik';
   const m = await db.collection('meta').doc('kedai').get();
-  const h = harga(tpl, (m.exists && m.data().dibayar) || 0);
-  const nama = `Kad jemputan digital: ${NAMA[tpl] || 'Klasik'} (/${slug})`;
+  const khas = Math.round(Number(w.data().hargaKhas) || 0);
+  const h = khas >= 100 ? { sen: khas, promo: false } : harga(tpl, (m.exists && m.data().dibayar) || 0);
+  const nama = `Kad jemputan digital: ${NAMA[tpl] || 'Klasik'}${khas >= 100 ? ', design khas' : ''} (/${slug})`;
   const origin = process.env.SITE_URL || new URL(request.url).origin;
   const balik = `${origin}/akaun?bayar=${encodeURIComponent(slug)}#kad/${slug}`;
 
