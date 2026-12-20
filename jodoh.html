@@ -226,7 +226,7 @@ form .btn{width:100%}
 </head>
 <body class="locked">
 <div id="load">Memuatkan…</div>
-<script>(function(){try{if(!/^\/contoh/.test(location.pathname))return;var q=new URLSearchParams(location.search).get('lang'),l=q||localStorage.getItem('tr-lang')||'en';if(l==='ms')return;var e=document.getElementById('loadT')||document.getElementById('load');if(e&&!e.children.length)e.textContent=/jemputan/.test(e.textContent)?'Loading invitation…':'Loading…'}catch(x){}})()</script>
+<script>(function(){try{if(!/^\/contoh/.test(location.pathname))return;if(new URLSearchParams(location.search).get('lang')!=='en')return;var e=document.getElementById('loadT')||document.getElementById('load');if(e&&!e.children.length)e.textContent=/jemputan/.test(e.textContent)?'Loading invitation…':'Loading…'}catch(x){}})()</script>
 <p id="draft" hidden></p>
 
 <svg id="defs" aria-hidden="true"><defs><pattern id="gr" patternUnits="userSpaceOnUse" width="170" height="170"><image id="grI" width="170" height="170"/></pattern><clipPath id="cpH" clipPathUnits="userSpaceOnUse"><rect x="-800" y="-20" width="2000" height="372"/></clipPath></defs></svg>

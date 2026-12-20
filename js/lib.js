@@ -16,15 +16,15 @@ export const app=()=>appP||(appP=import(G+'firebase-app.js').then(m=>m.initializ
 // Those stay inside the page: a visitor trying the demo sees sample wishes plus their own, and nothing is written.
 const DEMO_COL=['wishes','rsvp'];
 const SAMPLE_WISHES=[
-  ['Kak Long & keluarga','Selamat pengantin baru Irfan & Nadia! Semoga berkekalan hingga ke Jannah dan dikurniakan zuriat yang soleh dan solehah.',2],
-  ['Aiman, rakan sekerja','Tahniah bro! Jaga Nadia baik-baik. Semoga rumah tangga sentiasa dalam rahmat-Nya.',5],
+  ['Kak Long & keluarga','Selamat pengantin baru {L} & {P}! Semoga berkekalan hingga ke Jannah dan dikurniakan zuriat yang soleh dan solehah.',2],
+  ['Aiman, rakan sekerja','Tahniah bro! Jaga {P} baik-baik. Semoga rumah tangga sentiasa dalam rahmat-Nya.',5],
   ['Mak Ngah','Barakallahu lakuma wa baraka alaikuma wa jama\'a bainakuma fi khair. Tak sabar nak jumpa di majlis nanti.',27],
   ['Sarah & Hafiz','Congratulations to the both of you! Semoga bahagia dunia akhirat.',51],
   ['Geng sekolah lama','Akhirnya! Selamat pengantin baru, jumpa kat pelamin 💐',75]
 ];
 const fakeTs=t=>({toMillis:()=>t,toDate:()=>new Date(t),seconds:Math.floor(t/1000),nanoseconds:0});
 let demoW=null,demoL=[];
-const demoWishes=()=>{if(!demoW){const now=Date.now();demoW=SAMPLE_WISHES.map(([name,msg,h])=>({name,msg,at:fakeTs(now-h*3600e3)}))}return demoW};
+const demoWishes=()=>{if(!demoW){const now=Date.now();demoW=SAMPLE_WISHES.map(([name,msg,h])=>({name,msg:msg.replace(/\{L\}/g,DEMO_NAMA[0]).replace(/\{P\}/g,DEMO_NAMA[1]),at:fakeTs(now-h*3600e3)}))}return demoW};
 const isDemoCol=c=>!!(c&&c.__demo);
 export const firestore=async()=>{const [a,fs]=await Promise.all([app(),import(G+'firebase-firestore.js')]);
   return {db:fs.getFirestore(a),...fs,
@@ -89,6 +89,22 @@ export const DEMO={
   doa:"Ya Allah, berkatilah majlis ini. Kurniakanlah kepada kedua mempelai ini kebahagiaan, ketenangan dan kasih sayang yang berpanjangan. Jadikanlah mereka pasangan yang saling melengkapi di dunia dan di akhirat. Amin ya Rabbal 'Alamin.",
   lagu:'its-you'
 };
+// Each design's demo has its own couple: [groom, bride, bride's father, bride's mother]
+const PASANGAN=[
+  [{panggilan:'Adam',penuh:'Adam Idris',bin:'bin Abdul Ghani'},{panggilan:'Sofea',penuh:'Sofea Aisha',bin:'binti Muhammad Saifuddin'},['Muhammad Saifuddin','bin Ahmad'],['Rohani','binti Hassan']],
+  [{panggilan:'Mateen',penuh:'Muhammad Mateen Haq',bin:'bin Muhamad Saiful'},{panggilan:'Shasha',penuh:'Nur Aulia Alisha',bin:'binti Mohd Yusoff'},['Mohd Yusoff','bin Ismail'],['Zaleha','binti Osman']],
+  [{panggilan:'Irfan',penuh:'Ammar Irfan',bin:'bin Izuddin'},{panggilan:'Ayra',penuh:'Ayra Delisha',bin:'binti Mohd Noor'},['Mohd Noor','bin Hashim'],['Norlia','binti Ahmad']],
+  [{panggilan:'Rasyad',penuh:'Amrun Rasyad',bin:'bin Abdullah'},{panggilan:'Anggun',penuh:'Anggun Ariana',bin:'binti Saiful Nizam'},['Saiful Nizam','bin Kamarudin'],['Haslinda','binti Yaakob']]
+];
+const PASANGAN_TPL={klasik:0,kad:0,jalan:2,piring:1,surat:3,bonceng:0};
+let DEMO_NAMA=['Irfan','Nadia'];
+// The names part of a design's demo, laid over the demo data `base` (Malay, or English with en)
+export const demoNama=(tpl,base,en)=>{
+  const [l,p,[b1,b2],[i1,i2]]=PASANGAN[PASANGAN_TPL[tpl]??0];DEMO_NAMA=[l.panggilan,p.panggilan];
+  const hub=(base.hubungi||[]).map((c,k)=>k===0?{...c,nama:(en?'Mr ':'Encik ')+b1}:k===1?{...c,nama:(en?'Mrs ':'Puan ')+i1}:c);
+  return {lelaki:{...l},perempuan:{...p},
+    bapa:en?`Mr ${b1}`:`Encik ${b1} ${b2}`,ibu:en?`Mrs ${i1}`:`Puan ${i1} ${i2}`,hubungi:hub,
+    salam:{...base.salam,nama:`${p.penuh} ${p.bin}`},hadiah:{...base.hadiah,penerima:p.penuh}}};
 // A blank card for a new customer: structure of DEMO, wording kept, personal details cleared
 export const BLANK=()=>{const d=JSON.parse(JSON.stringify(DEMO));
   d.lelaki={panggilan:'',penuh:'',bin:''};d.perempuan={panggilan:'',penuh:'',bin:''};d.bapa='';d.ibu='';d.tarikh='';d.hijrah='';

@@ -294,7 +294,7 @@ body.opened #menuB{transform:translate(-50%,0)}
 </svg>
 
 <div id="load" role="status"><div class="spin"></div><p id="loadT">Memuatkan jemputan…</p></div>
-<script>(function(){try{if(!/^\/contoh/.test(location.pathname))return;var q=new URLSearchParams(location.search).get('lang'),l=q||localStorage.getItem('tr-lang')||'en';if(l==='ms')return;var e=document.getElementById('loadT')||document.getElementById('load');if(e&&!e.children.length)e.textContent=/jemputan/.test(e.textContent)?'Loading invitation…':'Loading…'}catch(x){}})()</script>
+<script>(function(){try{if(!/^\/contoh/.test(location.pathname))return;if(new URLSearchParams(location.search).get('lang')!=='en')return;var e=document.getElementById('loadT')||document.getElementById('load');if(e&&!e.children.length)e.textContent=/jemputan/.test(e.textContent)?'Loading invitation…':'Loading…'}catch(x){}})()</script>
 <div id="draft" hidden>Pratonton · kad ini belum diaktifkan</div>
 
 <button id="mus" aria-label="Mainkan muzik"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
@@ -499,7 +499,7 @@ body.opened #menuB{transform:translate(-50%,0)}
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <script type="module">
-import {firestore,authLib,DEMO,MUSIC,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum} from '/js/lib.js';
+import {firestore,authLib,DEMO,demoNama,MUSIC,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum} from '/js/lib.js';
 const $=id=>document.getElementById(id);
 // ---- language: a demo follows the site's language (English unless BM was picked); a real card follows its own setting
 let LG='ms';const tx=(m,e)=>LG==='en'?e:m;
@@ -530,7 +530,7 @@ const demo=slug==='contoh';
 let F=null;
 
 async function loadCard(){
-  if(demo){const q=new URLSearchParams(location.search).get('lang');let l=q;try{l=l||localStorage.getItem('tr-lang')}catch(e){}return {d:l==='ms'?DEMO:{...DEMO_EN,bahasa:'en'},media:{},status:'aktif'}}
+  if(demo){const en=new URLSearchParams(location.search).get('lang')==='en',B=en?{...DEMO_EN,bahasa:'en'}:DEMO;return {d:{...B,...demoNama('kad',B,en)},media:{},status:'aktif'}}
   F=await firestore();
   const ref=F.doc(F.db,'weddings',slug);
   const get=async()=>{const s=await F.getDoc(ref);return s.exists()?s.data():null};

@@ -325,7 +325,7 @@ form .btn{width:100%;margin-top:4px}
 </head>
 <body class="locked">
 <div id="load">Memuatkan…</div>
-<script>(function(){try{if(!/^\/contoh/.test(location.pathname))return;var q=new URLSearchParams(location.search).get('lang'),l=q||localStorage.getItem('tr-lang')||'en';if(l==='ms')return;var e=document.getElementById('loadT')||document.getElementById('load');if(e&&!e.children.length)e.textContent=/jemputan/.test(e.textContent)?'Loading invitation…':'Loading…'}catch(x){}})()</script>
+<script>(function(){try{if(!/^\/contoh/.test(location.pathname))return;if(new URLSearchParams(location.search).get('lang')!=='en')return;var e=document.getElementById('loadT')||document.getElementById('load');if(e&&!e.children.length)e.textContent=/jemputan/.test(e.textContent)?'Loading invitation…':'Loading…'}catch(x){}})()</script>
 <p id="draft" hidden></p>
 
 <!-- 0. the postman brings the letter -->
@@ -477,7 +477,7 @@ form .btn{width:100%;margin-top:4px}
 <nav id="pnav" hidden><button id="pPrev" type="button" aria-label="‹">‹</button><span id="pNo"></span><button id="pNext" type="button"></button></nav>
 
 <script type="module">
-import {firestore,authLib,DEMO,MUSIC,esc,toDate,waNum} from '/js/lib.js';
+import {firestore,authLib,DEMO,demoNama,MUSIC,esc,toDate,waNum} from '/js/lib.js';
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qs=new URLSearchParams(location.search);
@@ -879,7 +879,7 @@ async function postAnim(r){if(reduce)return;const o=document.createElement('div'
 
 /* ================= the card ================= */
 async function loadCard(){
- if(demo){L=(()=>{let l=qs.get('lang');try{l=l||localStorage.getItem('tr-lang')}catch(e){}return l==='ms'?'ms':'en'})();return {d:{...(L==='en'?DEMO_EN:DEMO),tpl:'surat',bahasa:L},media:{},status:'aktif'}}
+ if(demo){L=qs.get('lang')==='en'?'en':'ms';const B=L==='en'?DEMO_EN:DEMO;return {d:{...B,...demoNama('surat',B,L==='en'),tpl:'surat',bahasa:L},media:{},status:'aktif'}}
  F=await firestore();
  const ref=F.doc(F.db,'weddings',slug),get=async()=>{const s=await F.getDoc(ref);return s.exists()?s.data():null};
  let w=null,denied=false;try{w=await get()}catch(e){denied=true}

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kad Kahwin</title>
-<meta name="theme-color" content="#7fd3ff">
+<meta name="theme-color" content="#a9dbf2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Outfit:wght@400;600;700;800;900&family=Pinyon+Script&display=swap">
 <style>
-:root{--ink:#1a1d3a;--mute:#5b5f7a;--cream:#fff4dc;--paper:#fffaf0;--pink:#ff8cc6;--coral:#ff3d6e;--peach:#ffb347;--mint:#38d39f;--teal:#0fa3a3;--sky:#7fd3ff;--fu:#e6197a;--co:#2346d8;--sun:#ffc21a;--em:#11a36b;
-  --sg:#0a8f4f;--sb:#1f4fd8;--sbr:#8a4b1f;--sy:#ffc21a;--st:#0fa3a3;--RW:220px}
+:root{--ink:#1a1d3a;--mute:#5b5f7a;--cream:#fff4dc;--paper:#fffaf0;--pink:#f3bfd5;--coral:#e58f9f;--peach:#f3c38f;--mint:#96d8bb;--teal:#6fb7b4;--sky:#a9dbf2;--fu:#d98aa8;--co:#7f9bd0;--sun:#f2d488;--em:#7cc0a0;
+  --sg:#5fa884;--sb:#7f9bd0;--sbr:#a47a5c;--sy:#f2d488;--st:#6fb7b4;--RW:220px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:auto}
 body{background:var(--cream);color:var(--ink);font:400 17px/1.6 Outfit,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -32,12 +32,12 @@ a{color:inherit}
 .sign .posts span{width:5px;height:var(--ph,40px);background:linear-gradient(90deg,#c7cdd6,#aab2be)}
 
 /* ---------- 1. at the bride's door ---------- */
-#gate{position:fixed;inset:0;z-index:50;background:linear-gradient(#7fd3ff,#fff1c9 70%);overflow:hidden;transition:opacity 1s}
+#gate{position:fixed;inset:0;z-index:50;background:linear-gradient(#a9dbf2,#ecdfbd 70%);overflow:hidden;transition:opacity 1s}
 #gate.gone{opacity:0;pointer-events:none}
 #gate svg.scene{position:absolute;inset:0;width:100%;height:100%}
 #gate .ui{position:absolute;left:0;right:0;top:calc(22px + env(safe-area-inset-top));text-align:center;padding:0 22px;transition:opacity .6s}
 #gate .ui.hide{opacity:0}
-.kick{font:800 11px/1 Outfit,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--teal)}
+.kick{font:800 11px/1 Outfit,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#3f8682}
 #gate h1{font:400 clamp(30px,8.6vw,42px)/1.08 Fraunces,serif;margin:10px 0 6px}
 #gate h1 em{color:var(--coral)}
 #gate .sub{color:var(--mute);font-weight:600;font-size:16px}
@@ -56,8 +56,8 @@ a{color:inherit}
 .shake .leaf{animation:shake .32s}
 @keyframes shake{25%{translate:1.5px 0}50%{translate:-1.5px 0}75%{translate:1px 0}}
 .scene .glass{transition:fill .8s}
-.lit .glass{fill:#ffe6a6}
-.lit .inside,.open .inside{fill:#ffe0a0}
+.lit .glass{fill:#e7d6ad}
+.lit .inside,.open .inside{fill:#e6d2aa}
 .fig{transition:opacity .6s}
 .fig .bob{transform-box:fill-box;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
 .walk .bob{animation:step .34s ease-in-out infinite alternate}
@@ -76,14 +76,14 @@ a{color:inherit}
 .wh{transform-box:fill-box;transform-origin:center}
 
 /* ---------- 2. the ride: a road seen from above, the bike riding up it ---------- */
-#road{position:fixed;inset:0;z-index:0;overflow:hidden;background:#4cc35a}
+#road{position:fixed;inset:0;z-index:0;overflow:hidden;background:#8dcb95}
 #road .ly{position:absolute;left:0;right:0;background-repeat:repeat;will-change:transform}
 #vL,#vR,#lane{position:absolute;top:0;bottom:0;overflow:hidden}
 #vL{left:0;right:calc(50% + var(--RW)/2)}#vL .ly{background-position:right top}
 #vR{right:0;left:calc(50% + var(--RW)/2)}#vR .ly{background-position:left top}
 #lane{left:calc(50% - var(--RW)/2);width:var(--RW)}
 #shade{pointer-events:none}
-#dusk{position:absolute;inset:0;background:linear-gradient(#ff7a2f,#e6197a);mix-blend-mode:multiply;opacity:0;pointer-events:none}
+#dusk{position:absolute;inset:0;background:linear-gradient(#efa983,#d98aa8);mix-blend-mode:multiply;opacity:0;pointer-events:none}
 #bike{position:fixed;z-index:5;left:calc(50% - var(--RW)*.2);bottom:calc(6px + env(safe-area-inset-bottom));width:clamp(84px,24vw,120px);transform:translate(-50%,0);transition:transform 1.6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 body:not(.rolling) #bike{transform:translate(-50%,150%)}
 #bike svg{display:block;width:100%;overflow:visible}
@@ -96,7 +96,7 @@ body.go #bike .bodyg{animation:bump .22s ease-in-out infinite alternate}
 #bike .rb:nth-of-type(2){animation-delay:.25s}
 @keyframes flut{0%{transform:skewX(-7deg)}100%{transform:skewX(7deg)}}
 #bike .tail{transition:fill .2s}
-body.brake #bike .tail{fill:#ff1744;filter:drop-shadow(0 0 5px #ff1744)}
+body.brake #bike .tail{fill:#df8a97;filter:drop-shadow(0 0 5px #df8a97)}
 #bike .puff{opacity:0;transform-box:fill-box;transform-origin:center}
 body.go #bike .puff{animation:puffd 1s ease-out infinite}
 body.go #bike .puff:nth-of-type(2){animation-delay:.5s}
@@ -176,12 +176,12 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--teal);backg
 .seg label:has(input:checked){background:var(--teal);color:#fff}
 .seg label:has(input:focus-visible){outline:3px solid var(--sb);outline-offset:2px}
 form .btn{width:100%}
-.err{color:#c0392b;font-weight:700;font-size:15px}.err:empty{display:none}
+.err{color:#c16b63;font-weight:700;font-size:15px}.err:empty{display:none}
 .ok{display:none}.ok.show{display:block}
 .ok .big{font:400 36px/1.1 Fraunces,serif;color:var(--teal);margin-bottom:8px}
 .ok p{margin-bottom:16px}
 .live{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--mute);margin-bottom:12px}
-.live i{width:9px;height:9px;border-radius:50%;background:#4cc38a;box-shadow:0 0 0 4px rgba(76,195,138,.2)}
+.live i{width:9px;height:9px;border-radius:50%;background:#76c49e;box-shadow:0 0 0 4px rgba(118,196,158,.2)}
 .live.off i{background:#bbb;box-shadow:none}
 .wl{margin-top:18px;display:grid;gap:10px;text-align:left}
 .w{background:#fff;border-radius:18px;padding:14px 16px}
@@ -207,7 +207,7 @@ form .btn{width:100%}
 .fin .btn{margin-top:22px}
 .credit{margin:34px 0 10px;font:800 10px/1 Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#b3b9c6}
 .end{height:12svh}
-#finale{position:fixed;inset:0;z-index:70;--H:100vh;background:linear-gradient(#ff9a5a,#ffd27a 62%);opacity:0;transition:opacity .9s;overflow:hidden}
+#finale{position:fixed;inset:0;z-index:70;--H:100vh;background:linear-gradient(#dcaa8a,#e1c898 62%);opacity:0;transition:opacity .9s;overflow:hidden}
 #finale.on{opacity:1}
 #finale svg{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(0);backface-visibility:hidden}
 #finale .ui{position:absolute;left:0;right:0;top:calc(30px + env(safe-area-inset-top));text-align:center;padding:0 22px;opacity:0;transform:translateY(10px);transition:opacity .9s,transform .9s;will-change:opacity,transform}
@@ -222,7 +222,7 @@ form .btn{width:100%}
 #finale .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:var(--ink);font:700 22px/1 Outfit,sans-serif;cursor:pointer;z-index:2}
 #finale.done .petal{animation:fall var(--d,3s) linear var(--dl,0s) infinite}
 #fcar.drive .wh{transform-box:fill-box;transform-origin:center;animation:roll .5s linear infinite}
-#fcar .tail{transition:fill .2s}#fcar.brake .tail{fill:#ff4d4d}
+#fcar .tail{transition:fill .2s}#fcar.brake .tail{fill:#db8484}
 .rv>*{opacity:0;translate:0 16px;transition:opacity .8s,translate .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in>*{opacity:1;translate:0 0}
 .rv.in>:nth-child(2){transition-delay:.12s}.rv.in>:nth-child(3){transition-delay:.24s}.rv.in>:nth-child(n+4){transition-delay:.36s}
@@ -242,7 +242,7 @@ h2,.cpl .nm,.venue,.date .n,#gate h1,.fin h3,.fin .pr,#finale h2,.ok .big{font-w
 input,select,textarea{border-color:var(--ink);background-color:#fff}
 .seg label{border:2.5px solid var(--ink)}.seg label:has(input:checked){background:var(--co)}
 #gate .knocks i{box-shadow:inset 0 0 0 2.5px var(--ink)}#gate .knocks i.on{background:var(--fu)}
-#gate h1 em,.fin h3,.cpl .and,ol.tl time{color:var(--fu)}
+#gate h1 em,.fin h3,.cpl .and,ol.tl time{color:#b55f84}
 .riders{transition:opacity .6s}
 #lang{background:#fff;border:2px solid var(--ink)}#skip{background:#fff;border:2px solid var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
@@ -250,7 +250,7 @@ input,select,textarea{border-color:var(--ink);background-color:#fff}
 </head>
 <body class="locked">
 <div id="load">Memuatkan…</div>
-<script>(function(){try{if(!/^\/contoh/.test(location.pathname))return;var q=new URLSearchParams(location.search).get('lang'),l=q||localStorage.getItem('tr-lang')||'en';if(l==='ms')return;var e=document.getElementById('loadT')||document.getElementById('load');if(e&&!e.children.length)e.textContent=/jemputan/.test(e.textContent)?'Loading invitation…':'Loading…'}catch(x){}})()</script>
+<script>(function(){try{if(!/^\/contoh/.test(location.pathname))return;if(new URLSearchParams(location.search).get('lang')!=='en')return;var e=document.getElementById('loadT')||document.getElementById('load');if(e&&!e.children.length)e.textContent=/jemputan/.test(e.textContent)?'Loading invitation…':'Loading…'}catch(x){}})()</script>
 <p id="draft" hidden></p>
 
 <!-- 1. the groom at the bride's door -->
@@ -367,7 +367,7 @@ input,select,textarea{border-color:var(--ink);background-color:#fff}
 </main>
 
 <script type="module">
-import {firestore,authLib,DEMO,MUSIC,songFor,esc,toDate,waNum} from '/js/lib.js';
+import {firestore,authLib,DEMO,demoNama,MUSIC,songFor,esc,toDate,waNum} from '/js/lib.js';
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qs=new URLSearchParams(location.search);
@@ -422,15 +422,15 @@ const DEMO_EN={...DEMO,bapa:'Mr Hakim Rahman',ibu:'Mrs Salmah Yusof',hijrah:'',
   doa:'May this union be blessed with love, patience and joy, and may the couple grow together in faith and kindness for all their days.'};
 
 /* ================= drawings (flat pastel, all vector) ================= */
-const SKIN='#f1c6a3',CHEEK='#f4a6a6',INK='#1a1d3a';
-const face=(cy,r)=>`<circle cx="0" cy="${cy}" r="${r}" fill="${SKIN}"/><circle cx="-${r*.36}" cy="${cy+.5}" r="1.3" fill="${INK}"/><circle cx="${r*.36}" cy="${cy+.5}" r="1.3" fill="${INK}"/><path d="M-3 ${cy+5} Q0 ${cy+7} 3 ${cy+5}" stroke="#c97a6a" stroke-width="1.1" fill="none" stroke-linecap="round"/><circle cx="-${r*.62}" cy="${cy+4}" r="2" fill="${CHEEK}" opacity=".6"/><circle cx="${r*.62}" cy="${cy+4}" r="2" fill="${CHEEK}" opacity=".6"/>`;
-const bouquet=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-2 0 L0 9 L2 0" fill="#11a36b"/><circle cx="-4" cy="-2" r="3.6" fill="#ff4fa0"/><circle cx="3.5" cy="-3" r="3.6" fill="#ffb347"/><circle cx="0" cy="-6" r="3.6" fill="#fff"/><circle cx="-1" cy="1" r="3" fill="#ff3d6e"/></g>`;
+const SKIN='#e0c2aa',CHEEK='#e2abab',INK='#1a1d3a';
+const face=(cy,r)=>`<circle cx="0" cy="${cy}" r="${r}" fill="${SKIN}"/><circle cx="-${r*.36}" cy="${cy+.5}" r="1.3" fill="${INK}"/><circle cx="${r*.36}" cy="${cy+.5}" r="1.3" fill="${INK}"/><path d="M-3 ${cy+5} Q0 ${cy+7} 3 ${cy+5}" stroke="#c99186" stroke-width="1.1" fill="none" stroke-linecap="round"/><circle cx="-${r*.62}" cy="${cy+4}" r="2" fill="${CHEEK}" opacity=".6"/><circle cx="${r*.62}" cy="${cy+4}" r="2" fill="${CHEEK}" opacity=".6"/>`;
+const bouquet=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-2 0 L0 9 L2 0" fill="#7cc0a0"/><circle cx="-4" cy="-2" r="3.6" fill="#eaa6c0"/><circle cx="3.5" cy="-3" r="3.6" fill="#f3c38f"/><circle cx="0" cy="-6" r="3.6" fill="#fff"/><circle cx="-1" cy="1" r="3" fill="#e58f9f"/></g>`;
 // a man in baju Melayu with samping and songkok; feet at 0,0
 function man(baju,samping,opt={}){return `<g class="bob"><ellipse cx="0" cy="0" rx="17" ry="3.5" fill="rgba(0,0,0,.12)"/>
  <rect x="-11" y="-34" width="9" height="33" rx="3" fill="${baju}"/><rect x="2" y="-34" width="9" height="33" rx="3" fill="${baju}"/>
  <ellipse cx="-6.5" cy="-1" rx="6" ry="3" fill="${INK}"/><ellipse cx="6.5" cy="-1" rx="6" ry="3" fill="${INK}"/>
  <path d="M-15 -77 Q0 -81 15 -77 L18 -40 L-18 -40 Z" fill="${baju}"/>
- <path d="M-17 -52 L17 -52 L19 -30 L-19 -30 Z" fill="${samping}"/><path d="M-18 -45 H18 M-18.5 -37 H18.5" stroke="#ffc21a" stroke-width="1.6"/>
+ <path d="M-17 -52 L17 -52 L19 -30 L-19 -30 Z" fill="${samping}"/><path d="M-18 -45 H18 M-18.5 -37 H18.5" stroke="#f2d488" stroke-width="1.6"/>
  <rect x="-24" y="-76" width="9" height="34" rx="4.5" fill="${baju}"/>
  <g class="arm"><rect x="15" y="-76" width="9" height="34" rx="4.5" fill="${baju}"/><circle cx="19.5" cy="-41" r="4" fill="${SKIN}"/></g>
  <circle cx="-19.5" cy="-41" r="4" fill="${SKIN}"/>
@@ -449,119 +449,119 @@ function woman(baju,kain,tudung,opt={}){return `<g class="bob"><ellipse cx="0" c
  <path d="M-13 -89 Q-14 -106 0 -106 Q14 -106 13 -89 L19 -65 Q0 -57 -19 -65 Z" fill="${tudung}"/>
  ${face(-90,9)}<path d="M-10 -96 Q0 -105 10 -96" stroke="rgba(0,0,0,.08)" stroke-width="2" fill="none"/>
  ${opt.specs?'<circle cx="-3.3" cy="-89.5" r="3" fill="none" stroke="'+INK+'" stroke-width=".9"/><circle cx="3.3" cy="-89.5" r="3" fill="none" stroke="'+INK+'" stroke-width=".9"/>':''}
- ${opt.bride?'<circle cx="0" cy="-66" r="2.2" fill="#ffc21a"/><path d="M-12 -101 Q0 -110 12 -101" stroke="#ffc21a" stroke-width="1.6" fill="none"/>'+bouquet(0,-44):''}</g>`}
+ ${opt.bride?'<circle cx="0" cy="-66" r="2.2" fill="#f2d488"/><path d="M-12 -101 Q0 -110 12 -101" stroke="#f2d488" stroke-width="1.6" fill="none"/>'+bouquet(0,-44):''}</g>`}
 // the wedding bike, side view facing right (160 x 72 units, the car's footprint); the groom rides, the bride sits side-saddle behind
 function bikeSide(){
  const wheel=cx=>`<g class="wh"><circle cx="${cx}" cy="56" r="14" fill="${INK}"/><circle cx="${cx}" cy="56" r="8.5" fill="#e9e3d6"/><path d="M${cx} 48 V64 M${cx-8} 56 H${cx+8} M${cx-5.6} 50.4 L${cx+5.6} 61.6 M${cx-5.6} 61.6 L${cx+5.6} 50.4" stroke="#9aa1ad" stroke-width="1.1"/><circle cx="${cx}" cy="56" r="2.2" fill="${INK}"/></g>`;
- let gar='';for(let i=0;i<7;i++)gar+=`<circle cx="${24+i*8}" cy="35" r="2.8" fill="${['#ffc21a','#fff','#ff4fa0'][i%3]}"/>`;
+ let gar='';for(let i=0;i<7;i++)gar+=`<circle cx="${24+i*8}" cy="35" r="2.8" fill="${['#f2d488','#fff','#eaa6c0'][i%3]}"/>`;
  return `<g class="bodyg"><ellipse cx="80" cy="70" rx="72" ry="3.4" fill="rgba(0,0,0,.16)"/>
  <circle class="puff" cx="10" cy="54" r="4" fill="#fff" opacity="0"/><circle class="puff" cx="10" cy="54" r="4" fill="#fff" opacity="0"/>
  <path d="M16 44 Q2 58 -16 63 M18 47 Q8 62 -4 66" stroke="#5b5f7a" stroke-width="1" fill="none"/>
  <g fill="#cfd5de" stroke="#8a919d" stroke-width=".8"><rect x="-24" y="58" width="9" height="11" rx="1.5" transform="rotate(-18 -19 63)"/><rect x="-10" y="61" width="8" height="10" rx="1.5" transform="rotate(12 -6 66)"/></g>
- <path d="M18 24 C6 20 -2 28 -14 22" stroke="#ffc21a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18 27 C8 30 -2 24 -12 32" stroke="#ff4fa0" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M18 24 C6 20 -2 28 -14 22" stroke="#f2d488" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18 27 C8 30 -2 24 -12 32" stroke="#eaa6c0" stroke-width="3" fill="none" stroke-linecap="round"/>
  ${wheel(34)}${wheel(128)}
  <rect x="20" y="49" width="36" height="5" rx="2.5" fill="#cfd5de"/><rect x="56" y="42" width="24" height="13" rx="3" fill="#5b5f7a"/>
- <path d="M14 40 Q14 27 30 25 L72 25 Q80 25 82 33 L86 44 Q60 48 40 46 Q24 46 14 40Z" fill="#e6197a"/>${gar}
- <path d="M80 40 L104 40 L110 30 L115 33 L109 46 L82 48Z" fill="#e6197a"/>
- <path d="M101 42 L111 12 L119 12 L111 44Z" fill="#b0105c"/>
+ <path d="M14 40 Q14 27 30 25 L72 25 Q80 25 82 33 L86 44 Q60 48 40 46 Q24 46 14 40Z" fill="#d98aa8"/>${gar}
+ <path d="M80 40 L104 40 L110 30 L115 33 L109 46 L82 48Z" fill="#d98aa8"/>
+ <path d="M101 42 L111 12 L119 12 L111 44Z" fill="#b46a8b"/>
  <path d="M116 15 L128 56" stroke="#9aa1ad" stroke-width="4"/>
- <path d="M114 45 Q128 36 143 46" stroke="#e6197a" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <path d="M114 45 Q128 36 143 46" stroke="#d98aa8" stroke-width="5" fill="none" stroke-linecap="round"/>
  <path d="M118 9 L114 -2" stroke="${INK}" stroke-width="1.4"/><ellipse cx="113" cy="-3" rx="3.6" ry="2.4" fill="#cfd5de" stroke="${INK}" stroke-width="1"/>
  <path d="M108 10 L124 7" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
- <path d="M119 14 Q131 15 129 26 L119 24Z" fill="#ffe7a3" stroke="${INK}" stroke-width="1"/>
- <g transform="translate(116 30)"><ellipse cx="-5" cy="0" rx="5.5" ry="3.2" fill="#ffc21a" transform="rotate(-25 -5 0)"/><ellipse cx="5" cy="0" rx="5.5" ry="3.2" fill="#ffc21a" transform="rotate(25 5 0)"/><circle r="2.4" fill="#ff4fa0"/></g>
- <rect class="tail" x="10" y="31" width="5" height="8" rx="2" fill="#ff3d6e"/>
+ <path d="M119 14 Q131 15 129 26 L119 24Z" fill="#e6d7ab" stroke="${INK}" stroke-width="1"/>
+ <g transform="translate(116 30)"><ellipse cx="-5" cy="0" rx="5.5" ry="3.2" fill="#f2d488" transform="rotate(-25 -5 0)"/><ellipse cx="5" cy="0" rx="5.5" ry="3.2" fill="#f2d488" transform="rotate(25 5 0)"/><circle r="2.4" fill="#eaa6c0"/></g>
+ <rect class="tail" x="10" y="31" width="5" height="8" rx="2" fill="#e58f9f"/>
  <path d="M26 23 Q28 17 40 17 L78 17 Q84 17 84 23 L84 26 L26 26Z" fill="${INK}"/>
  <g class="riders">
-  <path d="M66 22 L88 24" stroke="#2346d8" stroke-width="7" stroke-linecap="round"/><path d="M88 24 L95 40" stroke="#2346d8" stroke-width="6" stroke-linecap="round"/><ellipse cx="97" cy="41" rx="4.5" ry="2.4" fill="${INK}"/>
-  <path d="M60 24 L67 -2 L79 -1 L75 24Z" fill="#2346d8"/><path d="M59 14 L77 14 L76 25 L59 25Z" fill="#ffc21a"/><path d="M60 18 H76" stroke="#e6197a" stroke-width="1.2"/>
-  <path d="M74 2 L96 6 L110 9" stroke="#2346d8" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="110" cy="9" r="2.6" fill="${SKIN}"/>
-  <circle cx="74" cy="-8" r="6.5" fill="${SKIN}"/><path d="M66 -8 Q66 -21 75 -21 Q84 -21 83 -9 L81 -5 L68 -6Z" fill="#ffc21a"/><path d="M76 -13 H83.5" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M66 22 L88 24" stroke="#7f9bd0" stroke-width="7" stroke-linecap="round"/><path d="M88 24 L95 40" stroke="#7f9bd0" stroke-width="6" stroke-linecap="round"/><ellipse cx="97" cy="41" rx="4.5" ry="2.4" fill="${INK}"/>
+  <path d="M60 24 L67 -2 L79 -1 L75 24Z" fill="#7f9bd0"/><path d="M59 14 L77 14 L76 25 L59 25Z" fill="#f2d488"/><path d="M60 18 H76" stroke="#d98aa8" stroke-width="1.2"/>
+  <path d="M74 2 L96 6 L110 9" stroke="#7f9bd0" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="110" cy="9" r="2.6" fill="${SKIN}"/>
+  <circle cx="74" cy="-8" r="6.5" fill="${SKIN}"/><path d="M66 -8 Q66 -21 75 -21 Q84 -21 83 -9 L81 -5 L68 -6Z" fill="#f2d488"/><path d="M76 -13 H83.5" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>
   <path class="veil" d="M40 -14 Q22 -12 6 0 Q14 -1 22 3 Q30 -3 40 -5Z" fill="#fff" opacity=".85"/>
-  <path d="M34 22 L58 22 L61 48 L31 48Z" fill="#e6197a"/><path d="M32 40 H60" stroke="#ffc21a" stroke-width="1.6"/><ellipse cx="38" cy="49" rx="4" ry="2.2" fill="#ffc21a"/><ellipse cx="53" cy="49" rx="4" ry="2.2" fill="#ffc21a"/>
-  <path d="M36 24 L39 0 L53 0 L56 24Z" fill="#ff8cc6"/>
-  <path d="M52 6 Q60 12 65 13" stroke="#ff8cc6" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="65" cy="13" r="2.4" fill="${SKIN}"/>
-  <path d="M38 -2 Q37 -18 46 -18 Q55 -18 54 -2 L58 8 Q46 12 34 8Z" fill="#fffaf3"/><circle cx="46" cy="-6" r="5.2" fill="${SKIN}"/><circle cx="44" cy="-6" r=".9" fill="${INK}"/><circle cx="48" cy="-6" r=".9" fill="${INK}"/><circle cx="46" cy="-16" r="2" fill="#ffc21a"/>
+  <path d="M34 22 L58 22 L61 48 L31 48Z" fill="#d98aa8"/><path d="M32 40 H60" stroke="#f2d488" stroke-width="1.6"/><ellipse cx="38" cy="49" rx="4" ry="2.2" fill="#f2d488"/><ellipse cx="53" cy="49" rx="4" ry="2.2" fill="#f2d488"/>
+  <path d="M36 24 L39 0 L53 0 L56 24Z" fill="#f3bfd5"/>
+  <path d="M52 6 Q60 12 65 13" stroke="#f3bfd5" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="65" cy="13" r="2.4" fill="${SKIN}"/>
+  <path d="M38 -2 Q37 -18 46 -18 Q55 -18 54 -2 L58 8 Q46 12 34 8Z" fill="#fffaf3"/><circle cx="46" cy="-6" r="5.2" fill="${SKIN}"/><circle cx="44" cy="-6" r=".9" fill="${INK}"/><circle cx="48" cy="-6" r=".9" fill="${INK}"/><circle cx="46" cy="-16" r="2" fill="#f2d488"/>
   ${bouquet(44,20)}
  </g></g>`}
 // the same bike from behind, as it rides up the screen (120 x 180)
 function bikeRear(plate){return `<svg viewBox="0 0 120 180"><ellipse cx="60" cy="173" rx="34" ry="6" fill="rgba(0,0,0,.28)"/>
  <circle class="puff" cx="80" cy="156" r="5" fill="#fff"/><circle class="puff" cx="80" cy="156" r="5" fill="#fff"/>
  <g class="lean"><g class="bodyg">
- <path class="rb" d="M50 124 C44 140 56 152 48 178" stroke="#ffc21a" stroke-width="4" fill="none" stroke-linecap="round"/>
- <path class="rb" d="M70 124 C76 140 64 152 72 178" stroke="#ff4fa0" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <path class="rb" d="M50 124 C44 140 56 152 48 178" stroke="#f2d488" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <path class="rb" d="M70 124 C76 140 64 152 72 178" stroke="#eaa6c0" stroke-width="4" fill="none" stroke-linecap="round"/>
  <rect x="51" y="126" width="18" height="47" rx="9" fill="${INK}"/><path d="M53 140 H67 M53 150 H67 M53 160 H67" stroke="#3b3f60" stroke-width="2"/>
- <path d="M44 134 Q60 116 76 134 V142 H44Z" fill="#e6197a"/><rect x="76" y="146" width="9" height="5" rx="2.5" fill="#cfd5de"/>
+ <path d="M44 134 Q60 116 76 134 V142 H44Z" fill="#d98aa8"/><rect x="76" y="146" width="9" height="5" rx="2.5" fill="#cfd5de"/>
  <path d="M18 36 L13 17 M102 36 L107 17" stroke="${INK}" stroke-width="2"/>
  <ellipse cx="13" cy="13" rx="7" ry="5" fill="#cfd5de" stroke="${INK}" stroke-width="2"/><ellipse cx="107" cy="13" rx="7" ry="5" fill="#cfd5de" stroke="${INK}" stroke-width="2"/>
  <path d="M12 38 L108 38" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>
- <path d="M38 120 Q34 96 46 86 L74 86 Q86 96 82 120Z" fill="#e6197a"/>
- <path d="M42 42 L19 38 M78 42 L101 38" stroke="#2346d8" stroke-width="9" stroke-linecap="round"/><circle cx="18" cy="38" r="4.2" fill="${SKIN}"/><circle cx="102" cy="38" r="4.2" fill="${SKIN}"/>
- <path d="M38 36 Q60 29 82 36 L80 88 L40 88Z" fill="#2346d8"/><path d="M60 33 V60" stroke="rgba(0,0,0,.18)" stroke-width="1.6"/>
- <path d="M39 66 H81 L80 88 H40Z" fill="#ffc21a"/><path d="M40 72 H80 M40 79 H80" stroke="#e6197a" stroke-width="1.6"/>
- <circle cx="60" cy="22" r="16" fill="#ffc21a" stroke="${INK}" stroke-width="2"/><path d="M57 6.5 H63 V37.5 H57Z" fill="#e6197a"/>
- <path d="M40 112 Q24 124 21 152 L40 157 Q44 132 55 118Z" fill="#e6197a"/><path d="M23 140 L41 145" stroke="#ffc21a" stroke-width="1.8"/><ellipse cx="29" cy="157" rx="7" ry="3.2" fill="#ffc21a"/>
- <path d="M41 98 Q57 91 75 98 L73 124 L43 124Z" fill="#ff8cc6"/>
- <path d="M71 102 Q82 92 77 80" stroke="#ff8cc6" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="77" cy="80" r="3.6" fill="${SKIN}"/>
+ <path d="M38 120 Q34 96 46 86 L74 86 Q86 96 82 120Z" fill="#d98aa8"/>
+ <path d="M42 42 L19 38 M78 42 L101 38" stroke="#7f9bd0" stroke-width="9" stroke-linecap="round"/><circle cx="18" cy="38" r="4.2" fill="${SKIN}"/><circle cx="102" cy="38" r="4.2" fill="${SKIN}"/>
+ <path d="M38 36 Q60 29 82 36 L80 88 L40 88Z" fill="#7f9bd0"/><path d="M60 33 V60" stroke="rgba(0,0,0,.18)" stroke-width="1.6"/>
+ <path d="M39 66 H81 L80 88 H40Z" fill="#f2d488"/><path d="M40 72 H80 M40 79 H80" stroke="#d98aa8" stroke-width="1.6"/>
+ <circle cx="60" cy="22" r="16" fill="#f2d488" stroke="${INK}" stroke-width="2"/><path d="M57 6.5 H63 V37.5 H57Z" fill="#d98aa8"/>
+ <path d="M40 112 Q24 124 21 152 L40 157 Q44 132 55 118Z" fill="#d98aa8"/><path d="M23 140 L41 145" stroke="#f2d488" stroke-width="1.8"/><ellipse cx="29" cy="157" rx="7" ry="3.2" fill="#f2d488"/>
+ <path d="M41 98 Q57 91 75 98 L73 124 L43 124Z" fill="#f3bfd5"/>
+ <path d="M71 102 Q82 92 77 80" stroke="#f3bfd5" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="77" cy="80" r="3.6" fill="${SKIN}"/>
  <circle cx="58" cy="76" r="13" fill="#fffaf3"/><path d="M45 100 Q43 76 58 72 Q73 76 71 100 Q58 106 45 100Z" fill="#fffaf3"/>
  <path class="veil" d="M52 72 Q34 108 28 150 Q42 141 51 152 Q55 120 64 78Z" fill="#fff" opacity=".78"/>
- <circle cx="52" cy="64" r="2.6" fill="#ffc21a"/><circle cx="58" cy="62" r="2.6" fill="#ff4fa0"/><circle cx="64" cy="64" r="2.6" fill="#ffc21a"/>
- <rect class="tail" x="46" y="123" width="28" height="7" rx="3.5" fill="#ff3d6e"/>
+ <circle cx="52" cy="64" r="2.6" fill="#f2d488"/><circle cx="58" cy="62" r="2.6" fill="#eaa6c0"/><circle cx="64" cy="64" r="2.6" fill="#f2d488"/>
+ <rect class="tail" x="46" y="123" width="28" height="7" rx="3.5" fill="#e58f9f"/>
  <rect x="33" y="132" width="54" height="14" rx="2.5" fill="#fff" stroke="${INK}" stroke-width="1.6"/><text x="60" y="142" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="900" font-size="6.6" letter-spacing=".2" fill="${INK}">${esc(plate)}</text>
  </g></g></svg>`}
 const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff"><circle cx="0" cy="0" r="16"/><circle cx="20" cy="-8" r="22"/><circle cx="44" cy="2" r="15"/><rect x="-10" y="0" width="64" height="16" rx="8"/></g>`;
-const palm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 Q-4 -40 6 -78" stroke="#c99f7d" stroke-width="6" fill="none" stroke-linecap="round"/>
- <g fill="#11a36b"><path d="M6 -78 Q-20 -92 -38 -74 Q-16 -84 6 -76Z"/><path d="M6 -78 Q30 -96 48 -76 Q26 -86 6 -76Z"/><path d="M6 -78 Q-6 -102 -26 -104 Q-6 -96 4 -78Z"/><path d="M6 -78 Q20 -104 40 -100 Q18 -96 8 -78Z"/><path d="M6 -78 Q4 -60 -10 -50 Q4 -66 6 -76Z"/></g>
- <circle cx="3" cy="-76" r="3" fill="#a0704c"/><circle cx="9" cy="-75" r="3" fill="#a0704c"/></g>`;
-const minihouse=(x,y,s,roof,wall)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-26" y="-4" width="4" height="12" fill="#c99f7d"/><rect x="22" y="-4" width="4" height="12" fill="#c99f7d"/>
+const palm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 Q-4 -40 6 -78" stroke="#cbaa8f" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <g fill="#7cc0a0"><path d="M6 -78 Q-20 -92 -38 -74 Q-16 -84 6 -76Z"/><path d="M6 -78 Q30 -96 48 -76 Q26 -86 6 -76Z"/><path d="M6 -78 Q-6 -102 -26 -104 Q-6 -96 4 -78Z"/><path d="M6 -78 Q20 -104 40 -100 Q18 -96 8 -78Z"/><path d="M6 -78 Q4 -60 -10 -50 Q4 -66 6 -76Z"/></g>
+ <circle cx="3" cy="-76" r="3" fill="#b98d6c"/><circle cx="9" cy="-75" r="3" fill="#b98d6c"/></g>`;
+const minihouse=(x,y,s,roof,wall)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-26" y="-4" width="4" height="12" fill="#cbaa8f"/><rect x="22" y="-4" width="4" height="12" fill="#cbaa8f"/>
  <rect x="-28" y="-28" width="56" height="26" fill="${wall}"/><path d="M-36 -26 L0 -52 L36 -26Z" fill="${roof}"/><path d="M-12 -28 L0 -40 L12 -28Z" fill="#fff" opacity=".55"/>
- <rect x="-20" y="-22" width="11" height="13" fill="#a9d6df"/><rect x="8" y="-22" width="11" height="13" fill="#a9d6df"/><rect x="-5" y="-22" width="10" height="20" fill="#d39b70"/></g>`;
+ <rect x="-20" y="-22" width="11" height="13" fill="#a9d1d9"/><rect x="8" y="-22" width="11" height="13" fill="#a9d1d9"/><rect x="-5" y="-22" width="10" height="20" fill="#cea88b"/></g>`;
 const person=(x,s,c,head,kind)=>`<g transform="translate(${x} 200) scale(${s})"><g class="p"><path d="M-9 0 L-8 -26 Q0 -30 8 -26 L9 0Z" fill="${c}"/>${kind==='w'?`<path d="M-8 -36 Q-8 -46 0 -46 Q8 -46 8 -36 L11 -24 Q0 -20 -11 -24Z" fill="${head}"/><circle cx="0" cy="-35" r="5.4" fill="${SKIN}"/>`:`<circle cx="0" cy="-34" r="6.5" fill="${SKIN}"/><rect x="-6.5" y="-43" width="13" height="6" rx="1" fill="${head}"/>`}</g></g>`;
 
 /* the door scene: a two-storey terrace house */
 function drawGate(D){
  let tl='';for(let y=321;y<364;y+=9){const k=(366-y)*.963;tl+=`<path d="M${(124+k).toFixed(1)} ${y} H${(378-k).toFixed(1)}" stroke="rgba(0,0,0,.15)" stroke-width="1.5"/>`}
- const win=(x,y,w,h,gr)=>{let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#fff" stroke="${INK}" stroke-width="2"/><rect class="glass" x="${x+4}" y="${y+4}" width="${w-8}" height="${h-8}" fill="#7fd3ff"/>`;
-  s+=`<path d="M${x+4} ${y+4} Q${(x+4+(w-8)*.32).toFixed(1)} ${(y+h*.35).toFixed(1)} ${x+4} ${y+h-4}Z M${x+w-4} ${y+4} Q${(x+w-4-(w-8)*.32).toFixed(1)} ${(y+h*.35).toFixed(1)} ${x+w-4} ${y+h-4}Z" fill="#ff4fa0"/>`;
+ const win=(x,y,w,h,gr)=>{let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#fff" stroke="${INK}" stroke-width="2"/><rect class="glass" x="${x+4}" y="${y+4}" width="${w-8}" height="${h-8}" fill="#a9dbf2"/>`;
+  s+=`<path d="M${x+4} ${y+4} Q${(x+4+(w-8)*.32).toFixed(1)} ${(y+h*.35).toFixed(1)} ${x+4} ${y+h-4}Z M${x+w-4} ${y+4} Q${(x+w-4-(w-8)*.32).toFixed(1)} ${(y+h*.35).toFixed(1)} ${x+w-4} ${y+h-4}Z" fill="#eaa6c0"/>`;
   if(gr){for(let i=1;i<5;i++)s+=`<path d="M${(x+4+i*(w-8)/5).toFixed(1)} ${y+4} V${y+h-4}" stroke="${INK}" stroke-width="1.4"/>`;s+=`<path d="M${x+4} ${y+h/2} H${x+w-4}" stroke="${INK}" stroke-width="1.4"/>`}
   else s+=`<path d="M${x+w/2} ${y+4} V${y+h-4}" stroke="#fff" stroke-width="3"/>`;return s};
- const pot=x=>`<g transform="translate(${x} 560)"><path d="M-9 0 L-11 -14 H11 L9 0Z" fill="#ff6b1a" stroke="${INK}" stroke-width="1.5"/><path d="M0 -14 Q-14 -30 -5 -38 Q-1 -26 0 -14 Q2 -32 12 -36 Q9 -22 0 -14" fill="#11a36b"/><circle cx="-6" cy="-31" r="3.4" fill="#e6197a"/><circle cx="8" cy="-32" r="3.4" fill="#ffc21a"/><circle cx="1" cy="-38" r="3" fill="#e6197a"/></g>`;
- let fence='';for(let x=-600;x<1000;x+=18){if(x>92&&x<320)continue;fence+=`<rect x="${x}" y="676" width="3.5" height="50" fill="${INK}"/><path d="M${x-2} 678 L${x+1.75} 669 L${x+5.5} 678Z" fill="#ffc21a"/>`}
+ const pot=x=>`<g transform="translate(${x} 560)"><path d="M-9 0 L-11 -14 H11 L9 0Z" fill="#eea47a" stroke="${INK}" stroke-width="1.5"/><path d="M0 -14 Q-14 -30 -5 -38 Q-1 -26 0 -14 Q2 -32 12 -36 Q9 -22 0 -14" fill="#7cc0a0"/><circle cx="-6" cy="-31" r="3.4" fill="#d98aa8"/><circle cx="8" cy="-32" r="3.4" fill="#f2d488"/><circle cx="1" cy="-38" r="3" fill="#d98aa8"/></g>`;
+ let fence='';for(let x=-600;x<1000;x+=18){if(x>92&&x<320)continue;fence+=`<rect x="${x}" y="676" width="3.5" height="50" fill="${INK}"/><path d="M${x-2} 678 L${x+1.75} 669 L${x+5.5} 678Z" fill="#f2d488"/>`}
  fence+=`<rect x="-600" y="688" width="696" height="4" fill="${INK}"/><rect x="318" y="688" width="682" height="4" fill="${INK}"/><rect x="-600" y="708" width="696" height="4" fill="${INK}"/><rect x="318" y="708" width="682" height="4" fill="${INK}"/>
-  <rect x="88" y="660" width="11" height="66" fill="${INK}"/><rect x="315" y="660" width="11" height="66" fill="${INK}"/><circle cx="93.5" cy="656" r="6" fill="#ffc21a"/><circle cx="320.5" cy="656" r="6" fill="#ffc21a"/>`;
- let bush='';[[332,642],[352,634],[374,644],[396,636],[-14,644],[6,636],[28,646]].forEach(([x,y],i)=>bush+=`<circle cx="${x}" cy="${y}" r="16" fill="#11a36b"/><circle cx="${x-5}" cy="${y-6}" r="4" fill="${i%2?'#e6197a':'#ff4fa0'}"/><circle cx="${x+6}" cy="${y+3}" r="3.5" fill="#e6197a"/><circle cx="${x+3}" cy="${y-11}" r="3" fill="#ffc21a"/>`);
- $('scene').innerHTML=`<defs><linearGradient id="gsky" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="560"><stop offset="0" stop-color="#5cc6ff"/><stop offset="1" stop-color="#fff1c9"/></linearGradient>
+  <rect x="88" y="660" width="11" height="66" fill="${INK}"/><rect x="315" y="660" width="11" height="66" fill="${INK}"/><circle cx="93.5" cy="656" r="6" fill="#f2d488"/><circle cx="320.5" cy="656" r="6" fill="#f2d488"/>`;
+ let bush='';[[332,642],[352,634],[374,644],[396,636],[-14,644],[6,636],[28,646]].forEach(([x,y],i)=>bush+=`<circle cx="${x}" cy="${y}" r="16" fill="#7cc0a0"/><circle cx="${x-5}" cy="${y-6}" r="4" fill="${i%2?'#d98aa8':'#eaa6c0'}"/><circle cx="${x+6}" cy="${y+3}" r="3.5" fill="#d98aa8"/><circle cx="${x+3}" cy="${y-11}" r="3" fill="#f2d488"/>`);
+ $('scene').innerHTML=`<defs><linearGradient id="gsky" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="560"><stop offset="0" stop-color="#8ac0dd"/><stop offset="1" stop-color="#ecdfbd"/></linearGradient>
   <clipPath id="balC"><rect x="218" y="376" width="64" height="76"/></clipPath><clipPath id="doorC"><rect x="227" y="466" width="46" height="94"/></clipPath></defs>
  <rect x="-600" y="-800" width="1600" height="1600" fill="url(#gsky)"/>
- <circle cx="330" cy="210" r="60" fill="#ffd23f" opacity=".35"/><circle cx="330" cy="210" r="38" fill="#ffd23f"/>
+ <circle cx="330" cy="210" r="60" fill="#f3d98f" opacity=".35"/><circle cx="330" cy="210" r="38" fill="#f3d98f"/>
  ${cloud(30,170,1)}${cloud(250,120,.8)}${cloud(-220,220,.9)}${cloud(500,180,.9)}
- <path d="M-600 366 L-600 312 L140 312 L140 366Z" fill="#2346d8"/>
- <rect x="-600" y="362" width="742" height="198" fill="#9ff0d0"/><rect x="-600" y="456" width="742" height="10" fill="#11a36b"/>
+ <path d="M-600 366 L-600 312 L140 312 L140 366Z" fill="#7f9bd0"/>
+ <rect x="-600" y="362" width="742" height="198" fill="#a7dfc9"/><rect x="-600" y="456" width="742" height="10" fill="#7cc0a0"/>
  ${win(48,384,44,54)}${win(36,482,62,54,1)}${win(-150,384,44,54)}${win(-162,482,62,54,1)}${win(-348,384,44,54)}${win(-360,482,62,54,1)}
- <path d="M360 366 L360 312 L1000 312 L1000 366Z" fill="#ff6b1a"/>
- <rect x="360" y="362" width="640" height="198" fill="#ffe08a"/><rect x="360" y="456" width="640" height="10" fill="#2346d8"/>
+ <path d="M360 366 L360 312 L1000 312 L1000 366Z" fill="#eea47a"/>
+ <rect x="360" y="362" width="640" height="198" fill="#e3d1a0"/><rect x="360" y="456" width="640" height="10" fill="#7f9bd0"/>
  ${win(392,384,44,54)}${win(380,482,62,54,1)}${win(590,384,44,54)}${win(578,482,62,54,1)}
  <path d="M-62 312 V560 M560 312 V560" stroke="rgba(26,29,58,.25)" stroke-width="3"/>
- <rect x="-600" y="560" width="1600" height="400" fill="#e9e1d1"/><rect x="-600" y="600" width="1600" height="3" fill="#d9cfbf"/>
+ <rect x="-600" y="560" width="1600" height="400" fill="#e1d6c0"/><rect x="-600" y="600" width="1600" height="3" fill="#d9cfbf"/>
  <g id="house">
   <rect x="140" y="362" width="222" height="100" fill="#fff4e0"/>
   ${win(154,382,46,58)}${win(302,382,46,58)}
   <rect x="214" y="372" width="72" height="80" fill="#fff" stroke="${INK}" stroke-width="2"/><rect class="inside" x="218" y="376" width="64" height="76" fill="#5a4a7a"/>
-  <g clip-path="url(#balC)"><g class="fig" id="mom" style="opacity:0;transform:translate(250px,580px)">${woman('#a66bff','#11a36b','#ffe066',{specs:1})}</g></g>
+  <g clip-path="url(#balC)"><g class="fig" id="mom" style="opacity:0;transform:translate(250px,580px)">${woman('#b9a0e0','#7cc0a0','#f6e3a1',{specs:1})}</g></g>
   <rect x="204" y="420" width="92" height="5" rx="2" fill="${INK}"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${(208+i*10.5).toFixed(1)}" y="425" width="2.6" height="29" fill="${INK}"/>`).join('')}
   <rect x="200" y="452" width="100" height="6" fill="#d9cfbf"/>
-  <rect x="132" y="456" width="238" height="10" fill="#ff6b1a"/>
+  <rect x="132" y="456" width="238" height="10" fill="#eea47a"/>
   <rect x="140" y="466" width="222" height="94" fill="#fffaf0"/>
   ${win(154,482,54,52,1)}${win(294,482,54,52,1)}
   <rect x="222" y="461" width="56" height="99" rx="3" fill="#fff" stroke="${INK}" stroke-width="2"/>
   <rect class="inside" x="227" y="466" width="46" height="94" fill="#6b4e6e"/>
-  <g clip-path="url(#doorC)"><g class="fig" id="dad" style="transform:translate(250px,560px)">${man('#11a36b','#1a1d3a',{tache:1,specs:1})}</g>
-   <g class="fig" id="bride" style="opacity:0;transform:translate(250px,560px)">${woman('#ff8cc6','#e6197a','#fffaf3',{bride:1})}</g></g>
-  <g class="leaf l"><rect x="227" y="466" width="23" height="94" fill="#2346d8"/><rect x="231" y="472" width="15" height="34" rx="2" fill="#1a36b0"/><rect x="231" y="512" width="15" height="40" rx="2" fill="#1a36b0"/><circle cx="246" cy="514" r="1.9" fill="#ffc21a"/></g>
-  <g class="leaf r"><rect x="250" y="466" width="23" height="94" fill="#2346d8"/><rect x="254" y="472" width="15" height="34" rx="2" fill="#1a36b0"/><rect x="254" y="512" width="15" height="40" rx="2" fill="#1a36b0"/><circle cx="254" cy="514" r="1.9" fill="#ffc21a"/></g>
+  <g clip-path="url(#doorC)"><g class="fig" id="dad" style="transform:translate(250px,560px)">${man('#7cc0a0','#1a1d3a',{tache:1,specs:1})}</g>
+   <g class="fig" id="bride" style="opacity:0;transform:translate(250px,560px)">${woman('#f3bfd5','#d98aa8','#fffaf3',{bride:1})}</g></g>
+  <g class="leaf l"><rect x="227" y="466" width="23" height="94" fill="#7f9bd0"/><rect x="231" y="472" width="15" height="34" rx="2" fill="#5d74b8"/><rect x="231" y="512" width="15" height="40" rx="2" fill="#5d74b8"/><circle cx="246" cy="514" r="1.9" fill="#f2d488"/></g>
+  <g class="leaf r"><rect x="250" y="466" width="23" height="94" fill="#7f9bd0"/><rect x="254" y="472" width="15" height="34" rx="2" fill="#5d74b8"/><rect x="254" y="512" width="15" height="40" rx="2" fill="#5d74b8"/><circle cx="254" cy="514" r="1.9" fill="#f2d488"/></g>
   <rect class="ring" x="220" y="459" width="60" height="103" rx="6"/>
-  <circle cx="212" cy="480" r="5" fill="#ffd23f" stroke="${INK}" stroke-width="1.5"/>
-  <path d="M124 366 L176 312 L326 312 L378 366Z" fill="#e6197a"/>${tl}<rect x="172" y="308" width="158" height="7" rx="3" fill="#b0105c"/>
+  <circle cx="212" cy="480" r="5" fill="#f3d98f" stroke="${INK}" stroke-width="1.5"/>
+  <path d="M124 366 L176 312 L326 312 L378 366Z" fill="#d98aa8"/>${tl}<rect x="172" y="308" width="158" height="7" rx="3" fill="#b46a8b"/>
   <path d="M140 312 V560 M362 312 V560" stroke="rgba(26,29,58,.25)" stroke-width="3"/>
   <rect x="132" y="560" width="238" height="12" fill="#d9cfbf"/>
   <rect x="214" y="572" width="72" height="14" fill="#cbbfac"/><rect x="206" y="586" width="88" height="14" fill="#bfb29d"/>
@@ -569,7 +569,7 @@ function drawGate(D){
   <rect class="door-hit" id="doorHit" x="196" y="444" width="108" height="140" fill="transparent"/>
  </g>
  <g id="gbike" style="transform:translate(56px,578px) scale(1.05)">${bikeSide()}</g>
- <g class="fig" id="groom" style="transform:translate(200px,560px)">${man('#2346d8','#ffc21a',{flowers:1})}</g>
+ <g class="fig" id="groom" style="transform:translate(200px,560px)">${man('#7f9bd0','#f2d488',{flowers:1})}</g>
  ${bush}${fence}
  <text class="tok" id="tok" x="286" y="488">TOK TOK</text>
  <g id="bubs"></g>`;
@@ -605,7 +605,7 @@ const moveTo=(el,x,y,ms,walk=true)=>new Promise(res=>{if(reduce||!el.animate){el
  const a=el.animate([{transform:from},{transform:`translate(${x}px,${y}px)`}],{duration:ms,easing:'ease-in-out',fill:'forwards'});
  a.onfinish=()=>{el.style.transform=`translate(${x}px,${y}px)`;a.cancel();el.classList.remove('walk');res()}});
 let chain=Promise.resolve();
-function knock(){if(knocks>=3||done_)return;knocks++;const n=knocks;startMusic();
+function knock(){if(knocks>=3||done_)return;knocks++;const n=knocks;if(n===3)startMusic();
  $('scene').classList.add('knocked');$$('#knocks i').forEach((d,i)=>d.classList.toggle('on',i<n));
  knockSound();const h=$('house');h.classList.remove('shake');void h.getBBox();h.classList.add('shake');
  const tk=$('tok');tk.classList.remove('on');void tk.getBBox();tk.classList.add('on');
@@ -648,33 +648,33 @@ let SIGN={};
 const svgURL=(w,h,inner)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}' width='${w}' height='${h}'>${inner}</svg>`)}")`;
 const RT=160,VW=210,VH=260;
 // the lane: pavement, kerbs, two lanes of asphalt, a dashed centre line, street lamps
-function roadTile(w){const pv=Math.max(14,Math.round(w*.08)),k=7,aL=pv+k,aR=w-pv-k,mid=w/2;let s=`<rect width='${w}' height='${RT}' fill='#f08a5d'/>`;
- for(let y=0;y<RT;y+=16)s+=`<path d='M0 ${y} H${pv} M${aR+k} ${y} H${w}' stroke='#d9704a' stroke-width='1.2'/>`;
+function roadTile(w){const pv=Math.max(14,Math.round(w*.08)),k=7,aL=pv+k,aR=w-pv-k,mid=w/2;let s=`<rect width='${w}' height='${RT}' fill='#d7a088'/>`;
+ for(let y=0;y<RT;y+=16)s+=`<path d='M0 ${y} H${pv} M${aR+k} ${y} H${w}' stroke='#cb907a' stroke-width='1.2'/>`;
  s+=`<rect x='${pv}' y='0' width='${k}' height='${RT/2}' fill='#fff'/><rect x='${pv}' y='${RT/2}' width='${k}' height='${RT/2}' fill='${INK}'/><rect x='${aR}' y='0' width='${k}' height='${RT/2}' fill='${INK}'/><rect x='${aR}' y='${RT/2}' width='${k}' height='${RT/2}' fill='#fff'/>`;
  s+=`<rect x='${aL}' y='0' width='${aR-aL}' height='${RT}' fill='#3b3f5c'/><rect x='${aL+6}' y='0' width='3' height='${RT}' fill='#fff'/><rect x='${aR-9}' y='0' width='3' height='${RT}' fill='#fff'/>`;
- s+=`<rect x='${mid-3}' y='24' width='6' height='70' rx='2' fill='#ffc21a'/>`;
+ s+=`<rect x='${mid-3}' y='24' width='6' height='70' rx='2' fill='#f2d488'/>`;
  s+=`<circle cx='${aL+24}' cy='128' r='1.5' fill='#4f5476'/><circle cx='${aR-30}' cy='44' r='1.7' fill='#4f5476'/><circle cx='${mid+30}' cy='110' r='1.3' fill='#4f5476'/>`;
- s+=`<rect x='${pv/2}' y='118' width='${pv/2+16}' height='3' fill='${INK}'/><circle cx='${pv/2}' cy='119.5' r='4' fill='${INK}'/><circle cx='${pv+k+15}' cy='119.5' r='5.5' fill='#ffe066' stroke='${INK}' stroke-width='1.5'/>`;
- s+=`<rect x='${aR-16}' y='38' width='${pv/2+16+k}' height='3' fill='${INK}'/><circle cx='${w-pv/2}' cy='39.5' r='4' fill='${INK}'/><circle cx='${aR-16}' cy='39.5' r='5.5' fill='#ffe066' stroke='${INK}' stroke-width='1.5'/>`;
+ s+=`<rect x='${pv/2}' y='118' width='${pv/2+16}' height='3' fill='${INK}'/><circle cx='${pv/2}' cy='119.5' r='4' fill='${INK}'/><circle cx='${pv+k+15}' cy='119.5' r='5.5' fill='#f6e3a1' stroke='${INK}' stroke-width='1.5'/>`;
+ s+=`<rect x='${aR-16}' y='38' width='${pv/2+16+k}' height='3' fill='${INK}'/><circle cx='${w-pv/2}' cy='39.5' r='4' fill='${INK}'/><circle cx='${aR-16}' cy='39.5' r='5.5' fill='#f6e3a1' stroke='${INK}' stroke-width='1.5'/>`;
  return s}
 // a strip of terrace houses seen from above, fronts facing the road (drawn for the left side; the right side is mirrored)
-function verge(cols,flip){let s=`<rect width='${VW}' height='${VH}' fill='#4cc35a'/><rect x='0' y='0' width='14' height='${VH}' fill='#b9b3a6'/>`;
+function verge(cols,flip){let s=`<rect width='${VW}' height='${VH}' fill='#8dcb95'/><rect x='0' y='0' width='14' height='${VH}' fill='#b9b3a6'/>`;
  for(let u=0;u<2;u++){const y=u*130,c=cols[u];
   s+=`<rect x='16' y='${y+4}' width='122' height='122' fill='${c}' stroke='${INK}' stroke-width='2.5'/><rect x='16' y='${y+65}' width='122' height='61' fill='rgba(0,0,0,.2)'/><path d='M16 ${y+65} H138' stroke='${INK}' stroke-width='2'/>`;
   for(let i=1;i<6;i++)s+=`<path d='M${16+i*20.3} ${y+6} V${y+124}' stroke='rgba(0,0,0,.13)' stroke-width='1.4'/>`;
   s+=`<rect x='${u?40:92}' y='${y+20}' width='18' height='14' fill='#e9e3d6' stroke='${INK}' stroke-width='1.5'/>`;
-  s+=`<rect x='138' y='${y+10}' width='30' height='110' fill='#e9e1d1' stroke='${INK}' stroke-width='2'/><rect x='168' y='${y+10}' width='42' height='110' fill='#d9cfbf'/>`;
-  if(u===0)s+=`<g transform='translate(176 ${y+30})'><rect width='26' height='46' rx='9' fill='${cols[2]}' stroke='${INK}' stroke-width='2'/><rect x='4' y='9' width='18' height='9' rx='3' fill='#7fd3ff'/><rect x='4' y='31' width='18' height='7' rx='2' fill='#7fd3ff'/></g>`;
+  s+=`<rect x='138' y='${y+10}' width='30' height='110' fill='#e1d6c0' stroke='${INK}' stroke-width='2'/><rect x='168' y='${y+10}' width='42' height='110' fill='#d9cfbf'/>`;
+  if(u===0)s+=`<g transform='translate(176 ${y+30})'><rect width='26' height='46' rx='9' fill='${cols[2]}' stroke='${INK}' stroke-width='2'/><rect x='4' y='9' width='18' height='9' rx='3' fill='#a9dbf2'/><rect x='4' y='31' width='18' height='7' rx='2' fill='#a9dbf2'/></g>`;
   else s+=`<g transform='translate(186 ${y+40})'><rect x='-3' y='0' width='6' height='26' rx='3' fill='${INK}'/><rect x='-5' y='8' width='10' height='12' rx='3' fill='${cols[3]}'/></g>`;
   s+=`<path d='M138 ${y+128} H210' stroke='${INK}' stroke-width='2'/>`}
- s+=`<g><circle cx='196' cy='128' r='22' fill='#0a8f4f'/><circle cx='190' cy='121' r='14' fill='#38d39f'/><circle cx='186' cy='136' r='3' fill='#ff4fa0'/><circle cx='204' cy='120' r='3' fill='#ffc21a'/><circle cx='200' cy='138' r='3' fill='#ff4fa0'/></g>`;
- s+=`<circle cx='7' cy='60' r='9' fill='#0a8f4f'/><circle cx='7' cy='200' r='8' fill='#0a8f4f'/>`;
+ s+=`<g><circle cx='196' cy='128' r='22' fill='#5fa884'/><circle cx='190' cy='121' r='14' fill='#96d8bb'/><circle cx='186' cy='136' r='3' fill='#eaa6c0'/><circle cx='204' cy='120' r='3' fill='#f2d488'/><circle cx='200' cy='138' r='3' fill='#eaa6c0'/></g>`;
+ s+=`<circle cx='7' cy='60' r='9' fill='#5fa884'/><circle cx='7' cy='200' r='8' fill='#5fa884'/>`;
  return flip?`<g transform='translate(${VW} 0) scale(-1 1)'><g transform='translate(0 ${VH/2})'>${s}</g><g transform='translate(0 ${-VH/2})'>${s}</g></g>`:s}
 const shadows=()=>{let s='';[[40,120,1.4],[300,360,1.1],[120,600,1.6],[360,700,1]].forEach(([x,y,k])=>s+=cloud(x,y,k).replace('fill="#fff"',"fill='#1a1d3a' fill-opacity='.11'"));return s};
 const LY={L:VH,R:VH,road:RT,cloud:760};
 const lyrs=$$('#road .ly').map(el=>({el,k:el.dataset.k,s:el.dataset.k==='cloud'?.45:.85,th:LY[el.dataset.k]}));
 let RW=0;
-function paintRoad(){const U={L:svgURL(VW,VH,verge(['#e6197a','#2346d8','#ffc21a','#ff6b1a'],0)),R:svgURL(VW,VH,verge(['#ff6b1a','#11a36b','#ff4fa0','#2346d8'],1)),road:svgURL(RW,RT,roadTile(RW)),cloud:svgURL(480,760,shadows())};
+function paintRoad(){const U={L:svgURL(VW,VH,verge(['#d98aa8','#7f9bd0','#f2d488','#eea47a'],0)),R:svgURL(VW,VH,verge(['#eea47a','#7cc0a0','#eaa6c0','#7f9bd0'],1)),road:svgURL(RW,RT,roadTile(RW)),cloud:svgURL(480,760,shadows())};
  lyrs.forEach(l=>{l.el.style.backgroundImage=U[l.k];l.el.style.top=-l.th+'px';l.el.style.height=`calc(100% + ${l.th}px)`})}
 let maxS=1;
 function measure(){const rw=Math.round(Math.min(330,Math.max(196,innerWidth*.52)));if(rw!==RW){RW=rw;document.documentElement.style.setProperty('--RW',RW+'px');paintRoad()}
@@ -700,35 +700,35 @@ const go=(el,x,y,sc,ms,walk=true)=>new Promise(res=>{const to=`translate(${x}px,
  a.onfinish=()=>{el.style.transform=to;a.cancel();el.classList.remove('walk');res()}});
 function closeFin(){const f=$('finale');if(!f)return;f.classList.remove('on');document.body.style.overflow='';setTimeout(()=>f.remove(),900)}
 async function showFin(){if($('finale'))return;
- let fl='';for(let i=0;i<14;i++){const a=Math.PI*(i/13),x=115-70*Math.cos(a),y=95-62*Math.sin(a);fl+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${['#ff4fa0','#ffb347','#fff','#ff3d6e'][i%4]}"/>`}
- const manggar=x=>{let o=`<path d="M${x} 196 V64" stroke="#c9a26b" stroke-width="3"/>`;for(let i=0;i<11;i++){const a=-Math.PI/2+(i-5)*.26,l=26+(i%3)*6;o+=`<path d="M${x} 70 L${(x+l*Math.cos(a)).toFixed(1)} ${(70+l*Math.sin(a)).toFixed(1)}" stroke="#c9a26b" stroke-width="1"/><circle cx="${(x+l*Math.cos(a)).toFixed(1)}" cy="${(70+l*Math.sin(a)).toFixed(1)}" r="3.4" fill="${['#ff3d6e','#ffc21a','#2ec4b6','#ff4fa0','#4d7cff'][i%5]}"/>`}return o};
+ let fl='';for(let i=0;i<14;i++){const a=Math.PI*(i/13),x=115-70*Math.cos(a),y=95-62*Math.sin(a);fl+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${['#eaa6c0','#f3c38f','#fff','#e58f9f'][i%4]}"/>`}
+ const manggar=x=>{let o=`<path d="M${x} 196 V64" stroke="#c9ae86" stroke-width="3"/>`;for(let i=0;i<11;i++){const a=-Math.PI/2+(i-5)*.26,l=26+(i%3)*6;o+=`<path d="M${x} 70 L${(x+l*Math.cos(a)).toFixed(1)} ${(70+l*Math.sin(a)).toFixed(1)}" stroke="#c9ae86" stroke-width="1"/><circle cx="${(x+l*Math.cos(a)).toFixed(1)}" cy="${(70+l*Math.sin(a)).toFixed(1)}" r="3.4" fill="${['#e58f9f','#f2d488','#66c2ba','#eaa6c0','#8ea7e6'][i%5]}"/>`}return o};
  const guest=(x,y,sc,w,c1,c2,c3,o={})=>`<g class="fig" style="transform:translate(${x}px,${y}px) scale(${sc})">${w?woman(c1,c2,c3,o):man(c1,c2,o)}</g>`;
  let dash='';for(let x=-400;x<800;x+=60)dash+=`<rect x="${x}" y="700" width="34" height="5" rx="2.5" fill="#fff8ef"/>`;
  let kerb='';for(let x=-400;x<800;x+=20)kerb+=`<rect x="${x}" y="672" width="20" height="7" fill="${(x/20)%2?INK:'#fff'}"/>`;
- let pt='';for(let i=0;i<18;i++)pt+=`<i class="petal" style="left:${(3+i*5.5).toFixed(1)}%;background:${['#ff4fa0','#ffb347','#ff3d6e','#fff'][i%4]};--d:${(3.4+(i%4)*.6).toFixed(1)}s;--dl:${(i*.31).toFixed(2)}s;--dx:${(i%2?-1:1)*(20+i*3)}px"></i>`;
+ let pt='';for(let i=0;i<18;i++)pt+=`<i class="petal" style="left:${(3+i*5.5).toFixed(1)}%;background:${['#eaa6c0','#f3c38f','#e58f9f','#fff'][i%4]};--d:${(3.4+(i%4)*.6).toFixed(1)}s;--dl:${(i*.31).toFixed(2)}s;--dx:${(i%2?-1:1)*(20+i*3)}px"></i>`;
  const f=document.createElement('div');f.id='finale';f.setAttribute('role','dialog');
  f.innerHTML=`<svg viewBox="0 0 400 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <rect x="-600" y="-900" width="1600" height="1500" fill="transparent"/><circle cx="330" cy="330" r="62" fill="#ff7a2f" opacity=".3"/><circle cx="330" cy="330" r="40" fill="#ff7a2f"/>
+  <rect x="-600" y="-900" width="1600" height="1500" fill="transparent"/><circle cx="330" cy="330" r="62" fill="#efa983" opacity=".3"/><circle cx="330" cy="330" r="40" fill="#efa983"/>
   ${cloud(30,290,.9)}${cloud(250,240,.7)}${cloud(-160,330,.8)}${cloud(470,300,.8)}
-  <path d="M-400 520 Q-60 440 100 500 T420 470 T800 490 V900 H-400Z" fill="#8fe08a"/>
-  <rect x="-400" y="560" width="1200" height="120" fill="#4cc35a"/>
+  <path d="M-400 520 Q-60 440 100 500 T420 470 T800 490 V900 H-400Z" fill="#9ed69a"/>
+  <rect x="-400" y="560" width="1200" height="120" fill="#8dcb95"/>
   ${palm(-6,566,.9)}${palm(420,566,.9)}${palm(-120,566,1)}${palm(520,566,1)}
   <g transform="translate(102 337) scale(1.2)">${manggar(14)}${manggar(216)}
-   <path d="M48 152 V72 Q48 30 115 30 Q182 30 182 72 V152Z" fill="#fff4dc"/><path d="M60 152 V78 Q60 44 115 44 Q170 44 170 78 V152Z" fill="#ff8cc6"/>${fl}
-   <rect x="84" y="100" width="26" height="42" rx="8" fill="#ffc21a"/><rect x="120" y="100" width="26" height="42" rx="8" fill="#ffc21a"/><rect x="88" y="104" width="18" height="30" rx="6" fill="#fff"/><rect x="124" y="104" width="18" height="30" rx="6" fill="#fff"/>
-   <rect x="34" y="146" width="162" height="22" rx="4" fill="#ff4fa0"/><path d="M34 152 H196" stroke="#ffc21a" stroke-width="2"/>
-   <rect x="68" y="168" width="94" height="10" fill="#ff8cc6"/><rect x="80" y="178" width="70" height="8" fill="#ffb3d6"/></g>
-  <path d="M118 676 L182 676 L268 560 L224 560Z" fill="#ff3d6e"/><path d="M118 676 L224 560 M182 676 L268 560" stroke="#ffc21a" stroke-width="2.5"/>
+   <path d="M48 152 V72 Q48 30 115 30 Q182 30 182 72 V152Z" fill="#fff4dc"/><path d="M60 152 V78 Q60 44 115 44 Q170 44 170 78 V152Z" fill="#f3bfd5"/>${fl}
+   <rect x="84" y="100" width="26" height="42" rx="8" fill="#f2d488"/><rect x="120" y="100" width="26" height="42" rx="8" fill="#f2d488"/><rect x="88" y="104" width="18" height="30" rx="6" fill="#fff"/><rect x="124" y="104" width="18" height="30" rx="6" fill="#fff"/>
+   <rect x="34" y="146" width="162" height="22" rx="4" fill="#eaa6c0"/><path d="M34 152 H196" stroke="#f2d488" stroke-width="2"/>
+   <rect x="68" y="168" width="94" height="10" fill="#f3bfd5"/><rect x="80" y="178" width="70" height="8" fill="#e9b3cc"/></g>
+  <path d="M118 676 L182 676 L268 560 L224 560Z" fill="#e58f9f"/><path d="M118 676 L224 560 M182 676 L268 560" stroke="#f2d488" stroke-width="2.5"/>
   <g class="crowd">
-   ${guest(40,570,.5,1,'#38d39f','#11a36b','#a66bff',{specs:1})}${guest(78,572,.52,0,'#11a36b','#1a1d3a',{tache:1,specs:1})}${guest(112,574,.44,1,'#ffb347','#ffc21a','#ffe066')}
-   ${guest(340,572,.5,0,'#4d7cff','#2f3a56')}${guest(376,570,.48,1,'#a66bff','#38d39f','#ff8cc6')}
-   ${guest(22,628,.58,0,'#4d7cff','#2f3a56')}${guest(62,632,.54,1,'#a66bff','#38d39f','#ff8cc6')}${guest(98,636,.4,0,'#ffb347','#ff3d6e')}
-   ${guest(298,650,.6,1,'#38d39f','#11a36b','#ffe066')}${guest(338,654,.64,0,'#ffb347','#ffc21a')}${guest(378,650,.56,1,'#4d7cff','#4d7cff','#ffb347')}
+   ${guest(40,570,.5,1,'#96d8bb','#7cc0a0','#b9a0e0',{specs:1})}${guest(78,572,.52,0,'#7cc0a0','#1a1d3a',{tache:1,specs:1})}${guest(112,574,.44,1,'#f3c38f','#f2d488','#f6e3a1')}
+   ${guest(340,572,.5,0,'#8ea7e6','#2f3a56')}${guest(376,570,.48,1,'#b9a0e0','#96d8bb','#f3bfd5')}
+   ${guest(22,628,.58,0,'#8ea7e6','#2f3a56')}${guest(62,632,.54,1,'#b9a0e0','#96d8bb','#f3bfd5')}${guest(98,636,.4,0,'#f3c38f','#e58f9f')}
+   ${guest(298,650,.6,1,'#96d8bb','#7cc0a0','#f6e3a1')}${guest(338,654,.64,0,'#f3c38f','#f2d488')}${guest(378,650,.56,1,'#8ea7e6','#8ea7e6','#f3c38f')}
   </g>
   <rect x="-400" y="679" width="1200" height="60" fill="#9aa1ad"/>${kerb}${dash}
   <g id="fcar" style="transform:translate(-240px,632px) scale(1.1)">${bikeSide()}</g>
-  <g class="fig" id="fGroom" style="opacity:0;transform:translate(170px,690px) scale(.56)">${man('#2346d8','#ffc21a',{flowers:1})}</g>
-  <g class="fig" id="fBride" style="opacity:0;transform:translate(194px,692px) scale(.56)">${woman('#ff8cc6','#ff4fa0','#fffaf3',{bride:1})}</g>
+  <g class="fig" id="fGroom" style="opacity:0;transform:translate(170px,690px) scale(.56)">${man('#7f9bd0','#f2d488',{flowers:1})}</g>
+  <g class="fig" id="fBride" style="opacity:0;transform:translate(194px,692px) scale(.56)">${woman('#f3bfd5','#eaa6c0','#fffaf3',{bride:1})}</g>
  </svg>${pt}
  <div class="ui"><p class="kick">${esc(T.finKick)}</p><h2>${esc(NAMES)}</h2>
   <div class="btns"><button class="btn c" type="button" id="finAgain">${esc(T.ulang)}</button><button class="btn o" type="button" id="finClose">${esc(T.tutup)}</button></div></div>
@@ -757,7 +757,7 @@ async function showFin(){if($('finale'))return;
 
 /* ================= the card ================= */
 async function loadCard(){
- if(demo){L=(()=>{let l=qs.get('lang');try{l=l||localStorage.getItem('tr-lang')}catch(e){}return l==='ms'?'ms':'en'})();return {d:{...(L==='en'?DEMO_EN:DEMO),tpl:'bonceng',bahasa:L},media:{},status:'aktif'}}
+ if(demo){L=qs.get('lang')==='en'?'en':'ms';const B=L==='en'?DEMO_EN:DEMO;return {d:{...B,...demoNama('bonceng',B,L==='en'),tpl:'bonceng',bahasa:L},media:{},status:'aktif'}}
  F=await firestore();
  const ref=F.doc(F.db,'weddings',slug),get=async()=>{const s=await F.getDoc(ref);return s.exists()?s.data():null};
  let w=null,denied=false;try{w=await get()}catch(e){denied=true}

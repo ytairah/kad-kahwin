@@ -310,7 +310,7 @@ body:not(.playing) #mus::after{opacity:1}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="reel" viewBox="0 0 24 24"><g class="rl"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="6.4" r="2.4" fill="currentColor"/><circle cx="17.3" cy="10.3" r="2.4" fill="currentColor"/><circle cx="15.3" cy="16.5" r="2.4" fill="currentColor"/><circle cx="8.7" cy="16.5" r="2.4" fill="currentColor"/><circle cx="6.7" cy="10.3" r="2.4" fill="currentColor"/></g></symbol></defs></svg>
 <div id="load"><div><svg class="rl"><use href="#reel"/></svg><p class="note" id="loadT">Memuatkan…</p></div></div>
-<script>(function(){try{if(!/^\/contoh/.test(location.pathname))return;var q=new URLSearchParams(location.search).get('lang'),l=q||localStorage.getItem('tr-lang')||'en';if(l==='ms')return;var e=document.getElementById('loadT')||document.getElementById('load');if(e&&!e.children.length)e.textContent=/jemputan/.test(e.textContent)?'Loading invitation…':'Loading…'}catch(x){}})()</script>
+<script>(function(){try{if(!/^\/contoh/.test(location.pathname))return;if(new URLSearchParams(location.search).get('lang')!=='en')return;var e=document.getElementById('loadT')||document.getElementById('load');if(e&&!e.children.length)e.textContent=/jemputan/.test(e.textContent)?'Loading invitation…':'Loading…'}catch(x){}})()</script>
 <p id="draft" hidden></p>
 <a id="lang" hidden></a>
 

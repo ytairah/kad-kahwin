@@ -261,7 +261,7 @@ form .btn{width:100%}
 </head>
 <body class="locked">
 <div id="load">Memuatkan…</div>
-<script>(function(){try{if(!/^\/contoh/.test(location.pathname))return;var q=new URLSearchParams(location.search).get('lang'),l=q||localStorage.getItem('tr-lang')||'en';if(l==='ms')return;var e=document.getElementById('loadT')||document.getElementById('load');if(e&&!e.children.length)e.textContent=/jemputan/.test(e.textContent)?'Loading invitation…':'Loading…'}catch(x){}})()</script>
+<script>(function(){try{if(!/^\/contoh/.test(location.pathname))return;if(new URLSearchParams(location.search).get('lang')!=='en')return;var e=document.getElementById('loadT')||document.getElementById('load');if(e&&!e.children.length)e.textContent=/jemputan/.test(e.textContent)?'Loading invitation…':'Loading…'}catch(x){}})()</script>
 <p id="draft" hidden></p>
 
 <!-- 1. the groom at the bride's door -->
@@ -386,7 +386,7 @@ form .btn{width:100%}
 
 <div id="gSheet" hidden role="dialog" aria-modal="true" aria-labelledby="gsT"><div class="pan"><button class="x" id="gsX" type="button" aria-label="Tutup">×</button><div id="gsB"></div></div></div>
 <script type="module">
-import {firestore,authLib,DEMO,MUSIC,songFor,esc,toDate,waNum} from '/js/lib.js';
+import {firestore,authLib,DEMO,demoNama,MUSIC,songFor,esc,toDate,waNum} from '/js/lib.js';
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qs=new URLSearchParams(location.search);
@@ -566,7 +566,7 @@ const moveTo=(el,x,y,ms,walk=true)=>new Promise(res=>{if(reduce||!el.animate){el
  const a=el.animate([{transform:from},{transform:`translate(${x}px,${y}px)`}],{duration:ms,easing:'ease-in-out',fill:'forwards'});
  a.onfinish=()=>{el.style.transform=`translate(${x}px,${y}px)`;a.cancel();el.classList.remove('walk');res()}});
 let chain=Promise.resolve();
-function knock(){if(knocks>=3||done_)return;knocks++;const n=knocks;startMusic();
+function knock(){if(knocks>=3||done_)return;knocks++;const n=knocks;if(n===3)startMusic();
  $('scene').classList.add('knocked');$$('#knocks i').forEach((d,i)=>d.classList.toggle('on',i<n));
  knockSound();const h=$('house');h.classList.remove('shake');void h.getBBox();h.classList.add('shake');
  const tk=$('tok');tk.classList.remove('on');void tk.getBBox();tk.classList.add('on');
@@ -719,7 +719,7 @@ async function showFin(){if($('finale'))return;
 
 /* ================= the card ================= */
 async function loadCard(){
- if(demo){L=(()=>{let l=qs.get('lang');try{l=l||localStorage.getItem('tr-lang')}catch(e){}return l==='ms'?'ms':'en'})();return {d:{...(L==='en'?DEMO_EN:DEMO),tpl:'jalan',bahasa:L},media:{},status:'aktif'}}
+ if(demo){L=qs.get('lang')==='en'?'en':'ms';const B=L==='en'?DEMO_EN:DEMO;return {d:{...B,...demoNama('jalan',B,L==='en'),tpl:'jalan',bahasa:L},media:{},status:'aktif'}}
  F=await firestore();
  const ref=F.doc(F.db,'weddings',slug),get=async()=>{const s=await F.getDoc(ref);return s.exists()?s.data():null};
  let w=null,denied=false;try{w=await get()}catch(e){denied=true}
