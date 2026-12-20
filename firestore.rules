@@ -32,7 +32,9 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['uid', 'email', 'status', 'd', 'createdAt', 'updatedAt'])
           && request.resource.data.uid == resource.data.uid
           && request.resource.data.status == resource.data.status
-          && request.resource.data.d is map);
+          && request.resource.data.d is map
+          // the colour theme is fixed once the card is paid and live
+          && (resource.data.status == 'draf' || request.resource.data.d.get('tema', 1) == resource.data.d.get('tema', 1)));
       allow delete: if isAdmin();
 
       // couple photo and QR image (kept apart so the main document stays small)

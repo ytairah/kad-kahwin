@@ -82,3 +82,12 @@ th{font-weight:500;color:var(--mute);font-size:12.5px;letter-spacing:.06em;text-
 .auth .alang{float:right;display:flex;border:1px solid var(--line);border-radius:99px;padding:2px;margin:4px 0 0 10px}
 .auth .alang button{font:500 11px/1 inherit;letter-spacing:.08em;padding:6px 9px;border:0;border-radius:99px;background:none;color:inherit;cursor:pointer}
 .auth .alang button[aria-pressed=true]{background:var(--wine,#6a1729);color:#fff}
+.temap{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.tema{position:relative;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 7px;border:1px solid var(--line);border-radius:99px;background:#fff;cursor:pointer;font-size:13.5px;font-weight:400}
+.tema input{position:absolute;opacity:0;pointer-events:none}
+.tema i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.tema:has(input:checked){border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine)}
+.tema:has(input:checked) i{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--wine)}
+.tema:has(input:disabled){cursor:not-allowed;opacity:.55}
+.tema:has(input:checked:disabled){opacity:1}
+.tema:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}

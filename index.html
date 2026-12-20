@@ -181,6 +181,10 @@ footer small{display:block;margin-top:14px;color:var(--mute);font-size:12px}
 .sinfo .price{font-size:22px}
 .sinfo .price s{font-size:15px}
 .sinfo .pn{display:block;color:var(--mute);font-size:12.5px;margin-top:4px}
+.swc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 18px}
+.swc button{width:30px;height:30px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--s);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.swc button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink,#2a1d1d)}
+.swc span{font-size:13px;color:var(--mute);margin-left:4px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
 .tags i{font:normal 500 10px/1 "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,#fff)}
 .incl{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:14px}
@@ -336,11 +340,19 @@ function openT(k,push=true){const t=T.find(x=>x.k===k);if(!t)return;opener=docum
   $('sBody').innerHTML=`<div class="gal" style="--c:${t.c}"><div class="track" id="trk">${[1,2,3,4].map(i=>`<div class="slide"><div class="phone"><div class="scr"><img src="/img/tpl/${k}-${i}.webp" alt="" width="390" height="780"></div></div></div>`).join('')}</div><div class="gdots" id="gd">${[0,1,2,3].map(i=>`<button type="button" aria-label="${i+1}" class="${i?'':'on'}"></button>`).join('')}</div></div>
    <div class="sinfo" style="--c:${t.c}"><div class="badges" style="position:static">${badges(t)}</div><h2 id="sN">${t.n}</h2><p class="lead">${L(t.en,t.ms)}</p>
    ${price(t)}<span class="pn">${L('Launch price · one payment, no hidden fees','Harga pelancaran · bayar sekali, tiada caj tersembunyi')}</span>
+   <p class="mono" style="color:var(--mute);margin:14px 0 8px">${L('4 colours · pick one','4 warna · pilih satu')}</p><div class="swc" id="swc"></div>
    <div class="tags">${t.tags.en.map((x,i)=>`<i>${L(x,t.tags.ms[i])}</i>`).join('')}</div>
    <p class="mono" style="color:var(--mute);margin:0 0 10px">${L('Included in every card','Ada dalam setiap kad')}</p>
    <ul class="incl">${INCL.map(([a,b])=>`<li>${L(a,b)}</li>`).join('')}</ul>
-   <div class="sact"><a class="btn line" href="${demo(k)}" target="_blank" rel="noopener">${L('Try the demo','Cuba demo')} ↗</a><a class="btn fill" href="/akaun?tpl=${k}#baru">${L('Choose this design','Pilih reka bentuk ini')}</a></div></div>`;
+   <div class="sact"><a class="btn line" id="sDemo" href="${demo(k)}" target="_blank" rel="noopener">${L('Try the demo','Cuba demo')} ↗</a><a class="btn fill" id="sPick" href="/akaun?tpl=${k}#baru">${L('Choose this design','Pilih reka bentuk ini')}</a></div></div>`;
   const trk=$('trk'),dots=[...$('gd').children];
+  // colour themes: swap the phone screens and point the buttons at that colour
+  import('/js/tema.js').then(({TEMA})=>{const th=TEMA[k]||[];
+    const pick=n=>{[...trk.querySelectorAll('img')].forEach((im,i)=>im.src=`/img/tpl/${k}${n>1?'-t'+n:''}-${i+1}.webp`);
+      const q=n>1?'tema='+n:'';$('sDemo').href=demo(k)+(q?(demo(k).includes('?')?'&':'?')+q:'');$('sPick').href=`/akaun?tpl=${k}${q?'&'+q:''}#baru`;
+      [...$('swc').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',i+1===n));$('swcN').innerHTML=L(th[n-1].e,th[n-1].n)};
+    $('swc').innerHTML=th.map((x,i)=>`<button type="button" style="--s:${x.c}" aria-label="${x.e} / ${x.n}" aria-pressed="${!i}"></button>`).join('')+`<span id="swcN">${th[0]?L(th[0].e,th[0].n):''}</span>`;
+    $('swc').onclick=e=>{const b=e.target.closest('button');if(b)pick([...$('swc').querySelectorAll('button')].indexOf(b)+1)}}).catch(()=>{});
   trk.addEventListener('scroll',()=>{const i=Math.round(trk.scrollLeft/trk.children[0].offsetWidth);dots.forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true});
   dots.forEach((d,i)=>d.onclick=()=>trk.scrollTo({left:trk.children[i].offsetLeft-(trk.clientWidth-trk.children[i].offsetWidth)/2,behavior:'smooth'}));
   ov.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('open')));

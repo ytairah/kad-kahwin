@@ -21,6 +21,7 @@
 <script type="module">
 import {firestore,DEMO,BLANK,MUSIC,ICONS,TEMPLATES,tplName,esc,slugify,validSlug,tarikhPanjang,masa} from '/js/lib.js';
 import {withAuth,LG} from '/js/auth.js';
+import {TEMA,temaNo} from '/js/tema.js';
 const app=document.getElementById('app'),who=document.getElementById('who');
 const F=await firestore();
 let USER=null,A=null,unsub=[];
@@ -28,6 +29,8 @@ const clean=()=>{unsub.forEach(f=>f());unsub=[]};
 const STATUS={draf:'Draf',aktif:'Aktif',tamat:'Tamat'};
 const demoUrl=k=>k==='klasik'?'/contoh':'/contoh?tpl='+k;
 const tplHTML=(sel,attr='')=>`<div class="tplp" role="radiogroup" aria-label="Reka bentuk">${TEMPLATES.map(([k,n,s])=>`<label class="tpl"><input type="radio" name="tpl" value="${k}" ${attr} ${k===sel?'checked':''}><b>${esc(n)}</b><span>${esc(s)}</span><a href="${demoUrl(k)}" target="_blank" rel="noopener">Lihat demo ↗</a></label>`).join('')}</div>`;
+const temaHTML=(k,val,attr,locked=window.__temaLock)=>{const n=temaNo(k,val);return `<label>Warna tema<span class="hint">${locked?'Warna dikunci selepas kad aktif.':'Pilih satu warna. Boleh ditukar selagi kad masih draf; selepas bayar dan aktif, warna tidak boleh ditukar.'}</span></label>
+  <div class="temap" role="radiogroup" aria-label="Warna tema">${(TEMA[k]||[]).map((t,i)=>`<label class="tema"><input type="radio" name="tema" value="${i+1}" ${attr} ${i+1===n?'checked':''} ${locked?'disabled':''}><i style="background:${t.c}"></i><span>${esc(t.n)}</span></label>`).join('')}</div>`};
 const pickedTpl=()=>{const q=new URLSearchParams(location.search).get('tpl');return TEMPLATES.some(t=>t[0]===q)?q:'klasik'};
 
 A=await withAuth(app,u=>{USER=u;clean();
@@ -70,7 +73,7 @@ function createView(){
     if(!L||!P)return say('Sila isi kedua-dua nama panggilan.');
     if(!validSlug(s))return say('Link perlu 3–40 aksara: huruf kecil, nombor atau tanda sempang, dan bukan perkataan simpanan.');
     $('cB').disabled=true;
-    const d=BLANK();d.lelaki.panggilan=L;d.perempuan.panggilan=P;d.tpl=(document.querySelector('#cf input[name=tpl]:checked')||{}).value||'klasik';
+    const d=BLANK();d.lelaki.panggilan=L;d.perempuan.panggilan=P;d.tpl=(document.querySelector('#cf input[name=tpl]:checked')||{}).value||'klasik';d.tema=temaNo(d.tpl,new URLSearchParams(location.search).get('tema'));
     try{const ref=F.doc(F.db,'weddings',s);
       const mine=await F.getDoc(ref).then(x=>x.exists(),()=>false);if(mine){$('cB').disabled=false;return say('Anda sudah ada kad dengan link ini.')}
       await F.setDoc(ref,{uid:USER.uid,email:USER.email||'',status:'draf',d,createdAt:F.serverTimestamp(),updatedAt:F.serverTimestamp()});
@@ -92,7 +95,7 @@ async function manage(slug){
   <div id="pane"></div>`;
   const setT=()=>document.getElementById('mT').textContent=`${D.lelaki.panggilan||'?'} & ${D.perempuan.panggilan||'?'}`;setT();
   const tabs=[...app.querySelectorAll('.tabs button')];
-  const show=t=>{clean();tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));({butiran:editForm,rsvp:rsvpTab,ucapan:wishTab,hadiah:giftTab,kongsi:shareTab})[t](slug,D,setT)};
+  const show=t=>{clean();tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));({butiran:editForm,rsvp:rsvpTab,ucapan:wishTab,hadiah:giftTab,kongsi:shareTab})[t](slug,D,setT,w.status)};
   tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));show('butiran');
   payBox(slug,w,D);
 }
@@ -144,7 +147,7 @@ const get=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
 const set=(o,p,v)=>{const k=p.split('.');let a=o;k.slice(0,-1).forEach(x=>{if(a[x]==null)a[x]={};a=a[x]});a[k[k.length-1]]=v};
 const F_=(p,label,type='text',extra={})=>({p,label,type,...extra});
 const SECTIONS=[
-  ['Reka bentuk',[F_('tpl','Reka bentuk','tpl')],true],
+  ['Reka bentuk',[F_('tpl','Reka bentuk','tpl'),F_('tema','Warna tema','tema')],true],
   ['Pengantin',[F_('pihak','Majlis ini di pihak','select',{opts:[['perempuan','Pengantin perempuan ("puteri kami")'],['lelaki','Pengantin lelaki ("putera kami")']],full:1}),
     F_('lelaki.panggilan','Nama panggilan pengantin lelaki','text',{ph:'Irfan',req:1}),F_('perempuan.panggilan','Nama panggilan pengantin perempuan','text',{ph:'Nadia',req:1}),
     F_('lelaki.penuh','Nama pengantin lelaki dalam kad','text',{ph:'Irfan Zulkifli',req:1}),F_('perempuan.penuh','Nama pengantin perempuan dalam kad','text',{ph:'Nadia Hakim',req:1}),
@@ -169,16 +172,18 @@ const SECTIONS=[
 ];
 const fieldHTML=(f,val,attr)=>{const id='f'+Math.random().toString(36).slice(2,8),cls=f.full?' class="full"':'';
   if(f.type==='tpl')return `<div class="full"><span class="hint">Link kad tidak berubah. Tekan Simpan, kemudian Pratonton untuk melihat.</span>${tplHTML(val||'klasik',attr)}</div>`;
+  if(f.type==='tema')return `<div class="full" id="temaW">${temaHTML(window.__tplNow||'klasik',val,attr)}</div>`;
   if(f.type==='check')return `<label class="check full"><input type="checkbox" ${attr} ${val?'checked':''}>${esc(f.label)}</label>`;
   const lab=`${esc(f.label)}${f.req?' *':''}${f.hint?`<span class="hint">${esc(f.hint)}</span>`:''}`;
   if(f.type==='select')return `<label${cls}>${lab}<select ${attr}>${f.opts.map(([v,t])=>`<option value="${esc(v)}" ${v===val?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
   if(f.type==='textarea')return `<label${cls}>${lab}<textarea ${attr}>${esc(val)}</textarea></label>`;
   return `<label${cls}>${lab}<input type="${f.type}" ${attr} value="${esc(val??'')}" ${f.ph?`placeholder="${esc(f.ph)}"`:''} ${f.min?`min="${f.min}"`:''} ${f.max?`max="${f.max}"`:''}></label>`};
 
-async function editForm(slug,D,setT){
+async function editForm(slug,D,setT,st){
+  const locked=st&&st!=='draf';
   const pane=document.getElementById('pane'),mref=F.doc(F.db,'weddings',slug,'media','main');
   let media={};try{const m=await F.getDoc(mref);if(m.exists())media=m.data()}catch(e){}
-  let dirty=false,mediaDirty=false;
+  let dirty=false,mediaDirty=false;window.__tplNow=D.tpl||'klasik';window.__temaLock=locked;
   const repHTML=r=>{const arr=get(D,r.rep)||[];return arr.map((it,i)=>`<div class="it"><div class="row">${r.fields.map(f=>fieldHTML(f,it[f.p],`data-r="${r.rep}" data-i="${i}" data-k="${f.p}"`)).join('')}<button type="button" class="btn sm danger x" data-del="${r.rep}" data-i="${i}" aria-label="Buang">✕</button></div></div>`).join('')+(arr.length<(r.max||12)?`<div><button type="button" class="btn sm ghost" data-add="${r.rep}">${esc(r.add)}</button></div>`:'')};
   const mediaHTML=m=>`<div class="full"><label>${esc(m.label)}<span class="hint">${esc(m.hint)}</span></label><div class="row" style="margin-top:8px">${media[m.media]?`<img class="thumb" src="${media[m.media]}" alt="">`:'<div class="thumb" style="display:grid;place-items:center;color:var(--mute);font-size:12px">Tiada</div>'}<div style="display:grid;gap:8px"><input type="file" accept="image/*" data-media="${m.media}" data-max="${m.max}" data-q="${m.q}">${media[m.media]?`<button type="button" class="btn sm danger" data-mdel="${m.media}">Buang gambar</button>`:''}</div></div></div>`;
   const draw=()=>{pane.innerHTML=SECTIONS.map(([t,fs,open])=>`<details class="sec" ${open?'open':''}><summary>${t}</summary><div class="in grid">${fs.map(f=>f.rep?`<div class="full rep" data-rep="${f.rep}">${repHTML(f)}</div>`:f.media?mediaHTML(f):fieldHTML(f,get(D,f.p),`data-p="${f.p}"`)).join('')}</div></details>`).join('')+
@@ -189,7 +194,7 @@ async function editForm(slug,D,setT){
   const mark=()=>{dirty=true;const s=document.getElementById('sv');if(s)s.textContent='Ada perubahan belum disimpan'};
   const val=el=>el.type==='checkbox'?el.checked:el.type==='number'?(+el.value||0):el.value;
   function bind(){
-    pane.querySelectorAll('[data-p]').forEach(el=>el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input',()=>{set(D,el.dataset.p,val(el));mark();if(el.dataset.p.endsWith('panggilan'))setT()}));
+    pane.querySelectorAll('[data-p]').forEach(el=>el.addEventListener(el.type==='checkbox'||el.type==='radio'||el.tagName==='SELECT'?'change':'input',()=>{if(el.type==='radio'&&!el.checked)return;set(D,el.dataset.p,el.dataset.p==='tema'?+el.value:val(el));mark();if(el.dataset.p.endsWith('panggilan'))setT();if(el.dataset.p==='tpl'){window.__tplNow=D.tpl;redraw()}}));
     pane.querySelectorAll('[data-r]').forEach(el=>el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{get(D,el.dataset.r)[+el.dataset.i][el.dataset.k]=val(el);mark()}));
     pane.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const r=SECTIONS.flatMap(s=>s[1]).find(f=>f.rep===b.dataset.add);if(!get(D,r.rep))set(D,r.rep,[]);get(D,r.rep).push({...r.blank,...('id' in r.blank?{id:'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}:{})});mark();redraw()});
     pane.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{get(D,b.dataset.del).splice(+b.dataset.i,1);mark();redraw()});
