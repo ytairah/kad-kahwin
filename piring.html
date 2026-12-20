@@ -80,12 +80,16 @@ a{color:inherit}
 .trk{flex:0 0 auto;width:100%;min-height:100%;overflow:visible;display:flex;flex-direction:column;padding:calc(88px + env(safe-area-inset-top)) 28px calc(118px + env(safe-area-inset-bottom));scrollbar-width:none;position:relative}
 .trk::-webkit-scrollbar{display:none}
 .wrap{margin:auto 0;width:100%;max-width:440px;align-self:center}
+/* content tracks sit close together: no full-screen gaps between sections */
+.trk:not(.deck){min-height:0;padding-top:34px;padding-bottom:34px}
+.trk:not(.deck)+.trk:not(.deck){border-top:1px solid var(--line)}
+#rail::after{content:"";flex:0 0 auto;height:calc(110px + env(safe-area-inset-bottom))}
 @media (min-width:900px){
   .trk{padding-left:44px;padding-right:44px}
 }
 /* track heading: a big outlined number, like the back of a sleeve */
-.th{margin-bottom:30px}
-.th .no{display:block;font:900 108px/.8 "Bodoni Moda",serif;color:transparent;-webkit-text-stroke:1px var(--gold);letter-spacing:-.02em;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1s;transform:translateY(40px);opacity:0}
+.th{margin-bottom:22px}
+.th .no{display:block;font:900 76px/.8 "Bodoni Moda",serif;color:transparent;-webkit-text-stroke:1px var(--gold);letter-spacing:-.02em;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1s;transform:translateY(40px);opacity:0}
 .th .cap{display:block;margin:16px 0 8px}
 .th h2{font:italic 700 clamp(36px,10vw,44px)/1.02 "Bodoni Moda",serif;color:var(--cream)}
 .th::after{content:"";display:block;height:2px;width:0;background:var(--gold);margin-top:18px;transition:width 1.2s cubic-bezier(.4,0,.2,1) .5s}
@@ -652,8 +656,8 @@ document.addEventListener('visibilitychange',()=>{if(!started)return;if(document
 
 /* ---------- reading down the page ---------- */
 const wide=()=>innerWidth>=900;
-function go(i){if(i>=tracks.length&&tracks.length){rollCredits();return}i=Math.max(0,Math.min(tracks.length-1,i));rail.scrollTo({top:tracks[i].offsetTop,behavior:reduce?'auto':'smooth'})}
-function sync(force){const x=rail.scrollTop+rail.clientHeight*.35;let best=0,bd=1e9;tracks.forEach((t,i)=>{const d=t.offsetTop<=x?x-t.offsetTop:1e8;if(d<bd){bd=d;best=i}});
+function go(i){if(i>=tracks.length&&tracks.length){rollCredits();return}i=Math.max(0,Math.min(tracks.length-1,i));rail.scrollTo({top:i?Math.max(0,tracks[i].offsetTop-70):0,behavior:reduce?'auto':'smooth'})}
+function sync(force){const x=rail.scrollTop+Math.min(rail.clientHeight*.35,140);let best=0,bd=1e9;tracks.forEach((t,i)=>{const d=t.offsetTop<=x?x-t.offsetTop:1e8;if(d<bd){bd=d;best=i}});
   if(rail.scrollTop>4&&rail.scrollTop+rail.clientHeight>=rail.scrollHeight-4)best=tracks.length-1;
   if(best===idx&&!force)return;idx=best;const n=tracks.length-1,t=tracks[idx];
   $('pl').innerHTML=idx?`<b>${String(idx).padStart(2,'0')}</b> / ${String(n).padStart(2,'0')} · ${esc(T[t.dataset.k])}`:`<b>${T.sisi}</b> · ${esc(RECS[cur]?RECS[cur].t:'')}`;
