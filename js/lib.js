@@ -1,7 +1,9 @@
 // Titik Rintik Creation: shared Firebase setup, formatting helpers and the sample card.
 export const FB_CONFIG={
   apiKey:"AIzaSyAjiHHzXI5BTY3MN24XrWooU43hICDj2z4",
-  authDomain:"e-invite-8a9b6.firebaseapp.com",
+  // On our own domain, Google sign-in runs through titikrintik.com/__/auth (proxied to Firebase in vercel.json),
+  // so the sign-in window shows titikrintik.com instead of the Firebase project address.
+  authDomain:/(^|\.)titikrintik\.com$/.test(location.hostname)?"titikrintik.com":"e-invite-8a9b6.firebaseapp.com",
   projectId:"e-invite-8a9b6",
   storageBucket:"e-invite-8a9b6.firebasestorage.app",
   messagingSenderId:"784567745430",
