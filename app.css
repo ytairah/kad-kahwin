@@ -79,3 +79,6 @@ th{font-weight:500;color:var(--mute);font-size:12.5px;letter-spacing:.06em;text-
 .tpl:has(input:checked){border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine)}
 .tpl:has(input:checked)::after{content:"✓";position:absolute;top:9px;right:9px;width:20px;height:20px;border-radius:50%;background:var(--wine);color:#fff;font-size:13px;display:grid;place-items:center}
 .tpl:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.auth .alang{float:right;display:flex;border:1px solid var(--line);border-radius:99px;padding:2px;margin:4px 0 0 10px}
+.auth .alang button{font:500 11px/1 inherit;letter-spacing:.08em;padding:6px 9px;border:0;border-radius:99px;background:none;color:inherit;cursor:pointer}
+.auth .alang button[aria-pressed=true]{background:var(--wine,#6a1729);color:#fff}

@@ -15,11 +15,12 @@
 </head>
 <body>
 <header class="top"><a class="brand" href="/">Titik Rintik Creation</a><div class="who" id="who"></div></header>
-<main class="wrap" id="app"><p class="muted">Memuatkan…</p></main>
+<main class="wrap" id="app"><p class="muted"></p></main>
+<script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('tr-lang');document.documentElement.lang=l==='ms'?'ms':'en';document.querySelector('#app p').textContent=l==='ms'?'Memuatkan…':'Loading…'}catch(e){}</script>
 
 <script type="module">
 import {firestore,DEMO,BLANK,MUSIC,ICONS,TEMPLATES,tplName,esc,slugify,validSlug,tarikhPanjang,masa} from '/js/lib.js';
-import {withAuth} from '/js/auth.js';
+import {withAuth,LG} from '/js/auth.js';
 const app=document.getElementById('app'),who=document.getElementById('who');
 const F=await firestore();
 let USER=null,A=null,unsub=[];
@@ -31,9 +32,9 @@ const pickedTpl=()=>{const q=new URLSearchParams(location.search).get('tpl');ret
 
 A=await withAuth(app,u=>{USER=u;clean();
   if(!u){who.innerHTML='';return}
-  who.innerHTML=`<span>${esc(u.email||u.displayName||'')}</span><button id="out">Log keluar</button>`;
+  who.innerHTML=`<span>${esc(u.email||u.displayName||'')}</span><button id="out">${LG==='en'?'Sign out':'Log keluar'}</button>`;
   document.getElementById('out').onclick=()=>A.signOut(A.auth);
-  route()},{title:'Akaun Saya',lead:'Log masuk untuk membina dan mengurus kad jemputan anda.'});
+  route()},LG==='en'?{title:'My Account',lead:'Sign in to create and manage your wedding invitations.'}:{title:'Akaun Saya',lead:'Log masuk untuk membina dan mengurus kad jemputan anda.'});
 addEventListener('hashchange',()=>USER&&route());
 
 function route(){clean();const h=location.hash.slice(1);
