@@ -1,7 +1,6 @@
 // Shared server helpers: Firebase Admin, CHIP Collect, Telegram, and activating a paid card.
 import { initializeApp, cert, getApps } from 'firebase-admin/app';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
-import { getAuth } from 'firebase-admin/auth';
 import crypto from 'node:crypto';
 
 const CHIP = process.env.CHIP_API_BASE || 'https://gate.chip-in.asia/api/v1';
@@ -15,17 +14,42 @@ export function admin() {
       initializeApp({ credential: cert(sa) });
     }
   }
-  return { db: getFirestore(), auth: getAuth(), FieldValue };
+  return { db: getFirestore(), FieldValue };
 }
 
 export const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 
-// The signed-in customer, from the Firebase ID token the page sends.
+// The signed-in customer, from the Firebase ID token the page sends. Verified here with Google's public
+// certificates (RS256, audience = our project) instead of firebase-admin/auth, which does not load on Vercel.
+const PROJECT = 'e-invite-8a9b6';
+let sijil = null, sijilTamat = 0;
+async function sijilGoogle() {
+  if (sijil && Date.now() < sijilTamat) return sijil;
+  const r = await fetch('https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com');
+  sijil = await r.json();
+  const age = /max-age=(\d+)/.exec(r.headers.get('cache-control') || '');
+  sijilTamat = Date.now() + (age ? +age[1] : 3600) * 1000;
+  return sijil;
+}
+const b64 = s => Buffer.from(s.replace(/-/g, '+').replace(/_/g, '/'), 'base64');
+export async function sahToken(token) {
+  const [h, p, sig] = String(token).split('.');
+  if (!h || !p) return null;
+  const head = JSON.parse(b64(h)), c = JSON.parse(b64(p)), now = Date.now() / 1000;
+  if (process.env.FIREBASE_AUTH_EMULATOR_HOST) { if (c.aud === PROJECT) return { ...c, uid: c.user_id }; return null; } // local tests only
+  if (head.alg !== 'RS256' || !sig) return null;
+  const pem = (await sijilGoogle())[head.kid];
+  if (!pem) return null;
+  if (!crypto.verify('RSA-SHA256', Buffer.from(h + '.' + p), new crypto.X509Certificate(pem).publicKey, b64(sig))) return null;
+  if (c.aud !== PROJECT || c.iss !== 'https://securetoken.google.com/' + PROJECT) return null;
+  if (!(c.exp > now) || !(c.iat <= now + 300) || !c.sub) return null;
+  return { ...c, uid: c.sub };
+}
 export async function pengguna(request) {
   const m = /^Bearer (.+)$/.exec(request.headers.get('authorization') || '');
   if (!m) return null;
-  try { return await admin().auth.verifyIdToken(m[1]); } catch { return null; }
+  try { return await sahToken(m[1]); } catch { return null; }
 }
 
 export async function chip(path, { method = 'GET', body } = {}) {
