@@ -254,7 +254,8 @@ async function editForm(slug,D,setT,st){
       x.upload.onprogress=e=>{if(e.lengthComputable)st.textContent='Memuat naik… '+Math.round(e.loaded/e.total*100)+'%'};
       x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}x.status<300?ok(j):no(new Error((j.error&&j.error.message)||'Muat naik gagal ('+x.status+')'))};
       x.onerror=()=>no(new Error('Muat naik gagal. Semak sambungan internet.'));x.send(fd)});
-    const url=(r.eager&&r.eager[0]&&r.eager[0].secure_url)||r.secure_url,nama=file.name.replace(/\.[^.]+$/,'').slice(0,60);
+    const e=r.eager&&r.eager[0];// the 96 kbps copy, unless the original is already a smaller MP3
+    const url=e&&e.secure_url&&!(r.format==='mp3'&&r.bytes<=e.bytes)?e.secure_url:r.secure_url,nama=file.name.replace(/\.[^.]+$/,'').slice(0,60);
     if(key==='s'){if(D.laguSendiri&&D.laguSendiri.pid)buangNanti.push(D.laguSendiri.pid);D.laguSendiri={url,nama,pid:r.public_id}}
     else{const i=+key.slice(1);const P=PIRING_DEF.map((d0,j)=>(Array.isArray(D.piring)&&D.piring[j])||{t:d0.t,s:d0.s.ms,src:d0.src});
       if(P[i].pid)buangNanti.push(P[i].pid);P[i]={t:nama.slice(0,40),s:'',src:url,pid:r.public_id};D.piring=P}};
