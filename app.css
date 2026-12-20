@@ -132,3 +132,5 @@ th{font-weight:500;color:var(--mute);font-size:12.5px;letter-spacing:.06em;text-
 .gsteps li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;gap:2px 10px}
 .gsteps li::before{content:counter(g);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--wine);color:#fbefe0;display:grid;place-items:center;font-weight:600}
 .gsteps li span{font-size:14px;color:var(--mute)}
+
+.agpv{font-size:12.5px;line-height:1.55;color:var(--mute);background:rgba(0,0,0,.03);border-radius:10px;padding:9px 12px;margin-top:-4px}

@@ -501,7 +501,7 @@ body.opened #menuB{transform:translate(-50%,0)}
 
 <script type="module">
 import {warnakan,temaNo} from '/js/tema.js';
-import {firestore,authLib,DEMO,demoNama,MUSIC,laguSendiri,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum} from '/js/lib.js';
+import {firestore,authLib,DEMO,demoNama,MUSIC,laguSendiri,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum,pecahNama,bukanMuslim} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
 import {drafMode} from '/js/draf.js';
@@ -510,6 +510,18 @@ const $=id=>document.getElementById(id);
 // ---- language: a demo follows the site's language (English unless BM was picked); a real card follows its own setting
 let LG='ms';const tx=(m,e)=>LG==='en'?e:m;
 const EN_TXT={"Pratonton · kad ini belum diaktifkan": "Preview · this card is not active yet", "Walimatulurus": "The Wedding of", "TEKAN COP UNTUK BUKA": "TAP THE SEAL TO OPEN", "Kepada": "To", "Tetamu yang dihormati": "Our honoured guest", "Dengan penuh kesyukuran, anda dijemput ke majlis perkahwinan": "With grateful hearts, we invite you to the wedding of", "SKROL": "SCROLL", "Dengan penuh kesyukuran ke hadrat Allah S.W.T": "With gratitude to Allah S.W.T", "Bertemu di": "Join us at", "Butiran Majlis": "Wedding Details", "Lihat Aturcara": "View Programme", "Aturcara": "Programme", "Atur Cara Majlis": "Order of the Day", "Detik Menjelang": "Counting Down", "Menghitung Hari": "Until the Big Day", "HARI": "DAYS", "JAM": "HOURS", "MINIT": "MINUTES", "SAAT": "SECONDS", "Simpan Tarikh": "Save the Date", "Kod Pakaian": "Dress Code", "Lokasi Majlis": "Venue", "Panduan ke Lokasi": "Getting There", "Lihat Peta": "View Map", "Mohon Maklum Balas": "Kindly Reply", "NAMA PENUH": "FULL NAME", "NO. TELEFON": "PHONE NO.", "HADIR": "ATTENDING", "TIDAK HADIR": "NOT ATTENDING", "BILANGAN ORANG": "NUMBER OF GUESTS", "Hantar": "Send", "Terima kasih": "Thank you", "Ubah jawapan": "Change my reply", "Titipan Doa": "Prayers &amp; Wishes", "Ucapan Tetamu": "Guest Wishes", "Setiap doa dan ucapan anda amat bermakna buat kami.": "Every prayer and kind word means so much to us.", "Menyambung…": "Connecting…", "NAMA": "NAME", "UCAPAN": "MESSAGE", "Hantar Ucapan": "Send Wish", "Jadilah yang pertama menghantar ucapan.": "Be the first to leave a wish.", "Hadiah": "Gifts", "Salam Kaut": "Money Gift", "Kehadiran dan doa anda sudah memadai. Jika ingin memberi salam kaut, boleh gunakan maklumat di bawah.": "Your presence and prayers are more than enough. If you would like to send a money gift, you can use the details below.", "Salin No. Akaun": "Copy Account No.", "QR dan nombor akaun ini contoh sahaja": "This QR code and account number are samples only", "Soalan Lazim": "FAQ", "Untuk Tetamu": "For Our Guests", "Doa Pengantin": "A Prayer for the Couple", "Hubungi": "Contact", "Untuk Pertanyaan": "Any Questions?", "Dengan Penuh Kasih": "With Love", "Kehadiran dan doa anda amat kami hargai.": "Your presence and prayers mean the world to us.", "KEMBALI KE ATAS": "BACK TO TOP", "Kad digital oleh": "Digital card by", "Jemputan": "Invitation", "Tempat": "Venue", "Kiraan Detik": "Countdown", "Lokasi": "Location", "Ucapan": "Wishes", "Simpan ke Kalendar": "Add to Calendar"},EN_ATTR={"Mainkan muzik": "Play music", "Sampul jemputan": "Invitation envelope", "Tekan cop untuk buka jemputan": "Tap the seal to open the invitation", "Gambar majlis": "Wedding photo", "Peta lokasi majlis": "Venue map", "Kehadiran": "Attendance", "Kod QR": "QR code", "Tutup menu": "Close menu", "Selamat pengantin baru…": "Congratulations to the happy couple…"};
+// non-Muslim wedding: swap the religious wording (Malay, with the English for each) and drop the Bismillah
+let UMUM=false;
+const UMUM_TXT={"Walimatulurus":["Majlis Perkahwinan","The Wedding of"],
+ "Dengan penuh kesyukuran ke hadrat Allah S.W.T":["Dengan penuh kesyukuran dan kasih sayang","With joy and gratitude"],
+ "Titipan Doa":["Titipan Ucapan","Kind Words"],
+ "Setiap doa dan ucapan anda amat bermakna buat kami.":["Setiap ucapan dan harapan anda amat bermakna buat kami.","Every kind word means so much to us."],
+ "Kehadiran dan doa anda sudah memadai. Jika ingin memberi salam kaut, boleh gunakan maklumat di bawah.":["Kehadiran dan restu anda sudah memadai. Jika ingin memberi salam kaut, boleh gunakan maklumat di bawah.","Your presence and good wishes are more than enough. If you would like to send a money gift, you can use the details below."],
+ "Doa Pengantin":["Ucapan & Harapan","Wishes for the Couple"],
+ "Kehadiran dan doa anda amat kami hargai.":["Kehadiran dan restu anda amat kami hargai.","Your presence and good wishes mean the world to us."]};
+function umumkan(){UMUM=true;document.querySelectorAll('.arab').forEach(e=>e.remove());
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){const k=n.nodeValue.trim(),v=UMUM_TXT[k];if(v&&n.parentNode.nodeName!=='SCRIPT'){n.nodeValue=n.nodeValue.replace(k,v[0]);EN_TXT[v[0]]=v[1]}}}
 function toEnglish(){document.documentElement.lang='en';
   const amp=x=>x.replace(/&amp;/g,'&');
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
@@ -574,7 +586,7 @@ const cardP=loadCard().catch(()=>null);
 function render(D,media){
   const L=D.lelaki,P=D.perempuan,hostChild=D.pihak==='lelaki'?L:P,other=D.pihak==='lelaki'?P:L;
   const pair=`${L.panggilan} & ${P.panggilan}`;
-  document.title=tx('Walimatulurus ','The Wedding of ')+pair;
+  document.title=tx(UMUM?'Majlis Perkahwinan ':'Walimatulurus ','The Wedding of ')+pair;
   $('fNames').textContent=pair;$('fDate').textContent=tCaps(D.tarikh);
   $('sealT').textContent=`${(L.panggilan||'?')[0]} & ${(P.panggilan||'?')[0]}`.toUpperCase();
   $('hNames').innerHTML=`${esc(L.panggilan)}<span class="amp">&amp;</span>${esc(P.panggilan)}`;
@@ -582,12 +594,12 @@ function render(D,media){
   $('hVenue').innerHTML=`${esc(D.tempat.nama)}<br>${esc(D.tempat.kawasan)}`;
   $('bPar').innerHTML=D.ibu?`${esc(D.bapa)}<i>&amp;</i>${esc(D.ibu)}`:esc(D.bapa);
   $('bInv').innerHTML=LG==='en'?`joyfully invite you and your family<br>to the wedding of their ${D.pihak==='lelaki'?'son':'daughter'}`:`dengan sukacitanya ingin mengundang<br>Dato' Seri | Datin Seri | Dato' | Datin | Tuan | Puan | Encik | Cik<br>seisi keluarga ke majlis perkahwinan ${D.pihak==='lelaki'?'putera':'puteri'} kami`;
-  const nm=p=>`<p class="bride script">${esc(p.penuh)}</p><p class="bin">${esc(p.bin).toUpperCase()}</p>`;
+  const nm=p=>{p=pecahNama(p);return `<p class="bride script">${esc(p.penuh)}</p><p class="bin">${esc(p.bin||'').toUpperCase()}</p>`};
   $('cpl').innerHTML=nm(hostChild)+'<p class="and script">&amp;</p>'+nm(other);
   $('tKaw').textContent=D.tempat.kawasan||D.tempat.nama;
   if(media.photo)$('photo').style.backgroundImage=`url("${media.photo}")`;
   $('tMeet').innerHTML=`<b>${esc(D.tempat.nama)}</b>${esc(D.tempat.alamat).split('\n').slice(-1)[0]}<br>${esc(tPanjang(D.tarikh))}`;
-  $('lpDl').innerHTML=`<div><dt>${tx('TARIKH','DATE')}</dt><dd>${esc(tPanjang(D.tarikh))}${D.hijrah?'<br>'+esc(D.hijrah):''}</dd></div><div><dt>${tx('MASA','TIME')}</dt><dd>${esc(masaL(D.mula))}${D.tamat?' – '+esc(masaL(D.tamat)):''}</dd></div><div><dt>${tx('TEMPAT','VENUE')}</dt><dd>${esc(D.tempat.nama)},<br>${esc(D.tempat.kawasan)}</dd></div>`;
+  $('lpDl').innerHTML=`<div><dt>${tx('TARIKH','DATE')}</dt><dd>${esc(tPanjang(D.tarikh))}${D.hijrah&&!UMUM?'<br>'+esc(D.hijrah):''}</dd></div><div><dt>${tx('MASA','TIME')}</dt><dd>${esc(masaL(D.mula))}${D.tamat?' – '+esc(masaL(D.tamat)):''}</dd></div><div><dt>${tx('TEMPAT','VENUE')}</dt><dd>${esc(D.tempat.nama)},<br>${esc(D.tempat.kawasan)}</dd></div>`;
   $('tl').innerHTML=[...(D.aturcara||[])].filter(a=>a.acara).sort((a,b)=>String(a.masa).localeCompare(String(b.masa))).map((a,k)=>{const txt=`<div class="${k%2?'r':'l'}"><time>${esc(masaP(a.masa))}</time><strong>${esc(a.acara)}</strong><small>${esc(a.ket)}</small></div>`,dot=`<div class="dot"><svg><use href="#i-${esc(a.ikon||'heart')}"/></svg></div>`;return `<li>${k%2?'<div></div>'+dot+txt:txt+dot+'<div></div>'}</li>`}).join('');
   if(!(D.aturcara||[]).length)hide('aturcara');
   if(D.pakaian&&D.pakaian.on){$('pkT').textContent=D.pakaian.tajuk||tx('Kod Pakaian','Dress Code');$('pkK').textContent=D.pakaian.ket||'';$('pkW').innerHTML=(D.pakaian.warna||[]).map(w=>`<div><i style="background:${/^#[0-9a-f]{6}$/i.test(w.hex)?w.hex:'#ccc'}"></i>${esc(w.nama)}</div>`).join('')}else hide('pakaian');
@@ -613,7 +625,7 @@ function render(D,media){
   monogram((L.panggilan||'?')[0].toUpperCase(),(P.panggilan||'?')[0].toUpperCase());
   const s=toDate(D.tarikh,D.mula),e=toDate(D.tarikh,D.tamat||D.mula);
   const f=d=>d?d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00':'';
-  const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(tx('Walimatulurus ','Wedding of ')+pair)+'&dates='+f(s)+'/'+f(e)+'&ctz=Asia/Kuala_Lumpur&location='+q;
+  const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(tx(UMUM?'Majlis Perkahwinan ':'Walimatulurus ','Wedding of ')+pair)+'&dates='+f(s)+'/'+f(e)+'&ctz=Asia/Kuala_Lumpur&location='+q;
   document.querySelectorAll('.gcal').forEach(a=>a.href=gcal);
   const tick=()=>{const ms=Math.max(0,(s||new Date())-new Date());$('d').textContent=Math.floor(ms/864e5);$('h').textContent=String(Math.floor(ms/36e5)%24).padStart(2,'0');$('m').textContent=String(Math.floor(ms/6e4)%60).padStart(2,'0');$('s').textContent=String(Math.floor(ms/1e3)%60).padStart(2,'0')};
   tick();setInterval(tick,1000);
@@ -732,7 +744,7 @@ $('wf').addEventListener('submit',async e=>{e.preventDefault();if(busyW)return;c
   catch(err){$('werr').textContent=tx('Ucapan tidak dapat dihantar. Sila cuba lagi.','Your wish could not be sent. Please try again.')}busyW=false});
 const attIn=()=>document.querySelector('input[name=att]:checked').value;
 document.querySelectorAll('input[name=att]').forEach(r=>r.addEventListener('change',()=>{$('paxw').style.display=attIn()==='hadir'?'':'none'}));
-function showOk(r){$('rf').style.display='none';$('rok').classList.add('show');$('rmsg').textContent=r.att==='hadir'?(LG==='en'?`${r.name}, we have you down for ${r.pax} ${r.pax==1?'guest':'guests'}. See you there!`:`${r.name}, kehadiran ${r.pax} orang telah direkodkan. Jumpa di majlis!`):(LG==='en'?`${r.name}, thank you for letting us know. Your prayers mean a lot to us.`:`${r.name}, terima kasih kerana memaklumkan. Doa anda amat dihargai.`);$('rn').value=r.name||'';$('rp').value=r.phone||''}
+function showOk(r){$('rf').style.display='none';$('rok').classList.add('show');$('rmsg').textContent=r.att==='hadir'?(LG==='en'?`${r.name}, we have you down for ${r.pax} ${r.pax==1?'guest':'guests'}. See you there!`:`${r.name}, kehadiran ${r.pax} orang telah direkodkan. Jumpa di majlis!`):(LG==='en'?`${r.name}, thank you for letting us know. ${UMUM?'Your good wishes mean a lot to us.':'Your prayers mean a lot to us.'}`:`${r.name}, terima kasih kerana memaklumkan. ${UMUM?'Restu':'Doa'} anda amat dihargai.`);$('rn').value=r.name||'';$('rp').value=r.phone||''}
 $('redit').addEventListener('click',()=>{$('rf').style.display='';$('rok').classList.remove('show')});
 const RK='kr:'+slug;
 let busyR=false;
@@ -745,6 +757,7 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$
 (async()=>{
   const c=await cardP;
   if(!c||c.blocked){$('loadT').innerHTML='Kad jemputan ini tidak dijumpai atau belum diaktifkan.<br><small>Sila semak link anda. Jika anda pemilik kad, log masuk di <a href="/akaun">halaman akaun</a> untuk pratonton.</small>';$('load').classList.add('msg');return}
+  if(bukanMuslim(c.d))umumkan();
   if(c.d.bahasa==='en'){LG='en';toEnglish()}
   render(c.d,c.media||{});hashtag(c.d,LG==='en');galeriBtn(c,slug,LG==='en');
   {const saved=local(RK)||(demo?local('kr'):null);if(saved)showOk(saved)}

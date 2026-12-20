@@ -19,7 +19,7 @@
 <script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('tr-lang');document.documentElement.lang=l==='ms'?'ms':'en';document.querySelector('#app p').textContent=l==='ms'?'Memuatkan…':'Loading…'}catch(e){}</script>
 
 <script type="module">
-import {firestore,DEMO,BLANK,MUSIC,PIRING_DEF,ICONS,TEMPLATES,tplName,esc,slugify,validSlug,tarikhPanjang,masa} from '/js/lib.js';
+import {firestore,DEMO,BLANK,MUSIC,PIRING_DEF,ICONS,TEMPLATES,tplName,esc,slugify,validSlug,tarikhPanjang,masa,DOA_UMUM} from '/js/lib.js';
 import {withAuth,LG} from '/js/auth.js';
 import {TEMA,temaNo} from '/js/tema.js';
 import {cleanTag} from '/js/hashtag.js';
@@ -68,7 +68,7 @@ async function newDraft(){
     const old=s.docs.find(x=>isTmp(x.id)&&x.data().status==='draf'&&(x.data().d||{}).baru);let id;
     if(old){id=old.id;const d=old.data().d;if(d.tpl!==tpl||d.tema!==tema)await F.updateDoc(old.ref,{d:{...d,tpl,tema},updatedAt:F.serverTimestamp()})}
     else{id='draf-'+Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('');
-      const d=BLANK();d.lelaki={panggilan:'Irfan',penuh:'Irfan Zulkifli',bin:'bin Zulkifli'};d.perempuan={panggilan:'Nadia',penuh:'Nadia Hakim',bin:'binti Hakim'};
+      const d=BLANK();d.lelaki={panggilan:'Irfan',penuh:'Irfan bin Zulkifli',bin:''};d.perempuan={panggilan:'Nadia',penuh:'Nadia binti Hakim',bin:''};
       d.hashtag='#IrfanNadiaSelamanya';d.tpl=tpl;d.tema=tema;d.baru=true;
       await F.setDoc(F.doc(F.db,'weddings',id),{uid:USER.uid,email:USER.email||'',status:'draf',d,createdAt:F.serverTimestamp(),updatedAt:F.serverTimestamp()})}
     history.replaceState(null,'','/akaun#kad/'+id);route()}
@@ -215,10 +215,9 @@ const set=(o,p,v)=>{const k=p.split('.');let a=o;k.slice(0,-1).forEach(x=>{if(a[
 const F_=(p,label,type='text',extra={})=>({p,label,type,...extra});
 const SECTIONS=[
   ['Reka bentuk',[F_('tpl','Reka bentuk','tpl'),F_('tema','Warna tema','tema')],true],
-  ['Pengantin',[F_('pihak','Majlis ini di pihak','select',{opts:[['perempuan','Pengantin perempuan ("puteri kami")'],['lelaki','Pengantin lelaki ("putera kami")']],full:1}),
+  ['Pengantin',[F_('agama','Majlis','agama'),F_('pihak','Majlis ini di pihak','select',{opts:[['perempuan','Pengantin perempuan ("puteri kami")'],['lelaki','Pengantin lelaki ("putera kami")']],full:1}),
     F_('lelaki.panggilan','Nama panggilan pengantin lelaki','text',{ph:'Irfan',req:1}),F_('perempuan.panggilan','Nama panggilan pengantin perempuan','text',{ph:'Nadia',req:1}),
-    F_('lelaki.penuh','Nama pengantin lelaki dalam kad','text',{ph:'Irfan Zulkifli',req:1}),F_('perempuan.penuh','Nama pengantin perempuan dalam kad','text',{ph:'Nadia Hakim',req:1}),
-    F_('lelaki.bin','Bin','text',{ph:'bin Zulkifli'}),F_('perempuan.bin','Binti','text',{ph:'binti Hakim'}),
+    F_('lelaki.penuh','Nama penuh pengantin lelaki (termasuk bin)','text',{ph:'Irfan bin Zulkifli',req:1}),F_('perempuan.penuh','Nama penuh pengantin perempuan (termasuk binti)','text',{ph:'Nadia binti Hakim',req:1}),
     F_('hashtag','Hashtag majlis','hashtag',{ph:'#IrfanNadiaSelamanya',hint:'Dipaparkan bawah nama pengantin. Tetamu tekan untuk salin dan guna dalam posting mereka. Pilih cadangan atau taip sendiri.'})],1],
   ['Tuan rumah',[F_('bapa','Nama bapa, dengan gelaran','text',{ph:'Encik Hakim bin Rahman'}),F_('ibu','Nama ibu, dengan gelaran','text',{ph:'Puan Salmah binti Yusof'})]],
   ['Tarikh dan masa',[F_('tarikh','Tarikh majlis','date',{req:1}),F_('hijrah','Tarikh Hijrah (pilihan)','text',{ph:'11 Ramadan 1448H'}),F_('mula','Masa mula','time',{req:1}),F_('tamat','Masa tamat','time')]],
@@ -239,10 +238,14 @@ const SECTIONS=[
   ['Doa dan muzik',[F_('doa','Doa pengantin','textarea',{full:1}),{lagu:1}]],
   ['Tambahan',[{tambahan:1}]]
 ];
+// what the card will say for each choice, shown under the Majlis selector
+const agamaPv=v=>v==='bukan'?'Ucapan pembuka: <b>Salam sejahtera</b> · Tajuk: <b>Majlis Perkahwinan</b> · Bahagian doa menjadi <b>Ucapan &amp; Harapan</b> · Tarikh Hijrah tidak dipaparkan'
+  :'Ucapan pembuka: <b>Assalamualaikum warahmatullahi wabarakatuh</b> · Tajuk: <b>Walimatulurus</b> · Bahagian <b>Doa</b>';
 const fieldHTML=(f,val,attr)=>{const id='f'+Math.random().toString(36).slice(2,8),cls=f.full?' class="full"':'';
   if(f.type==='tpl')return `<div class="full"><span class="hint">Link kad tidak berubah. Tekan Simpan, kemudian Pratonton untuk melihat.</span>${tplHTML(val||'klasik',attr)}</div>`;
   if(f.type==='tema')return `<div class="full" id="temaW">${temaHTML(window.__tplNow||'klasik',val,attr)}</div>`;
   if(f.type==='hashtag')return `<label class="full">${esc(f.label)}<span class="hint">${esc(f.hint)}</span><input type="text" ${attr} value="${esc(val??'')}" placeholder="${esc(f.ph)}" maxlength="41" autocapitalize="off" spellcheck="false"></label><div class="full hsug" id="hsug"></div>`;
+  if(f.type==='agama')return `<label class="full">Majlis<span class="hint">Menentukan ucapan pembuka dan perkataan dalam kad.</span><select ${attr}><option value="muslim" ${val!=='bukan'?'selected':''}>Muslim</option><option value="bukan" ${val==='bukan'?'selected':''}>Bukan Muslim</option></select></label><div class="full agpv">${agamaPv(val)}</div>`;
   if(f.type==='check')return `<label class="check full"><input type="checkbox" ${attr} ${val?'checked':''}>${esc(f.label)}</label>`;
   const lab=`${esc(f.label)}${f.req?' *':''}${f.hint?`<span class="hint">${esc(f.hint)}</span>`:''}`;
   if(f.type==='select')return `<label${cls}>${lab}<select ${attr}>${f.opts.map(([v,t])=>`<option value="${esc(v)}" ${v===val?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
@@ -254,6 +257,8 @@ async function editForm(slug,D,setT,st){
   const mref=F.doc(F.db,'weddings',slug,'media','main');
   let media={};try{const m=await F.getDoc(mref);if(m.exists())media=m.data()}catch(e){}
   const pane=preview(D,()=>media);
+  // one full-name field now: an older card's separate bin part joins the name
+  ['lelaki','perempuan'].forEach(k=>{const p=D[k];if(p&&p.bin){let n=String(p.penuh||'').trim();const bapa=p.bin.replace(/^\S+\s+/,'');if(bapa&&n.endsWith(' '+bapa))n=n.slice(0,-bapa.length).trim();p.penuh=`${n} ${p.bin}`.trim();p.bin=''}});
   let dirty=false,mediaDirty=false;window.__tplNow=D.tpl||'klasik';window.__temaLock=locked;
   const repHTML=r=>{const arr=get(D,r.rep)||[];return arr.map((it,i)=>`<div class="it"><div class="row">${r.fields.map(f=>fieldHTML(f,it[f.p],`data-r="${r.rep}" data-i="${i}" data-k="${f.p}"`)).join('')}<button type="button" class="btn sm danger x" data-del="${r.rep}" data-i="${i}" aria-label="Buang">✕</button></div></div>`).join('')+(arr.length<(r.max||12)?`<div><button type="button" class="btn sm ghost" data-add="${r.rep}">${esc(r.add)}</button></div>`:'')};
   const mediaHTML=m=>`<div class="full"><label>${esc(m.label)}<span class="hint">${esc(m.hint)}</span></label><div class="row" style="margin-top:8px">${media[m.media]?`<img class="thumb" src="${media[m.media]}" alt="">`:'<div class="thumb" style="display:grid;place-items:center;color:var(--mute);font-size:12px">Tiada</div>'}<div style="display:grid;gap:8px"><input type="file" accept="image/*" data-media="${m.media}" data-max="${m.max}" data-q="${m.q}">${media[m.media]?`<button type="button" class="btn sm danger" data-mdel="${m.media}">Buang gambar</button>`:''}</div></div></div>`;
@@ -290,7 +295,9 @@ async function editForm(slug,D,setT,st){
     if(st!=='draf')return `<div class="full addon"><div class="row" style="justify-content:space-between"><b>📷 Galeri gambar tetamu · RM10</b><button type="button" class="qbtn" data-ginfo aria-label="Macam mana galeri berfungsi">?</button></div><p class="small muted" style="margin:6px 0 10px">Tetamu berkongsi gambar majlis dalam satu galeri live.</p><button type="button" class="btn sm fill" data-gtab>Tambah galeri</button></div>`;
     return `<div class="full addon${D.mahuGaleri?' on':''}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><label class="check" style="margin:0"><input type="checkbox" data-p="mahuGaleri" ${D.mahuGaleri?'checked':''}><b>📷 Galeri gambar tetamu (+RM10)</b></label><button type="button" class="qbtn" data-ginfo aria-label="Macam mana galeri berfungsi">?</button></div>
       <p class="small muted" style="margin:6px 0 0">Tetamu tekan butang <b>📷 Kongsi gambar majlis</b> dalam kad, atau imbas poster QR, untuk berkongsi gambar. Bila ditanda, butang itu keluar dalam pratonton dan harga dikemas kini.</p></div>`};
-  const secs=()=>SECTIONS.filter(([t])=>t!=='Gambar'||(window.__tplNow||'klasik')==='klasik');
+  const secs=()=>SECTIONS.filter(([t])=>t!=='Gambar'||(window.__tplNow||'klasik')==='klasik').map(s=>D.agama!=='bukan'?s:
+    s[0]==='Doa dan muzik'?['Ucapan & harapan dan muzik',[F_('doa','Ucapan & harapan untuk pengantin','textarea',{full:1}),{lagu:1}],s[2]]:
+    [s[0],s[1].filter(f=>f.p!=='hijrah'),s[2]]);
   const harga=async()=>{const el=document.getElementById('hrg');if(!el)return;const H=await hargaKini(),K=window.__kad||{};
     const khas=Math.round(+K.hargaKhas||0)>=100?Math.round(+K.hargaKhas):0,asas=khas||H[(D.tpl&&D.tpl!=='klasik')?'interaktif':'klasik'].sen,g=D.mahuGaleri?H.galeri:0;
     el.innerHTML=`Harga: <b>${rm(asas)}</b>${khas?' (design khas)':''}${g?` + Galeri <b>${rm(g)}</b> = <b class="tot">${rm(asas+g)}</b>`:''}`};
@@ -320,6 +327,11 @@ async function editForm(slug,D,setT,st){
       const upd=()=>{const a=nm(D.lelaki.panggilan),b=nm(D.perempuan.panggilan);hs.innerHTML=a&&b?[`#${a}${b}Selamanya`,`#Kisah${a}${b}`,`#${b}${a}Bersatu`,`#${a}Dan${b}`].map(t=>`<button type="button" class="chip" data-h="${esc(t)}">${esc(t)}</button>`).join(''):''};
       upd();pane.querySelectorAll('[data-p$="panggilan"]').forEach(x=>x.addEventListener('input',upd));
       hs.onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const i=pane.querySelector('[data-p="hashtag"]');i.value=b.dataset.h;i.dispatchEvent(new Event('input'))}}
+    const ag=pane.querySelector('[data-p="agama"]');if(ag)ag.addEventListener('change',()=>{const b=D.agama==='bukan';
+      // swap the sample wording only if the customer has not written their own
+      if(b&&D.doa===DEMO.doa)D.doa=DOA_UMUM;else if(!b&&D.doa===DOA_UMUM)D.doa=DEMO.doa;
+      (D.aturcara||[]).forEach(a=>{if(b&&a.ket==='Merenjis & doa selamat')a.ket='Bersanding & ucapan restu';else if(!b&&a.ket==='Bersanding & ucapan restu')a.ket='Merenjis & doa selamat'});
+      redraw()});
     pane.querySelectorAll('[data-ginfo]').forEach(b=>b.onclick=galeriInfo);
     pane.querySelectorAll('[data-gtab]').forEach(b=>b.onclick=()=>{const t=document.querySelector('.tabs [data-t=galeri]');if(t){t.click();scrollTo({top:0,behavior:'smooth'})}});
     const g=pane.querySelector('[data-p="mahuGaleri"]');if(g)g.addEventListener('change',()=>{g.closest('.addon').classList.toggle('on',g.checked);harga()});
@@ -341,7 +353,7 @@ async function editForm(slug,D,setT,st){
   draw();
 }
 // ---------- live preview: the card in a phone beside (desktop) or above (phone) the form
-const PVKEY={'Reka bentuk':'muka','Pengantin':'undangan','Tuan rumah':'undangan','Tarikh dan masa':'tarikh','Tempat':'lokasi','Aturcara':'aturcara','RSVP':'rsvp','Kod pakaian':'pakaian','Gambar':'gambar','Salam kaut':'salam','Senarai hadiah (Shopee)':'hadiah','Hubungi':'hubungi','Soalan lazim':'soalan','Doa dan muzik':'doa','Tambahan':'undangan'};
+const PVKEY={'Reka bentuk':'muka','Pengantin':'undangan','Tuan rumah':'undangan','Tarikh dan masa':'tarikh','Tempat':'lokasi','Aturcara':'aturcara','RSVP':'rsvp','Kod pakaian':'pakaian','Gambar':'gambar','Salam kaut':'salam','Senarai hadiah (Shopee)':'hadiah','Hubungi':'hubungi','Soalan lazim':'soalan','Doa dan muzik':'doa','Ucapan & harapan dan muzik':'doa','Tambahan':'undangan'};
 function preview(D,getMedia){
   const box=document.getElementById('pane');document.documentElement.style.setProperty('--hdr',(document.querySelector('header.top')||{}).offsetHeight+'px');
   box.innerHTML=`<div class="pvlay"><aside class="pvw" id="pvw"><div class="pvbar"><span>Pratonton langsung</span><button type="button" id="pvBig" aria-label="Besarkan pratonton">⤢</button><button type="button" id="pvHide">Sembunyi</button></div><div class="pvph" id="pvph"><div class="pvfr" id="pvfr"><div class="pvsc" id="pvsc"></div></div></div></aside><div id="pvf"></div></div>`;
@@ -442,7 +454,7 @@ function galeriTab(slug,D,w){
 
 function shareTab(slug,D){
   const pane=document.getElementById('pane'),url=`${location.origin}/${slug}`,pair=`${D.lelaki.panggilan} & ${D.perempuan.panggilan}`;
-  const text=`Assalamualaikum dan salam sejahtera.\n\nDengan penuh kesyukuran, kami menjemput anda ke majlis perkahwinan ${pair}${D.tarikh?` pada ${tarikhPanjang(D.tarikh)}`:''}${D.mula?`, jam ${masa(D.mula)}`:''}${D.tempat.nama?` di ${D.tempat.nama}`:''}.\n\nSila buka kad jemputan di sini:\n${url}`;
+  const text=`${D.agama==='bukan'?'Salam sejahtera.':'Assalamualaikum dan salam sejahtera.'}\n\nDengan penuh kesyukuran, kami menjemput anda ke majlis perkahwinan ${pair}${D.tarikh?` pada ${tarikhPanjang(D.tarikh)}`:''}${D.mula?`, jam ${masa(D.mula)}`:''}${D.tempat.nama?` di ${D.tempat.nama}`:''}.\n\nSila buka kad jemputan di sini:\n${url}`;
   pane.innerHTML=`<div class="box"><h2>Link kad</h2><div class="row" style="margin-top:10px"><input id="u" value="${esc(url)}" readonly style="flex:1 1 240px"><button class="btn sm" id="cp">Salin</button><a class="btn sm fill" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">Kongsi di WhatsApp</a></div></div>
   <div class="box"><h2>Mesej jemputan</h2><textarea id="tx" style="min-height:170px;margin-top:10px">${esc(text)}</textarea><div class="row" style="margin-top:8px"><button class="btn sm" id="cpt">Salin mesej</button></div></div>
   <div class="box"><h2>Link dengan nama tetamu</h2><p class="muted small">Nama tetamu akan tertera pada sampul: "Kepada Encik Ali".</p><div class="row"><input id="gn" placeholder="cth. Encik Ali sekeluarga" style="flex:1 1 240px"><button class="btn sm" id="gb">Salin link</button></div><p class="small" id="gl" style="word-break:break-all"></p></div>`;

@@ -478,7 +478,7 @@ form .btn{width:100%;margin-top:4px}
 <nav id="pnav" hidden><button id="pPrev" type="button" aria-label="‹">‹</button><span id="pNo"></span><button id="pNext" type="button"></button></nav>
 
 <script type="module">
-import {firestore,authLib,DEMO,demoNama,MUSIC,laguSendiri,esc,toDate,waNum} from '/js/lib.js';
+import {firestore,authLib,DEMO,demoNama,MUSIC,laguSendiri,esc,toDate,waNum,pecahNama,bukanMuslim,UMUM_T} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
 import {drafMode} from '/js/draf.js';
@@ -895,7 +895,7 @@ async function loadCard(){
  return {d:w.d,media,status:w.status,galeri:!!w.galeri}}
 
 function render(D,media){
- L=D.bahasa==='en'?'en':'ms';T=W[L];document.documentElement.lang=L;
+ L=D.bahasa==='en'?'en':'ms';T=W[L];if(bukanMuslim(D))T={...T,...UMUM_T[L]};document.documentElement.lang=L;
  $$('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(typeof v==='string')e.textContent=v});
  const A=D.lelaki,B=D.perempuan,host=D.pihak==='lelaki'?A:B,other=D.pihak==='lelaki'?B:A,names=`${host.panggilan} & ${other.panggilan}`;
  const ini=`${(host.panggilan||'?')[0]}&${(other.panggilan||'?')[0]}`;
@@ -917,10 +917,10 @@ function render(D,media){
  $('salut').textContent=guest?T.salut(guest):T.salutAny;$('per').innerHTML=T.per;
  $('bism').textContent=T.bism;$('bism').hidden=!T.bism;
  $('bPar').innerHTML=D.ibu?`${esc(D.bapa)}<i>&amp;</i>${esc(D.ibu)}`:esc(D.bapa);$('bInv').textContent=T.inv(D.pihak);
- const nm=p=>`<p class="nm">${esc(p.penuh)}</p>${p.bin?`<p class="bin">${esc(p.bin)}</p>`:''}`;$('cpl').innerHTML=nm(host)+'<p class="and">&amp;</p>'+nm(other);
+ const nm=p=>{p=pecahNama(p);return `<p class="nm">${esc(p.penuh)}</p>${p.bin?`<p class="bin">${esc(p.bin)}</p>`:''}`};$('cpl').innerHTML=nm(host)+'<p class="and">&amp;</p>'+nm(other);
  // date as a postmark
  if(td){$('bdNum').textContent=td.getDate();$('bdDay').textContent=L==='ms'?HARI[td.getDay()]:td.toLocaleDateString('en-GB',{weekday:'long'});$('bdMon').textContent=(L==='ms'?BULAN[td.getMonth()]:td.toLocaleDateString('en-GB',{month:'long'}))+' '+td.getFullYear()}
- $('bdHij').textContent=D.hijrah||'';
+ $('bdHij').textContent=bukanMuslim(D)?'':D.hijrah||'';
  $('pmSvg').innerHTML=bigPostmark(T.kick.toUpperCase(),String(D.tempat.kawasan||names).toUpperCase());
  $('facts').innerHTML=`<div><dt>${T.fTarikh}</dt><dd>${esc(dt(D.tarikh,'long'))}</dd></div><div><dt>${T.fMasa}</dt><dd>${esc(tm(D.mula))}${D.tamat?' – '+esc(tm(D.tamat)):''}</dd></div><div><dt>${T.fTempat}</dt><dd>${esc(D.tempat.nama)}${D.tempat.kawasan?', '+esc(D.tempat.kawasan):''}</dd></div>`;
  const ac_=[...(D.aturcara||[])].filter(a=>a.acara).sort((a,b)=>String(a.masa).localeCompare(String(b.masa)));

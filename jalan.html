@@ -387,7 +387,7 @@ form .btn{width:100%}
 
 <div id="gSheet" hidden role="dialog" aria-modal="true" aria-labelledby="gsT"><div class="pan"><button class="x" id="gsX" type="button" aria-label="Tutup">×</button><div id="gsB"></div></div></div>
 <script type="module">
-import {firestore,authLib,DEMO,demoNama,MUSIC,songFor,laguSendiri,esc,toDate,waNum} from '/js/lib.js';
+import {firestore,authLib,DEMO,demoNama,MUSIC,songFor,laguSendiri,esc,toDate,waNum,pecahNama,bukanMuslim,UMUM_T} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
 import {drafMode} from '/js/draf.js';
@@ -736,7 +736,7 @@ async function loadCard(){
 
 let daysLeft=0;
 function render(D,media){
- L=D.bahasa==='en'?'en':'ms';T=W[L];document.documentElement.lang=L;
+ L=D.bahasa==='en'?'en':'ms';T=W[L];if(bukanMuslim(D))T={...T,...UMUM_T[L]};document.documentElement.lang=L;
  $$('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(typeof v==='string')e.textContent=v});
  const A=D.lelaki,B=D.perempuan,host=D.pihak==='lelaki'?A:B,other=D.pihak==='lelaki'?B:A,names=`${host.panggilan} & ${other.panggilan}`;
  document.title=`${T.kick} ${names}`;NAMES=names;VENUE=D.tempat.nama||'';
@@ -747,9 +747,9 @@ function render(D,media){
  // details
  $('bism').textContent=T.bism;$('bism').hidden=!T.bism;
  $('bPar').innerHTML=D.ibu?`${esc(D.bapa)}<i>&amp;</i>${esc(D.ibu)}`:esc(D.bapa);$('bInv').textContent=T.inv(D.pihak);
- const nm=p=>`<p class="nm">${esc(p.penuh)}</p>${p.bin?`<p class="bin">${esc(p.bin)}</p>`:''}`;$('cpl').innerHTML=nm(host)+'<p class="and">&amp;</p>'+nm(other);
+ const nm=p=>{p=pecahNama(p);return `<p class="nm">${esc(p.penuh)}</p>${p.bin?`<p class="bin">${esc(p.bin)}</p>`:''}`};$('cpl').innerHTML=nm(host)+'<p class="and">&amp;</p>'+nm(other);
  const td=toDate(D.tarikh);
- if(td){$('bdNum').textContent=td.getDate();$('bdDay').textContent=L==='ms'?HARI[td.getDay()]:td.toLocaleDateString('en-GB',{weekday:'long'});$('bdMon').textContent=(L==='ms'?BULAN[td.getMonth()]:td.toLocaleDateString('en-GB',{month:'long'}))+' '+td.getFullYear();$('bdHij').textContent=D.hijrah||''}
+ if(td){$('bdNum').textContent=td.getDate();$('bdDay').textContent=L==='ms'?HARI[td.getDay()]:td.toLocaleDateString('en-GB',{weekday:'long'});$('bdMon').textContent=(L==='ms'?BULAN[td.getMonth()]:td.toLocaleDateString('en-GB',{month:'long'}))+' '+td.getFullYear();$('bdHij').textContent=bukanMuslim(D)?'':D.hijrah||''}
  const ic={masa:'<svg viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm.8 8.4V3.5H7.2v5.6l4 2.4.8-1.3z"/></svg>',tempat:'<svg viewBox="0 0 16 16"><path d="M8 0a5.5 5.5 0 0 0-5.5 5.5C2.5 10 8 16 8 16s5.5-6 5.5-10.5A5.5 5.5 0 0 0 8 0zm0 7.6a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2z"/></svg>'};
  $('facts').innerHTML=`<div><dt>${ic.masa}</dt><dd><small>${T.fMasa}</small>${esc(tm(D.mula))}${D.tamat?' – '+esc(tm(D.tamat)):''}</dd></div><div><dt style="background:var(--pink)">${ic.tempat}</dt><dd><small>${T.fTempat}</small>${esc(D.tempat.nama)}${D.tempat.kawasan?', '+esc(D.tempat.kawasan):''}</dd></div>`;
  const ac_=[...(D.aturcara||[])].filter(a=>a.acara).sort((a,b)=>String(a.masa).localeCompare(String(b.masa)));

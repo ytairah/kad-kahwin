@@ -436,7 +436,7 @@ form .btn{width:100%;margin-top:6px}
 <audio id="au" preload="none"></audio>
 
 <script type="module">
-import {firestore,authLib,DEMO,demoNama,PIRING_DEF,awanUrl,esc,toDate,waNum} from '/js/lib.js';
+import {firestore,authLib,DEMO,demoNama,PIRING_DEF,awanUrl,esc,toDate,waNum,pecahNama,bukanMuslim,UMUM_T} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
 import {drafMode} from '/js/draf.js';
@@ -544,7 +544,7 @@ async function loadCard(){
 /* ---------- fill the card ---------- */
 let tracks=[];
 function render(D,media){
-  L=D.bahasa==='en'?'en':'ms';T=W[L];document.documentElement.lang=L;
+  L=D.bahasa==='en'?'en':'ms';T=W[L];if(bukanMuslim(D))T={...T,...UMUM_T[L]};document.documentElement.lang=L;
   $$('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(typeof v==='string')e.textContent=v});
   const A=D.lelaki,B=D.perempuan,host=D.pihak==='lelaki'?A:B,other=D.pihak==='lelaki'?B:A;
   CD=D;names=`${host.panggilan} & ${other.panggilan}`;document.title=`${T.kick} ${names}`;
@@ -563,11 +563,11 @@ function render(D,media){
   $('bism').textContent=T.bism;$('bism').hidden=!T.bism;
   $('bPar').innerHTML=D.ibu?`${esc(D.bapa)}<i>&amp;</i>${esc(D.ibu)}`:esc(D.bapa);
   $('bInv').textContent=T.inv(D.pihak);
-  const nm=p=>`<p class="nm">${esc(p.penuh)}</p>${p.bin?`<p class="bin">${esc(p.bin)}</p>`:''}`;
+  const nm=p=>{p=pecahNama(p);return `<p class="nm">${esc(p.penuh)}</p>${p.bin?`<p class="bin">${esc(p.bin)}</p>`:''}`};
   $('cpl').innerHTML=nm(host)+'<p class="and">&amp;</p>'+nm(other);
   // date
   if(td){$('bdNum').textContent=td.getDate();$('bdDay').textContent=L==='ms'?HARI[td.getDay()]:td.toLocaleDateString('en-GB',{weekday:'long'});
-    $('bdMon').textContent=(L==='ms'?BULAN[td.getMonth()]:td.toLocaleDateString('en-GB',{month:'long'}))+' '+td.getFullYear();$('bdHij').textContent=D.hijrah||''}
+    $('bdMon').textContent=(L==='ms'?BULAN[td.getMonth()]:td.toLocaleDateString('en-GB',{month:'long'}))+' '+td.getFullYear();$('bdHij').textContent=bukanMuslim(D)?'':D.hijrah||''}
   $('facts').innerHTML=`<div><dt>${T.fMasa}</dt><dd>${esc(tm(D.mula))}${D.tamat?' – '+esc(tm(D.tamat)):''}</dd></div><div><dt>${T.fTempat}</dt><dd>${esc(D.tempat.nama)}${D.tempat.kawasan?', '+esc(D.tempat.kawasan):''}</dd></div>`;
   // programme, as a tracklist
   const ac=[...(D.aturcara||[])].filter(a=>a.acara).sort((a,b)=>String(a.masa).localeCompare(String(b.masa)));

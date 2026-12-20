@@ -118,3 +118,19 @@ export const BLANK=()=>{const d=JSON.parse(JSON.stringify(DEMO));
   d.lelaki={panggilan:'',penuh:'',bin:''};d.perempuan={panggilan:'',penuh:'',bin:''};d.bapa='';d.ibu='';d.tarikh='';d.hijrah='';
   d.tempat={nama:'',kawasan:'',alamat:'',peta:''};d.hubungi=[{nama:'',peranan:'',tel:''}];d.salam={on:false,bank:'',akaun:'',nama:''};d.hadiah={on:false,penerima:'',tel:'',alamat:'',item:[]};d.rsvp={akhir:'',maks:5};
   d.faq=d.faq.slice(1,3);return d};
+
+// One full-name field ("Irfan bin Zulkifli"). Designs that print a small "BIN …" line split it here.
+// Old cards that saved the bin part separately are left as they are.
+const BIN_RE=/\s+((?:bin|binti|bte|bt\.?|b\.|a\/l|a\/p|s\/o|d\/o)\s+.+)$/i;
+export const pecahNama=p=>{p=p||{};if(p.bin)return p;const m=BIN_RE.exec(String(p.penuh||'').trim());
+  return m?{...p,penuh:String(p.penuh).trim().slice(0,m.index),bin:m[1]}:p};
+// Muslim (default) or non-Muslim wedding: changes the greeting and the religious wording in every design
+export const bukanMuslim=d=>!!d&&d.agama==='bukan';
+export const DOA_UMUM='Semoga ikatan ini dipenuhi kasih sayang, kesabaran dan kebahagiaan, dan semoga kedua mempelai sentiasa saling melengkapi sepanjang hayat.';
+export const UMUM_T={
+  ms:{kick:'Majlis Perkahwinan',salam1:'Salam sejahtera…',salam3:'Salam sejahtera!',jawab:'Selamat datang!',bantuS:'Sentuh pintu tiga kali untuk mengetuk',
+    doa:'Ucapan & Harapan',penutup:'Kehadiran dan restu anda amat kami hargai.',bism:'Salam sejahtera',jemputanW:'Jemputan Majlis Perkahwinan',
+    cDoa:'Atas restu dan kasih yang mengiringi kami',okNo:n=>`${n}, terima kasih kerana memaklumkan. Restu anda amat dihargai.`},
+  en:{salam1:'Hello…',salam3:'Hello there!',jawab:'Welcome!',bantuS:'Tap the door three times to knock',
+    doa:'Our Wishes',penutup:'Your presence and good wishes mean the world to us.',bism:'',
+    cDoa:'For the love and good wishes that carry us',okNo:n=>`${n}, thank you for letting us know. Your good wishes mean a lot.`}};
