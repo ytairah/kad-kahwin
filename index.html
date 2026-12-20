@@ -124,6 +124,7 @@ footer{padding:40px 20px 50px;text-align:center}
 .mark .c{font:500 10px "DM Mono",monospace;letter-spacing:.42em;margin-top:6px;padding-left:.42em}
 footer p{margin:16px 0 0;color:var(--mute);font-size:12px}
 footer p a{color:var(--mute)}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px}
 
 /* detail: the poster's colour floods the screen from where it was tapped */
 #ov{position:fixed;inset:0;z-index:60;background:var(--oc);color:var(--of);overflow-y:auto;overscroll-behavior:contain;clip-path:circle(0px at var(--x,50%) var(--y,50%));transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
@@ -228,7 +229,8 @@ footer p a{color:var(--mute)}
 
 <footer>
   <a class="mark" href="/"><span class="s">Titik Rintik</span><span class="c">CREATION</span></a>
-  <p>© 2026 Titik Rintik Creation · <a href="/akaun">Akaun</a></p>
+  <p class="flinks"><a href="/soalan-lazim">Soalan lazim</a><a href="/terma">Terma</a><a href="/terma#refund">Polisi refund</a><a href="/terma#privasi">Privasi</a><a href="/hubungi">Hubungi</a><a href="/akaun">Akaun</a></p>
+  <p>© 2026 Titik Rintik Creation</p>
 </footer>
 
 <div id="ov" role="dialog" aria-modal="true" aria-labelledby="oN" hidden>
