@@ -94,6 +94,8 @@ async function manage(slug){
   payBox(slug,w,D);
 }
 
+// the gallery takes photos until the end of the day after the wedding (Malaysia time); after that it can't be added
+const galeriLepas=D=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec((D&&D.tarikh)||'');return !!m&&Date.now()>Date.UTC(+m[1],+m[2]-1,+m[3])-8*3600e3+2*86400e3};
 // today's prices (cached for the page)
 let hargaP=null;
 const hargaKini=()=>hargaP||(hargaP=fetch('/api/harga').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>j&&j.klasik?{galeri:1000,...j}:{...HARGA0,galeri:1000}));
@@ -284,6 +286,7 @@ async function editForm(slug,D,setT,st){
   // add-ons: the guest gallery, chosen while editing so the mockup and the price show it at once
   const tambahanHTML=()=>{const K=window.__kad||{};
     if(K.galeri)return `<div class="full addon on"><b>📷 Galeri gambar tetamu</b> <span class="badge aktif">Aktif</span><p class="small muted" style="margin:6px 0 0">Urus link galeri dan poster QR dalam tab <b>Galeri</b>.</p></div>`;
+    if(st!=='draf'&&galeriLepas(D))return '<div class="full addon"><b>📷 Galeri gambar tetamu</b><p class="small muted" style="margin:6px 0 0">Tempoh muat naik gambar untuk majlis ini sudah tamat, jadi galeri tidak boleh ditambah lagi.</p></div>';
     if(st!=='draf')return `<div class="full addon"><div class="row" style="justify-content:space-between"><b>📷 Galeri gambar tetamu · RM10</b><button type="button" class="qbtn" data-ginfo aria-label="Macam mana galeri berfungsi">?</button></div><p class="small muted" style="margin:6px 0 10px">Tetamu berkongsi gambar majlis dalam satu galeri live.</p><button type="button" class="btn sm fill" data-gtab>Tambah galeri</button></div>`;
     return `<div class="full addon${D.mahuGaleri?' on':''}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><label class="check" style="margin:0"><input type="checkbox" data-p="mahuGaleri" ${D.mahuGaleri?'checked':''}><b>📷 Galeri gambar tetamu (+RM10)</b></label><button type="button" class="qbtn" data-ginfo aria-label="Macam mana galeri berfungsi">?</button></div>
       <p class="small muted" style="margin:6px 0 0">Tetamu tekan butang <b>📷 Kongsi gambar majlis</b> dalam kad, atau imbas poster QR, untuk berkongsi gambar. Bila ditanda, butang itu keluar dalam pratonton dan harga dikemas kini.</p></div>`};
@@ -417,7 +420,7 @@ function galeriTab(slug,D,w){
   if(!w.galeri){
     pane.innerHTML=`<div class="box"><h2>Galeri gambar tetamu</h2>${intro}
       <ul class="small" style="margin:12px 0;padding-left:20px"><li>Tetamu muat naik dari kamera atau galeri telefon, tanpa log masuk</li><li>Galeri live dengan tayangan slaid untuk skrin besar di majlis</li><li>Poster QR untuk dicetak</li><li>Anda boleh buang gambar dan muat turun semuanya (ZIP)</li></ul>
-      ${w.status==='aktif'?`<div class="row"><b style="font:600 26px/1 'Cormorant Garamond',serif">RM10</b><button class="btn fill" id="gB">Tambah galeri</button></div><div id="gM"></div>`
+      ${w.status==='aktif'&&galeriLepas(D)?'<div class="msg info">Tempoh muat naik gambar untuk majlis ini sudah tamat, jadi galeri tidak boleh ditambah lagi.</div>':w.status==='aktif'?`<div class="row"><b style="font:600 26px/1 'Cormorant Garamond',serif">RM10</b><button class="btn fill" id="gB">Tambah galeri</button></div><div id="gM"></div>`
         :`<div class="msg info">Pilih <b>Tambah Galeri gambar tetamu</b> di page bayaran semasa mengaktifkan kad.</div>`}
       <p class="small" style="margin-top:12px"><button type="button" class="btn sm ghost" id="gI">? Macam mana galeri berfungsi</button></p></div>`;
     document.getElementById('gI').onclick=galeriInfo;

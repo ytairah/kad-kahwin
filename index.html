@@ -140,6 +140,11 @@ img{display:block;max-width:100%}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{margin:0 0 18px;color:var(--mute);max-width:64ch}
 .more{display:inline-block;margin-top:20px}
+.addon .steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.addon .steps li{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+.addon .steps .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--maroon);color:var(--cream);display:grid;place-items:center;font:500 13px "DM Mono",monospace}
+.addon .note{color:var(--mute);font-size:14px;margin:16px 0 0}
+.addon .wa{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px}
 .cust .steps .n{width:auto;padding:0 12px;border-radius:99px;background:var(--maroon);color:var(--cream)}
 .cust .wa{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .cust .wa .btn{background:#1f7a4d;color:#fff}.cust .wa .btn:hover{background:#17603c}
@@ -252,6 +257,19 @@ footer small{display:block;margin-top:14px;color:var(--mute);font-size:12px}
   <div class="cmp" id="cmp"></div>
 </section>
 
+<section class="sec addon" id="galeri" style="padding-top:0">
+  <p class="mono kick" style="margin:0"><span data-lang="en">Add-on · +RM10</span><span data-lang="ms">Tambahan · +RM10</span></p>
+  <h2><span data-lang="en">Guest <span class="serif">photo gallery</span></span><span data-lang="ms">Galeri <span class="serif">gambar tetamu</span></span></h2>
+  <p class="lead"><span data-lang="en">Every guest's photos in one place. Guests tap <b>Share your photos</b> in the card, or scan a QR poster at your event, and upload straight from their phone. No app, no sign-in.</span><span data-lang="ms">Semua gambar tetamu di satu tempat. Tetamu tekan <b>Kongsi gambar majlis</b> dalam kad, atau imbas poster QR di majlis, dan muat naik terus dari telefon. Tiada aplikasi, tiada log masuk.</span></p>
+  <ol class="steps">
+    <li><span class="n">1</span><span data-lang="en">Guests scan the QR or tap the button in the card</span><span data-lang="ms">Tetamu imbas QR atau tekan butang dalam kad</span></li>
+    <li><span class="n">2</span><span data-lang="en">Photos appear in a live gallery, with a slideshow for a big screen</span><span data-lang="ms">Gambar terus keluar dalam galeri live, dengan tayangan slaid untuk skrin besar</span></li>
+    <li><span class="n">3</span><span data-lang="en">You download them all after the wedding (ZIP)</span><span data-lang="ms">Anda muat turun semuanya selepas majlis (ZIP)</span></li>
+  </ol>
+  <p class="note"><span data-lang="en">Uploads open on the wedding day until the day after. QR poster to print in A4, A5 or A6. Add it when you pay, or later from your account.</span><span data-lang="ms">Upload dibuka pada hari majlis hingga sehari selepasnya. Poster QR boleh dicetak dalam saiz A4, A5 atau A6. Tambah semasa bayar, atau kemudian dari akaun anda.</span></p>
+  <div class="wa"><a class="btn line" href="/g/contoh" target="_blank" rel="noopener"><span data-lang="en">See a sample gallery ↗</span><span data-lang="ms">Lihat contoh galeri ↗</span></a><a class="btn line" href="/g/contoh?poster=1" target="_blank" rel="noopener"><span data-lang="en">See the QR poster ↗</span><span data-lang="ms">Lihat poster QR ↗</span></a></div>
+</section>
+
 <section class="sec cust" id="custom" style="padding-top:0">
   <p class="mono kick" style="margin:0"><span data-lang="en">Custom design</span><span data-lang="ms">Design khas</span></p>
   <h2><span data-lang="en">Want it <span class="serif">your way</span>?</span><span data-lang="ms">Nak ikut <span class="serif">citarasa</span> sendiri?</span></h2>
@@ -271,6 +289,8 @@ footer small{display:block;margin-top:14px;color:var(--mute);font-size:12px}
   <details><summary><span data-lang="en">Can I change details after paying?</span><span data-lang="ms">Boleh ubah butiran selepas bayar?</span></summary><p><span data-lang="en">Yes. Update the time, venue, map or music yourself in your account at any time; guests always see the latest version.</span><span data-lang="ms">Boleh. Kemas kini masa, tempat, peta atau lagu sendiri dalam Akaun bila-bila masa; tetamu sentiasa nampak versi terkini.</span></p></details>
   <details><summary><span data-lang="en">How long does the card stay online?</span><span data-lang="ms">Berapa lama kad boleh dibuka?</span></summary><p><span data-lang="en">Until 4 months after your wedding date, with unlimited guests, RSVPs and wishes.</span><span data-lang="ms">Sehingga 4 bulan selepas tarikh majlis, dengan tetamu, RSVP dan ucapan tanpa had.</span></p></details>
   <details><summary><span data-lang="en">Can I get a refund?</span><span data-lang="ms">Boleh minta refund?</span></summary><p><span data-lang="en">Yes, a full refund any time before your card is activated.</span><span data-lang="ms">Boleh, refund penuh bila-bila masa sebelum kad diaktifkan.</span></p></details>
+  <details><summary><span data-lang="en">What is the guest photo gallery?</span><span data-lang="ms">Apa itu galeri gambar tetamu?</span></summary><p><span data-lang="en">An add-on (+RM10). Guests tap <b>Share your photos</b> in the card or scan a QR poster, then upload from their phone with no app or sign-in. Photos show up in a live gallery with a slideshow mode, and you can download them all as a ZIP. Uploads open on the wedding day until the day after. Add it when you pay, or later in the Gallery tab of your account.</span><span data-lang="ms">Tambahan (+RM10). Tetamu tekan <b>Kongsi gambar majlis</b> dalam kad atau imbas poster QR, kemudian muat naik dari telefon tanpa aplikasi atau log masuk. Gambar terus keluar dalam galeri live dengan mod tayangan slaid, dan anda boleh muat turun semuanya (ZIP). Upload dibuka pada hari majlis hingga sehari selepasnya. Tambah semasa bayar, atau kemudian dalam tab Galeri di akaun anda.</span></p></details>
+  <details><summary><span data-lang="en">What doesn't work in the preview?</span><span data-lang="ms">Apa yang tak berfungsi semasa pratonton?</span></summary><p><span data-lang="en">Before you pay, your card is a private draft. RSVP, wishes, gift reservations and photo uploads to the gallery only work once the card is live; in the preview these show a note instead. Music doesn't play in the live preview beside the form, but it does when you open the card itself.</span><span data-lang="ms">Sebelum bayar, kad anda ialah draf peribadi. RSVP, ucapan, tempahan hadiah dan muat naik gambar ke galeri hanya berfungsi selepas kad aktif; dalam pratonton, bahagian ini menunjukkan nota. Muzik tidak dimainkan dalam pratonton di sebelah borang, tetapi dimainkan bila anda membuka kad itu sendiri.</span></p></details>
   <details><summary><span data-lang="en">Can I get a custom design?</span><span data-lang="ms">Boleh buat design khas?</span></summary><p><span data-lang="en">Yes. Custom colour +RM10, tweaks +RM30, a new design +RM50, on top of the design price. <a href="#custom">See how</a>.</span><span data-lang="ms">Boleh. Warna khas +RM10, ubah suai +RM30, design baru +RM50, ditambah pada harga reka bentuk. <a href="#custom">Lihat caranya</a>.</span></p></details>
   <a class="more mono" href="/soalan-lazim"><span data-lang="en">All questions</span><span data-lang="ms">Semua soalan</span> →</a>
 </section>

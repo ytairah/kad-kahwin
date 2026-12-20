@@ -3,6 +3,7 @@
 //   {slug, tambah:'galeri'} → add the gallery to a card that is already live
 import { admin, json, pengguna, chip } from './_lib/server.js';
 import { harga, NAMA, GALERI_SEN } from './_lib/harga.js';
+import { tempohGaleri } from './galeri.js';
 
 export async function POST(request) {
   const u = await pengguna(request);
@@ -19,6 +20,8 @@ export async function POST(request) {
   if (tambah) {
     if (w.data().status !== 'aktif') return json({ error: 'Galeri boleh ditambah selepas kad aktif.' }, 409);
     if (w.data().galeri) return json({ error: 'Galeri sudah ada untuk kad ini.' }, 409);
+    const t = tempohGaleri((w.data().d || {}).tarikh);
+    if (t && Date.now() > t.tamat) return json({ error: 'Tempoh muat naik gambar untuk majlis ini sudah tamat.' }, 409);
   } else if (w.data().status !== 'draf') return json({ error: 'Kad ini sudah aktif.' }, 409);
   const galeri = tambah || (!!b.galeri && !w.data().galeri);
 

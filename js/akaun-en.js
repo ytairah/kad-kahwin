@@ -82,6 +82,8 @@ const D={
   'Lihat contoh poster ↗':'See a sample poster ↗',
   ' (design khas)':' (custom design)',
   ' + Galeri ':' + Gallery ',
+  'Tempoh muat naik gambar untuk majlis ini sudah tamat, jadi galeri tidak boleh ditambah lagi.':'The photo upload period for this wedding has ended, so the gallery can no longer be added.',
+  'Tempoh muat naik gambar untuk majlis ini sudah tamat.':'The photo upload period for this wedding has ended.',
   'Menyediakan kad anda…':'Setting up your card…','Link belum dipilih':'Link not chosen yet','Link dipilih semasa bayaran':'You choose the link when you pay',
   '. Isi butiran dan tekan ':'. Fill in the details and tap ','Simpan':'Save','. Bila siap, teruskan ke bayaran.':". When you're done, continue to payment.",
   'Seterusnya: Bayar →':'Next: Pay →','Bayar dan aktifkan':'Pay and activate','Kad anda':'Your card','← Kembali ke butiran kad':'← Back to card details','Ubah butiran':'Edit details',
