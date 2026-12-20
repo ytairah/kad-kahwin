@@ -281,6 +281,7 @@ form .btn{width:100%;margin-top:6px}
 #draft{position:fixed;z-index:70;top:0;left:0;right:0;text-align:center;padding:6px;background:var(--ox);font:600 10px/1.2 "Bodoni Moda",serif;letter-spacing:.2em;text-transform:uppercase}
 #lang{position:fixed;z-index:31;top:calc(14px + env(safe-area-inset-top));right:16px;font:600 10px/1 "Bodoni Moda",serif;letter-spacing:.2em;color:var(--gold);text-decoration:none;padding:10px 12px;border:1px solid var(--line);border-radius:99px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+.trlogo{display:block;width:150px;max-width:70%;height:auto;margin:6px auto 0}
 </style>
 </head>
 <body>
@@ -432,6 +433,7 @@ form .btn{width:100%;margin-top:6px}
 
 <script type="module">
 import {firestore,authLib,DEMO,demoNama,esc,toDate,waNum} from '/js/lib.js';
+import {ucapanBergilir} from '/js/ucapan.js';
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qs=new URLSearchParams(location.search);
@@ -676,7 +678,7 @@ function creditsHTML(){const D=CD,A=D.lelaki,B=D.perempuan,td=toDate(D.tarikh),y
   <div class="rule"></div>
   <p class="ty">${esc(T.akhir)}</p><p style="font:italic 700 24px/1.2 'Bodoni Moda',serif">${esc(names)}</p>
   <div class="rule"></div>
-  <div class="lg" id="rlogo"><a href="/" target="_blank" rel="noopener"><span class="by">${esc(T.cOleh)}</span><span class="dots"><i></i><i></i><i></i></span><b>Titik Rintik</b><em>CREATION</em><span class="p">℗ ${yr} TITIK RINTIK CREATION</span></a></div>
+  <div class="lg" id="rlogo"><a href="/" target="_blank" rel="noopener"><span class="by">${esc(T.cOleh)}</span><span style="display:block;height:14px"></span><img class="trlogo" style="width:180px;max-width:none" src="/brand/logo-untuk-latar-maroon.svg" alt="Titik Rintik Creation" width="150" height="49"><span class="p">℗ ${yr} TITIK RINTIK CREATION</span></a></div>
  </div>`}
 function rollCredits(){if(rolling||!CD)return;const R=$('roll'),col=$('rcol');
  col.innerHTML=creditsHTML();$('rskip').textContent=T.langkau;$('rAgain').textContent=T.ulang;$('rClose').textContent=T.tutup;
@@ -704,7 +706,8 @@ addEventListener('resize',()=>{if(started)sync(true)});
 const local=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const msOf=t=>t&&t.toMillis?t.toMillis():(typeof t==='number'?t:Date.now());
 const fmtAt=t=>{const d=new Date(msOf(t));const loc=L==='ms'?'ms-MY':'en-GB';return isNaN(d)?'':d.toLocaleDateString(loc,{day:'numeric',month:'short'})+', '+d.toLocaleTimeString(loc,{hour:'numeric',minute:'2-digit'})};
-const renderW=list=>{$('wl').innerHTML=list.length?list.map(w=>`<div class="w"><b>${esc(w.name)}</b><p>${esc(w.msg)}</p><time>${esc(fmtAt(w.at))}</time></div>`).join(''):`<p class="note">${T.kosong}</p>`};
+let TRW=null;
+const renderW=list=>{TRW=TRW||ucapanBergilir({ready:()=>document.body.classList.contains('started'),bottom:124,acc:'var(--gold)',tutup:L==='en'?'Close':'Tutup',bg:'rgba(24,20,17,.94)',fg:'var(--cream)'});TRW.set(list.map(w=>({name:w.name,msg:w.msg,time:fmtAt(w.at)})));$('wl').innerHTML=list.length?`<p class="trwn" style="opacity:.7;font-size:13px;text-align:center">${(L==='en'?`${list.length} wishes so far · they pop up on screen`:`${list.length} ucapan diterima · dipaparkan bergilir di skrin`)}</p>`:`<p class="note">${T.kosong}</p>`;};
 const setLive=(on,t)=>{$('live').classList.toggle('off',!on);$('livet').textContent=t};
 const col=name=>demo?F.collection(F.db,name):F.collection(F.db,'weddings',slug,name);
 let ready=null;

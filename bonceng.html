@@ -246,6 +246,7 @@ input,select,textarea{border-color:var(--ink);background-color:#fff}
 .riders{transition:opacity .6s}
 #lang{background:#fff;border:2px solid var(--ink)}#skip{background:#fff;border:2px solid var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+.trlogo{display:block;width:150px;max-width:70%;height:auto;margin:6px auto 0}
 </style>
 </head>
 <body class="locked">
@@ -361,13 +362,14 @@ input,select,textarea{border-color:var(--ink);background-color:#fff}
     <p class="doa" id="doaT"></p>
     <h3 data-t="akhir"></h3><p class="pr" id="fName"></p><p class="note" data-t="penutup"></p>
     <button class="btn o" id="again" type="button" data-t="ulang"></button>
-    <p class="credit">Titik Rintik Creation</p>
+    <a href="/" aria-label="Titik Rintik Creation"><img class="trlogo" src="/brand/logo-utama.svg" alt="Titik Rintik Creation" width="150" height="49"></a>
   </section>
   <div class="end"></div>
 </main>
 
 <script type="module">
 import {firestore,authLib,DEMO,demoNama,MUSIC,songFor,esc,toDate,waNum} from '/js/lib.js';
+import {ucapanBergilir} from '/js/ucapan.js';
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qs=new URLSearchParams(location.search);
@@ -732,7 +734,7 @@ async function showFin(){if($('finale'))return;
  </svg>${pt}
  <div class="ui"><p class="kick">${esc(T.finKick)}</p><h2>${esc(NAMES)}</h2>
   <div class="btns"><button class="btn c" type="button" id="finAgain">${esc(T.ulang)}</button><button class="btn o" type="button" id="finClose">${esc(T.tutup)}</button></div></div>
- <a class="lg" href="/" target="_blank" rel="noopener"><small>${esc(T.oleh)}</small><b>Titik Rintik</b><em>CREATION</em></a>
+ <a class="lg" href="/" target="_blank" rel="noopener"><small>${esc(T.oleh)}</small><img class="trlogo" style="width:140px;max-width:none" src="/brand/logo-utama.svg" alt="Titik Rintik Creation" width="150" height="49"></a>
  <button class="x" type="button" id="finX" aria-label="${esc(T.tutup)}">×</button>`;
  document.body.appendChild(f);document.body.style.overflow='hidden';
  $('finX').onclick=closeFin;$('finClose').onclick=closeFin;
@@ -834,7 +836,8 @@ function fakeQR(){let r='',seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/
 const local=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const msOf=t=>t&&t.toMillis?t.toMillis():(typeof t==='number'?t:Date.now());
 const fmtAt=t=>{const d=new Date(msOf(t));const loc=L==='ms'?'ms-MY':'en-GB';return isNaN(d)?'':d.toLocaleDateString(loc,{day:'numeric',month:'short'})+', '+d.toLocaleTimeString(loc,{hour:'numeric',minute:'2-digit'})};
-const renderW=list=>{$('wl').innerHTML=list.length?list.map(w=>`<div class="w"><b>${esc(w.name)}</b><p>${esc(w.msg)}</p><time>${esc(fmtAt(w.at))}</time></div>`).join(''):`<p class="lead">${T.kosong}</p>`;measure()};
+let TRW=null;
+const renderW=list=>{TRW=TRW||ucapanBergilir({ready:()=>!document.body.classList.contains('locked'),top:64,acc:'var(--fu)',tutup:L==='en'?'Close':'Tutup'});TRW.set(list.map(w=>({name:w.name,msg:w.msg,time:fmtAt(w.at)})));$('wl').innerHTML=list.length?`<p class="trwn" style="opacity:.7;font-size:13px;text-align:center">${(L==='en'?`${list.length} wishes so far · they pop up on screen`:`${list.length} ucapan diterima · dipaparkan bergilir di skrin`)}</p>`:`<p class="lead">${T.kosong}</p>`;measure();};
 const setLive=(on,t)=>{$('live').classList.toggle('off',!on);$('livet').textContent=t};
 const col=name=>demo?F.collection(F.db,name):F.collection(F.db,'weddings',slug,name);
 let ready=null;

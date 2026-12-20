@@ -274,6 +274,7 @@ body.opened #menuB{transform:translate(-50%,0)}
 #load p{font-size:20px;margin:0}#load small{font-size:15px;opacity:.85}#load a{color:#f0d9a8}
 #draft{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:150;padding:6px 14px;border-radius:20px;background:#f3e6cc;color:var(--wine);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .credit{margin-top:34px;font-size:13px;letter-spacing:.08em;color:#d8c8a8}.credit a{color:#f0d9a8}
+.trlogo{display:block;width:150px;max-width:70%;height:auto;margin:6px auto 0}
 </style>
 </head>
 <body class="locked">
@@ -472,7 +473,7 @@ body.opened #menuB{transform:translate(-50%,0)}
       <p class="script fname wr"><span id="fName"></span></p>
       <p style="color:#ead9c0">Kehadiran dan doa anda amat kami hargai.</p>
       <a class="top" href="#home">KEMBALI KE ATAS</a>
-      <p class="credit">Kad digital oleh <a href="/">Titik Rintik Creation</a></p>
+      <p class="credit">Kad digital oleh</p><a href="/" aria-label="Titik Rintik Creation"><img class="trlogo" src="/brand/logo-untuk-latar-maroon.svg" alt="Titik Rintik Creation" width="150" height="49"></a>
     </div>
   </section>
 </main>
@@ -501,6 +502,7 @@ body.opened #menuB{transform:translate(-50%,0)}
 <script type="module">
 import {warnakan,temaNo} from '/js/tema.js';
 import {firestore,authLib,DEMO,demoNama,MUSIC,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum} from '/js/lib.js';
+import {ucapanBergilir} from '/js/ucapan.js';
 const $=id=>document.getElementById(id);
 // ---- language: a demo follows the site's language (English unless BM was picked); a real card follows its own setting
 let LG='ms';const tx=(m,e)=>LG==='en'?e:m;
@@ -707,7 +709,8 @@ $('seal').addEventListener('click',open);
 const local=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const ms=t=>t&&t.toMillis?t.toMillis():(typeof t==='number'?t:Date.now());
 const fmt=t=>{const d=new Date(ms(t));return isNaN(d)?'':d.toLocaleDateString(tx('ms-MY','en-GB'),{day:'numeric',month:'short'})+', '+d.toLocaleTimeString(tx('ms-MY','en-GB'),{hour:'numeric',minute:'2-digit'})};
-const renderW=list=>{$('wl').innerHTML=list.length?list.map(w=>`<div class="w"><b>${esc(w.name)}</b><p>${esc(w.msg)}</p><time>${esc(fmt(w.at))}</time></div>`).join(''):`<p class="empty">${tx('Jadilah yang pertama menghantar ucapan.','Be the first to leave a wish.')}</p>`};
+let TRW=null;
+const renderW=list=>{TRW=TRW||ucapanBergilir({ready:()=>!document.body.classList.contains('locked'),bottom:84,acc:'var(--wine)',tutup:tx('Tutup','Close')});TRW.set(list.map(w=>({name:w.name,msg:w.msg,time:fmt(w.at)})));$('wl').innerHTML=list.length?`<p class="trwn" style="opacity:.7;font-size:13px;text-align:center">${tx(`${list.length} ucapan diterima · dipaparkan bergilir di skrin`,`${list.length} wishes so far · they pop up on screen`)}</p>`:`<p class="empty">${tx('Jadilah yang pertama menghantar ucapan.','Be the first to leave a wish.')}</p>`;};
 const setLive=(on,t)=>{$('live').classList.toggle('off',!on);$('livet').textContent=t};
 const col=name=>demo?F.collection(F.db,name):F.collection(F.db,'weddings',slug,name);
 let ready=null;

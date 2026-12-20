@@ -321,6 +321,7 @@ form .btn{width:100%;margin-top:4px}
 #load.done{opacity:0;pointer-events:none}
 #draft{position:fixed;z-index:90;left:0;right:0;bottom:0;text-align:center;padding:6px;background:var(--ink);color:#fff;font:400 10px/1.2 "Special Elite",monospace;letter-spacing:.14em;text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+.trlogo{display:block;width:150px;max-width:70%;height:auto;margin:6px auto 0}
 </style>
 </head>
 <body class="locked">
@@ -458,7 +459,7 @@ form .btn{width:100%;margin-top:4px}
     <p class="ty" data-t="akhir"></p>
     <p class="note" data-t="penutup"></p>
     <button class="btn o" id="again" type="button" data-t="ulang"></button>
-    <p class="credit">Titik Rintik Creation</p>
+    <a href="/" aria-label="Titik Rintik Creation"><img class="trlogo" src="/brand/logo-utama.svg" alt="Titik Rintik Creation" width="150" height="49"></a>
   </div></section>
 </main>
 <div id="fin" hidden aria-live="polite"><div id="fst">
@@ -471,13 +472,14 @@ form .btn{width:100%;margin-top:4px}
     <div class="pk"></div><span class="av">PAR AVION</span><span class="fseal" id="fseal"></span></div>
   <div class="fveil"></div>
   <div class="fty" id="fty"><h3 id="fTy"></h3><p id="fNm"></p><small id="fDt"></small></div>
-  <a class="fbrand" id="fbrand" href="/" target="_blank" rel="noopener"><span class="dots"><i></i><i></i><i></i></span><small id="fBy"></small><b>Titik Rintik</b><em>CREATION</em></a>
+  <a class="fbrand" id="fbrand" href="/" target="_blank" rel="noopener"><small id="fBy"></small><img class="trlogo" style="width:100%;max-width:none" src="/brand/logo-utama.svg" alt="Titik Rintik Creation" width="150" height="49"></a>
   <div class="fbtns" id="fbtns"><button id="fAgain" type="button"></button><button id="fClose" type="button"></button></div>
 </div></div>
 <nav id="pnav" hidden><button id="pPrev" type="button" aria-label="‹">‹</button><span id="pNo"></span><button id="pNext" type="button"></button></nav>
 
 <script type="module">
 import {firestore,authLib,DEMO,demoNama,MUSIC,esc,toDate,waNum} from '/js/lib.js';
+import {ucapanBergilir} from '/js/ucapan.js';
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qs=new URLSearchParams(location.search);
@@ -958,7 +960,8 @@ const local=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(
 const msOf=t=>t&&t.toMillis?t.toMillis():(typeof t==='number'?t:Date.now());
 const fmtAt=t=>{const d=new Date(msOf(t));const loc=L==='ms'?'ms-MY':'en-GB';return isNaN(d)?'':d.toLocaleDateString(loc,{day:'numeric',month:'short'})+', '+d.toLocaleTimeString(loc,{hour:'numeric',minute:'2-digit'})};
 const NOTE=['#fff3c4','#e6efdc','#f8e0dc','#e1e9f4'];
-const renderW=list=>{$('wl').innerHTML=list.length?list.map((w,i)=>`<div class="w" style="background:${NOTE[i%4]};--r:${[-1.2,.9,-.5,1.3][i%4]}deg"><b>${esc(w.name)}</b><p>${esc(w.msg)}</p><time>${esc(fmtAt(w.at))}</time></div>`).join(''):`<p class="lead">${T.kosong}</p>`};
+let TRW=null;
+const renderW=list=>{TRW=TRW||ucapanBergilir({ready:()=>!document.body.classList.contains('locked'),bottom:92,acc:'var(--blue)',tutup:L==='en'?'Close':'Tutup'});TRW.set(list.map(w=>({name:w.name,msg:w.msg,time:fmtAt(w.at)})));$('wl').innerHTML=list.length?`<p class="trwn" style="opacity:.7;font-size:13px;text-align:center">${(L==='en'?`${list.length} wishes so far · they pop up on screen`:`${list.length} ucapan diterima · dipaparkan bergilir di skrin`)}</p>`:`<p class="lead">${T.kosong}</p>`;};
 const setLive=(on,t)=>{$('live').classList.toggle('off',!on);$('livet').textContent=t};
 const col=name=>demo?F.collection(F.db,name):F.collection(F.db,'weddings',slug,name);
 let ready=null;
