@@ -371,6 +371,7 @@ input,select,textarea{border-color:var(--ink);background-color:#fff}
 import {firestore,authLib,DEMO,demoNama,MUSIC,songFor,laguSendiri,esc,toDate,waNum} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
+import {drafMode} from '/js/draf.js';
 import {PV,pvCard,pvReady,pvFind,pvScroll,pvGo} from '/js/pv.js';
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const reduce=PV||matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -870,7 +871,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
  render(c.d,c.media||{});hashtag(c.d,L==='en');galeriBtn(c,slug,L==='en');
  const saved=local(RK);if(saved)showOk(saved);
  const tr=laguSendiri(c.d,demo)||songFor(c.d.lagu,'senja-sudut-kota',demo);if(tr&&tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto';$('mus').hidden=false;$('mus').setAttribute('aria-label',T.muzik);$('mus').classList.add('muted')}
- if(c.status!=='aktif'){$('draft').textContent=T.draf;$('draft').hidden=false}
+ if(c.status!=='aktif'){$('draft').textContent=T.draf;$('draft').hidden=false;drafMode(L==='en')}
  if(demo){const l=$('lang');l.hidden=false;l.textContent=L==='en'?'BM':'EN';l.href='?lang='+(L==='en'?'ms':'en')+location.hash}
  $('doorHit').addEventListener('click',knock);$('groom').addEventListener('click',knock);
  $('skip').addEventListener('click',()=>{done_=true;depart()});

@@ -481,6 +481,7 @@ form .btn{width:100%;margin-top:4px}
 import {firestore,authLib,DEMO,demoNama,MUSIC,laguSendiri,esc,toDate,waNum} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
+import {drafMode} from '/js/draf.js';
 import {PV,pvCard,pvReady,pvFind,pvScroll} from '/js/pv.js';
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const reduce=PV||matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -992,7 +993,7 @@ $('again').onclick=()=>go(0);
  render(c.d,c.media||{});hashtag(c.d,L==='en');galeriBtn(c,slug,L==='en');
  const saved=local(RK);if(saved)showOk(saved);
  const tr=laguSendiri(c.d,demo)||MUSIC[c.d.lagu]||MUSIC['its-you'];if(tr&&tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto';$('mus').hidden=false;$('mus').setAttribute('aria-label',T.muzik);$('mus').classList.add('muted')}
- if(c.status!=='aktif'){$('draft').textContent=T.draf;$('draft').hidden=false}
+ if(c.status!=='aktif'){$('draft').textContent=T.draf;$('draft').hidden=false;drafMode(L==='en')}
  if(demo){const l=$('lang');l.hidden=false;l.textContent=L==='en'?'BM':'EN';l.href='?lang='+(L==='en'?'ms':'en')+location.hash}
  fitPeek();addEventListener('resize',fitPeek);if(document.fonts)document.fonts.ready.then(fitPeek);
  wireEnvelope();wirePages();

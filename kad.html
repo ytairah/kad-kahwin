@@ -504,6 +504,7 @@ import {warnakan,temaNo} from '/js/tema.js';
 import {firestore,authLib,DEMO,demoNama,MUSIC,laguSendiri,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
+import {drafMode} from '/js/draf.js';
 import {PV,pvCard,pvReady,pvFind,pvScroll,pvGo} from '/js/pv.js';
 const $=id=>document.getElementById(id);
 // ---- language: a demo follows the site's language (English unless BM was picked); a real card follows its own setting
@@ -749,7 +750,7 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$
   {const saved=local(RK)||(demo?local('kr'):null);if(saved)showOk(saved)}
   const tr=laguSendiri(c.d,demo)||MUSIC[c.d.lagu]||MUSIC['its-you'];
   if(tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto';song.volume=0}else $('mus').hidden=true;
-  if(c.status!=='aktif')$('draft').hidden=false;
+  if(c.status!=='aktif'){$('draft').hidden=false;drafMode(LG==='en')}
   startData();
   $('load').classList.add('done');
   if(PV){open();setTimeout(()=>pvReady(k=>pvGo(k,{undangan:'butiran',tarikh:()=>$('lpDl').closest('section'),gambar:'tempat'})),1000)}

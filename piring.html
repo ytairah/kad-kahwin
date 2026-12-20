@@ -439,6 +439,7 @@ form .btn{width:100%;margin-top:6px}
 import {firestore,authLib,DEMO,demoNama,PIRING_DEF,awanUrl,esc,toDate,waNum} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
+import {drafMode} from '/js/draf.js';
 import {PV,pvCard,pvReady,pvFind,pvScroll} from '/js/pv.js';
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const reduce=PV||matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -738,7 +739,7 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$
   if(!c||c.blocked){$('loadT').innerHTML=`${W.ms.tiada}<br><small>${W.en.tiada}</small>`;return}
   render(c.d,c.media||{});hashtag(c.d,L==='en');galeriBtn(c,slug,L==='en');
   const saved=local(RK);if(saved)showOk(saved);
-  if(c.status!=='aktif'){$('draft').textContent=T.draf;$('draft').hidden=false}
+  if(c.status!=='aktif'){$('draft').textContent=T.draf;$('draft').hidden=false;drafMode(L==='en')}
   if(demo){const l=$('lang');l.hidden=false;l.textContent=L==='en'?'BM':'EN';l.href='?lang='+(L==='en'?'ms':'en')+location.hash}
   $('load').classList.add('done');
   if(PV){choose(0);setTimeout(()=>pvReady(k=>{const el=k==='muka'?tracks[0]:pvFind(k,{gambar:'undangan'});const i=tracks.indexOf(el);if(i>=0)go(i)}),400)}
