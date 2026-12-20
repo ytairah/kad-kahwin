@@ -3,6 +3,8 @@ export const PROMO_HAD = 20;
 export const PROMO_TAMAT = Date.parse('2027-02-01T00:00:00+08:00');
 const BIASA = { klasik: 5900, interaktif: 8900 };
 const PROMO = { klasik: 4900, interaktif: 6900 };
+// The guest photo gallery, bought with the card or added later
+export const GALERI_SEN = 1000;
 export const NAMA = { klasik: 'Klasik', piring: 'Piring Hitam', jalan: 'Jalan', surat: 'Surat', bonceng: 'Bonceng' };
 
 export const jenis = tpl => (tpl === 'klasik' || !NAMA[tpl] ? 'klasik' : 'interaktif');

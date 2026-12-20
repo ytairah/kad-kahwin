@@ -36,8 +36,10 @@ service cloud.firestore {
         && request.resource.data.d is map;
       allow update: if isAdmin()
         || (signedIn() && resource.data.uid == request.auth.uid
-          && request.resource.data.keys().hasOnly(['uid', 'email', 'status', 'd', 'createdAt', 'updatedAt', 'hargaKhas', 'dari'])
+          && request.resource.data.keys().hasOnly(['uid', 'email', 'status', 'd', 'createdAt', 'updatedAt', 'hargaKhas', 'dari', 'galeri'])
           && request.resource.data.get('hargaKhas', 0) == resource.data.get('hargaKhas', 0)
+          // the guest gallery is switched on only by payment (server) or an admin
+          && request.resource.data.get('galeri', false) == resource.data.get('galeri', false)
           && request.resource.data.uid == resource.data.uid
           && request.resource.data.status == resource.data.status
           && request.resource.data.d is map
@@ -84,6 +86,26 @@ service cloud.firestore {
         allow update: if false;
         allow delete: if isOwner(slug) || isAdmin()
           || (isLive(slug) && request.time < resource.data.at + duration.value(15, 'm'));
+      }
+
+      // guest gallery: guests add photos they uploaded to this card's Cloudinary folder; the couple can remove them
+      match /galeri/{id} {
+        allow read: if isLive(slug) || isOwner(slug) || isAdmin();
+        allow create: if isLive(slug)
+          && card(slug).get('galeri', false) == true
+          && request.resource.data.keys().hasOnly(['url', 'pid', 'nama', 'w', 'h', 'at'])
+          && request.resource.data.url is string
+          && request.resource.data.url.size() < 300
+          && request.resource.data.url.matches('^https://res[.]cloudinary[.]com/[a-z0-9_-]+/image/upload/.*')
+          && request.resource.data.pid is string
+          && request.resource.data.pid.matches('^tr/g/' + slug + '/[A-Za-z0-9_-]+$')
+          && request.resource.data.nama is string
+          && request.resource.data.nama.size() <= 40
+          && request.resource.data.w is int
+          && request.resource.data.h is int
+          && request.resource.data.at == request.time;
+        allow update: if false;
+        allow delete: if isOwner(slug) || isAdmin();
       }
 
       // RSVP: guests can only send; the couple reads them in their account page

@@ -438,7 +438,7 @@ form .btn{width:100%;margin-top:6px}
 <script type="module">
 import {firestore,authLib,DEMO,demoNama,PIRING_DEF,awanUrl,esc,toDate,waNum} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
-import {hashtag} from '/js/hashtag.js';
+import {hashtag,galeriBtn} from '/js/hashtag.js';
 import {PV,pvCard,pvReady,pvFind,pvScroll} from '/js/pv.js';
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const reduce=PV||matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -530,14 +530,14 @@ function label(i){const [bg,fg,ac]=LAB[i],id='L'+(lid++);return `<svg viewBox="0
 /* ---------- load the card ---------- */
 async function loadCard(){
  if(PV)return pvCard();
-  if(demo){L=qs.get('lang')==='en'?'en':'ms';const B=L==='en'?DEMO_EN:{...DEMO,pakaian:{...DEMO.pakaian,tajuk:''}};return {d:{...B,...demoNama('piring',B,L==='en'),tpl:'piring',bahasa:L},media:{},status:'aktif'}}
+  if(demo){L=qs.get('lang')==='en'?'en':'ms';const B=L==='en'?DEMO_EN:{...DEMO,pakaian:{...DEMO.pakaian,tajuk:''}};return {d:{...B,...demoNama('piring',B,L==='en'),tpl:'piring',bahasa:L},media:{},status:'aktif',galeri:true}}
   F=await firestore();
   const ref=F.doc(F.db,'weddings',slug),get=async()=>{const s=await F.getDoc(ref);return s.exists()?s.data():null};
   let w=null,denied=false;try{w=await get()}catch(e){denied=true}
   if(denied){const A=await authLib();const user=await new Promise(r=>{const u=A.onAuthStateChanged(A.auth,x=>{u();r(x)})});if(user){try{w=await get()}catch(e){}}if(!w)return {blocked:true}}
   if(!w)return null;
   let media={};try{const m=await F.getDoc(F.doc(F.db,'weddings',slug,'media','main'));if(m.exists())media=m.data()}catch(e){}
-  return {d:w.d,media,status:w.status};
+  return {d:w.d,media,status:w.status,galeri:!!w.galeri};
 }
 
 /* ---------- fill the card ---------- */
@@ -736,7 +736,7 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$
 (async()=>{
   let c=null;try{c=await loadCard()}catch(e){}
   if(!c||c.blocked){$('loadT').innerHTML=`${W.ms.tiada}<br><small>${W.en.tiada}</small>`;return}
-  render(c.d,c.media||{});hashtag(c.d,L==='en');
+  render(c.d,c.media||{});hashtag(c.d,L==='en');galeriBtn(c,slug,L==='en');
   const saved=local(RK);if(saved)showOk(saved);
   if(c.status!=='aktif'){$('draft').textContent=T.draf;$('draft').hidden=false}
   if(demo){const l=$('lang');l.hidden=false;l.textContent=L==='en'?'BM':'EN';l.href='?lang='+(L==='en'?'ms':'en')+location.hash}

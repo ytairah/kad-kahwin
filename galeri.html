@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Galeri majlis · Titik Rintik Creation</title>
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/brand/favicon.ico" sizes="any">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b1513">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap">
+<style>
+:root{--bg:#1b1513;--card:#261e1b;--cream:#f3e6cc;--mute:#b5a48f;--gold:#c9a45c;--line:rgba(243,230,204,.16);--wine:#8a2639}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.5 Jost,system-ui,sans-serif;min-height:100vh}
+a{color:var(--gold)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 14px 110px}
+.hd{text-align:center;padding:18px 8px 10px}
+.hd .k{font:500 11px/1 Jost;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.hd h1{font:italic 500 clamp(34px,8vw,54px)/1.05 "Cormorant Garamond",serif;margin:12px 0 6px;overflow-wrap:anywhere}
+.hd .nm{color:var(--mute);font-size:15px}
+.bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:30px;border:1px solid var(--gold);background:transparent;color:var(--cream);text-decoration:none;font-size:14px;letter-spacing:.04em}
+.btn.fill{background:var(--gold);color:#1b1513;font-weight:500}
+.btn.sm{min-height:34px;padding:6px 14px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.note{text-align:center;color:var(--mute);font-size:14px;margin:8px auto;max-width:520px}
+.msg{max-width:520px;margin:12px auto;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:18px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}}
+.ph{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--card);animation:in .6s ease both}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.ph .by{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;font-size:12px;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}
+.ph .del{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:15px}
+.demo{display:grid;place-items:center;font:italic 500 20px "Cormorant Garamond",serif;color:rgba(243,230,204,.75)}
+@keyframes in{from{opacity:0;transform:scale(.96)}}
+.empty{text-align:center;color:var(--mute);padding:50px 10px}
+.fab{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.up{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.7);display:grid;place-items:end center}
+.up .in{width:100%;max-width:480px;background:var(--card);border-radius:18px 18px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));display:grid;gap:12px}
+.up h2{font:500 26px "Cormorant Garamond",serif;margin:0}
+.up input[type=text]{width:100%;font:inherit;color:var(--cream);background:transparent;border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.up label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:grid;place-items:center}
+.lb img{max-width:96vw;max-height:84vh;object-fit:contain}
+.lb .cap{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:var(--mute);font-size:14px}
+.lb button{position:absolute;background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:50%;width:44px;height:44px;font-size:20px}
+.lb .x{top:calc(14px + env(safe-area-inset-top));right:14px}.lb .pv{left:10px;top:50%}.lb .nx{right:10px;top:50%}
+/* slideshow for a big screen at the reception */
+.show{position:fixed;inset:0;z-index:60;background:#000;color:var(--cream);overflow:hidden}
+.show .sl{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity 1.4s}
+.show .sl.on{opacity:1}
+.show .sl img{max-width:100vw;max-height:100vh;object-fit:contain}
+.show .sl .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(30px) brightness(.45)}
+.show .sl img{position:relative}
+.show .tag{position:absolute;left:24px;bottom:22px;font:italic 500 clamp(22px,3vw,40px) "Cormorant Garamond",serif;text-shadow:0 2px 12px #000}
+.show .tag small{display:block;font:400 14px Jost;font-style:normal;color:var(--mute)}
+.show .qr{position:absolute;right:22px;bottom:22px;background:#fff;color:#1b1513;border-radius:12px;padding:10px;text-align:center;font-size:12px;width:150px}
+.show .qr svg{width:130px;height:130px;display:block}
+.show .x{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:20px;padding:8px 14px;opacity:.3}
+.show .x:hover{opacity:1}
+/* printable poster */
+.poster{background:#fffdf8;color:#3a2a24;max-width:720px;margin:20px auto;padding:56px 40px;text-align:center;border-radius:6px}
+.poster .k{font:500 12px Jost;letter-spacing:.32em;text-transform:uppercase;color:#a8844a}
+.poster h1{font:italic 500 clamp(28px,8.5vw,56px)/1.05 "Cormorant Garamond",serif;color:#6a1729;margin:16px 0 4px;overflow-wrap:anywhere}
+.poster h2{font:500 30px "Cormorant Garamond",serif;margin:26px 0 4px}
+.poster .qrb{width:300px;max-width:80%;margin:22px auto 10px}
+.poster .qrb svg{width:100%;height:auto;display:block}
+.poster .u{font-size:15px;color:#7a6a5f;word-break:break-all}
+.poster .st{font-size:15px;color:#7a6a5f;margin-top:22px;line-height:1.7}
+.poster .ft{margin-top:34px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a8844a}
+@media print{body{background:#fff}.noprint{display:none!important}.poster{margin:0 auto;box-shadow:none}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"><p class="note" id="load">Memuatkan…</p></main>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<script type="module">
+import {firestore,authLib,DEMO,demoNama,esc,toDate} from '/js/lib.js';
+import {cleanTag} from '/js/hashtag.js';
+import qrcode from '/js/qr.js';
+
+const $=id=>document.getElementById(id);
+const parts=location.pathname.split('/').filter(Boolean),qs=new URLSearchParams(location.search);
+const slug=(parts[0]==='g'?parts[1]:qs.get('k'))||'';
+const demo=slug==='contoh';
+const app=$('app');
+let L='ms',F=null,card=null,owner=false,photos=[];
+
+const W={
+ ms:{k:'Galeri majlis',tiada:'Galeri ini tidak dijumpai.',kongsi:'📷 Kongsi gambar',belum:t=>`Galeri dibuka pada hari majlis, ${t}. Datang semula nanti untuk berkongsi gambar.`,tutup:'Galeri sudah ditutup untuk gambar baru. Terima kasih kerana berkongsi!',
+  kosong:'Belum ada gambar. Jadilah yang pertama berkongsi!',nama:'Nama anda (pilihan)',namaPh:'cth. Aina, sepupu pengantin',pilih:'Pilih gambar',batal:'Batal',naik:(a,b)=>`Memuat naik ${a} daripada ${b}…`,siap:n=>`${n} gambar dikongsi. Terima kasih!`,
+  gagal:'Gambar tidak dapat dimuat naik. Cuba lagi.',tayang:'▶ Tayangan slaid',poster:'🖨 Poster QR',zip:'⬇ Muat turun semua (ZIP)',zipJ:(a,b)=>`Menyediakan ZIP… ${a}/${b}`,padam:'Buang gambar ini?',
+  oleh:'oleh',tutupB:'Tutup',imbas:'Imbas untuk kongsi gambar',posterH:'Kongsi gambar majlis kami',posterS:'Imbas kod QR dengan kamera telefon,<br>kemudian tekan <b>Kongsi gambar</b>.<br>Gambar anda terus keluar dalam galeri.',cetak:'Cetak poster',
+  demo:'Ini galeri contoh. Dalam galeri sebenar, tetamu boleh memuat naik gambar dan melihatnya serta-merta.',gambar:'Gambar tetamu',bil:n=>`${n} gambar`,milik:'Anda pemilik kad ini: anda boleh membuang gambar dan memuat turun semuanya.'},
+ en:{k:'Wedding gallery',tiada:'This gallery could not be found.',kongsi:'📷 Share photos',belum:t=>`The gallery opens on the wedding day, ${t}. Come back then to share your photos.`,tutup:'The gallery is closed for new photos. Thank you for sharing!',
+  kosong:'No photos yet. Be the first to share one!',nama:'Your name (optional)',namaPh:"e.g. Aina, the bride's cousin",pilih:'Choose photos',batal:'Cancel',naik:(a,b)=>`Uploading ${a} of ${b}…`,siap:n=>`${n} photo${n==1?'':'s'} shared. Thank you!`,
+  gagal:"The photo couldn't be uploaded. Please try again.",tayang:'▶ Slideshow',poster:'🖨 QR poster',zip:'⬇ Download all (ZIP)',zipJ:(a,b)=>`Preparing ZIP… ${a}/${b}`,padam:'Remove this photo?',
+  oleh:'by',tutupB:'Close',imbas:'Scan to share your photos',posterH:'Share your photos with us',posterS:'Scan the QR code with your phone camera,<br>then tap <b>Share photos</b>.<br>Your photos appear in the gallery right away.',cetak:'Print poster',
+  demo:'This is a sample gallery. In a real one, guests upload photos and see them straight away.',gambar:'Guest photo',bil:n=>`${n} photo${n==1?'':'s'}`,milik:'You own this card: you can remove photos and download them all.'}};
+let T=W.ms;
+
+const BULAN={ms:['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
+const tarikh=ymd=>{const t=toDate(ymd);return t?`${t.getDate()} ${BULAN[L][t.getMonth()]} ${t.getFullYear()}`:''};
+// open from the wedding day (Malaysia time) to the end of the 7th day after it; the server checks the same
+const tempoh=ymd=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd||'');if(!m)return null;const mula=Date.UTC(+m[1],+m[2]-1,+m[3])-8*3600e3;return {mula,tamat:mula+8*86400e3}};
+const keadaan=()=>{if(demo)return 'demo';const t=tempoh(card.d.tarikh),n=Date.now();return !t||n<t.mula?'belum':n>t.tamat?'tutup':'buka'};
+const pageUrl=()=>`${location.origin}/g/${slug}`;
+const qrSvg=(text,cell=6)=>{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:cell,margin:2,scalable:true})};
+// a small square from Cloudinary for the grid, the full picture for viewing
+const kecil=u=>String(u).replace('/image/upload/','/image/upload/c_fill,w_420,h_420,q_auto,f_auto/');
+const besar=u=>String(u).replace('/image/upload/','/image/upload/q_auto,f_auto/');
+
+async function load(){
+  if(demo){const en=qs.get('lang')==='en';const B=DEMO;return {d:{...B,...demoNama('kad',B,en),bahasa:en?'en':'ms'},status:'aktif',galeri:true}}
+  F=await firestore();const ref=F.doc(F.db,'weddings',slug);
+  let w=null;try{const s=await F.getDoc(ref);w=s.exists()?s.data():null}catch(e){}
+  if(!w){// a card that is not live yet: only its owner can open the gallery page
+    const A=await authLib();const u=await new Promise(r=>{const x=A.onAuthStateChanged(A.auth,v=>{x();r(v)})});
+    if(u){try{const s=await F.getDoc(ref);w=s.exists()?s.data():null}catch(e){}}}
+  return w}
+
+const title=()=>{const D=card.d,tag=cleanTag(D.hashtag);return {tag,names:`${D.lelaki.panggilan} & ${D.perempuan.panggilan}`}};
+
+function poster(){
+  const {tag,names}=title();document.body.style.background='#eee5d6';
+  app.innerHTML=`<div class="noprint bar"><button class="btn fill" id="pr" style="color:#1b1513">${T.cetak}</button><a class="btn" style="color:#3a2a24;border-color:#a8844a" href="/g/${esc(slug)}">← ${esc(T.k)}</a></div>
+  <div class="poster"><div class="k">${esc(T.k)}</div><h1>${esc(tag||names)}</h1>${tag?`<div class="u" style="font-size:18px">${esc(names)}</div>`:''}
+  <h2>${esc(T.posterH)}</h2><div class="qrb">${qrSvg(pageUrl())}</div><div class="u">${esc(pageUrl().replace(/^https?:\/\//,''))}</div>
+  <p class="st">${T.posterS}</p><div class="ft">Titik Rintik Creation</div></div>`;
+  $('pr').onclick=()=>print()}
+
+function page(){
+  const {tag,names}=title(),st=keadaan();
+  document.title=`${tag||names} · ${T.k}`;
+  app.innerHTML=`<header class="hd"><div class="k">${esc(T.k)}</div><h1>${esc(tag||names)}</h1><div class="nm">${tag?esc(names)+' · ':''}${esc(tarikh(card.d.tarikh))}</div></header>
+  ${st==='demo'?`<div class="msg">${esc(T.demo)}</div>`:st==='belum'?`<div class="msg">${esc(T.belum(tarikh(card.d.tarikh)))}</div>`:st==='tutup'?`<div class="msg">${esc(T.tutup)}</div>`:''}
+  <div class="bar">${st==='demo'?'':`<button class="btn sm" id="tyg">${T.tayang}</button>`}<a class="btn sm" href="/g/${esc(slug)}?poster=1">${T.poster}</a><span id="own"></span></div>
+  <p class="note" id="bil"></p><div class="grid" id="grid"></div><div id="emp"></div>
+  ${st==='buka'?`<button class="btn fill fab" id="share">${T.kongsi}</button>`:''}`;
+  if($('tyg'))$('tyg').onclick=slideshow;
+  if($('share'))$('share').onclick=()=>$('file').click();
+  draw()}
+
+function draw(){
+  const g=$('grid');if(!g)return;
+  $('bil').textContent=photos.length?T.bil(photos.length):'';
+  $('emp').innerHTML=photos.length?'':`<p class="empty">${esc(T.kosong)}</p>`;
+  const have=new Set([...g.children].map(x=>x.dataset.id));const want=new Set(photos.map(p=>p.id));
+  [...g.children].forEach(x=>{if(!want.has(x.dataset.id))x.remove()});
+  photos.forEach((p,i)=>{let el=g.querySelector(`[data-id="${CSS.escape(p.id)}"]`);
+    if(!el){el=document.createElement('div');el.className='ph'+(p.demo?' demo':'');el.dataset.id=p.id;
+      el.innerHTML=p.demo?`<span>${esc(T.gambar)}</span>`:`<img loading="lazy" alt="" src="${esc(kecil(p.url))}">${p.nama?`<span class="by">${esc(p.nama)}</span>`:''}${owner?`<button class="del" aria-label="${esc(T.padam)}">✕</button>`:''}`;
+      if(p.demo)el.style.background=p.bg;}
+    if(g.children[i]!==el)g.insertBefore(el,g.children[i]||null)});
+  g.onclick=e=>{const ph=e.target.closest('.ph');if(!ph)return;const i=photos.findIndex(p=>p.id===ph.dataset.id);if(i<0||photos[i].demo)return;
+    if(e.target.closest('.del'))return buang(photos[i]);lightbox(i)}}
+
+function lightbox(i){
+  const d=document.createElement('div');d.className='lb';document.body.append(d);
+  const show=()=>{const p=photos[i];d.innerHTML=`<img alt="" src="${esc(besar(p.url))}"><div class="cap">${p.nama?esc(T.oleh+' '+p.nama):''}</div><button class="x" aria-label="${esc(T.tutupB)}">✕</button><button class="pv" aria-label="‹">‹</button><button class="nx" aria-label="›">›</button>`};
+  const close=()=>{d.remove();removeEventListener('keydown',key)};
+  const key=e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight'){i=(i+1)%photos.length;show()}if(e.key==='ArrowLeft'){i=(i-1+photos.length)%photos.length;show()}};
+  d.onclick=e=>{if(e.target.closest('.x')||e.target===d)return close();if(e.target.closest('.nx')){i=(i+1)%photos.length;show()}if(e.target.closest('.pv')){i=(i-1+photos.length)%photos.length;show()}};
+  addEventListener('keydown',key);show()}
+
+function slideshow(){
+  const {tag,names}=title();const real=photos.filter(p=>!p.demo);
+  const s=document.createElement('div');s.className='show';
+  s.innerHTML=`<div class="tag">${esc(tag||names)}<small>${esc(T.imbas)}</small></div><div class="qr">${qrSvg(pageUrl(),4)}${esc(T.imbas)}</div><button class="x">${esc(T.tutupB)}</button>`;
+  document.body.append(s);s.requestFullscreen&&s.requestFullscreen().catch(()=>{});
+  let i=0,timer=0;
+  const next=()=>{const list=photos.filter(p=>!p.demo);if(!list.length)return;i=i%list.length;const p=list[i++];
+    const sl=document.createElement('div');sl.className='sl';sl.innerHTML=`<div class="bg" style="background-image:url('${esc(besar(p.url))}')"></div><img alt="" src="${esc(besar(p.url))}">`;
+    s.prepend(sl);const img=sl.querySelector('img');const on=()=>{sl.classList.add('on');[...s.querySelectorAll('.sl')].slice(1).forEach(o=>setTimeout(()=>o.remove(),1500))};
+    img.complete?on():(img.onload=on,img.onerror=on)};
+  next();timer=setInterval(next,6000);
+  // newest photos are shown next
+  window.__showNew=()=>{i=0};
+  const close=()=>{clearInterval(timer);window.__showNew=null;document.fullscreenElement&&document.exitFullscreen().catch(()=>{});s.remove()};
+  s.querySelector('.x').onclick=close;addEventListener('keydown',function k(e){if(e.key==='Escape'){close();removeEventListener('keydown',k)}});
+  if(!real.length&&!demo){/* waits for the first photo */}}
+
+// ---------- uploading: shrink in the browser (about 300 KB), then straight to Cloudinary
+async function shrink(file){
+  let src;try{src=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){src=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(file)})}
+  for(const [max,q] of [[1600,.82],[1600,.72],[1280,.72],[1080,.65]]){
+    const k=Math.min(1,max/Math.max(src.width,src.height)),w=Math.round(src.width*k),h=Math.round(src.height*k);
+    const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(src,0,0,w,h);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(b&&(b.size<=380*1024||max===1080))return {blob:b,w,h}}
+}
+let sign=null;
+async function borang(){if(sign&&Date.now()-sign.at<40*60e3)return sign;
+  const r=await fetch('/api/galeri',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({slug})});const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||T.gagal);sign={...j,at:Date.now()};return sign}
+async function naik(blob,onp){const f=await borang();const fd=new FormData();Object.entries(f.fields).forEach(([k,v])=>fd.append(k,v));fd.append('file',blob,'gambar.jpg');
+  return new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open('POST',`https://api.cloudinary.com/v1_1/${f.cloud}/image/upload`);x.upload.onprogress=e=>e.lengthComputable&&onp(e.loaded/e.total);
+    x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}x.status<300?ok(j):no(new Error(T.gagal))};x.onerror=()=>no(new Error(T.gagal));x.send(fd)})}
+
+$('file').onchange=()=>{const files=[...$('file').files].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic)$/i.test(f.name)).slice(0,20);$('file').value='';if(!files.length)return;
+  const d=document.createElement('div');d.className='up';
+  d.innerHTML=`<div class="in"><h2>${esc(T.kongsi.replace(/^\S+\s/,''))}</h2><div class="note" style="margin:0;text-align:left">${T.bil(files.length)}</div>
+  <label>${esc(T.nama)}<input type="text" id="unama" maxlength="40" placeholder="${esc(T.namaPh)}" value="${esc(localStorage.getItem('tr-gnama')||'')}"></label>
+  <div class="prog" hidden id="uprog"><i></i></div><div class="note" id="ust" style="margin:0"></div>
+  <div class="bar" style="margin:0"><button class="btn" id="ubat">${esc(T.batal)}</button><button class="btn fill" id="ugo">${esc(T.kongsi)}</button></div></div>`;
+  document.body.append(d);
+  $('ubat').onclick=()=>d.remove();
+  $('ugo').onclick=async()=>{const nama=$('unama').value.trim().slice(0,40);localStorage.setItem('tr-gnama',nama);
+    $('ugo').disabled=$('ubat').disabled=true;$('uprog').hidden=false;let ok=0;
+    for(let i=0;i<files.length;i++){$('ust').textContent=T.naik(i+1,files.length);
+      try{const s=await shrink(files[i]);const r=await naik(s.blob,p=>$('uprog').firstChild.style.width=((i+p)/files.length*100)+'%');
+        await F.addDoc(F.collection(F.db,'weddings',slug,'galeri'),{url:r.secure_url,pid:r.public_id,nama,w:s.w,h:s.h,at:F.serverTimestamp()});ok++}
+      catch(e){$('ust').textContent=e.message||T.gagal;await new Promise(r=>setTimeout(r,1800))}}
+    $('uprog').firstChild.style.width='100%';$('ust').textContent=T.siap(ok);setTimeout(()=>d.remove(),1600)}};
+
+// ---------- the couple: remove a photo, download everything
+async function buang(p){if(!confirm(T.padam))return;
+  try{await F.deleteDoc(F.doc(F.db,'weddings',slug,'galeri',p.id));
+    const A=await authLib();const t=await A.auth.currentUser.getIdToken();
+    fetch('/api/galeri',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+t},body:JSON.stringify({slug,padam:p.pid})}).catch(()=>{})}
+  catch(e){alert(e.code||e.message)}}
+
+// a plain ZIP (stored, no compression: the photos are JPEGs already)
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=~0;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return ~c>>>0};
+function zip(files){const parts=[],cd=[];let off=0;const enc=new TextEncoder();
+  for(const f of files){const name=enc.encode(f.name),crc=crc32(f.data),h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(8,0,true);h.setUint32(14,crc,true);h.setUint32(18,f.data.length,true);h.setUint32(22,f.data.length,true);h.setUint16(26,name.length,true);
+    parts.push(h,name,f.data);
+    const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint32(16,crc,true);c.setUint32(20,f.data.length,true);c.setUint32(24,f.data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,off,true);
+    cd.push(c,name);off+=30+name.length+f.data.length}
+  const cdSize=cd.reduce((a,x)=>a+(x.byteLength??x.length),0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdSize,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,e],{type:'application/zip'})}
+async function muatTurun(b){const list=photos.filter(p=>!p.demo);if(!list.length)return;b.disabled=true;const files=[];
+  for(let i=0;i<list.length;i++){b.textContent=T.zipJ(i+1,list.length);try{const r=await fetch(list[i].url);files.push({name:`${String(i+1).padStart(3,'0')}${list[i].nama?'-'+list[i].nama.replace(/[^\p{L}\p{N}]+/gu,'-').slice(0,24):''}.jpg`,data:new Uint8Array(await r.arrayBuffer())})}catch(e){}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(zip(files));a.download=`galeri-${slug}.zip`;document.body.append(a);a.click();a.remove();
+  b.disabled=false;b.textContent=T.zip}
+
+// ---------- start
+(async()=>{
+  if(!slug){app.innerHTML=`<p class="note">${esc(W.ms.tiada)}</p>`;return}
+  card=await load().catch(()=>null);
+  if(!card||!card.galeri){app.innerHTML=`<p class="note">${esc(W.ms.tiada)}<br><small>${esc(W.en.tiada)}</small></p>`;return}
+  L=card.d.bahasa==='en'?'en':'ms';T=W[L];document.documentElement.lang=L;
+  if(qs.get('poster'))return poster();
+  if(demo){photos=['#5b2a2f','#3d4a2c','#6b5434','#2f3b4a','#4a2f45','#5a4a3a','#2f4a44','#4b3a2a'].map((bg,i)=>({id:'d'+i,demo:true,bg:`linear-gradient(135deg,${bg},#1b1513)`}));page();return}
+  page();
+  F.onSnapshot(F.query(F.collection(F.db,'weddings',slug,'galeri'),F.orderBy('at','desc'),F.limit(500)),s=>{
+    const before=photos.length;photos=s.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.url);draw();if(photos.length>before&&window.__showNew)window.__showNew()},()=>{});
+  // the couple, if signed in on this device
+  const A=await authLib();A.onAuthStateChanged(A.auth,u=>{const was=owner;owner=!!u&&u.uid===card.uid;if(owner!==was){
+    $('own').innerHTML=owner?`<button class="btn sm" id="zipb">${T.zip}</button>`:'';
+    if(owner){$('zipb').onclick=()=>muatTurun($('zipb'));$('bil').insertAdjacentHTML('afterend',`<p class="note">${esc(T.milik)}</p>`)}
+    $('grid').innerHTML='';draw()}});
+})();
+</script>
+</body>
+</html>

@@ -42,7 +42,7 @@ export const BRAND='Titik Rintik Creation';
 {const seg=decodeURIComponent(location.pathname.split('/')[1]||'').replace(/\.html$/,'').toLowerCase();
  if(['','index','kad','contoh','songket','piring','jalan','surat','tiket','bonceng','jodoh','emboss'].includes(seg))
   try{['kr','kr:contoh','kh:contoh'].forEach(k=>localStorage.removeItem(k))}catch(e){}}
-export const RESERVED=['akaun','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login','songket','piring','jalan','surat','tiket','bonceng','jodoh','emboss','terma','soalan-lazim','hubungi','info','refund','privasi'];
+export const RESERVED=['akaun','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login','songket','piring','jalan','surat','tiket','bonceng','jodoh','emboss','terma','soalan-lazim','hubungi','info','refund','privasi','galeri','g'];
 export const MUSIC={'its-you':["It's You (piano)",'/muzik/its-you.mp3'],'magical-mystery':['Magical Mystery','/muzik/magical-mystery.mp3'],'senja-sudut-kota':['Senja Sudut Kota (Samuel Cipta)','/muzik/senja-sudut-kota.mp3'],'selamat-pengantin-baru':['Selamat Pengantin Baru (Saloma)','/muzik/selamat-pengantin-baru.mp3'],'cinta-luar-biasa':['Cinta Luar Biasa (cover piano)','/muzik/cinta-luar-biasa.mp3'],'tiada':['Tiada muzik','']};
 // a template's own song: the demo always plays it; a card keeps the song its owner chose, unless that is still the form's default
 // A song the couple uploaded (Cloudinary only), as [name, url]; null when there is none

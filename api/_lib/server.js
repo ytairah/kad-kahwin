@@ -104,13 +104,17 @@ export async function aktifkan(p, origin) {
     const w = await tx.get(wRef);
     const mRef = db.collection('meta').doc('kedai');
     tx.update(oRef, { status: 'paid', paidAt: FieldValue.serverTimestamp(), test: !!p.is_test });
-    if (w.exists && w.data().status === 'draf') tx.update(wRef, { status: 'aktif', updatedAt: FieldValue.serverTimestamp() });
-    if (!p.is_test) tx.set(mRef, { dibayar: FieldValue.increment(1) }, { merge: true });
+    const kemas = { updatedAt: FieldValue.serverTimestamp() };
+    if (!od.tambah && w.exists && w.data().status === 'draf') kemas.status = 'aktif';
+    if (od.galeri) kemas.galeri = true;
+    if (w.exists && (kemas.status || kemas.galeri)) tx.update(wRef, kemas);
+    // only a card sale counts towards the launch price (an added gallery does not)
+    if (!p.is_test && !od.tambah) tx.set(mRef, { dibayar: FieldValue.increment(1) }, { merge: true });
     return { aktif: true, slug: od.slug, baru: true, od };
   });
   if (hasil.baru) {
     const od = hasil.od;
-    await telegram(`💌 Order baru${p.is_test ? ' (UJIAN)' : ''}\n${od.nama} · ${rm(od.sen)}\nKad: ${origin}/${od.slug}\nEmel: ${od.email || '-'}`);
+    await telegram(`${od.tambah ? '📷 Tambah galeri' : '💌 Order baru'}${p.is_test ? ' (UJIAN)' : ''}\n${od.nama} · ${rm(od.sen)}\nKad: ${origin}/${od.slug}\nEmel: ${od.email || '-'}`);
   }
   return { aktif: hasil.aktif, slug: hasil.slug };
 }

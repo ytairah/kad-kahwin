@@ -11,3 +11,14 @@ export function hashtag(D,en){
   b.onclick=async()=>{try{await navigator.clipboard.writeText(tag);b.textContent=en?'Copied ✓':'Disalin ✓'}catch(e){b.textContent=tag}setTimeout(()=>b.textContent=tag,1800)};
   p.append(b,s);at.after(p);
 }
+
+// "Share your photos" button under the names (and hashtag) when the couple has the guest gallery
+export function galeriBtn(c,slug,en){
+  const at=document.getElementById('trhash')||document.getElementById('cpl');
+  if(!c||!c.galeri||c.status!=='aktif'||!at||document.getElementById('trgal'))return;
+  const p=document.createElement('p');p.id='trgal';p.style.cssText='margin:16px 0 0;text-align:center';
+  const a=document.createElement('a');a.href='/g/'+encodeURIComponent(slug);
+  a.textContent=en?'📷 Share your photos':'📷 Kongsi gambar majlis';
+  a.style.cssText='display:inline-block;font:inherit;font-weight:600;color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:99px;padding:9px 18px';
+  p.append(a);at.after(p);
+}

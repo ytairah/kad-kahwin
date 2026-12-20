@@ -5,14 +5,14 @@ import { admin, json, pengguna, chip, aktifkan } from './_lib/server.js';
 export async function POST(request) {
   const u = await pengguna(request);
   if (!u) return json({ error: 'Sila log masuk semula.' }, 401);
-  let slug = '';
-  try { slug = String((await request.json()).slug || ''); } catch {}
+  let slug = '', galeri = false;
+  try { const b = await request.json(); slug = String(b.slug || ''); galeri = !!b.galeri; } catch {}
   const { db } = admin();
   const w = await db.collection('weddings').doc(slug).get();
   if (!w.exists || w.data().uid !== u.uid) return json({ error: 'Kad tidak dijumpai.' }, 404);
-  if (w.data().status === 'aktif') return json({ aktif: true });
+  if (galeri ? w.data().galeri : w.data().status === 'aktif') return json({ aktif: true });
   const q = await db.collection('orders').where('slug', '==', slug).where('uid', '==', u.uid).get();
-  const terkini = q.docs.sort((a, b) => (b.data().createdAt?.toMillis?.() || 0) - (a.data().createdAt?.toMillis?.() || 0)).slice(0, 3);
+  const terkini = q.docs.filter(d => !galeri || d.data().tambah).sort((a, b) => (b.data().createdAt?.toMillis?.() || 0) - (a.data().createdAt?.toMillis?.() || 0)).slice(0, 3);
   const origin = process.env.SITE_URL || new URL(request.url).origin;
   for (const o of terkini) {
     try {

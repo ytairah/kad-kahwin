@@ -10,6 +10,10 @@
       "destination": "https://e-invite-8a9b6.firebaseapp.com/__/firebase/:path*"
     },
     {
+      "source": "/g/:slug",
+      "destination": "/galeri"
+    },
+    {
       "source": "/:slug",
       "destination": "/kad"
     }

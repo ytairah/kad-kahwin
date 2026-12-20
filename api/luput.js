@@ -1,6 +1,6 @@
 // GET /api/luput: run daily by Vercel Cron. A card closes 4 months after its wedding date.
 import { admin, json } from './_lib/server.js';
-import { padamAwan } from './_lib/awan.js';
+import { padamAwan, padamFolder } from './_lib/awan.js';
 
 export const tamatPada = tarikh => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tarikh || '');
@@ -20,5 +20,11 @@ export async function GET(request) {
   // the couple's uploaded songs are removed with the card
   const lagu = tamat.flatMap(d => { const x = d.data().d || {}; return [x.laguSendiri && x.laguSendiri.pid, ...(Array.isArray(x.piring) ? x.piring.map(r => r && r.pid) : [])]; }).filter(Boolean);
   await Promise.all(lagu.map(id => padamAwan(id, 'video').catch(() => false)));
+  // and the guest gallery: its pictures on Cloudinary and their list in Firestore
+  for (const d of tamat.filter(d => d.data().galeri)) {
+    await padamFolder(`tr/g/${d.id}/`, 'image').catch(() => false);
+    const g = await d.ref.collection('galeri').get();
+    for (let i = 0; i < g.docs.length; i += 400) { const b = db.batch(); g.docs.slice(i, i + 400).forEach(x => b.delete(x.ref)); await b.commit(); }
+  }
   return json({ tamat: tamat.map(d => d.id) });
 }

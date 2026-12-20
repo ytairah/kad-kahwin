@@ -23,3 +23,11 @@ export async function padamAwan(publicId, type = 'video') {
   const r = await fetch(`https://api.cloudinary.com/v1_1/${process.env.CLOUDINARY_CLOUD_NAME}/${type}/destroy`, { method: 'POST', body });
   return r.ok;
 }
+
+// Remove every picture under a folder (a card's guest gallery when the card expires)
+export async function padamFolder(prefix, type = 'image') {
+  if (!awanSedia() || !prefix) return false;
+  const auth = Buffer.from(`${process.env.CLOUDINARY_API_KEY}:${process.env.CLOUDINARY_API_SECRET}`).toString('base64');
+  const r = await fetch(`https://api.cloudinary.com/v1_1/${process.env.CLOUDINARY_CLOUD_NAME}/resources/${type}/upload?prefix=${encodeURIComponent(prefix)}`, { method: 'DELETE', headers: { authorization: 'Basic ' + auth } });
+  return r.ok;
+}

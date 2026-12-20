@@ -85,12 +85,12 @@ async function manage(slug){
   <div class="row" style="justify-content:space-between"><div><span class="badge ${w.status}">${STATUS[w.status]||w.status}</span><h1 style="font-size:38px;margin-top:6px" id="mT"></h1><div class="muted small">${isTmp(slug)?'Link dipilih semasa bayaran':esc(location.host)+'/'+esc(slug)}</div></div>
   <a class="btn" href="/${esc(slug)}" target="_blank" rel="noopener">Pratonton kad ↗</a></div>
   <div id="payW"></div>
-  <div class="tabs" role="tablist"><button role="tab" data-t="butiran" aria-selected="true">Butiran kad</button><button role="tab" data-t="rsvp">RSVP</button><button role="tab" data-t="ucapan">Ucapan</button><button role="tab" data-t="hadiah">Hadiah</button><button role="tab" data-t="kongsi">Kongsi</button></div>
+  <div class="tabs" role="tablist"><button role="tab" data-t="butiran" aria-selected="true">Butiran kad</button><button role="tab" data-t="rsvp">RSVP</button><button role="tab" data-t="ucapan">Ucapan</button><button role="tab" data-t="hadiah">Hadiah</button><button role="tab" data-t="kongsi">Kongsi</button><button role="tab" data-t="galeri">Galeri</button></div>
   <div id="pane"></div>`;
   const setT=()=>document.getElementById('mT').textContent=`${D.lelaki.panggilan||'?'} & ${D.perempuan.panggilan||'?'}`;setT();
   const tabs=[...app.querySelectorAll('.tabs button')];
-  const show=t=>{clean();tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));({butiran:editForm,rsvp:rsvpTab,ucapan:wishTab,hadiah:giftTab,kongsi:shareTab})[t](slug,D,setT,w.status)};
-  tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));show('butiran');
+  const show=t=>{clean();tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));({butiran:editForm,rsvp:rsvpTab,ucapan:wishTab,hadiah:giftTab,kongsi:shareTab,galeri:(s,D)=>galeriTab(s,D,w)})[t](slug,D,setT,w.status)};
+  tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));show(new URLSearchParams(location.search).get('galeri')?'galeri':'butiran');
   payBox(slug,w,D);
 }
 
@@ -130,7 +130,7 @@ function payBox(slug,w,D,msg,full){
   const q=new URLSearchParams(location.search);
   const tidyUrl=()=>history.replaceState(null,'','/akaun'+location.hash);
   if(w.status==='aktif'){
-    if(q.get('bayar')===slug){tidyUrl();el.innerHTML=`<div class="msg ok"><b>Terima kasih! Kad anda kini aktif.</b> Resit telah dihantar ke e-mel anda. Kongsi link kad kepada tetamu melalui tab <b>Kongsi</b>.</div>`}
+    if(q.get('bayar')===slug&&!q.get('galeri')){tidyUrl();el.innerHTML=`<div class="msg ok"><b>Terima kasih! Kad anda kini aktif.</b> Resit telah dihantar ke e-mel anda. Kongsi link kad kepada tetamu melalui tab <b>Kongsi</b>.</div>`}
     return}
   if(w.status==='tamat'){el.innerHTML=`<div class="msg info">Tempoh kad ini telah tamat (4 bulan selepas tarikh majlis). Tetamu tidak lagi boleh membukanya.</div>`;return}
   // on the edit page a draft only shows a short note; payment has its own page
@@ -146,17 +146,20 @@ function payBox(slug,w,D,msg,full){
     ${tmp?`<label style="margin:4px 0 14px">Pilih link kad anda<span class="hint">Huruf kecil, nombor dan tanda sempang sahaja. Link ini dikongsi kepada tetamu dan tidak boleh ditukar selepas bayaran.</span>
       <div class="row" style="flex-wrap:nowrap;margin-top:6px"><span class="muted small" style="white-space:nowrap;flex:none">${esc(location.host)}/</span><input id="pL" maxlength="40" placeholder="irfan-nadia"></div><div class="small" id="pLm" style="margin-top:6px"></div></label>`:''}
     <div class="row" style="align-items:baseline;gap:10px"><b id="pP" style="font:600 30px/1 'Cormorant Garamond',serif"></b><s class="muted" id="pS"></s><span class="small muted" id="pN"></span></div>
+    ${w.galeri?'':`<label class="small galx" style="display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-weight:400;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fffaf0"><input type="checkbox" id="pG" style="width:auto;margin-top:3px"> <span><b style="color:var(--wine)">Tambah Galeri gambar tetamu (+RM10)</b><br>Tetamu tekan butang dalam kad atau imbas poster QR untuk berkongsi gambar majlis. Gambar terus keluar dalam galeri live, ada tayangan slaid untuk skrin besar, dan anda boleh muat turun semuanya.</span></label>`}
     <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin:14px 0 12px;font-weight:400"><input type="checkbox" id="pT" style="width:auto;margin-top:3px"> <span>Saya setuju dengan <a href="/terma" target="_blank" rel="noopener">Terma</a> dan <a href="/terma#refund" target="_blank" rel="noopener">Polisi refund</a>.</span></label>
     <div class="row"><button class="btn fill" id="pB" type="button">Bayar &amp; aktifkan</button></div>
     <div id="pM"></div></div>`;
   const $=id=>document.getElementById(id);
   const say=(t,c='bad')=>$('pM').innerHTML=t?`<div class="msg ${c}">${t}</div>`:'';
-  const showP=h=>{$('pP').textContent=rm(h.sen);$('pS').textContent=h.promo?rm(h.biasa):'';$('pN').textContent=h.promo?'Harga pelancaran':''};
+  let lastH=null,GAL=1000;const gal=()=>$('pG')&&$('pG').checked?GAL:0;
+  const showP=h=>{lastH=h;$('pP').textContent=rm(h.sen+gal());$('pS').textContent=h.promo?rm(h.biasa+gal()):'';$('pN').textContent=h.sen===+w.hargaKhas?'Harga design khas':h.promo?'Harga pelancaran':''};
+  if($('pG'))$('pG').onchange=()=>lastH&&showP(lastH);
   let H=HARGA0;const kOf=t=>(t&&t!=='klasik')?'interaktif':'klasik';
   const khas=Math.round(+w.hargaKhas||0)>=100?{sen:Math.round(+w.hargaKhas),promo:false}:null;
   if(khas){showP(khas);$('pN').textContent='Harga design khas'}else{
   showP(H[k]);
-  fetch('/api/harga').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.klasik){H=j;showP(H[kOf(D.tpl)])}}).catch(()=>{});
+  fetch('/api/harga').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.klasik){H=j;if(j.galeri)GAL=j.galeri;showP(H[kOf(D.tpl)])}}).catch(()=>{});
   // the price follows the design picked in the form below (it is charged for the design that is saved)
   document.addEventListener('change',e=>{if(e.target.name==='tpl'&&$('pP'))showP(H[kOf(e.target.value)])})}
   const okLink=v=>validSlug(v)&&!isTmp(v);let cekN=0;
@@ -177,7 +180,7 @@ function payBox(slug,w,D,msg,full){
       try{await pindah(slug,v,w);s=v;history.replaceState(null,'','/akaun#bayar/'+v)}
       catch(e){$('pB').disabled=false;$('pB').textContent='Bayar & aktifkan';return say(e.code==='permission-denied'?'Link ini sudah digunakan. Sila pilih link lain.':'Link tidak dapat disimpan ('+esc(e.code||e.message)+').')}}
     $('pB').disabled=true;$('pB').textContent='Membuka halaman bayaran…';
-    try{const j=await api('/api/bayar',{slug:s});location.href=j.url}
+    try{const j=await api('/api/bayar',{slug:s,galeri:!!($('pG')&&$('pG').checked)});location.href=j.url}
     catch(e){if(s!==slug)return payView(s,esc(e.message));$('pB').disabled=false;$('pB').textContent='Bayar & aktifkan';say(esc(e.message))}};
   if(q.get('batal')||q.get('gagal')){tidyUrl();say(q.get('batal')?'Pembayaran dibatalkan. Anda boleh cuba semula bila-bila masa.':'Pembayaran tidak berjaya. Tiada caj dibuat; sila cuba semula.','info')}
   if(q.get('bayar')===slug){
@@ -375,6 +378,32 @@ function giftTab(slug,D){
 }
 
 // ---------- share: link, WhatsApp message, per-guest links
+// ---------- guest photo gallery: an add-on (RM10) bought with the card or later
+function galeriTab(slug,D,w){
+  const pane=document.getElementById('pane'),url=`${location.origin}/g/${slug}`,q=new URLSearchParams(location.search);
+  const intro=`<p class="muted small" style="margin:6px 0 0">Tetamu tekan butang <b>📷 Kongsi gambar majlis</b> dalam kad, atau imbas poster QR di majlis, untuk berkongsi gambar. Gambar terus keluar dalam galeri live. Galeri dibuka untuk gambar baru dari hari majlis hingga 7 hari selepasnya, dan dipadam bersama kad (4 bulan selepas majlis).</p>`;
+  if(!w.galeri){
+    pane.innerHTML=`<div class="box"><h2>Galeri gambar tetamu</h2>${intro}
+      <ul class="small" style="margin:12px 0;padding-left:20px"><li>Tetamu muat naik dari kamera atau galeri telefon, tanpa log masuk</li><li>Galeri live dengan tayangan slaid untuk skrin besar di majlis</li><li>Poster QR untuk dicetak</li><li>Anda boleh buang gambar dan muat turun semuanya (ZIP)</li></ul>
+      ${w.status==='aktif'?`<div class="row"><b style="font:600 26px/1 'Cormorant Garamond',serif">RM10</b><button class="btn fill" id="gB">Tambah galeri</button></div><div id="gM"></div>`
+        :`<div class="msg info">Pilih <b>Tambah Galeri gambar tetamu</b> di page bayaran semasa mengaktifkan kad.</div>`}
+      <p class="small" style="margin-top:12px"><a href="/g/contoh" target="_blank" rel="noopener">Lihat galeri contoh ↗</a></p></div>`;
+    const b=document.getElementById('gB'),say=t=>document.getElementById('gM').innerHTML=t?`<div class="msg bad">${t}</div>`:'';
+    if(q.get('galeri')&&q.get('bayar')===slug){b.disabled=true;document.getElementById('gM').innerHTML='<div class="msg info">Mengesahkan bayaran anda…</div>';
+      (async()=>{for(let i=0;i<6;i++){try{const j=await api('/api/semak',{slug,galeri:1});if(j.aktif){history.replaceState(null,'','/akaun?galeri=1#kad/'+slug);return manage(slug)}}catch(e){}await new Promise(r=>setTimeout(r,3000))}
+        history.replaceState(null,'','/akaun'+location.hash);b.disabled=false;document.getElementById('gM').innerHTML='<div class="msg info">Bayaran belum dapat disahkan. Jika anda sudah membayar, galeri akan aktif dalam beberapa minit; muat semula halaman ini nanti.</div>'})()}
+    else if(q.get('batal')||q.get('gagal')){history.replaceState(null,'','/akaun'+location.hash);document.getElementById('gM').innerHTML='<div class="msg info">Pembayaran tidak selesai. Tiada caj dibuat; anda boleh cuba semula.</div>'}
+    if(b)b.onclick=async()=>{say('');b.disabled=true;b.textContent='Membuka halaman bayaran…';
+      try{const j=await api('/api/bayar',{slug,tambah:'galeri'});location.href=j.url}catch(e){b.disabled=false;b.textContent='Tambah galeri';say(esc(e.message))}};
+    return}
+  const baru=q.get('galeri');if(baru)history.replaceState(null,'','/akaun'+location.hash);
+  pane.innerHTML=`${baru?'<div class="msg ok"><b>Galeri anda sudah aktif.</b> Kongsi link atau cetak poster QR untuk majlis.</div>':''}<div class="box"><h2>Galeri gambar tetamu</h2>${intro}
+    <div class="row" style="margin-top:12px"><input id="gU" value="${esc(url)}" readonly style="flex:1 1 240px"><button class="btn sm" id="gC">Salin</button></div>
+    <div class="row" style="margin-top:12px"><a class="btn sm fill" href="/g/${esc(slug)}" target="_blank" rel="noopener">Buka galeri ↗</a><a class="btn sm" href="/g/${esc(slug)}?poster=1" target="_blank" rel="noopener">Poster QR untuk cetak ↗</a></div>
+    <p class="muted small" style="margin-top:12px">Untuk buang gambar atau muat turun semua (ZIP), buka galeri di peranti yang anda log masuk sekarang. Untuk skrin besar di majlis, buka galeri dan tekan <b>Tayangan slaid</b>.</p></div>`;
+  document.getElementById('gC').onclick=async e=>{try{await navigator.clipboard.writeText(url);e.target.textContent='Disalin ✓'}catch(x){prompt('Salin:',url)}};
+}
+
 function shareTab(slug,D){
   const pane=document.getElementById('pane'),url=`${location.origin}/${slug}`,pair=`${D.lelaki.panggilan} & ${D.perempuan.panggilan}`;
   const text=`Assalamualaikum dan salam sejahtera.\n\nDengan penuh kesyukuran, kami menjemput anda ke majlis perkahwinan ${pair}${D.tarikh?` pada ${tarikhPanjang(D.tarikh)}`:''}${D.mula?`, jam ${masa(D.mula)}`:''}${D.tempat.nama?` di ${D.tempat.nama}`:''}.\n\nSila buka kad jemputan di sini:\n${url}`;
