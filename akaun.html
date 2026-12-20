@@ -22,6 +22,7 @@
 import {firestore,DEMO,BLANK,MUSIC,ICONS,TEMPLATES,tplName,esc,slugify,validSlug,tarikhPanjang,masa} from '/js/lib.js';
 import {withAuth,LG} from '/js/auth.js';
 import {TEMA,temaNo} from '/js/tema.js';
+if(LG==='en')(await import('/js/akaun-en.js')).englishPage();
 const app=document.getElementById('app'),who=document.getElementById('who');
 const F=await firestore();
 let USER=null,A=null,unsub=[];

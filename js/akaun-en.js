@@ -1,0 +1,144 @@
+// English for the account page: the page is written in Malay; when the site language is English this
+// swaps the page's own Malay strings (text, placeholders, labels, alerts) for English as they appear.
+// Only exact strings written by us are swapped, so names and wishes typed by customers stay as they are.
+import {TEMA} from '/js/tema.js';
+
+const D={
+  // list
+  'Kad Saya':'My Cards','← Kad Saya':'← My Cards','+ Buat kad baharu':'+ Create a new card','Memuatkan…':'Loading…',
+  'Selamat datang!':'Welcome!','Anda belum ada kad jemputan. Mulakan dengan menekan ':"You don't have an invitation yet. Start by tapping ",
+  'Buat kad baharu':'Create a new card','. Anda boleh isi butiran majlis, lihat pratonton dan ubah bila-bila masa.':'. You can fill in the event details, preview it and make changes any time.',
+  'Tarikh belum diisi':'Date not set yet','Lihat kad':'View card','Urus':'Manage','Draf':'Draft','Aktif':'Active','Tamat':'Ended',
+  // create
+  'Kad baharu':'New card','Mula dengan nama panggilan pengantin. Butiran lain boleh diisi selepas ini.':"Start with the couple's short names. You can fill in the rest afterwards.",
+  'Nama panggilan pengantin lelaki':"Groom's short name",'Nama panggilan pengantin perempuan':"Bride's short name",
+  'Link kad anda':'Your card link','Huruf kecil, nombor dan tanda sempang sahaja. Tidak boleh ditukar selepas dibuat.':"Lowercase letters, numbers and hyphens only. It can't be changed once created.",
+  'Reka bentuk':'Design','Boleh ditukar bila-bila masa selepas ini.':'You can change it any time later.','Buat kad':'Create card','Lihat demo ↗':'View demo ↗',
+  'Sila isi kedua-dua nama panggilan.':'Please fill in both short names.',
+  'Link perlu 3–40 aksara: huruf kecil, nombor atau tanda sempang, dan bukan perkataan simpanan.':'The link must be 3–40 characters: lowercase letters, numbers or hyphens, and not a reserved word.',
+  'Anda sudah ada kad dengan link ini.':'You already have a card with this link.','Link ini sudah digunakan. Sila pilih link lain.':'This link is taken. Please choose another one.',
+  // manage
+  'Kad tidak dijumpai atau anda tiada akses.':"Card not found, or you don't have access to it.",'Pratonton kad ↗':'Preview card ↗',
+  'Butiran kad':'Card details','Ucapan':'Wishes','Hadiah':'Gifts','Kongsi':'Share',
+  // payment
+  'Terima kasih! Kad anda kini aktif.':'Thank you! Your card is now active.',' Resit telah dihantar ke e-mel anda. Kongsi link kad kepada tetamu melalui tab ':' A receipt has been sent to your email. Share the card link with your guests from the ',
+  'Tempoh kad ini telah tamat (4 bulan selepas tarikh majlis). Tetamu tidak lagi boleh membukanya.':'This card has expired (4 months after the event date). Guests can no longer open it.',
+  'Aktifkan kad anda':'Activate your card','Kad ini masih ':'This card is still a ','draf':'draft',
+  ', jadi hanya anda boleh melihatnya. Selepas bayaran, kad terus aktif supaya tetamu boleh membuka, RSVP dan menghantar ucapan sehingga 4 bulan selepas majlis.':', so only you can see it. Once paid, it goes live right away so guests can open it, RSVP and send wishes until 4 months after the event.',
+  'Saya setuju dengan ':'I agree to the ','Terma':'Terms',' dan ':' and ','Polisi refund':'Refund Policy',
+  'Bayar & aktifkan':'Pay & activate','FPX, kad debit/kredit atau e-wallet melalui CHIP':'FPX, debit/credit card or e-wallet via CHIP','Harga pelancaran':'Launch price',
+  'Sila isi ':'Please fill in the ','tarikh majlis':'event date',' dalam butiran kad dahulu.':' in the card details first.',
+  'Sila tandakan persetujuan dengan Terma dan Polisi refund.':'Please tick to agree to the Terms and Refund Policy.','Membuka halaman bayaran…':'Opening the payment page…',
+  'Pembayaran dibatalkan. Anda boleh cuba semula bila-bila masa.':'Payment cancelled. You can try again any time.',
+  'Pembayaran tidak berjaya. Tiada caj dibuat; sila cuba semula.':'Payment failed. You were not charged; please try again.','Mengesahkan bayaran anda…':'Confirming your payment…',
+  'Bayaran belum dapat disahkan. Jika anda sudah membayar, kad akan aktif secara automatik dalam beberapa minit; muat semula halaman ini nanti. Jika masih draf selepas 1 jam, sila ':"We couldn't confirm the payment yet. If you have paid, the card will activate on its own within a few minutes; reload this page later. If it is still a draft after 1 hour, please ",
+  'hubungi kami':'contact us',
+  'Sila log masuk semula.':'Please sign in again.','Kad tidak sah.':'Invalid card.','Pembayaran belum dibuka. Sila cuba sebentar lagi.':'Payments are not open yet. Please try again shortly.',
+  'Kad tidak dijumpai.':'Card not found.','Kad ini sudah aktif.':'This card is already active.','Halaman pembayaran tidak dapat dibuka. Sila cuba lagi.':"The payment page couldn't be opened. Please try again.",
+  // form sections
+  'Pengantin':'Couple','Tuan rumah':'Hosts','Tarikh dan masa':'Date and time','Tempat':'Venue','Aturcara':'Programme','Kod pakaian':'Dress code','Gambar':'Photo',
+  'Salam kaut':'Money gift','Senarai hadiah (Shopee)':'Gift list (Shopee)','Hubungi':'Contacts','Soalan lazim':'FAQ','Doa dan muzik':'Prayer and music',
+  'Warna tema':'Theme colour','Warna dikunci selepas kad aktif.':'The colour is locked once the card is active.',
+  'Pilih satu warna. Boleh ditukar selagi kad masih draf; selepas bayar dan aktif, warna tidak boleh ditukar.':"Pick one colour. You can change it while the card is a draft; after payment and activation it can't be changed.",
+  'Link kad tidak berubah. Tekan Simpan, kemudian Pratonton untuk melihat.':"The card link stays the same. Tap Save, then Preview to see it.",
+  'Majlis ini di pihak':'This reception is hosted by the','Pengantin perempuan ("puteri kami")':"Bride's family (\"our daughter\")",'Pengantin lelaki ("putera kami")':"Groom's family (\"our son\")",
+  'Nama pengantin lelaki dalam kad':"Groom's name on the card",'Nama pengantin perempuan dalam kad':"Bride's name on the card",'Bin':'Bin (son of)','Binti':'Binti (daughter of)',
+  'Nama bapa, dengan gelaran':"Father's name, with title",'Nama ibu, dengan gelaran':"Mother's name, with title",
+  'Tarikh majlis':'Event date','Tarikh Hijrah (pilihan)':'Hijri date (optional)','Masa mula':'Start time','Masa tamat':'End time',
+  'Nama tempat':'Venue name','Kawasan ringkas':'Area','Alamat penuh':'Full address','Pautan Google Maps (pilihan)':'Google Maps link (optional)',
+  'Jika kosong, peta dicari menggunakan nama tempat dan alamat.':"If empty, the map is found from the venue name and address.",
+  '+ Tambah acara':'+ Add item','Masa':'Time','Acara':'Item','Keterangan':'Description','Ikon':'Icon',
+  'Tarikh akhir RSVP':'RSVP deadline','Bilangan maksimum orang bagi setiap RSVP':'Maximum people per RSVP',
+  'Paparkan bahagian kod pakaian':'Show the dress code section','Tajuk':'Title','+ Tambah warna':'+ Add colour','Warna':'Colour','Nama warna':'Colour name',
+  'Gambar dalam bingkai oval':'Photo in the oval frame','Gambar pasangan atau pelamin. Jika tiada, gambar pelamin asal digunakan.':"A photo of the couple or the dais. If none, the default dais photo is used.",
+  'Tiada':'None','Buang gambar':'Remove photo',
+  'Paparkan bahagian salam kaut':'Show the money gift section','No. akaun':'Account no.','Nama pemegang akaun':'Account holder name',
+  'Kod QR (DuitNow atau bank)':'QR code (DuitNow or bank)','Muat naik tangkapan skrin kod QR. Ia dikecilkan secara automatik.':'Upload a screenshot of the QR code. It is resized automatically.',
+  'Paparkan senarai hadiah':'Show the gift list','Nama penerima':"Recipient's name",'No. telefon penerima':"Recipient's phone no.",'Alamat penghantaran':'Delivery address',
+  'Tetamu nampak alamat ini selepas menempah hadiah. Sesiapa yang ada link kad boleh mendapatkannya, jadi gunakan alamat yang anda selesa kongsi.':"Guests see this address after reserving a gift. Anyone with the card link can get it, so use an address you're comfortable sharing.",
+  '+ Tambah hadiah':'+ Add gift','Nama barang':'Item name','Anggaran harga':'Approx. price','Link Shopee':'Shopee link',
+  'Dapur':'Kitchen','Bilik tidur':'Bedroom','Pinggan mangkuk':'Tableware','Elektrik':'Electrical','Rumah':'Home',
+  '+ Tambah orang':'+ Add person','Nama':'Name','Peranan':'Role','No. telefon (WhatsApp)':'Phone no. (WhatsApp)',
+  '+ Tambah soalan':'+ Add question','Soalan':'Question','Jawapan':'Answer','Doa pengantin':'Prayer for the couple','Muzik latar':'Background music','Tiada muzik':'No music',
+  'Tetamu':'Guests','Cincin':'Ring','Mahkota':'Crown','Kamera':'Camera','Hati':'Heart','Hidangan':'Meal','Doa':'Prayer','Muzik':'Music','Kereta':'Car',
+  'Pratonton ↗':'Preview ↗','Simpan':'Save','Menyimpan…':'Saving…','Disimpan ✓':'Saved ✓','Ada perubahan belum disimpan':'You have unsaved changes',
+  'Butiran kad telah disimpan. Tekan ':'Card details saved. Tap ','Pratonton':'Preview',' untuk melihat kad.':' to see the card.',
+  'Gambar tidak dapat dibaca. Cuba fail lain (JPG atau PNG).':"The picture couldn't be read. Try another file (JPG or PNG).",
+  // templates
+  'Klasik':'Classic','Piring Hitam':'Vinyl',
+  'Sampul berlilin dan kad berenda, gaya tradisional.':'Wax-sealed envelope and lace card, traditional style.',
+  'Jemputan dalam bentuk piring hitam: setiap trek satu bahagian majlis.':'An invitation shaped like a vinyl record: each track is one part of the event.',
+  'Tetamu bantu pengantin ketuk pintu, kemudian berjalan ke majlis. Ada senarai hadiah Shopee.':'Guests help the couple knock on the door, then walk to the event. Includes a Shopee gift list.',
+  'Sampul pos di peti surat depan rumah, dibuka seperti surat yang sampai.':'A posted envelope in the letterbox, opened like a letter that just arrived.',
+  'Pengantin naik kapcai berhias; jalan bergerak mengikut tatal skrin.':'The couple ride a decorated kapcai; the road moves as you scroll.',
+  // RSVP
+  'Memuatkan RSVP…':'Loading RSVPs…','Jumlah orang hadir':'Total people attending','Respons hadir':'Attending responses','Tidak hadir':'Not attending',
+  'Muat turun (Excel / CSV)':'Download (Excel / CSV)','Telefon':'Phone','Kehadiran':'Attendance','Orang':'People','Hadir':'Attending',
+  'Belum ada RSVP. Kongsi link kad anda kepada tetamu.':'No RSVPs yet. Share your card link with your guests.',
+  'Padam RSVP ini?':'Delete this RSVP?','Tidak dapat dipadam.':"Couldn't delete it.",'Padam':'Delete','Buang':'Remove',
+  // wishes
+  'Memuatkan ucapan…':'Loading wishes…','Belum ada ucapan.':'No wishes yet.','Buang ucapan ini?':'Remove this wish?','Tidak dapat dibuang.':"Couldn't remove it.",
+  // gifts
+  'Senarai hadiah belum diisi. Buka tab Butiran kad, bahagian Senarai hadiah.':'The gift list is empty. Open the Card details tab, Gift list section.',
+  ' · belum ditempah':' · not reserved yet','Buka semula':'Reopen','Buka semula hadiah ini supaya tetamu lain boleh menempahnya?':'Reopen this gift so other guests can reserve it?',
+  'Tidak dapat dibuka semula.':"Couldn't reopen it.",
+  // share
+  'Link kad':'Card link','Salin':'Copy','Kongsi di WhatsApp':'Share on WhatsApp','Mesej jemputan':'Invitation message','Salin mesej':'Copy message',
+  'Link dengan nama tetamu':'Link with a guest name','Nama tetamu akan tertera pada sampul: "Kepada Encik Ali".':'The guest\'s name appears on the envelope: "Kepada Encik Ali" (To Encik Ali).',
+  'cth. Encik Ali sekeluarga':'e.g. Encik Ali sekeluarga','Salin link':'Copy link','Disalin ✓':'Copied ✓','Salin:':'Copy:',
+  'Bapa pengantin':"Bride's father",'cth. Irfan':'e.g. Irfan','cth. Nadia':'e.g. Nadia','cth. Pastel Lembut':'e.g. Soft Pastels',
+};
+// theme names (BM → English) come from the theme list itself
+Object.values(TEMA).forEach(l=>l.forEach(t=>{if(t.n&&t.e)D[t.n]=t.e}));
+
+const HARI={Ahad:'Sunday',Isnin:'Monday',Selasa:'Tuesday',Rabu:'Wednesday',Khamis:'Thursday',Jumaat:'Friday',Sabtu:'Saturday'};
+const BULAN={Januari:'January',Februari:'February',Mac:'March',April:'April',Mei:'May',Jun:'June',Julai:'July',Ogos:'August',September:'September',Oktober:'October',November:'November',Disember:'December'};
+const BLN3={Jan:'Jan',Feb:'Feb',Mac:'Mar',Apr:'Apr',Mei:'May',Jun:'Jun',Jul:'Jul',Ogo:'Aug',Sep:'Sep',Okt:'Oct',Nov:'Nov',Dis:'Dec'};
+const R=[
+  [/^Sila isi: (.*)\.$/,(m,a)=>'Please fill in: '+a.split(', ').map(x=>tr(x)).join(', ')+'.'],
+  [/^Ralat (\d+)$/,(m,a)=>'Error '+a],
+  [/^Kad tidak dapat dibuat \((.*)\)\.$/,(m,a)=>`The card couldn't be created (${a}).`],
+  [/^Senarai kad tidak dapat dimuatkan \((.*)\)\.$/,(m,a)=>`Your cards couldn't be loaded (${a}).`],
+  [/^Tidak dapat disimpan \((.*)\)\. Jika gambar terlalu besar, cuba gambar yang lebih kecil\.$/,(m,a)=>`Couldn't save (${a}). If the picture is too big, try a smaller one.`],
+  [/^RSVP tidak dapat dimuatkan \((.*)\)\.$/,(m,a)=>`RSVPs couldn't be loaded (${a}).`],
+  [/^Ucapan tidak dapat dimuatkan \((.*)\)\.$/,(m,a)=>`Wishes couldn't be loaded (${a}).`],
+  [/^Senarai tempahan tidak dapat dimuatkan \((.*)\)\. .*$/,(m,a)=>`Reservations couldn't be loaded (${a}).`],
+  [/^(\d+) respons · dikemas kini secara langsung$/,(m,a)=>`${a} response${a==1?'':'s'} · updated live`],
+  [/^(\d+) ucapan\. Anda boleh membuang ucapan yang tidak sesuai\.$/,(m,a)=>`${a} wish${a==1?'':'es'}. You can remove any that aren't suitable.`],
+  [/^(\d+) daripada (\d+) hadiah sudah ditempah · dikemas kini secara langsung$/,(m,a,b)=>`${a} of ${b} gifts reserved · updated live`],
+  [/^ · ditempah oleh $/,()=>' · reserved by '],
+  [/^ pada (.*)$/,(m,a)=>' on '+a],
+  [/^(.*) · (Klasik|Piring Hitam|Jalan|Surat|Bonceng) · (.*)$/,(m,a,b,c)=>`${tr(a)} · ${tr(b)} · ${c}`],
+  [/^(Ahad|Isnin|Selasa|Rabu|Khamis|Jumaat|Sabtu), (\d+) (\S+) (\d{4})(.*)$/,(m,h,d,b,y,rest)=>`${HARI[h]}, ${d} ${BULAN[b]||b} ${y}${rest}`],
+];
+function tr(s){
+  if(D[s]!=null)return D[s];
+  const t=s.trim();if(!t)return s;
+  const pre=s.slice(0,s.indexOf(t)),post=s.slice(s.indexOf(t)+t.length);
+  if(D[t]!=null)return pre+D[t]+post;
+  if(t.endsWith(' *')&&D[t.slice(0,-2)]!=null)return pre+D[t.slice(0,-2)]+' *'+post;
+  for(const [re,f] of R){const m=s.match(re)||t.match(re);if(m)return (m.input===s?'':pre)+f(...m)+(m.input===s?'':post)}
+  // short dates in lists and tables: "12 Dis, 3:15 PTG"
+  if(/\b\d{1,2} (Jan|Feb|Mac|Apr|Mei|Jun|Jul|Ogo|Sep|Okt|Nov|Dis)\b/.test(s))return s.replace(/\b(\d{1,2}) (Jan|Feb|Mac|Apr|Mei|Jun|Jul|Ogo|Sep|Okt|Nov|Dis)\b/g,(m,d,b)=>`${d} ${BLN3[b]}`).replace(/\bPG\b/g,'AM').replace(/\bPTG\b/g,'PM');
+  return s;
+}
+const ATTR=['placeholder','aria-label','title'];
+const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA']);
+function walk(root){
+  if(root.nodeType===3){if(root.parentNode&&!SKIP.has(root.parentNode.nodeName)){const v=tr(root.nodeValue);if(v!==root.nodeValue)root.nodeValue=v}return}
+  if(root.nodeType!==1||SKIP.has(root.nodeName))return;
+  ATTR.forEach(a=>{const v=root.getAttribute(a);if(v){const n=tr(v);if(n!==v)root.setAttribute(a,n)}});
+  root.childNodes.forEach(walk);
+}
+export function englishPage(){
+  document.title='My Account · Titik Rintik Creation';
+  const wrapF=f=>m=>f(typeof m==='string'?tr(m):m);
+  window.alert=wrapF(window.alert.bind(window));window.confirm=wrapF(window.confirm.bind(window));
+  const _p=window.prompt.bind(window);window.prompt=(m,d)=>_p(tr(m),d);
+  walk(document.body);
+  new MutationObserver(ms=>ms.forEach(m=>{
+    if(m.type==='characterData')walk(m.target);
+    else if(m.type==='attributes')walk(m.target);
+    else m.addedNodes.forEach(walk);
+  })).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
+}
