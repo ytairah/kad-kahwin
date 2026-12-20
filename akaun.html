@@ -83,13 +83,56 @@ async function manage(slug){
   app.innerHTML=`<p><a href="#">← Kad Saya</a></p>
   <div class="row" style="justify-content:space-between"><div><span class="badge ${w.status}">${STATUS[w.status]||w.status}</span><h1 style="font-size:38px;margin-top:6px" id="mT"></h1><div class="muted small">${esc(location.host)}/${esc(slug)}</div></div>
   <a class="btn" href="/${esc(slug)}" target="_blank" rel="noopener">Pratonton kad ↗</a></div>
-  ${w.status==='draf'?'<div class="msg info">Kad ini masih <b>draf</b>. Hanya anda boleh melihatnya. Selepas pembayaran disahkan, Titik Rintik Creation akan mengaktifkan kad ini supaya tetamu boleh membuka, RSVP dan menghantar ucapan.</div>':''}
+  <div id="payW"></div>
   <div class="tabs" role="tablist"><button role="tab" data-t="butiran" aria-selected="true">Butiran kad</button><button role="tab" data-t="rsvp">RSVP</button><button role="tab" data-t="ucapan">Ucapan</button><button role="tab" data-t="hadiah">Hadiah</button><button role="tab" data-t="kongsi">Kongsi</button></div>
   <div id="pane"></div>`;
   const setT=()=>document.getElementById('mT').textContent=`${D.lelaki.panggilan||'?'} & ${D.perempuan.panggilan||'?'}`;setT();
   const tabs=[...app.querySelectorAll('.tabs button')];
   const show=t=>{clean();tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));({butiran:editForm,rsvp:rsvpTab,ucapan:wishTab,hadiah:giftTab,kongsi:shareTab})[t](slug,D,setT)};
   tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));show('butiran');
+  payBox(slug,w,D);
+}
+
+// ---------- payment: a draft card is activated by paying through CHIP
+const rm=sen=>'RM'+(sen/100).toFixed(sen%100?2:0);
+const HARGA0={klasik:{sen:4900,biasa:5900,promo:true},interaktif:{sen:6900,biasa:8900,promo:true}};
+async function api(path,body){const t=await A.auth.currentUser.getIdToken();
+  const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+t},body:JSON.stringify(body)});
+  let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||'Ralat '+r.status);return j}
+function payBox(slug,w,D){
+  const el=document.getElementById('payW');if(!el)return;
+  const q=new URLSearchParams(location.search);
+  const tidyUrl=()=>history.replaceState(null,'','/akaun'+location.hash);
+  if(w.status==='aktif'){
+    if(q.get('bayar')===slug){tidyUrl();el.innerHTML=`<div class="msg ok"><b>Terima kasih! Kad anda kini aktif.</b> Resit telah dihantar ke e-mel anda. Kongsi link kad kepada tetamu melalui tab <b>Kongsi</b>.</div>`}
+    return}
+  if(w.status==='tamat'){el.innerHTML=`<div class="msg info">Tempoh kad ini telah tamat (4 bulan selepas tarikh majlis). Tetamu tidak lagi boleh membukanya.</div>`;return}
+  const k=(D.tpl&&D.tpl!=='klasik')?'interaktif':'klasik';
+  el.innerHTML=`<div class="box pay"><h2 style="font-size:26px;margin:0">Aktifkan kad anda</h2>
+    <p class="muted small" style="margin:6px 0 12px">Kad ini masih <b>draf</b>, jadi hanya anda boleh melihatnya. Selepas bayaran, kad terus aktif supaya tetamu boleh membuka, RSVP dan menghantar ucapan sehingga 4 bulan selepas majlis.</p>
+    <div class="row" style="align-items:baseline;gap:10px"><b id="pP" style="font:600 30px/1 'Cormorant Garamond',serif"></b><s class="muted" id="pS"></s><span class="small muted" id="pN"></span></div>
+    <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin:14px 0 12px;font-weight:400"><input type="checkbox" id="pT" style="width:auto;margin-top:3px"> <span>Saya setuju dengan <a href="/terma" target="_blank" rel="noopener">Terma</a> dan <a href="/terma#refund" target="_blank" rel="noopener">Polisi refund</a>.</span></label>
+    <div class="row"><button class="btn fill" id="pB" type="button">Bayar &amp; aktifkan</button><span class="small muted">FPX, kad debit/kredit atau e-wallet melalui CHIP</span></div>
+    <div id="pM"></div></div>`;
+  const $=id=>document.getElementById(id);
+  const say=(t,c='bad')=>$('pM').innerHTML=t?`<div class="msg ${c}">${t}</div>`:'';
+  const showP=h=>{$('pP').textContent=rm(h.sen);$('pS').textContent=h.promo?rm(h.biasa):'';$('pN').textContent=h.promo?'Harga pelancaran':''};
+  let H=HARGA0;const kOf=t=>(t&&t!=='klasik')?'interaktif':'klasik';
+  showP(H[k]);
+  fetch('/api/harga').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.klasik){H=j;showP(H[kOf(D.tpl)])}}).catch(()=>{});
+  // the price follows the design picked in the form below (it is charged for the design that is saved)
+  document.addEventListener('change',e=>{if(e.target.name==='tpl'&&$('pP'))showP(H[kOf(e.target.value)])});
+  $('pB').onclick=async()=>{say('');
+    if(!D.tarikh)return say('Sila isi <b>tarikh majlis</b> dalam butiran kad dahulu.');
+    if(!$('pT').checked)return say('Sila tandakan persetujuan dengan Terma dan Polisi refund.');
+    $('pB').disabled=true;$('pB').textContent='Membuka halaman bayaran…';
+    try{const j=await api('/api/bayar',{slug});location.href=j.url}
+    catch(e){$('pB').disabled=false;$('pB').textContent='Bayar & aktifkan';say(esc(e.message))}};
+  if(q.get('batal')||q.get('gagal')){tidyUrl();say(q.get('batal')?'Pembayaran dibatalkan. Anda boleh cuba semula bila-bila masa.':'Pembayaran tidak berjaya. Tiada caj dibuat; sila cuba semula.','info')}
+  if(q.get('bayar')===slug){
+    $('pB').disabled=true;say('Mengesahkan bayaran anda…','info');
+    (async()=>{for(let i=0;i<6;i++){try{const j=await api('/api/semak',{slug});if(j.aktif)return manage(slug)}catch(e){}await new Promise(r=>setTimeout(r,3000))}
+      tidyUrl();$('pB').disabled=false;say('Bayaran belum dapat disahkan. Jika anda sudah membayar, kad akan aktif secara automatik dalam beberapa minit; muat semula halaman ini nanti. Jika masih draf selepas 1 jam, sila <a href="/hubungi">hubungi kami</a>.','info')})()}
 }
 
 // ---------- the details form

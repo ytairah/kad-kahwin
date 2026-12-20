@@ -1,0 +1,14 @@
+// Prices in sen. Launch prices hold for the first 20 paid cards or until 31 Jan 2027 (Malaysia time), whichever comes first.
+export const PROMO_HAD = 20;
+export const PROMO_TAMAT = Date.parse('2027-02-01T00:00:00+08:00');
+const BIASA = { klasik: 5900, interaktif: 8900 };
+const PROMO = { klasik: 4900, interaktif: 6900 };
+export const NAMA = { klasik: 'Klasik', piring: 'Piring Hitam', jalan: 'Jalan', surat: 'Surat', bonceng: 'Bonceng' };
+
+export const jenis = tpl => (tpl === 'klasik' || !NAMA[tpl] ? 'klasik' : 'interaktif');
+export const promoAktif = (dibayar, now = Date.now()) => now < PROMO_TAMAT && dibayar < PROMO_HAD;
+export function harga(tpl, dibayar, now = Date.now()) {
+  const j = jenis(tpl);
+  const promo = promoAktif(dibayar, now);
+  return { sen: (promo ? PROMO : BIASA)[j], biasa: BIASA[j], promo };
+}

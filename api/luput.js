@@ -1,0 +1,20 @@
+// GET /api/luput: run daily by Vercel Cron. A card closes 4 months after its wedding date.
+import { admin, json } from './_lib/server.js';
+
+export const tamatPada = tarikh => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tarikh || '');
+  if (!m) return null;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1 + 4, +m[3])); // 4 months after the wedding
+  return d.getTime() - 8 * 3600e3 + 86400e3; // end of that day, Malaysia time
+};
+
+export async function GET(request) {
+  const s = process.env.CRON_SECRET;
+  if (s && request.headers.get('authorization') !== `Bearer ${s}`) return json({ error: 'unauthorized' }, 401);
+  const { db, FieldValue } = admin();
+  const q = await db.collection('weddings').where('status', '==', 'aktif').get();
+  const now = Date.now();
+  const tamat = q.docs.filter(d => { const t = tamatPada(d.data().d && d.data().d.tarikh); return t && now > t; });
+  await Promise.all(tamat.map(d => d.ref.update({ status: 'tamat', updatedAt: FieldValue.serverTimestamp() })));
+  return json({ tamat: tamat.map(d => d.id) });
+}

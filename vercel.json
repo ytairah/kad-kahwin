@@ -1,9 +1,26 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/:slug", "destination": "/kad" }
+    {
+      "source": "/:slug",
+      "destination": "/kad"
+    }
   ],
   "headers": [
-    { "source": "/(.*)\\.(jpg|webp|mp3)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+    {
+      "source": "/(.*)\\.(jpg|webp|mp3)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/luput",
+      "schedule": "0 17 * * *"
+    }
   ]
 }

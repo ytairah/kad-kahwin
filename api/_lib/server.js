@@ -1,0 +1,92 @@
+// Shared server helpers: Firebase Admin, CHIP Collect, Telegram, and activating a paid card.
+import { initializeApp, cert, getApps } from 'firebase-admin/app';
+import { getFirestore, FieldValue } from 'firebase-admin/firestore';
+import { getAuth } from 'firebase-admin/auth';
+import crypto from 'node:crypto';
+
+const CHIP = process.env.CHIP_API_BASE || 'https://gate.chip-in.asia/api/v1';
+
+export function admin() {
+  if (!getApps().length) {
+    if (process.env.FIRESTORE_EMULATOR_HOST) initializeApp({ projectId: 'e-invite-8a9b6' }); // local tests only
+    else {
+      const sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || 'null');
+      if (!sa) throw new Error('FIREBASE_SERVICE_ACCOUNT belum ditetapkan');
+      initializeApp({ credential: cert(sa) });
+    }
+  }
+  return { db: getFirestore(), auth: getAuth(), FieldValue };
+}
+
+export const json = (body, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+
+// The signed-in customer, from the Firebase ID token the page sends.
+export async function pengguna(request) {
+  const m = /^Bearer (.+)$/.exec(request.headers.get('authorization') || '');
+  if (!m) return null;
+  try { return await admin().auth.verifyIdToken(m[1]); } catch { return null; }
+}
+
+export async function chip(path, { method = 'GET', body } = {}) {
+  const key = process.env.CHIP_SECRET_KEY;
+  if (!key) throw new Error('CHIP_SECRET_KEY belum ditetapkan');
+  const r = await fetch(CHIP + path, {
+    method,
+    headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const text = await r.text();
+  let data = null; try { data = JSON.parse(text); } catch {}
+  if (!r.ok) throw new Error(`CHIP ${method} ${path} ${r.status}: ${text.slice(0, 300)}`);
+  return data;
+}
+
+// CHIP signs each callback with the company key: RSA PKCS#1 v1.5 over SHA-256 of the raw body, base64 in X-Signature.
+let kunciAwam = null;
+export async function sahTandatangan(raw, sig) {
+  if (!sig) return false;
+  if (!kunciAwam) kunciAwam = await chip('/public_key/'); // a JSON string holding the PEM
+  try { return crypto.verify('sha256', Buffer.from(raw), kunciAwam, Buffer.from(sig, 'base64')); } catch { return false; }
+}
+
+export async function telegram(text) {
+  const t = process.env.TELEGRAM_BOT_TOKEN, c = process.env.TELEGRAM_CHAT_ID;
+  if (!t || !c) return;
+  try {
+    await fetch(`https://api.telegram.org/bot${t}/sendMessage`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ chat_id: c, text, disable_web_page_preview: true }),
+    });
+  } catch {}
+}
+
+const rm = sen => 'RM' + (sen / 100).toFixed(sen % 100 ? 2 : 0);
+
+// Called by the CHIP callback and by /api/semak. Safe to call any number of times for the same purchase:
+// only the first call that sees it paid activates the card, counts the sale and sends the Telegram message.
+export async function aktifkan(p, origin) {
+  if (!p || p.status !== 'paid') return { aktif: false };
+  const { db, FieldValue } = admin();
+  const oRef = db.collection('orders').doc(p.id);
+  const hasil = await db.runTransaction(async tx => {
+    const o = await tx.get(oRef);
+    if (!o.exists) return { aktif: false, sebab: 'tiada-order' };
+    const od = o.data();
+    if (od.status === 'paid') return { aktif: true, slug: od.slug, baru: false };
+    const dibayar = (p.payment && p.payment.amount) ?? (p.purchase && p.purchase.total);
+    if (dibayar != null && dibayar < od.sen) return { aktif: false, sebab: 'jumlah' };
+    const wRef = db.collection('weddings').doc(od.slug);
+    const w = await tx.get(wRef);
+    const mRef = db.collection('meta').doc('kedai');
+    tx.update(oRef, { status: 'paid', paidAt: FieldValue.serverTimestamp(), test: !!p.is_test });
+    if (w.exists && w.data().status === 'draf') tx.update(wRef, { status: 'aktif', updatedAt: FieldValue.serverTimestamp() });
+    if (!p.is_test) tx.set(mRef, { dibayar: FieldValue.increment(1) }, { merge: true });
+    return { aktif: true, slug: od.slug, baru: true, od };
+  });
+  if (hasil.baru) {
+    const od = hasil.od;
+    await telegram(`💌 Order baru${p.is_test ? ' (UJIAN)' : ''}\n${od.nama} · ${rm(od.sen)}\nKad: ${origin}/${od.slug}\nEmel: ${od.email || '-'}`);
+  }
+  return { aktif: hasil.aktif, slug: hasil.slug };
+}
