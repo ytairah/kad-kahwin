@@ -525,7 +525,7 @@ function label(i){const [bg,fg,ac]=LAB[i],id='L'+(lid++);return `<svg viewBox="0
 
 /* ---------- load the card ---------- */
 async function loadCard(){
-  if(demo){L=qs.get('lang')==='en'?'en':'ms';return {d:{...(L==='en'?DEMO_EN:{...DEMO,pakaian:{...DEMO.pakaian,tajuk:''}}),tpl:'piring',bahasa:L},media:{},status:'aktif'}}
+  if(demo){L=(()=>{let l=qs.get('lang');try{l=l||localStorage.getItem('tr-lang')}catch(e){}return l==='ms'?'ms':'en'})();return {d:{...(L==='en'?DEMO_EN:{...DEMO,pakaian:{...DEMO.pakaian,tajuk:''}}),tpl:'piring',bahasa:L},media:{},status:'aktif'}}
   F=await firestore();
   const ref=F.doc(F.db,'weddings',slug),get=async()=>{const s=await F.getDoc(ref);return s.exists()?s.data():null};
   let w=null,denied=false;try{w=await get()}catch(e){denied=true}

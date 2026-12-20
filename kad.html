@@ -501,6 +501,26 @@ body.opened #menuB{transform:translate(-50%,0)}
 <script type="module">
 import {firestore,authLib,DEMO,MUSIC,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum} from '/js/lib.js';
 const $=id=>document.getElementById(id);
+// ---- language: a demo follows the site's language (English unless BM was picked); a real card follows its own setting
+let LG='ms';const tx=(m,e)=>LG==='en'?e:m;
+const EN_TXT={"Pratonton · kad ini belum diaktifkan": "Preview · this card is not active yet", "Walimatulurus": "The Wedding of", "TEKAN COP UNTUK BUKA": "TAP THE SEAL TO OPEN", "Kepada": "To", "Tetamu yang dihormati": "Our honoured guest", "Dengan penuh kesyukuran, anda dijemput ke majlis perkahwinan": "With grateful hearts, we invite you to the wedding of", "SKROL": "SCROLL", "Dengan penuh kesyukuran ke hadrat Allah S.W.T": "With gratitude to Allah S.W.T", "Bertemu di": "Join us at", "Butiran Majlis": "Wedding Details", "Lihat Aturcara": "View Programme", "Aturcara": "Programme", "Atur Cara Majlis": "Order of the Day", "Detik Menjelang": "Counting Down", "Menghitung Hari": "Until the Big Day", "HARI": "DAYS", "JAM": "HOURS", "MINIT": "MINUTES", "SAAT": "SECONDS", "Simpan Tarikh": "Save the Date", "Kod Pakaian": "Dress Code", "Lokasi Majlis": "Venue", "Panduan ke Lokasi": "Getting There", "Lihat Peta": "View Map", "Mohon Maklum Balas": "Kindly Reply", "NAMA PENUH": "FULL NAME", "NO. TELEFON": "PHONE NO.", "HADIR": "ATTENDING", "TIDAK HADIR": "NOT ATTENDING", "BILANGAN ORANG": "NUMBER OF GUESTS", "Hantar": "Send", "Terima kasih": "Thank you", "Ubah jawapan": "Change my reply", "Titipan Doa": "Prayers &amp; Wishes", "Ucapan Tetamu": "Guest Wishes", "Setiap doa dan ucapan anda amat bermakna buat kami.": "Every prayer and kind word means so much to us.", "Menyambung…": "Connecting…", "NAMA": "NAME", "UCAPAN": "MESSAGE", "Hantar Ucapan": "Send Wish", "Jadilah yang pertama menghantar ucapan.": "Be the first to leave a wish.", "Hadiah": "Gifts", "Salam Kaut": "Money Gift", "Kehadiran dan doa anda sudah memadai. Jika ingin memberi salam kaut, boleh gunakan maklumat di bawah.": "Your presence and prayers are more than enough. If you would like to send a money gift, you can use the details below.", "Salin No. Akaun": "Copy Account No.", "QR dan nombor akaun ini contoh sahaja": "This QR code and account number are samples only", "Soalan Lazim": "FAQ", "Untuk Tetamu": "For Our Guests", "Doa Pengantin": "A Prayer for the Couple", "Hubungi": "Contact", "Untuk Pertanyaan": "Any Questions?", "Dengan Penuh Kasih": "With Love", "Kehadiran dan doa anda amat kami hargai.": "Your presence and prayers mean the world to us.", "KEMBALI KE ATAS": "BACK TO TOP", "Kad digital oleh": "Digital card by", "Jemputan": "Invitation", "Tempat": "Venue", "Kiraan Detik": "Countdown", "Lokasi": "Location", "Ucapan": "Wishes", "Simpan ke Kalendar": "Add to Calendar"},EN_ATTR={"Mainkan muzik": "Play music", "Sampul jemputan": "Invitation envelope", "Tekan cop untuk buka jemputan": "Tap the seal to open the invitation", "Gambar majlis": "Wedding photo", "Peta lokasi majlis": "Venue map", "Kehadiran": "Attendance", "Kod QR": "QR code", "Tutup menu": "Close menu", "Selamat pengantin baru…": "Congratulations to the happy couple…"};
+function toEnglish(){document.documentElement.lang='en';
+  const amp=x=>x.replace(/&amp;/g,'&');
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){const k=n.nodeValue.trim();if(k&&EN_TXT[k]!==undefined&&n.parentNode.nodeName!=='SCRIPT')n.nodeValue=n.nodeValue.replace(k,amp(EN_TXT[k]))}
+  document.querySelectorAll('[aria-label],[placeholder],[title]').forEach(el=>['aria-label','placeholder','title'].forEach(a=>{const v=el.getAttribute(a);if(v&&EN_ATTR[v])el.setAttribute(a,EN_ATTR[v])}))}
+const HARI_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],BULAN_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const tPanjang=ymd=>{if(LG!=='en')return tarikhPanjang(ymd);const d=toDate(ymd);return d?`${HARI_EN[d.getDay()]}, ${d.getDate()} ${BULAN_EN[d.getMonth()]} ${d.getFullYear()}`:''};
+const tRingkas=ymd=>{if(LG!=='en')return tarikhRingkas(ymd);const d=toDate(ymd);return d?`${d.getDate()} ${BULAN_EN[d.getMonth()]} ${d.getFullYear()}`:''};
+const tCaps=ymd=>{if(LG!=='en')return tarikhCaps(ymd);const d=toDate(ymd);return d?`${HARI_EN[d.getDay()]} · ${d.getDate()} ${BULAN_EN[d.getMonth()].slice(0,3)} ${d.getFullYear()}`.toUpperCase():''};
+const mEN=hm=>{const [H,M]=String(hm||'').split(':').map(Number);if(isNaN(H))return'';return `${H%12||12}:${String(M||0).padStart(2,'0')} ${H<12?'AM':'PM'}`};
+const masaL=hm=>LG==='en'?mEN(hm):masa(hm),masaP=hm=>LG==='en'?mEN(hm):masaPendek(hm);
+const DEMO_EN={...DEMO,bapa:'Mr Hakim Rahman',ibu:'Mrs Salmah Yusof',hijrah:'',
+  aturcara:[{masa:'11:00',acara:'Guests Arrive',ket:'Lunch is served',ikon:'people'},{masa:'12:30',acara:'Arrival of the Couple',ket:'With the kompang procession',ikon:'ring'},{masa:'13:00',acara:'Bersanding Ceremony',ket:'Blessings and prayers',ikon:'crown'},{masa:'14:00',acara:'Photo Session',ket:'With family and friends',ikon:'cam'},{masa:'16:00',acara:'Farewell',ket:'Thank you for coming',ikon:'heart'}],
+  pakaian:{on:true,tajuk:'',ket:'We would love our guests to dress in this soft palette.',warna:DEMO.pakaian.warna.map((w,i)=>({hex:w.hex,nama:['Olive','Wine','Rose','Blush','Cream'][i]||w.nama}))},
+  hubungi:[{nama:'Mr Hakim',peranan:'Father of the bride',tel:'012-345 6789'},{nama:'Mrs Salmah',peranan:'Mother of the bride',tel:'013-987 6543'},{nama:'Aiman',peranan:'Brother of the bride',tel:'017-123 4567'}],
+  faq:[{s:'What time should I arrive?',j:'Lunch starts at 11:00 AM. The couple will arrive at about 12:30 PM.'},{s:'Is parking available?',j:'Yes, inside the hall grounds. Space is limited, so please share rides if you can.'},{s:'Can I bring my children?',j:'Of course. Please include them in your number of guests when you reply.'}],
+  doa:'May this union be blessed with love, patience and joy, and may the couple grow together in faith and kindness for all their days.'};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---- which card: /irfan-nadia → weddings/irfan-nadia; / or /contoh → the sample
@@ -510,7 +530,7 @@ const demo=slug==='contoh';
 let F=null;
 
 async function loadCard(){
-  if(demo)return {d:DEMO,media:{},status:'aktif'};
+  if(demo){const q=new URLSearchParams(location.search).get('lang');let l=q;try{l=l||localStorage.getItem('tr-lang')}catch(e){}return {d:l==='ms'?DEMO:{...DEMO_EN,bahasa:'en'},media:{},status:'aktif'}}
   F=await firestore();
   const ref=F.doc(F.db,'weddings',slug);
   const get=async()=>{const s=await F.getDoc(ref);return s.exists()?s.data():null};
@@ -544,36 +564,36 @@ const cardP=loadCard().catch(()=>null);
 function render(D,media){
   const L=D.lelaki,P=D.perempuan,hostChild=D.pihak==='lelaki'?L:P,other=D.pihak==='lelaki'?P:L;
   const pair=`${L.panggilan} & ${P.panggilan}`;
-  document.title=`Walimatulurus ${pair}`;
-  $('fNames').textContent=pair;$('fDate').textContent=tarikhCaps(D.tarikh);
+  document.title=tx('Walimatulurus ','The Wedding of ')+pair;
+  $('fNames').textContent=pair;$('fDate').textContent=tCaps(D.tarikh);
   $('sealT').textContent=`${(L.panggilan||'?')[0]} & ${(P.panggilan||'?')[0]}`.toUpperCase();
   $('hNames').innerHTML=`${esc(L.panggilan)}<span class="amp">&amp;</span>${esc(P.panggilan)}`;
-  $('hDate').textContent=tarikhCaps(D.tarikh);
+  $('hDate').textContent=tCaps(D.tarikh);
   $('hVenue').innerHTML=`${esc(D.tempat.nama)}<br>${esc(D.tempat.kawasan)}`;
   $('bPar').innerHTML=D.ibu?`${esc(D.bapa)}<i>&amp;</i>${esc(D.ibu)}`:esc(D.bapa);
-  $('bInv').innerHTML=`dengan sukacitanya ingin mengundang<br>Dato' Seri | Datin Seri | Dato' | Datin | Tuan | Puan | Encik | Cik<br>seisi keluarga ke majlis perkahwinan ${D.pihak==='lelaki'?'putera':'puteri'} kami`;
+  $('bInv').innerHTML=LG==='en'?`joyfully invite you and your family<br>to the wedding of their ${D.pihak==='lelaki'?'son':'daughter'}`:`dengan sukacitanya ingin mengundang<br>Dato' Seri | Datin Seri | Dato' | Datin | Tuan | Puan | Encik | Cik<br>seisi keluarga ke majlis perkahwinan ${D.pihak==='lelaki'?'putera':'puteri'} kami`;
   const nm=p=>`<p class="bride script">${esc(p.penuh)}</p><p class="bin">${esc(p.bin).toUpperCase()}</p>`;
   $('cpl').innerHTML=nm(hostChild)+'<p class="and script">&amp;</p>'+nm(other);
   $('tKaw').textContent=D.tempat.kawasan||D.tempat.nama;
   if(media.photo)$('photo').style.backgroundImage=`url("${media.photo}")`;
-  $('tMeet').innerHTML=`<b>${esc(D.tempat.nama)}</b>${esc(D.tempat.alamat).split('\n').slice(-1)[0]}<br>${esc(tarikhPanjang(D.tarikh))}`;
-  $('lpDl').innerHTML=`<div><dt>TARIKH</dt><dd>${esc(tarikhPanjang(D.tarikh))}${D.hijrah?'<br>'+esc(D.hijrah):''}</dd></div><div><dt>MASA</dt><dd>${esc(masa(D.mula))}${D.tamat?' – '+esc(masa(D.tamat)):''}</dd></div><div><dt>TEMPAT</dt><dd>${esc(D.tempat.nama)},<br>${esc(D.tempat.kawasan)}</dd></div>`;
-  $('tl').innerHTML=[...(D.aturcara||[])].filter(a=>a.acara).sort((a,b)=>String(a.masa).localeCompare(String(b.masa))).map((a,k)=>{const txt=`<div class="${k%2?'r':'l'}"><time>${esc(masaPendek(a.masa))}</time><strong>${esc(a.acara)}</strong><small>${esc(a.ket)}</small></div>`,dot=`<div class="dot"><svg><use href="#i-${esc(a.ikon||'heart')}"/></svg></div>`;return `<li>${k%2?'<div></div>'+dot+txt:txt+dot+'<div></div>'}</li>`}).join('');
+  $('tMeet').innerHTML=`<b>${esc(D.tempat.nama)}</b>${esc(D.tempat.alamat).split('\n').slice(-1)[0]}<br>${esc(tPanjang(D.tarikh))}`;
+  $('lpDl').innerHTML=`<div><dt>${tx('TARIKH','DATE')}</dt><dd>${esc(tPanjang(D.tarikh))}${D.hijrah?'<br>'+esc(D.hijrah):''}</dd></div><div><dt>${tx('MASA','TIME')}</dt><dd>${esc(masaL(D.mula))}${D.tamat?' – '+esc(masaL(D.tamat)):''}</dd></div><div><dt>${tx('TEMPAT','VENUE')}</dt><dd>${esc(D.tempat.nama)},<br>${esc(D.tempat.kawasan)}</dd></div>`;
+  $('tl').innerHTML=[...(D.aturcara||[])].filter(a=>a.acara).sort((a,b)=>String(a.masa).localeCompare(String(b.masa))).map((a,k)=>{const txt=`<div class="${k%2?'r':'l'}"><time>${esc(masaP(a.masa))}</time><strong>${esc(a.acara)}</strong><small>${esc(a.ket)}</small></div>`,dot=`<div class="dot"><svg><use href="#i-${esc(a.ikon||'heart')}"/></svg></div>`;return `<li>${k%2?'<div></div>'+dot+txt:txt+dot+'<div></div>'}</li>`}).join('');
   if(!(D.aturcara||[]).length)hide('aturcara');
-  if(D.pakaian&&D.pakaian.on){$('pkT').textContent=D.pakaian.tajuk||'Kod Pakaian';$('pkK').textContent=D.pakaian.ket||'';$('pkW').innerHTML=(D.pakaian.warna||[]).map(w=>`<div><i style="background:${/^#[0-9a-f]{6}$/i.test(w.hex)?w.hex:'#ccc'}"></i>${esc(w.nama)}</div>`).join('')}else hide('pakaian');
+  if(D.pakaian&&D.pakaian.on){$('pkT').textContent=D.pakaian.tajuk||tx('Kod Pakaian','Dress Code');$('pkK').textContent=D.pakaian.ket||'';$('pkW').innerHTML=(D.pakaian.warna||[]).map(w=>`<div><i style="background:${/^#[0-9a-f]{6}$/i.test(w.hex)?w.hex:'#ccc'}"></i>${esc(w.nama)}</div>`).join('')}else hide('pakaian');
   const place=[D.tempat.nama,...String(D.tempat.alamat||'').split('\n')].filter(Boolean).join(', '),q=encodeURIComponent(place);
   $('lVenue').textContent=D.tempat.nama;$('lAddr').innerHTML=esc(D.tempat.alamat).replace(/\n/g,'<br>');
   $('gmap').src='https://maps.google.com/maps?q='+q+'&output=embed';
   $('waze').href='https://waze.com/ul?q='+q+'&navigate=yes';
   $('gmapb').href=/^https:\/\//.test(D.tempat.peta||'')?D.tempat.peta:'https://www.google.com/maps/search/?api=1&query='+q;
-  $('rNote').textContent=D.rsvp&&D.rsvp.akhir?`Sila maklumkan kehadiran sebelum ${tarikhRingkas(D.rsvp.akhir)}`:'Sila maklumkan kehadiran anda';
+  $('rNote').textContent=D.rsvp&&D.rsvp.akhir?tx('Sila maklumkan kehadiran sebelum ','Please reply by ')+tRingkas(D.rsvp.akhir):tx('Sila maklumkan kehadiran anda','Please let us know if you can come');
   const mx=Math.min(10,Math.max(1,+(D.rsvp&&D.rsvp.maks)||5));$('rx').innerHTML=Array.from({length:mx},(_,i)=>`<option${i===Math.min(1,mx-1)?' selected':''}>${i+1}</option>`).join('');
   if(D.salam&&D.salam.on){$('bank').innerHTML=`<b>${esc(D.salam.bank)}<br>${esc(D.salam.akaun)}</b>${esc(D.salam.nama)}`;
-    if(media.qr)$('qrBox').innerHTML=`<img src="${media.qr}" alt="Kod QR salam kaut" style="width:100%;height:100%;object-fit:contain;display:block">`;
+    if(media.qr)$('qrBox').innerHTML=`<img src="${media.qr}" alt="${tx('Kod QR salam kaut','Money gift QR code')}" style="width:100%;height:100%;object-fit:contain;display:block">`;
     else if(demo)fakeQR();else $('qrBox').hidden=true;
     $('qrNote').hidden=!demo;
     const acc=String(D.salam.akaun||'').replace(/\s/g,'');
-    $('copyacc').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(acc);e.target.textContent='Disalin ✓'}catch(err){e.target.textContent=acc}setTimeout(()=>e.target.textContent='Salin No. Akaun',2500)});
+    $('copyacc').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(acc);e.target.textContent=tx('Disalin ✓','Copied ✓')}catch(err){e.target.textContent=acc}setTimeout(()=>e.target.textContent=tx('Salin No. Akaun','Copy Account No.'),2500)});
   }else hide('salam');
   if((D.faq||[]).length)$('faq').innerHTML=D.faq.map(f=>`<details><summary>${esc(f.s)}</summary><p>${esc(f.j)}</p></details>`).join('');else hide('soalan');
   if(D.doa)$('doaT').textContent=`“${D.doa}”`;else hide('doa');
@@ -583,7 +603,7 @@ function render(D,media){
   monogram((L.panggilan||'?')[0].toUpperCase(),(P.panggilan||'?')[0].toUpperCase());
   const s=toDate(D.tarikh,D.mula),e=toDate(D.tarikh,D.tamat||D.mula);
   const f=d=>d?d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00':'';
-  const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Walimatulurus '+pair)+'&dates='+f(s)+'/'+f(e)+'&ctz=Asia/Kuala_Lumpur&location='+q;
+  const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(tx('Walimatulurus ','Wedding of ')+pair)+'&dates='+f(s)+'/'+f(e)+'&ctz=Asia/Kuala_Lumpur&location='+q;
   document.querySelectorAll('.gcal').forEach(a=>a.href=gcal);
   const tick=()=>{const ms=Math.max(0,(s||new Date())-new Date());$('d').textContent=Math.floor(ms/864e5);$('h').textContent=String(Math.floor(ms/36e5)%24).padStart(2,'0');$('m').textContent=String(Math.floor(ms/6e4)%60).padStart(2,'0');$('s').textContent=String(Math.floor(ms/1e3)%60).padStart(2,'0')};
   tick();setInterval(tick,1000);
@@ -645,8 +665,8 @@ const draw=t=>{cx.clearRect(0,0,W,H);
 // ---- music from the card's chosen track, starts when the invitation is opened
 let song=null,playing=false,fadeT=null;
 const fadeTo=(v,ms,done)=>{clearInterval(fadeT);const st=song.volume,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);song.volume=st+(v-st)*k;if(k>=1){clearInterval(fadeT);done&&done()}},40)};
-const startMusic=()=>{if(!song)return;song.play().then(()=>{playing=true;fadeTo(.85,1500);$('mus').classList.add('on');$('mus').setAttribute('aria-label','Hentikan muzik')}).catch(()=>{})};
-const stopMusic=()=>{playing=false;fadeTo(0,500,()=>song.pause());$('mus').classList.remove('on');$('mus').setAttribute('aria-label','Mainkan muzik')};
+const startMusic=()=>{if(!song)return;song.play().then(()=>{playing=true;fadeTo(.85,1500);$('mus').classList.add('on');$('mus').setAttribute('aria-label',tx('Hentikan muzik','Stop music'))}).catch(()=>{})};
+const stopMusic=()=>{playing=false;fadeTo(0,500,()=>song.pause());$('mus').classList.remove('on');$('mus').setAttribute('aria-label',tx('Mainkan muzik','Play music'))};
 document.addEventListener('visibilitychange',()=>{if(!song)return;if(document.hidden&&playing){song.pause()}else if(!document.hidden&&playing){song.play().catch(()=>{})}});
 $('mus').addEventListener('click',()=>playing?stopMusic():startMusic());
 
@@ -682,39 +702,41 @@ $('seal').addEventListener('click',open);
 // ---- wishes and RSVP (Firestore, realtime)
 const local=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const ms=t=>t&&t.toMillis?t.toMillis():(typeof t==='number'?t:Date.now());
-const fmt=t=>{const d=new Date(ms(t));return isNaN(d)?'':d.toLocaleDateString('ms-MY',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('ms-MY',{hour:'numeric',minute:'2-digit'})};
-const renderW=list=>{$('wl').innerHTML=list.length?list.map(w=>`<div class="w"><b>${esc(w.name)}</b><p>${esc(w.msg)}</p><time>${esc(fmt(w.at))}</time></div>`).join(''):'<p class="empty">Jadilah yang pertama menghantar ucapan.</p>'};
+const fmt=t=>{const d=new Date(ms(t));return isNaN(d)?'':d.toLocaleDateString(tx('ms-MY','en-GB'),{day:'numeric',month:'short'})+', '+d.toLocaleTimeString(tx('ms-MY','en-GB'),{hour:'numeric',minute:'2-digit'})};
+const renderW=list=>{$('wl').innerHTML=list.length?list.map(w=>`<div class="w"><b>${esc(w.name)}</b><p>${esc(w.msg)}</p><time>${esc(fmt(w.at))}</time></div>`).join(''):`<p class="empty">${tx('Jadilah yang pertama menghantar ucapan.','Be the first to leave a wish.')}</p>`};
 const setLive=(on,t)=>{$('live').classList.toggle('off',!on);$('livet').textContent=t};
 const col=name=>demo?F.collection(F.db,name):F.collection(F.db,'weddings',slug,name);
 let ready=null;
 function startData(){
   ready=(async()=>{
     if(!F)F=await firestore();
-    const wt=setTimeout(()=>setLive(false,'Belum dapat sambung, cuba sebentar lagi'),10000);
-    F.onSnapshot(F.query(col('wishes'),F.orderBy('at','desc'),F.limit(200)),s=>{clearTimeout(wt);renderW(s.docs.map(d=>d.data({serverTimestamps:'estimate'})));setLive(true,'Ucapan dipaparkan secara langsung')},()=>{clearTimeout(wt);setLive(false,'Ucapan tidak dapat dimuatkan sekarang')});
-  })().catch(()=>setLive(false,'Ucapan tidak dapat dimuatkan sekarang'));
+    const wt=setTimeout(()=>setLive(false,tx('Belum dapat sambung, cuba sebentar lagi','Not connected yet, please try again shortly')),10000);
+    F.onSnapshot(F.query(col('wishes'),F.orderBy('at','desc'),F.limit(200)),s=>{clearTimeout(wt);renderW(s.docs.map(d=>d.data({serverTimestamps:'estimate'})));setLive(true,tx('Ucapan dipaparkan secara langsung','Wishes appear live'))},()=>{clearTimeout(wt);setLive(false,tx('Ucapan tidak dapat dimuatkan sekarang','Wishes cannot be loaded right now'))});
+  })().catch(()=>setLive(false,tx('Ucapan tidak dapat dimuatkan sekarang','Wishes cannot be loaded right now')));
 }
 let busyW=false;
 $('wf').addEventListener('submit',async e=>{e.preventDefault();if(busyW)return;const name=$('wn').value.trim(),msg=$('wm').value.trim();$('werr').textContent='';
-  if(!name||!msg){$('werr').textContent='Sila isi nama dan ucapan.';return}
+  if(!name||!msg){$('werr').textContent=tx('Sila isi nama dan ucapan.','Please fill in your name and message.');return}
   busyW=true;try{await ready;await F.addDoc(col('wishes'),{name:name.slice(0,60),msg:msg.slice(0,400),at:F.serverTimestamp()});$('wm').value=''}
-  catch(err){$('werr').textContent='Ucapan tidak dapat dihantar. Sila cuba lagi.'}busyW=false});
+  catch(err){$('werr').textContent=tx('Ucapan tidak dapat dihantar. Sila cuba lagi.','Your wish could not be sent. Please try again.')}busyW=false});
 const attIn=()=>document.querySelector('input[name=att]:checked').value;
 document.querySelectorAll('input[name=att]').forEach(r=>r.addEventListener('change',()=>{$('paxw').style.display=attIn()==='hadir'?'':'none'}));
-function showOk(r){$('rf').style.display='none';$('rok').classList.add('show');$('rmsg').textContent=r.att==='hadir'?`${r.name}, kehadiran ${r.pax} orang telah direkodkan. Jumpa di majlis!`:`${r.name}, terima kasih kerana memaklumkan. Doa anda amat dihargai.`;$('rn').value=r.name||'';$('rp').value=r.phone||''}
+function showOk(r){$('rf').style.display='none';$('rok').classList.add('show');$('rmsg').textContent=r.att==='hadir'?(LG==='en'?`${r.name}, we have you down for ${r.pax} ${r.pax==1?'guest':'guests'}. See you there!`:`${r.name}, kehadiran ${r.pax} orang telah direkodkan. Jumpa di majlis!`):(LG==='en'?`${r.name}, thank you for letting us know. Your prayers mean a lot to us.`:`${r.name}, terima kasih kerana memaklumkan. Doa anda amat dihargai.`);$('rn').value=r.name||'';$('rp').value=r.phone||''}
 $('redit').addEventListener('click',()=>{$('rf').style.display='';$('rok').classList.remove('show')});
-const RK='kr:'+slug,saved=local(RK)||(demo?local('kr'):null);if(saved)showOk(saved);
+const RK='kr:'+slug;
 let busyR=false;
-$('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$('rerr').textContent='';const name=$('rn').value.trim();if(!name){$('rerr').textContent='Sila isi nama penuh.';$('rn').focus();return}
+$('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$('rerr').textContent='';const name=$('rn').value.trim();if(!name){$('rerr').textContent=tx('Sila isi nama penuh.','Please fill in your full name.');$('rn').focus();return}
   const r={name:name.slice(0,80),phone:$('rp').value.trim().slice(0,20),att:attIn(),pax:attIn()==='hadir'?+$('rx').value:0};
   busyR=true;try{await ready;await F.addDoc(col('rsvp'),{...r,at:F.serverTimestamp()});local(RK,r);showOk(r)}
-  catch(err){$('rerr').textContent='RSVP tidak dapat dihantar. Sila cuba lagi.'}busyR=false});
+  catch(err){$('rerr').textContent=tx('RSVP tidak dapat dihantar. Sila cuba lagi.','Your RSVP could not be sent. Please try again.')}busyR=false});
 
 // ---- boot
 (async()=>{
   const c=await cardP;
   if(!c||c.blocked){$('loadT').innerHTML='Kad jemputan ini tidak dijumpai atau belum diaktifkan.<br><small>Sila semak link anda. Jika anda pemilik kad, log masuk di <a href="/akaun">halaman akaun</a> untuk pratonton.</small>';$('load').classList.add('msg');return}
+  if(c.d.bahasa==='en'){LG='en';toEnglish()}
   render(c.d,c.media||{});
+  {const saved=local(RK)||(demo?local('kr'):null);if(saved)showOk(saved)}
   const tr=MUSIC[c.d.lagu]||MUSIC['its-you'];
   if(tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto';song.volume=0}else $('mus').hidden=true;
   if(c.status!=='aktif')$('draft').hidden=false;
