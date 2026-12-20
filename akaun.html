@@ -184,8 +184,9 @@ const fieldHTML=(f,val,attr)=>{const id='f'+Math.random().toString(36).slice(2,8
 
 async function editForm(slug,D,setT,st){
   const locked=st&&st!=='draf';
-  const pane=document.getElementById('pane'),mref=F.doc(F.db,'weddings',slug,'media','main');
+  const mref=F.doc(F.db,'weddings',slug,'media','main');
   let media={};try{const m=await F.getDoc(mref);if(m.exists())media=m.data()}catch(e){}
+  const pane=preview(D,()=>media);
   let dirty=false,mediaDirty=false;window.__tplNow=D.tpl||'klasik';window.__temaLock=locked;
   const repHTML=r=>{const arr=get(D,r.rep)||[];return arr.map((it,i)=>`<div class="it"><div class="row">${r.fields.map(f=>fieldHTML(f,it[f.p],`data-r="${r.rep}" data-i="${i}" data-k="${f.p}"`)).join('')}<button type="button" class="btn sm danger x" data-del="${r.rep}" data-i="${i}" aria-label="Buang">✕</button></div></div>`).join('')+(arr.length<(r.max||12)?`<div><button type="button" class="btn sm ghost" data-add="${r.rep}">${esc(r.add)}</button></div>`:'')};
   const mediaHTML=m=>`<div class="full"><label>${esc(m.label)}<span class="hint">${esc(m.hint)}</span></label><div class="row" style="margin-top:8px">${media[m.media]?`<img class="thumb" src="${media[m.media]}" alt="">`:'<div class="thumb" style="display:grid;place-items:center;color:var(--mute);font-size:12px">Tiada</div>'}<div style="display:grid;gap:8px"><input type="file" accept="image/*" data-media="${m.media}" data-max="${m.max}" data-q="${m.q}">${media[m.media]?`<button type="button" class="btn sm danger" data-mdel="${m.media}">Buang gambar</button>`:''}</div></div></div>`;
@@ -195,7 +196,7 @@ async function editForm(slug,D,setT,st){
     bind()};
   const openNow=()=>Object.fromEntries([...pane.querySelectorAll('details.sec')].map(d=>[d.dataset.t,d.open]));
   const redraw=()=>{const o=openNow();draw();pane.querySelectorAll('details.sec').forEach(d=>{if(d.dataset.t in o)d.open=o[d.dataset.t]})};
-  const mark=()=>{dirty=true;const s=document.getElementById('sv');if(s)s.textContent='Ada perubahan belum disimpan'};
+  const mark=()=>{dirty=true;pane.pvSoon();const s=document.getElementById('sv');if(s)s.textContent='Ada perubahan belum disimpan'};
   const val=el=>el.type==='checkbox'?el.checked:el.type==='number'?(+el.value||0):el.value;
   function bind(){
     pane.querySelectorAll('[data-p]').forEach(el=>el.addEventListener(el.type==='checkbox'||el.type==='radio'||el.tagName==='SELECT'?'change':'input',()=>{if(el.type==='radio'&&!el.checked)return;set(D,el.dataset.p,el.dataset.p==='tema'?+el.value:val(el));mark();if(el.dataset.p.endsWith('panggilan'))setT();if(el.dataset.p==='tpl'){window.__tplNow=D.tpl;redraw()}}));
@@ -216,6 +217,39 @@ async function editForm(slug,D,setT,st){
     b.disabled=false;b.textContent='Simpan'}
   const warn=e=>{if(dirty){e.preventDefault();e.returnValue=''}};addEventListener('beforeunload',warn);unsub.push(()=>removeEventListener('beforeunload',warn));
   draw();
+}
+// ---------- live preview: the card in a phone beside (desktop) or above (phone) the form
+const PVKEY={'Reka bentuk':'muka','Pengantin':'undangan','Tuan rumah':'undangan','Tarikh dan masa':'tarikh','Tempat':'lokasi','Aturcara':'aturcara','RSVP':'rsvp','Kod pakaian':'pakaian','Gambar':'gambar','Salam kaut':'salam','Senarai hadiah (Shopee)':'hadiah','Hubungi':'hubungi','Soalan lazim':'soalan','Doa dan muzik':'doa'};
+function preview(D,getMedia){
+  const box=document.getElementById('pane');document.documentElement.style.setProperty('--hdr',(document.querySelector('header.top')||{}).offsetHeight+'px');
+  box.innerHTML=`<div class="pvlay"><aside class="pvw" id="pvw"><div class="pvbar"><span>Pratonton langsung</span><button type="button" id="pvBig" aria-label="Besarkan pratonton">⤢</button><button type="button" id="pvHide">Sembunyi</button></div><div class="pvph" id="pvph"><div class="pvfr" id="pvfr"><div class="pvsc" id="pvsc"></div></div></div></aside><div id="pvf"></div></div>`;
+  const $=id=>document.getElementById(id),w=$('pvw'),sc=$('pvsc'),fr=$('pvfr'),ph=$('pvph'),VW=390,VH=800;
+  let n=0,k='muka',t=0,live=null;
+  const fit=()=>{const s=Math.min(ph.clientHeight/VH,ph.clientWidth/VW);if(!(s>0))return;sc.style.transform=`scale(${s})`;fr.style.width=VW*s+'px';fr.style.height=VH*s+'px'};
+  const ro=new ResizeObserver(fit);ro.observe(ph);
+  const load=()=>{if(w.classList.contains('hid'))return;
+    const c={d:D,media:getMedia()||{},status:'draf'};
+    try{localStorage.setItem('tr-pv',JSON.stringify(c))}catch(e){try{localStorage.setItem('tr-pv',JSON.stringify({...c,media:{}}))}catch(_){}}
+    const f=document.createElement('iframe');f.title='Pratonton kad';f.className='off';f.dataset.n=++n;f.src=`/kad?pv=1&k=${k}&n=${n}`;sc.appendChild(f);
+    setTimeout(()=>show(f),8000)};
+  const show=f=>{if(!f.isConnected||!f.classList.contains('off'))return;if(live&&+live.dataset.n>+f.dataset.n){f.remove();return}
+    f.classList.remove('off');[...sc.querySelectorAll('iframe')].forEach(x=>{if(x!==f&&+x.dataset.n<+f.dataset.n)x.remove()});live=f;
+    if(f.dataset.k!==undefined&&f.dataset.k!==k)go()};
+  const onMsg=e=>{if(e.origin!==location.origin||!e.data||!e.data.pvReady)return;const f=[...sc.querySelectorAll('iframe')].find(x=>x.dataset.n===String(e.data.pvReady));if(f){f.dataset.k=new URL(f.src).searchParams.get('k');show(f)}};
+  addEventListener('message',onMsg);
+  const go=()=>{if(live){live.dataset.k=k;try{live.contentWindow.postMessage({pvGo:k},location.origin)}catch(e){}}};
+  const pick=e=>{const d=e.target.closest&&e.target.closest('details.sec');if(!d||(e.type==='toggle'&&!d.open))return;const nk=PVKEY[d.dataset.t]||'muka';if(nk!==k){k=nk;go()}};
+  const form=$('pvf');form.addEventListener('focusin',pick);form.addEventListener('toggle',pick,true);form.addEventListener('click',pick);
+  const setHid=h=>{w.classList.toggle('hid',h);$('pvHide').textContent=h?'Tunjuk pratonton':'Sembunyi';try{localStorage.setItem('tr-pvhide',h?'1':'')}catch(e){}if(!h){fit();load()}};
+  $('pvHide').onclick=()=>setHid(!w.classList.contains('hid'));
+  const big=b=>{w.classList.toggle('big',b);$('pvBig').textContent=b?'✕':'⤢';$('pvBig').setAttribute('aria-label',b?'Tutup':'Besarkan pratonton');document.body.style.overflow=b?'hidden':'';requestAnimationFrame(fit)};
+  $('pvBig').onclick=()=>big(!w.classList.contains('big'));
+  const esc_=e=>{if(e.key==='Escape'&&w.classList.contains('big'))big(false)};addEventListener('keydown',esc_);
+  let hid=false;try{hid=localStorage.getItem('tr-pvhide')==='1'}catch(e){}
+  setHid(hid);
+  unsub.push(()=>{removeEventListener('message',onMsg);removeEventListener('keydown',esc_);ro.disconnect();clearTimeout(t);document.body.style.overflow=''});
+  form.pvSoon=()=>{clearTimeout(t);t=setTimeout(load,600)};
+  return form;
 }
 // resize an uploaded picture in the browser so it fits in the database
 function shrink(file,max,q){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q))};img.onerror=rej;img.src=u})}

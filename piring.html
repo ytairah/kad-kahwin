@@ -434,12 +434,13 @@ form .btn{width:100%;margin-top:6px}
 <script type="module">
 import {firestore,authLib,DEMO,demoNama,esc,toDate,waNum} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
+import {PV,pvCard,pvReady,pvFind,pvScroll} from '/js/pv.js';
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=PV||matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qs=new URLSearchParams(location.search);
 const seg=decodeURIComponent(location.pathname.split('/')[1]||'').replace(/\.html$/,'');
 const slug=(!seg||seg==='kad'||seg==='piring')?'contoh':seg.toLowerCase();
-const demo=slug==='contoh';
+const demo=slug==='contoh'&&!PV;
 let F=null;
 
 /* ---------- words ---------- */
@@ -526,6 +527,7 @@ function label(i){const [bg,fg,ac]=LAB[i],id='L'+(lid++);return `<svg viewBox="0
 
 /* ---------- load the card ---------- */
 async function loadCard(){
+ if(PV)return pvCard();
   if(demo){L=qs.get('lang')==='en'?'en':'ms';const B=L==='en'?DEMO_EN:{...DEMO,pakaian:{...DEMO.pakaian,tajuk:''}};return {d:{...B,...demoNama('piring',B,L==='en'),tpl:'piring',bahasa:L},media:{},status:'aktif'}}
   F=await firestore();
   const ref=F.doc(F.db,'weddings',slug),get=async()=>{const s=await F.getDoc(ref);return s.exists()?s.data():null};
@@ -711,7 +713,7 @@ const renderW=list=>{TRW=TRW||ucapanBergilir({host:(()=>{const h=document.create
 const setLive=(on,t)=>{$('live').classList.toggle('off',!on);$('livet').textContent=t};
 const col=name=>demo?F.collection(F.db,name):F.collection(F.db,'weddings',slug,name);
 let ready=null;
-function startData(){if(ready)return;setLive(false,T.sambung);ready=(async()=>{if(!F)F=await firestore();
+function startData(){if(PV)return;if(ready)return;setLive(false,T.sambung);ready=(async()=>{if(!F)F=await firestore();
   const wt=setTimeout(()=>setLive(false,T.gagalU),10000);
   F.onSnapshot(F.query(col('wishes'),F.orderBy('at','desc'),F.limit(200)),s=>{clearTimeout(wt);renderW(s.docs.map(d=>d.data({serverTimestamps:'estimate'})));setLive(true,T.live)},()=>{clearTimeout(wt);setLive(false,T.gagalU)})})().catch(()=>setLive(false,T.gagalU))}
 let busyW=false;
@@ -736,6 +738,7 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$
   if(c.status!=='aktif'){$('draft').textContent=T.draf;$('draft').hidden=false}
   if(demo){const l=$('lang');l.hidden=false;l.textContent=L==='en'?'BM':'EN';l.href='?lang='+(L==='en'?'ms':'en')+location.hash}
   $('load').classList.add('done');
+  if(PV){choose(0);setTimeout(()=>pvReady(k=>{const el=k==='muka'?tracks[0]:pvFind(k,{gambar:'undangan'});const i=tracks.indexOf(el);if(i>=0)go(i)}),400)}
 })();
 </script>
 </body>

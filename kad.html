@@ -503,6 +503,7 @@ body.opened #menuB{transform:translate(-50%,0)}
 import {warnakan,temaNo} from '/js/tema.js';
 import {firestore,authLib,DEMO,demoNama,MUSIC,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
+import {PV,pvCard,pvReady,pvFind,pvScroll,pvGo} from '/js/pv.js';
 const $=id=>document.getElementById(id);
 // ---- language: a demo follows the site's language (English unless BM was picked); a real card follows its own setting
 let LG='ms';const tx=(m,e)=>LG==='en'?e:m;
@@ -524,15 +525,16 @@ const DEMO_EN={...DEMO,bapa:'Mr Hakim Rahman',ibu:'Mrs Salmah Yusof',hijrah:'',
   hubungi:[{nama:'Mr Hakim',peranan:'Father of the bride',tel:'012-345 6789'},{nama:'Mrs Salmah',peranan:'Mother of the bride',tel:'013-987 6543'},{nama:'Aiman',peranan:'Brother of the bride',tel:'017-123 4567'}],
   faq:[{s:'What time should I arrive?',j:'Lunch starts at 11:00 AM. The couple will arrive at about 12:30 PM.'},{s:'Is parking available?',j:'Yes, inside the hall grounds. Space is limited, so please share rides if you can.'},{s:'Can I bring my children?',j:'Of course. Please include them in your number of guests when you reply.'}],
   doa:'May this union be blessed with love, patience and joy, and may the couple grow together in faith and kindness for all their days.'};
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=PV||matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---- which card: /irfan-nadia → weddings/irfan-nadia; / or /contoh → the sample
 const seg=decodeURIComponent(location.pathname.split('/')[1]||'').replace(/\.html$/,'');
 const slug=(!seg||seg==='kad')?'contoh':seg.toLowerCase();
-const demo=slug==='contoh';
+const demo=slug==='contoh'&&!PV;
 let F=null;
 
 async function loadCard(){
+ if(PV)return pvCard();
   if(demo){const en=new URLSearchParams(location.search).get('lang')==='en',B=en?{...DEMO_EN,bahasa:'en'}:DEMO;return {d:{...B,...demoNama('kad',B,en)},media:{},status:'aktif'}}
   F=await firestore();
   const ref=F.doc(F.db,'weddings',slug);
@@ -714,7 +716,7 @@ const renderW=list=>{TRW=TRW||ucapanBergilir({host:(()=>{const h=document.create
 const setLive=(on,t)=>{$('live').classList.toggle('off',!on);$('livet').textContent=t};
 const col=name=>demo?F.collection(F.db,name):F.collection(F.db,'weddings',slug,name);
 let ready=null;
-function startData(){
+function startData(){if(PV)return;
   ready=(async()=>{
     if(!F)F=await firestore();
     const wt=setTimeout(()=>setLive(false,tx('Belum dapat sambung, cuba sebentar lagi','Not connected yet, please try again shortly')),10000);
@@ -749,6 +751,7 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$
   if(c.status!=='aktif')$('draft').hidden=false;
   startData();
   $('load').classList.add('done');
+  if(PV){open();setTimeout(()=>pvReady(k=>pvGo(k,{undangan:'butiran',tarikh:()=>$('lpDl').closest('section'),gambar:'tempat'})),1000)}
 })();
 </script>
 </body>
