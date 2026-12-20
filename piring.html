@@ -436,7 +436,7 @@ form .btn{width:100%;margin-top:6px}
 <audio id="au" preload="none"></audio>
 
 <script type="module">
-import {firestore,authLib,DEMO,demoNama,esc,toDate,waNum} from '/js/lib.js';
+import {firestore,authLib,DEMO,demoNama,PIRING_DEF,awanUrl,esc,toDate,waNum} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag} from '/js/hashtag.js';
 import {PV,pvCard,pvReady,pvFind,pvScroll} from '/js/pv.js';
@@ -493,10 +493,7 @@ const DEMO_EN={...DEMO,bapa:'Mr Hakim Rahman',ibu:'Mrs Salmah Yusof',hijrah:'',
   doa:'May this union be blessed with love, patience and joy, and may the couple grow together in faith and kindness for all their days.'};
 
 /* ---------- the three records ---------- */
-const DEF_RECS=[
- {t:'Beautiful in White',s:{ms:'Versi Orkestra',en:'Orchestral'},src:'/muzik/beautiful-in-white.mp3'},
- {t:'A Thousand Years',s:{ms:'Piano & Selo',en:'Piano & Cello'},src:'/muzik/a-thousand-years.mp3'},
- {t:'Anugerah Terindah',s:{ms:'Saksofon',en:'Saxophone'},src:'/muzik/anugerah-terindah.mp3'}];
+const DEF_RECS=PIRING_DEF;
 const LAB=[['#efe4cc','#0f0d0b','#6a1626'],['#c9a45c','#0f0d0b','#0f0d0b'],['#6a1626','#efe4cc','#c9a45c']],NUM=['I','II','III'];
 let RECS=[],names='',dd='',CD=null,GUEST='';
 const split2=t=>{const w=t.split(' ');if(w.length<2)return [t,''];let best=1,bd=1e9;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' ').length,b=w.slice(i).join(' ').length;if(Math.abs(a-b)<bd){bd=Math.abs(a-b);best=i}}return [w.slice(0,best).join(' '),w.slice(best).join(' ')]};
@@ -551,7 +548,8 @@ function render(D,media){
   const A=D.lelaki,B=D.perempuan,host=D.pihak==='lelaki'?A:B,other=D.pihak==='lelaki'?B:A;
   CD=D;names=`${host.panggilan} & ${other.panggilan}`;document.title=`${T.kick} ${names}`;
   const td=toDate(D.tarikh);dd=td?`${String(td.getDate()).padStart(2,'0')} · ${String(td.getMonth()+1).padStart(2,'0')} · ${td.getFullYear()}`:'';
-  RECS=(Array.isArray(D.piring)&&D.piring.length===3?D.piring:DEF_RECS).map(r=>({t:r.t,src:r.src,sub:typeof r.s==='object'?(r.s[L]||r.s.ms):(r.s||'')}));
+  // the couple's own records where uploaded; any empty sleeve keeps its default record
+  RECS=DEF_RECS.map((d0,i)=>{const r=!demo&&Array.isArray(D.piring)&&D.piring[i]&&awanUrl(D.piring[i].src)?D.piring[i]:d0;return {t:r.t||d0.t,src:r.src,sub:typeof r.s==='object'?(r.s[L]||r.s.ms):(r.s||'')}});
   // the pick screen
   $('kick').textContent=T.kick;$('ttl').innerHTML=T.pilih;$('sub').textContent=T.sub;$('hint').textContent=matchMedia('(pointer:fine)').matches?T.klik:T.sentuh;
   $('crate').innerHTML=RECS.map((r,i)=>`<button class="rec" data-i="${i}" aria-label="${T.main}: ${esc(r.t)}"><span class="disc">${label(i)}</span><span class="slv">${SLV[i](r)}</span><span class="meta"><small>${NUM[i]} · ${esc(r.sub)}</small><b>${esc(r.t)}</b></span></button>`).join('');

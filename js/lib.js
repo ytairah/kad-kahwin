@@ -45,6 +45,14 @@ export const BRAND='Titik Rintik Creation';
 export const RESERVED=['akaun','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login','songket','piring','jalan','surat','tiket','bonceng','jodoh','emboss','terma','soalan-lazim','hubungi','info','refund','privasi'];
 export const MUSIC={'its-you':["It's You (piano)",'/muzik/its-you.mp3'],'magical-mystery':['Magical Mystery','/muzik/magical-mystery.mp3'],'senja-sudut-kota':['Senja Sudut Kota (Samuel Cipta)','/muzik/senja-sudut-kota.mp3'],'selamat-pengantin-baru':['Selamat Pengantin Baru (Saloma)','/muzik/selamat-pengantin-baru.mp3'],'cinta-luar-biasa':['Cinta Luar Biasa (cover piano)','/muzik/cinta-luar-biasa.mp3'],'tiada':['Tiada muzik','']};
 // a template's own song: the demo always plays it; a card keeps the song its owner chose, unless that is still the form's default
+// A song the couple uploaded (Cloudinary only), as [name, url]; null when there is none
+export const awanUrl=u=>/^https:\/\/res\.cloudinary\.com\//.test(String(u||''));
+export const laguSendiri=(d,demo)=>!demo&&d&&d.laguSendiri&&awanUrl(d.laguSendiri.url)?[d.laguSendiri.nama||'',d.laguSendiri.url]:null;
+// Piring's three records when the couple has not uploaded their own
+export const PIRING_DEF=[
+ {t:'Beautiful in White',s:{ms:'Versi Orkestra',en:'Orchestral'},src:'/muzik/beautiful-in-white.mp3'},
+ {t:'A Thousand Years',s:{ms:'Piano & Selo',en:'Piano & Cello'},src:'/muzik/a-thousand-years.mp3'},
+ {t:'Anugerah Terindah',s:{ms:'Saksofon',en:'Saxophone'},src:'/muzik/anugerah-terindah.mp3'}];
 export const songFor=(lagu,tpl,demo)=>MUSIC[(demo||!lagu||lagu==='its-you')?tpl:lagu]||MUSIC[tpl];
 // the designs a customer can choose; a card with no tpl is Klasik
 export const TEMPLATES=[

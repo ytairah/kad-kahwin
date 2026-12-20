@@ -23,6 +23,13 @@ const D={
   // payment
   'Terima kasih! Kad anda kini aktif.':'Thank you! Your card is now active.',' Resit telah dihantar ke e-mel anda. Kongsi link kad kepada tetamu melalui tab ':' A receipt has been sent to your email. Share the card link with your guests from the ',
   'Tempoh kad ini telah tamat (4 bulan selepas tarikh majlis). Tetamu tidak lagi boleh membukanya.':'This card has expired (4 months after the event date). Guests can no longer open it.',
+  'MP3 atau M4A, maksimum 10MB. Gunakan lagu yang anda ada hak atau kebenaran untuk guna.':'MP3 or M4A, up to 10MB. Use a song you have the right or permission to use.',
+  'Lagu anda sendiri':'Your own song','Muat naik lagu':'Upload a song','Tukar lagu':'Change song','Buang':'Remove','Memuat naik…':'Uploading…',
+  'Muzik latar (jika tiada lagu sendiri)':'Background music (if you have no song of your own)','Muzik latar (tidak digunakan selagi ada lagu sendiri)':'Background music (not used while you have your own song)',
+  'Tajuk lagu':'Song title','Keterangan ringkas':'Short caption','cth. Lagu kami':'e.g. Our song','Piring I':'Record I','Piring II':'Record II','Piring III':'Record III',
+  'Piring ada 3 piring hitam. Muat naik lagu anda untuk setiap piring; piring yang kosong guna lagu asal. MP3 atau M4A, maksimum 10MB. Gunakan lagu yang anda ada hak atau kebenaran untuk guna.':'Piring has 3 records. Upload a song for each one; an empty record keeps its original song. MP3 or M4A, up to 10MB. Use a song you have the right or permission to use.',
+  'Fail terlalu besar. Maksimum 10MB.':'The file is too big. 10MB at most.','Sila pilih fail lagu (MP3 atau M4A).':'Please choose a song file (MP3 or M4A).',
+  'Muat naik gagal. Semak sambungan internet.':'Upload failed. Check your internet connection.','Muat naik lagu belum dibuka. Sila cuba sebentar lagi.':'Song uploads are not open yet. Please try again shortly.',
   'Menyediakan kad anda…':'Setting up your card…','Link belum dipilih':'Link not chosen yet','Link dipilih semasa bayaran':'You choose the link when you pay',
   '. Isi butiran dan tekan ':'. Fill in the details and tap ','Simpan':'Save','. Bila siap, teruskan ke bayaran.':". When you're done, continue to payment.",
   'Seterusnya: Bayar →':'Next: Pay →','Bayar dan aktifkan':'Pay and activate','Kad anda':'Your card','← Kembali ke butiran kad':'← Back to card details','Ubah butiran':'Edit details',
@@ -104,6 +111,9 @@ const BLN3={Jan:'Jan',Feb:'Feb',Mac:'Mar',Apr:'Apr',Mei:'May',Jun:'Jun',Jul:'Jul
 const R=[
   [/^Sila isi: (.*)\.$/,(m,a)=>'Please fill in: '+a.split(', ').map(x=>tr(x)).join(', ')+'.'],
   [/^Ralat (\d+)$/,(m,a)=>'Error '+a],
+  [/^Lagu asal: (.*)$/,(m,a)=>'Original song: '+a],
+  [/^Memuat naik… (\d+)%$/,(m,a)=>`Uploading… ${a}%`],
+  [/^Muat naik gagal \((\d+)\)$/,(m,a)=>`Upload failed (${a})`],
   [/^✓ (.*) boleh digunakan$/,(m,a)=>`✓ ${a} is available`],
   [/^Link tidak dapat disimpan \((.*)\)\.$/,(m,a)=>`The link couldn't be saved (${a}).`],
   [/^Kad tidak dapat dibuat \((.*)\)\.$/,(m,a)=>`The card couldn't be created (${a}).`],

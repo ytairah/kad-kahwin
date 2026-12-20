@@ -501,7 +501,7 @@ body.opened #menuB{transform:translate(-50%,0)}
 
 <script type="module">
 import {warnakan,temaNo} from '/js/tema.js';
-import {firestore,authLib,DEMO,demoNama,MUSIC,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum} from '/js/lib.js';
+import {firestore,authLib,DEMO,demoNama,MUSIC,laguSendiri,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag} from '/js/hashtag.js';
 import {PV,pvCard,pvReady,pvFind,pvScroll,pvGo} from '/js/pv.js';
@@ -747,7 +747,7 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$
   if(c.d.bahasa==='en'){LG='en';toEnglish()}
   render(c.d,c.media||{});hashtag(c.d,LG==='en');
   {const saved=local(RK)||(demo?local('kr'):null);if(saved)showOk(saved)}
-  const tr=MUSIC[c.d.lagu]||MUSIC['its-you'];
+  const tr=laguSendiri(c.d,demo)||MUSIC[c.d.lagu]||MUSIC['its-you'];
   if(tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto';song.volume=0}else $('mus').hidden=true;
   if(c.status!=='aktif')$('draft').hidden=false;
   startData();

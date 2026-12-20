@@ -1,5 +1,6 @@
 // GET /api/luput: run daily by Vercel Cron. A card closes 4 months after its wedding date.
 import { admin, json } from './_lib/server.js';
+import { padamAwan } from './_lib/awan.js';
 
 export const tamatPada = tarikh => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tarikh || '');
@@ -16,5 +17,8 @@ export async function GET(request) {
   const now = Date.now();
   const tamat = q.docs.filter(d => { const t = tamatPada(d.data().d && d.data().d.tarikh); return t && now > t; });
   await Promise.all(tamat.map(d => d.ref.update({ status: 'tamat', updatedAt: FieldValue.serverTimestamp() })));
+  // the couple's uploaded songs are removed with the card
+  const lagu = tamat.flatMap(d => { const x = d.data().d || {}; return [x.laguSendiri && x.laguSendiri.pid, ...(Array.isArray(x.piring) ? x.piring.map(r => r && r.pid) : [])]; }).filter(Boolean);
+  await Promise.all(lagu.map(id => padamAwan(id, 'video').catch(() => false)));
   return json({ tamat: tamat.map(d => d.id) });
 }

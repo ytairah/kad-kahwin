@@ -387,7 +387,7 @@ form .btn{width:100%}
 
 <div id="gSheet" hidden role="dialog" aria-modal="true" aria-labelledby="gsT"><div class="pan"><button class="x" id="gsX" type="button" aria-label="Tutup">×</button><div id="gsB"></div></div></div>
 <script type="module">
-import {firestore,authLib,DEMO,demoNama,MUSIC,songFor,esc,toDate,waNum} from '/js/lib.js';
+import {firestore,authLib,DEMO,demoNama,MUSIC,songFor,laguSendiri,esc,toDate,waNum} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag} from '/js/hashtag.js';
 import {PV,pvCard,pvReady,pvFind,pvScroll,pvGo} from '/js/pv.js';
@@ -889,7 +889,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
  if(!c||c.blocked){$('load').innerHTML=`${W.ms.tiada}<br><small>${W.en.tiada}</small>`;return}
  render(c.d,c.media||{});hashtag(c.d,L==='en');
  const saved=local(RK);if(saved)showOk(saved);
- const tr=songFor(c.d.lagu,'senja-sudut-kota',demo);if(tr&&tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto';$('mus').hidden=false;$('mus').setAttribute('aria-label',T.muzik);$('mus').classList.add('muted')}
+ const tr=laguSendiri(c.d,demo)||songFor(c.d.lagu,'senja-sudut-kota',demo);if(tr&&tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto';$('mus').hidden=false;$('mus').setAttribute('aria-label',T.muzik);$('mus').classList.add('muted')}
  if(c.status!=='aktif'){$('draft').textContent=T.draf;$('draft').hidden=false}
  if(demo){const l=$('lang');l.hidden=false;l.textContent=L==='en'?'BM':'EN';l.href='?lang='+(L==='en'?'ms':'en')+location.hash}
  $('doorHit').addEventListener('click',knock);$('groom').addEventListener('click',knock);

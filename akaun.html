@@ -19,7 +19,7 @@
 <script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('tr-lang');document.documentElement.lang=l==='ms'?'ms':'en';document.querySelector('#app p').textContent=l==='ms'?'Memuatkan…':'Loading…'}catch(e){}</script>
 
 <script type="module">
-import {firestore,DEMO,BLANK,MUSIC,ICONS,TEMPLATES,tplName,esc,slugify,validSlug,tarikhPanjang,masa} from '/js/lib.js';
+import {firestore,DEMO,BLANK,MUSIC,PIRING_DEF,ICONS,TEMPLATES,tplName,esc,slugify,validSlug,tarikhPanjang,masa} from '/js/lib.js';
 import {withAuth,LG} from '/js/auth.js';
 import {TEMA,temaNo} from '/js/tema.js';
 import {cleanTag} from '/js/hashtag.js';
@@ -213,7 +213,7 @@ const SECTIONS=[
     {rep:'hadiah.item',add:'+ Tambah hadiah',max:20,blank:{id:'',nama:'',harga:'',link:'',ikon:'hadiah'},fields:[F_('nama','Nama barang','text',{ph:'Periuk nasi 1.8L'}),F_('harga','Anggaran harga','text',{ph:'± RM 229'}),F_('link','Link Shopee','url',{ph:'https://shopee.com.my/…'}),F_('ikon','Ikon','select',{opts:[['hadiah','Hadiah'],['dapur','Dapur'],['tidur','Bilik tidur'],['pinggan','Pinggan mangkuk'],['elektrik','Elektrik'],['rumah','Rumah']]})]}]],
   ['Hubungi',[{rep:'hubungi',add:'+ Tambah orang',max:6,blank:{nama:'',peranan:'',tel:''},fields:[F_('nama','Nama','text'),F_('peranan','Peranan','text',{ph:'Bapa pengantin'}),F_('tel','No. telefon (WhatsApp)','tel')]}]],
   ['Soalan lazim',[{rep:'faq',add:'+ Tambah soalan',max:10,blank:{s:'',j:''},fields:[F_('s','Soalan','text'),F_('j','Jawapan','textarea')]}]],
-  ['Doa dan muzik',[F_('doa','Doa pengantin','textarea',{full:1}),F_('lagu','Muzik latar','select',{opts:Object.entries(MUSIC).map(([k,v])=>[k,v[0]])})]]
+  ['Doa dan muzik',[F_('doa','Doa pengantin','textarea',{full:1}),{lagu:1}]]
 ];
 const fieldHTML=(f,val,attr)=>{const id='f'+Math.random().toString(36).slice(2,8),cls=f.full?' class="full"':'';
   if(f.type==='tpl')return `<div class="full"><span class="hint">Link kad tidak berubah. Tekan Simpan, kemudian Pratonton untuk melihat.</span>${tplHTML(val||'klasik',attr)}</div>`;
@@ -233,8 +233,33 @@ async function editForm(slug,D,setT,st){
   let dirty=false,mediaDirty=false;window.__tplNow=D.tpl||'klasik';window.__temaLock=locked;
   const repHTML=r=>{const arr=get(D,r.rep)||[];return arr.map((it,i)=>`<div class="it"><div class="row">${r.fields.map(f=>fieldHTML(f,it[f.p],`data-r="${r.rep}" data-i="${i}" data-k="${f.p}"`)).join('')}<button type="button" class="btn sm danger x" data-del="${r.rep}" data-i="${i}" aria-label="Buang">✕</button></div></div>`).join('')+(arr.length<(r.max||12)?`<div><button type="button" class="btn sm ghost" data-add="${r.rep}">${esc(r.add)}</button></div>`:'')};
   const mediaHTML=m=>`<div class="full"><label>${esc(m.label)}<span class="hint">${esc(m.hint)}</span></label><div class="row" style="margin-top:8px">${media[m.media]?`<img class="thumb" src="${media[m.media]}" alt="">`:'<div class="thumb" style="display:grid;place-items:center;color:var(--mute);font-size:12px">Tiada</div>'}<div style="display:grid;gap:8px"><input type="file" accept="image/*" data-media="${m.media}" data-max="${m.max}" data-q="${m.q}">${media[m.media]?`<button type="button" class="btn sm danger" data-mdel="${m.media}">Buang gambar</button>`:''}</div></div></div>`;
+  // songs: one of the couple's own (any design) or three records (Piring); the built-in list stays as a fallback
+  const laguHint='MP3 atau M4A, maksimum 10MB. Gunakan lagu yang anda ada hak atau kebenaran untuk guna.';
+  const slotHTML=(cur,key,label,asal)=>`<div class="full lagu"><label>${esc(label)}</label>
+    ${cur?`<div class="row lrow"><audio controls preload="none" src="${esc(cur.url||cur.src)}"></audio><button type="button" class="btn sm danger" data-lbuang="${key}">Buang</button></div><div class="small muted">${esc(cur.nama||cur.t||'')}</div>`:asal?`<div class="small muted">Lagu asal: ${esc(asal)}</div>`:''}
+    <div class="row lrow"><label class="btn sm" style="margin:0">${cur?'Tukar lagu':'Muat naik lagu'}<input type="file" accept="audio/*,.mp3,.m4a" data-lagu="${key}" hidden></label><span class="small muted" data-lst="${key}"></span></div></div>`;
+  const laguHTML=()=>{
+    if((window.__tplNow||'klasik')==='piring'){const P=Array.isArray(D.piring)?D.piring:[];
+      return `<div class="full"><span class="hint">Piring ada 3 piring hitam. Muat naik lagu anda untuk setiap piring; piring yang kosong guna lagu asal. ${laguHint}</span></div>`+
+      PIRING_DEF.map((d0,i)=>{const c=P[i]&&P[i].pid?P[i]:null;return slotHTML(c,'p'+i,`Piring ${['I','II','III'][i]}`,d0.t)+(c?`<label>Tajuk lagu<input data-pt="${i}" data-k="t" maxlength="40" value="${esc(c.t||'')}"></label><label>Keterangan ringkas<input data-pt="${i}" data-k="s" maxlength="30" placeholder="cth. Lagu kami" value="${esc(c.s||'')}"></label>`:'')}).join('')}
+    const c=D.laguSendiri&&D.laguSendiri.pid?D.laguSendiri:null;
+    return `<div class="full"><span class="hint">${laguHint}</span></div>`+slotHTML(c,'s','Lagu anda sendiri','')+
+      fieldHTML(F_('lagu',c?'Muzik latar (tidak digunakan selagi ada lagu sendiri)':'Muzik latar (jika tiada lagu sendiri)','select',{opts:Object.entries(MUSIC).map(([k,v])=>[k,v[0]])}),get(D,'lagu'),'data-p="lagu"')};
+  const buangNanti=[];
+  const naikLagu=async(key,file,st)=>{
+    if(file.size>10*1024*1024)throw new Error('Fail terlalu besar. Maksimum 10MB.');
+    if(!/^audio\//.test(file.type)&&!/\.(mp3|m4a|aac|wav|ogg|flac)$/i.test(file.name))throw new Error('Sila pilih fail lagu (MP3 atau M4A).');
+    const f=await api('/api/muat',{jenis:'lagu'});const fd=new FormData();Object.entries(f.fields).forEach(([k,v])=>fd.append(k,v));fd.append('file',file);
+    const r=await new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open('POST',`https://api.cloudinary.com/v1_1/${f.cloud}/video/upload`);
+      x.upload.onprogress=e=>{if(e.lengthComputable)st.textContent='Memuat naik… '+Math.round(e.loaded/e.total*100)+'%'};
+      x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}x.status<300?ok(j):no(new Error((j.error&&j.error.message)||'Muat naik gagal ('+x.status+')'))};
+      x.onerror=()=>no(new Error('Muat naik gagal. Semak sambungan internet.'));x.send(fd)});
+    const url=(r.eager&&r.eager[0]&&r.eager[0].secure_url)||r.secure_url,nama=file.name.replace(/\.[^.]+$/,'').slice(0,60);
+    if(key==='s'){if(D.laguSendiri&&D.laguSendiri.pid)buangNanti.push(D.laguSendiri.pid);D.laguSendiri={url,nama,pid:r.public_id}}
+    else{const i=+key.slice(1);const P=PIRING_DEF.map((d0,j)=>(Array.isArray(D.piring)&&D.piring[j])||{t:d0.t,s:d0.s.ms,src:d0.src});
+      if(P[i].pid)buangNanti.push(P[i].pid);P[i]={t:nama.slice(0,40),s:'',src:url,pid:r.public_id};D.piring=P}};
   const secs=()=>SECTIONS.filter(([t])=>t!=='Gambar'||(window.__tplNow||'klasik')==='klasik');
-  const draw=()=>{pane.innerHTML=secs().map(([t,fs,open])=>`<details class="sec" data-t="${t}" ${open?'open':''}><summary>${t}</summary><div class="in grid">${fs.map(f=>f.rep?`<div class="full rep" data-rep="${f.rep}">${repHTML(f)}</div>`:f.media?mediaHTML(f):fieldHTML(f,get(D,f.p),`data-p="${f.p}"`)).join('')}</div></details>`).join('')+
+  const draw=()=>{pane.innerHTML=secs().map(([t,fs,open])=>`<details class="sec" data-t="${t}" ${open?'open':''}><summary>${t}</summary><div class="in grid">${fs.map(f=>f.rep?`<div class="full rep" data-rep="${f.rep}">${repHTML(f)}</div>`:f.lagu?laguHTML():f.media?mediaHTML(f):fieldHTML(f,get(D,f.p),`data-p="${f.p}"`)).join('')}</div></details>`).join('')+
     `<div class="save"><span class="small muted" id="sv"></span><a class="btn" href="/${esc(slug)}" target="_blank" rel="noopener">Pratonton ↗</a><button class="btn${st==='draf'?'':' fill'}" id="saveB" type="button">Simpan</button>${st==='draf'?`<button class="btn fill" id="nextB" type="button">Seterusnya: Bayar →</button>`:''}</div><div id="sM"></div>`;
     bind()};
   const openNow=()=>Object.fromEntries([...pane.querySelectorAll('details.sec')].map(d=>[d.dataset.t,d.open]));
@@ -248,6 +273,13 @@ async function editForm(slug,D,setT,st){
     pane.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{get(D,b.dataset.del).splice(+b.dataset.i,1);mark();redraw()});
     pane.querySelectorAll('[data-media]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;try{media[inp.dataset.media]=await shrink(f,+inp.dataset.max,+inp.dataset.q);mediaDirty=true;mark();redraw()}catch(e){alert('Gambar tidak dapat dibaca. Cuba fail lain (JPG atau PNG).')}});
     pane.querySelectorAll('[data-mdel]').forEach(b=>b.onclick=()=>{media[b.dataset.mdel]='';mediaDirty=true;mark();redraw()});
+    pane.querySelectorAll('[data-lagu]').forEach(inp=>inp.onchange=async()=>{const file=inp.files[0];if(!file)return;const key=inp.dataset.lagu,st=pane.querySelector(`[data-lst="${key}"]`);
+      pane.querySelectorAll('[data-lagu]').forEach(x=>x.disabled=true);st.textContent='Memuat naik…';
+      try{await naikLagu(key,file,st);mark();redraw()}catch(e){st.textContent='';alert(e.message);pane.querySelectorAll('[data-lagu]').forEach(x=>x.disabled=false)}});
+    pane.querySelectorAll('[data-lbuang]').forEach(b=>b.onclick=()=>{const k=b.dataset.lbuang;
+      if(k==='s'){buangNanti.push(D.laguSendiri.pid);D.laguSendiri=null}else{const i=+k.slice(1);buangNanti.push(D.piring[i].pid);const d0=PIRING_DEF[i];D.piring[i]={t:d0.t,s:d0.s.ms,src:d0.src}}
+      mark();redraw()});
+    pane.querySelectorAll('[data-pt]').forEach(el=>el.addEventListener('input',()=>{D.piring[+el.dataset.pt][el.dataset.k]=el.value;mark()}));
     const hs=pane.querySelector('#hsug');if(hs){
       const nm=v=>String(v||'').replace(/[^\p{L}\p{N}]/gu,'').replace(/^./,c=>c.toUpperCase());
       const upd=()=>{const a=nm(D.lelaki.panggilan),b=nm(D.perempuan.panggilan);hs.innerHTML=a&&b?[`#${a}${b}Selamanya`,`#Kisah${a}${b}`,`#${b}${a}Bersatu`,`#${a}Dan${b}`].map(t=>`<button type="button" class="chip" data-h="${esc(t)}">${esc(t)}</button>`).join(''):''};
@@ -262,7 +294,7 @@ async function editForm(slug,D,setT,st){
     const b=document.getElementById('saveB');b.disabled=true;b.textContent='Menyimpan…';
     try{await F.updateDoc(F.doc(F.db,'weddings',slug),{d:D,updatedAt:F.serverTimestamp()});
       if(mediaDirty){await F.setDoc(mref,{photo:media.photo||'',qr:media.qr||''});mediaDirty=false}
-      dirty=false;document.getElementById('sv').textContent='Disimpan ✓';ok=true;say('Butiran kad telah disimpan. Tekan <b>Pratonton</b> untuk melihat kad.','ok')}
+      dirty=false;document.getElementById('sv').textContent='Disimpan ✓';ok=true;buangNanti.splice(0).forEach(id=>id&&api('/api/muat',{padam:id}).catch(()=>{}));say('Butiran kad telah disimpan. Tekan <b>Pratonton</b> untuk melihat kad.','ok')}
     catch(e){say('Tidak dapat disimpan ('+esc(e.code||e.message)+'). Jika gambar terlalu besar, cuba gambar yang lebih kecil.')}
     b.disabled=false;b.textContent='Simpan';return ok}
   window.__simpan=()=>dirty||mediaDirty||D.baru?save():Promise.resolve(true);unsub.push(()=>{window.__simpan=null});
