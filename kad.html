@@ -294,6 +294,7 @@ body.opened #menuB{transform:translate(-50%,0)}
 </svg>
 
 <div id="load" role="status"><div class="spin"></div><p id="loadT">Memuatkan jemputan…</p></div>
+<script>(function(){try{if(!/^\/contoh/.test(location.pathname))return;var q=new URLSearchParams(location.search).get('lang'),l=q||localStorage.getItem('tr-lang')||'en';if(l==='ms')return;var e=document.getElementById('loadT')||document.getElementById('load');if(e&&!e.children.length)e.textContent=/jemputan/.test(e.textContent)?'Loading invitation…':'Loading…'}catch(x){}})()</script>
 <div id="draft" hidden>Pratonton · kad ini belum diaktifkan</div>
 
 <button id="mus" aria-label="Mainkan muzik"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
