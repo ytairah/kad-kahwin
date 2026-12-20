@@ -104,7 +104,7 @@ export const demoNama=(tpl,base,en)=>{
   const hub=(base.hubungi||[]).map((c,k)=>k===0?{...c,nama:(en?'Mr ':'Encik ')+b1}:k===1?{...c,nama:(en?'Mrs ':'Puan ')+i1}:c);
   return {lelaki:{...l},perempuan:{...p},
     bapa:en?`Mr ${b1}`:`Encik ${b1} ${b2}`,ibu:en?`Mrs ${i1}`:`Puan ${i1} ${i2}`,hubungi:hub,
-    salam:{...base.salam,nama:`${p.penuh} ${p.bin}`},hadiah:{...base.hadiah,penerima:p.penuh}}};
+    salam:{...base.salam,nama:`${p.penuh} ${p.bin}`},hadiah:{...base.hadiah,penerima:p.penuh},hashtag:`#${l.panggilan}${p.panggilan}Selamanya`}};
 // A blank card for a new customer: structure of DEMO, wording kept, personal details cleared
 export const BLANK=()=>{const d=JSON.parse(JSON.stringify(DEMO));
   d.lelaki={panggilan:'',penuh:'',bin:''};d.perempuan={panggilan:'',penuh:'',bin:''};d.bapa='';d.ibu='';d.tarikh='';d.hijrah='';

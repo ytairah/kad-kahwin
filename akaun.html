@@ -22,6 +22,7 @@
 import {firestore,DEMO,BLANK,MUSIC,ICONS,TEMPLATES,tplName,esc,slugify,validSlug,tarikhPanjang,masa} from '/js/lib.js';
 import {withAuth,LG} from '/js/auth.js';
 import {TEMA,temaNo} from '/js/tema.js';
+import {cleanTag} from '/js/hashtag.js';
 if(LG==='en')(await import('/js/akaun-en.js')).englishPage();
 const app=document.getElementById('app'),who=document.getElementById('who');
 const F=await firestore();
@@ -154,7 +155,8 @@ const SECTIONS=[
   ['Pengantin',[F_('pihak','Majlis ini di pihak','select',{opts:[['perempuan','Pengantin perempuan ("puteri kami")'],['lelaki','Pengantin lelaki ("putera kami")']],full:1}),
     F_('lelaki.panggilan','Nama panggilan pengantin lelaki','text',{ph:'Irfan',req:1}),F_('perempuan.panggilan','Nama panggilan pengantin perempuan','text',{ph:'Nadia',req:1}),
     F_('lelaki.penuh','Nama pengantin lelaki dalam kad','text',{ph:'Irfan Zulkifli',req:1}),F_('perempuan.penuh','Nama pengantin perempuan dalam kad','text',{ph:'Nadia Hakim',req:1}),
-    F_('lelaki.bin','Bin','text',{ph:'bin Zulkifli'}),F_('perempuan.bin','Binti','text',{ph:'binti Hakim'})],1],
+    F_('lelaki.bin','Bin','text',{ph:'bin Zulkifli'}),F_('perempuan.bin','Binti','text',{ph:'binti Hakim'}),
+    F_('hashtag','Hashtag majlis','hashtag',{ph:'#IrfanNadiaSelamanya',hint:'Dipaparkan bawah nama pengantin. Tetamu tekan untuk salin dan guna dalam posting mereka. Pilih cadangan atau taip sendiri.'})],1],
   ['Tuan rumah',[F_('bapa','Nama bapa, dengan gelaran','text',{ph:'Encik Hakim bin Rahman'}),F_('ibu','Nama ibu, dengan gelaran','text',{ph:'Puan Salmah binti Yusof'})]],
   ['Tarikh dan masa',[F_('tarikh','Tarikh majlis','date',{req:1}),F_('hijrah','Tarikh Hijrah (pilihan)','text',{ph:'11 Ramadan 1448H'}),F_('mula','Masa mula','time',{req:1}),F_('tamat','Masa tamat','time')]],
   ['Tempat',[F_('tempat.nama','Nama tempat','text',{ph:'Dewan Taman Rimba',req:1}),F_('tempat.kawasan','Kawasan ringkas','text',{ph:'Hulu Langat'}),F_('tempat.alamat','Alamat penuh','textarea',{full:1}),F_('tempat.peta','Pautan Google Maps (pilihan)','url',{ph:'https://maps.app.goo.gl/…',full:1,hint:'Jika kosong, peta dicari menggunakan nama tempat dan alamat.'})]],
@@ -176,6 +178,7 @@ const SECTIONS=[
 const fieldHTML=(f,val,attr)=>{const id='f'+Math.random().toString(36).slice(2,8),cls=f.full?' class="full"':'';
   if(f.type==='tpl')return `<div class="full"><span class="hint">Link kad tidak berubah. Tekan Simpan, kemudian Pratonton untuk melihat.</span>${tplHTML(val||'klasik',attr)}</div>`;
   if(f.type==='tema')return `<div class="full" id="temaW">${temaHTML(window.__tplNow||'klasik',val,attr)}</div>`;
+  if(f.type==='hashtag')return `<label class="full">${esc(f.label)}<span class="hint">${esc(f.hint)}</span><input type="text" ${attr} value="${esc(val??'')}" placeholder="${esc(f.ph)}" maxlength="41" autocapitalize="off" spellcheck="false"></label><div class="full hsug" id="hsug"></div>`;
   if(f.type==='check')return `<label class="check full"><input type="checkbox" ${attr} ${val?'checked':''}>${esc(f.label)}</label>`;
   const lab=`${esc(f.label)}${f.req?' *':''}${f.hint?`<span class="hint">${esc(f.hint)}</span>`:''}`;
   if(f.type==='select')return `<label${cls}>${lab}<select ${attr}>${f.opts.map(([v,t])=>`<option value="${esc(v)}" ${v===val?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
@@ -199,12 +202,17 @@ async function editForm(slug,D,setT,st){
   const mark=()=>{dirty=true;pane.pvSoon();const s=document.getElementById('sv');if(s)s.textContent='Ada perubahan belum disimpan'};
   const val=el=>el.type==='checkbox'?el.checked:el.type==='number'?(+el.value||0):el.value;
   function bind(){
-    pane.querySelectorAll('[data-p]').forEach(el=>el.addEventListener(el.type==='checkbox'||el.type==='radio'||el.tagName==='SELECT'?'change':'input',()=>{if(el.type==='radio'&&!el.checked)return;set(D,el.dataset.p,el.dataset.p==='tema'?+el.value:val(el));mark();if(el.dataset.p.endsWith('panggilan'))setT();if(el.dataset.p==='tpl'){window.__tplNow=D.tpl;redraw()}}));
+    pane.querySelectorAll('[data-p]').forEach(el=>el.addEventListener(el.type==='checkbox'||el.type==='radio'||el.tagName==='SELECT'?'change':'input',()=>{if(el.type==='radio'&&!el.checked)return;if(el.dataset.p==='hashtag'){const c=cleanTag(el.value);if(el.value!==c&&el.value!=='#')el.value=c}set(D,el.dataset.p,el.dataset.p==='tema'?+el.value:el.dataset.p==='hashtag'?cleanTag(el.value):val(el));mark();if(el.dataset.p.endsWith('panggilan'))setT();if(el.dataset.p==='tpl'){window.__tplNow=D.tpl;redraw()}}));
     pane.querySelectorAll('[data-r]').forEach(el=>el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{get(D,el.dataset.r)[+el.dataset.i][el.dataset.k]=val(el);mark()}));
     pane.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const r=SECTIONS.flatMap(s=>s[1]).find(f=>f.rep===b.dataset.add);if(!get(D,r.rep))set(D,r.rep,[]);get(D,r.rep).push({...r.blank,...('id' in r.blank?{id:'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}:{})});mark();redraw()});
     pane.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{get(D,b.dataset.del).splice(+b.dataset.i,1);mark();redraw()});
     pane.querySelectorAll('[data-media]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;try{media[inp.dataset.media]=await shrink(f,+inp.dataset.max,+inp.dataset.q);mediaDirty=true;mark();redraw()}catch(e){alert('Gambar tidak dapat dibaca. Cuba fail lain (JPG atau PNG).')}});
     pane.querySelectorAll('[data-mdel]').forEach(b=>b.onclick=()=>{media[b.dataset.mdel]='';mediaDirty=true;mark();redraw()});
+    const hs=pane.querySelector('#hsug');if(hs){
+      const nm=v=>String(v||'').replace(/[^\p{L}\p{N}]/gu,'').replace(/^./,c=>c.toUpperCase());
+      const upd=()=>{const a=nm(D.lelaki.panggilan),b=nm(D.perempuan.panggilan);hs.innerHTML=a&&b?[`#${a}${b}Selamanya`,`#Kisah${a}${b}`,`#${b}${a}Bersatu`,`#${a}Dan${b}`].map(t=>`<button type="button" class="chip" data-h="${esc(t)}">${esc(t)}</button>`).join(''):''};
+      upd();pane.querySelectorAll('[data-p$="panggilan"]').forEach(x=>x.addEventListener('input',upd));
+      hs.onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const i=pane.querySelector('[data-p="hashtag"]');i.value=b.dataset.h;i.dispatchEvent(new Event('input'))}}
     document.getElementById('saveB').onclick=save}
   async function save(){const say=(t,k='bad')=>document.getElementById('sM').innerHTML=`<div class="msg ${k}">${t}</div>`;
     const miss=SECTIONS.flatMap(s=>s[1]).filter(f=>f.req&&!String(get(D,f.p)||'').trim()).map(f=>f.label);

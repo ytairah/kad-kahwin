@@ -480,6 +480,7 @@ form .btn{width:100%;margin-top:4px}
 <script type="module">
 import {firestore,authLib,DEMO,demoNama,MUSIC,esc,toDate,waNum} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
+import {hashtag} from '/js/hashtag.js';
 import {PV,pvCard,pvReady,pvFind,pvScroll} from '/js/pv.js';
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const reduce=PV||matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -988,7 +989,7 @@ $('again').onclick=()=>go(0);
 (async()=>{
  let c=null;try{c=await loadCard()}catch(e){}
  if(!c||c.blocked){$('load').innerHTML=`${W.ms.tiada}<br><small>${W.en.tiada}</small>`;return}
- render(c.d,c.media||{});
+ render(c.d,c.media||{});hashtag(c.d,L==='en');
  const saved=local(RK);if(saved)showOk(saved);
  const tr=MUSIC[c.d.lagu]||MUSIC['its-you'];if(tr&&tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto';$('mus').hidden=false;$('mus').setAttribute('aria-label',T.muzik);$('mus').classList.add('muted')}
  if(c.status!=='aktif'){$('draft').textContent=T.draf;$('draft').hidden=false}

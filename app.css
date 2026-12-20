@@ -113,3 +113,6 @@ th{font-weight:500;color:var(--mute);font-size:12.5px;letter-spacing:.06em;text-
   .pvw .pvph{height:calc(100vh - var(--hdr,54px) - 120px);min-height:420px;max-height:760px}
   .pvlay>#pvf{grid-column:1;grid-row:1}
 }
+.hsug{display:flex;flex-wrap:wrap;gap:6px;margin-top:-4px}
+.hsug .chip{border:1px dashed var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:500 13px/1 Jost,sans-serif;color:var(--wine);cursor:pointer}
+.hsug .chip:hover{border-color:var(--wine)}

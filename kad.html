@@ -503,6 +503,7 @@ body.opened #menuB{transform:translate(-50%,0)}
 import {warnakan,temaNo} from '/js/tema.js';
 import {firestore,authLib,DEMO,demoNama,MUSIC,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
+import {hashtag} from '/js/hashtag.js';
 import {PV,pvCard,pvReady,pvFind,pvScroll,pvGo} from '/js/pv.js';
 const $=id=>document.getElementById(id);
 // ---- language: a demo follows the site's language (English unless BM was picked); a real card follows its own setting
@@ -744,7 +745,7 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$
   const c=await cardP;
   if(!c||c.blocked){$('loadT').innerHTML='Kad jemputan ini tidak dijumpai atau belum diaktifkan.<br><small>Sila semak link anda. Jika anda pemilik kad, log masuk di <a href="/akaun">halaman akaun</a> untuk pratonton.</small>';$('load').classList.add('msg');return}
   if(c.d.bahasa==='en'){LG='en';toEnglish()}
-  render(c.d,c.media||{});
+  render(c.d,c.media||{});hashtag(c.d,LG==='en');
   {const saved=local(RK)||(demo?local('kr'):null);if(saved)showOk(saved)}
   const tr=MUSIC[c.d.lagu]||MUSIC['its-you'];
   if(tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto';song.volume=0}else $('mus').hidden=true;

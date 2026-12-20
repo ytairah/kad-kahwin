@@ -434,6 +434,7 @@ form .btn{width:100%;margin-top:6px}
 <script type="module">
 import {firestore,authLib,DEMO,demoNama,esc,toDate,waNum} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
+import {hashtag} from '/js/hashtag.js';
 import {PV,pvCard,pvReady,pvFind,pvScroll} from '/js/pv.js';
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const reduce=PV||matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -733,7 +734,7 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$
 (async()=>{
   let c=null;try{c=await loadCard()}catch(e){}
   if(!c||c.blocked){$('loadT').innerHTML=`${W.ms.tiada}<br><small>${W.en.tiada}</small>`;return}
-  render(c.d,c.media||{});
+  render(c.d,c.media||{});hashtag(c.d,L==='en');
   const saved=local(RK);if(saved)showOk(saved);
   if(c.status!=='aktif'){$('draft').textContent=T.draf;$('draft').hidden=false}
   if(demo){const l=$('lang');l.hidden=false;l.textContent=L==='en'?'BM':'EN';l.href='?lang='+(L==='en'?'ms':'en')+location.hash}
