@@ -189,11 +189,12 @@ async function editForm(slug,D,setT,st){
   let dirty=false,mediaDirty=false;window.__tplNow=D.tpl||'klasik';window.__temaLock=locked;
   const repHTML=r=>{const arr=get(D,r.rep)||[];return arr.map((it,i)=>`<div class="it"><div class="row">${r.fields.map(f=>fieldHTML(f,it[f.p],`data-r="${r.rep}" data-i="${i}" data-k="${f.p}"`)).join('')}<button type="button" class="btn sm danger x" data-del="${r.rep}" data-i="${i}" aria-label="Buang">✕</button></div></div>`).join('')+(arr.length<(r.max||12)?`<div><button type="button" class="btn sm ghost" data-add="${r.rep}">${esc(r.add)}</button></div>`:'')};
   const mediaHTML=m=>`<div class="full"><label>${esc(m.label)}<span class="hint">${esc(m.hint)}</span></label><div class="row" style="margin-top:8px">${media[m.media]?`<img class="thumb" src="${media[m.media]}" alt="">`:'<div class="thumb" style="display:grid;place-items:center;color:var(--mute);font-size:12px">Tiada</div>'}<div style="display:grid;gap:8px"><input type="file" accept="image/*" data-media="${m.media}" data-max="${m.max}" data-q="${m.q}">${media[m.media]?`<button type="button" class="btn sm danger" data-mdel="${m.media}">Buang gambar</button>`:''}</div></div></div>`;
-  const draw=()=>{pane.innerHTML=SECTIONS.map(([t,fs,open])=>`<details class="sec" ${open?'open':''}><summary>${t}</summary><div class="in grid">${fs.map(f=>f.rep?`<div class="full rep" data-rep="${f.rep}">${repHTML(f)}</div>`:f.media?mediaHTML(f):fieldHTML(f,get(D,f.p),`data-p="${f.p}"`)).join('')}</div></details>`).join('')+
+  const secs=()=>SECTIONS.filter(([t])=>t!=='Gambar'||(window.__tplNow||'klasik')==='klasik');
+  const draw=()=>{pane.innerHTML=secs().map(([t,fs,open])=>`<details class="sec" data-t="${t}" ${open?'open':''}><summary>${t}</summary><div class="in grid">${fs.map(f=>f.rep?`<div class="full rep" data-rep="${f.rep}">${repHTML(f)}</div>`:f.media?mediaHTML(f):fieldHTML(f,get(D,f.p),`data-p="${f.p}"`)).join('')}</div></details>`).join('')+
     `<div class="save"><span class="small muted" id="sv"></span><a class="btn" href="/${esc(slug)}" target="_blank" rel="noopener">Pratonton ↗</a><button class="btn fill" id="saveB" type="button">Simpan</button></div><div id="sM"></div>`;
     bind()};
-  const openNow=()=>[...pane.querySelectorAll('details.sec')].map(d=>d.open);
-  const redraw=()=>{const o=openNow();draw();pane.querySelectorAll('details.sec').forEach((d,i)=>d.open=o[i])};
+  const openNow=()=>Object.fromEntries([...pane.querySelectorAll('details.sec')].map(d=>[d.dataset.t,d.open]));
+  const redraw=()=>{const o=openNow();draw();pane.querySelectorAll('details.sec').forEach(d=>{if(d.dataset.t in o)d.open=o[d.dataset.t]})};
   const mark=()=>{dirty=true;const s=document.getElementById('sv');if(s)s.textContent='Ada perubahan belum disimpan'};
   const val=el=>el.type==='checkbox'?el.checked:el.type==='number'?(+el.value||0):el.value;
   function bind(){
