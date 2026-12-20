@@ -1,5 +1,6 @@
 /* Shared look for the info pages (Soalan lazim, Terma, Hubungi): same cream, ink and terracotta as the homepage. */
-:root{--cream:#F1EADC;--paper:#F8F3EA;--ink:#1E1A16;--mute:#6E655B;--line:rgba(30,26,22,.14);--acc:#C9532C}
+:root{--cream:#F6EFE3;--paper:#FBF7F0;--ink:#2B1E1E;--mute:#7A6B62;--line:rgba(43,30,30,.12);--acc:#6A1729;--blue:#A7BEE3;--blue2:#8EA9D6;--mist:#DCE6F5}
+html:not([lang=ms]) [data-lang=ms],html[lang=ms] [data-lang=en]{display:none!important}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 Jost,system-ui,sans-serif}
@@ -7,15 +8,18 @@ a{color:inherit}
 .mono{font-family:"DM Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px clamp(18px,4vw,44px)}
-.logo{font:400 22px/1 "Instrument Serif",Georgia,serif;text-decoration:none;display:flex;align-items:center;gap:6px;white-space:nowrap}
-.logo i{width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block;transform:translateY(2px)}
+.logo{display:block;width:clamp(116px,30vw,148px)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:2px;background:rgba(255,255,255,.55)}
+.lang button{font:500 10.5px "DM Mono",monospace;letter-spacing:.1em;padding:6px 9px;border-radius:99px;border:0;background:none;cursor:pointer;color:inherit}
+.lang button[aria-pressed=true]{background:var(--acc);color:var(--cream)}
+.top nav{align-items:center}
 .top nav{display:flex;gap:clamp(14px,3vw,30px)}
 .top nav a{text-decoration:none;font-size:11px}
 .top nav a:hover,.top nav a[aria-current]{color:var(--acc)}
 main{max-width:720px;margin:0 auto;padding:clamp(28px,6vw,64px) clamp(18px,5vw,32px) 40px}
-.kick{color:var(--mute);margin:0 0 10px}
+.kick{color:var(--blue2);margin:0 0 10px}
 h1{font:400 clamp(40px,9vw,64px)/1.02 "Instrument Serif",Georgia,serif;margin:0 0 16px;letter-spacing:-.01em}
-h1 em{color:var(--acc)}
+h1 em{color:var(--acc);font-family:"Instrument Serif",Georgia,serif}
 .lead{font-size:17px;color:var(--mute);margin:0 0 34px;max-width:54ch}
 h2{font:400 30px/1.15 "Instrument Serif",Georgia,serif;margin:46px 0 12px;scroll-margin-top:20px}
 h3{font:500 16px/1.4 Jost,sans-serif;margin:24px 0 6px}
@@ -27,6 +31,7 @@ li{margin:4px 0}
 .toc a:hover{border-color:var(--acc);color:var(--acc)}
 .note{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0}
 .note b{color:var(--acc)}
+.note{background:color-mix(in srgb,var(--blue) 14%,var(--paper))}
 table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:15px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font:500 10.5px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
@@ -43,9 +48,10 @@ details>div p:first-child{margin-top:0}
 .mail:hover{background:var(--acc)}
 .updated{color:var(--mute);font-size:13px;margin-top:40px}
 footer{padding:40px 20px 50px;text-align:center}
-.mark{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink)}
-.mark .s{font:400 40px/1 "Pinyon Script",cursive}
-.mark .c{font:500 10px "DM Mono",monospace;letter-spacing:.42em;margin-top:6px;padding-left:.42em}
+.mark{display:block;width:190px;margin:0 auto}
 footer p{margin:16px 0 0;color:var(--mute);font-size:12px}
 footer p a{color:var(--mute)}
 .flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px}
+.top .logo{flex-shrink:0}
+.top nav a{white-space:nowrap}
+@media (max-width:560px){.top{flex-wrap:wrap;row-gap:10px}.top nav{width:100%;gap:16px}.top nav .lang{margin-left:auto}.top .logo{width:132px}}

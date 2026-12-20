@@ -1,359 +1,365 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Titik Rintik Creation · Kad Jemputan Perkahwinan Digital</title>
-<meta name="description" content="Kad jemputan perkahwinan digital yang interaktif: tetamu ketuk pintu, mainkan piring hitam atau terima surat. RSVP, ucapan, peta dan muzik sudah sedia.">
-<meta property="og:title" content="Titik Rintik Creation · Kad Jemputan Digital">
-<meta property="og:description" content="Lima reka bentuk kad jemputan perkahwinan yang interaktif.">
-<meta property="og:image" content="/bg.jpg">
-<meta name="theme-color" content="#F1EADC">
+<title>Titik Rintik Creation · Digital Wedding Invitations</title>
+<meta name="description" content="Digital wedding invitations your guests will love to open: RSVP, live wishes, maps and music built in. Kad jemputan perkahwinan digital.">
+<meta property="og:title" content="Titik Rintik Creation · Digital Wedding Invitations">
+<meta property="og:description" content="Little drops of joy, delivered to every guest.">
+<meta property="og:image" content="/brand/ikon-biru-1080.png">
+<meta name="theme-color" content="#F6EFE3">
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/brand/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<script src="/js/lang.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap">
-<link rel="preload" as="image" href="/img/tpl/klasik-poster.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Jost:wght@300;400;500&display=swap">
 <style>
-/* IDEA: a small gallery of prints. Each design is a framed poster on a softly curved cream wall;
-   tapping one floods the screen with its colour and opens its page.
-   TYPE: Instrument Serif for display, DM Mono for labels, Jost for reading. COLOUR: cream, ink, one terracotta accent. */
-:root{--cream:#F1EADC;--paper:#F8F3EA;--ink:#1E1A16;--mute:#6E655B;--line:rgba(30,26,22,.14);--acc:#C9532C;--fw:min(58vw,290px);--gap:clamp(16px,4.5vw,64px)}
-*{box-sizing:border-box;min-width:0}
+/* IDEA: a quiet rainy morning seen through a window, then a small boutique of invitations, each one standing
+   on an acrylic shelf inside a phone. TYPE: Jost (as in the logo), Instrument Serif italic for a soft accent,
+   DM Mono for labels. COLOUR: cream, maroon, pastel ice blue. */
+:root{--cream:#F6EFE3;--paper:#FBF7F0;--ink:#2B1E1E;--mute:#7A6B62;--line:rgba(43,30,30,.12);--maroon:#6A1729;--blue:#A7BEE3;--blue2:#8EA9D6;--mist:#DCE6F5;--hdr:64px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--hdr)}
+html:not([lang=ms]) [data-lang=ms],html[lang=ms] [data-lang=en]{display:none!important}
 [hidden]{display:none!important}
-html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 img{display:block;max-width:100%}
-.mono{font-family:"DM Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
-.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.mono{font-family:"DM Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+:focus-visible{outline:2px solid var(--maroon);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-/* top */
-.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px clamp(18px,4vw,44px)}
-.logo{font:400 22px/1 "Instrument Serif",Georgia,serif;text-decoration:none;display:flex;align-items:center;gap:6px;white-space:nowrap}
-.logo i{width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block;transform:translateY(2px)}
-.top nav{display:flex;gap:clamp(14px,3vw,30px)}
-.top nav a{text-decoration:none;font-size:11px}
-.top nav a:hover{color:var(--acc)}
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:40;height:var(--hdr);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(16px,4vw,40px);transition:background .35s,box-shadow .35s}
+.top.solid{background:rgba(246,239,227,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.top .logo{display:block;width:clamp(118px,30vw,150px);opacity:0;transition:opacity .35s}
+.top.solid .logo{opacity:1}
+.top nav{display:flex;align-items:center;gap:clamp(10px,2.4vw,26px)}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--maroon)}
+.nl{display:none}
+@media (min-width:760px){.nl{display:inline}}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:2px;background:rgba(255,255,255,.55)}
+.lang button{font:500 10.5px "DM Mono",monospace;letter-spacing:.1em;padding:6px 9px;border-radius:99px}
+.lang button[aria-pressed=true]{background:var(--maroon);color:var(--cream)}
+.acct{font:500 10.5px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--maroon);color:var(--maroon);border-radius:99px;padding:7px 12px}
+.acct:hover{background:var(--maroon);color:var(--cream)}
 
-/* hero */
-.hero{padding:clamp(26px,7vw,70px) clamp(18px,4vw,44px) 8px;max-width:1240px;margin:0 auto}
-.hero .kick{color:var(--mute)}
-.hero h1{font:400 clamp(44px,11.5vw,104px)/.98 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:14px 0 0;max-width:15ch}
-.hero h1 em{color:var(--acc)}
-.hero h1 s{text-decoration-thickness:.06em;text-decoration-color:var(--acc);color:#9b9186}
-.hrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 40px;margin-top:22px}
-.lead{max-width:44ch;margin:0;color:#3d362f;font-size:16.5px}
-.walk{text-decoration:none;display:inline-flex;align-items:center;gap:10px;color:var(--ink)}
-.walk::after{content:"";width:44px;height:1px;background:currentColor}
+/* hero: rain on a window */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(#CFDCEE,#EDE4D6)}
+#rain{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 55% at 50% 48%,rgba(251,247,240,.62),rgba(251,247,240,0) 70%),linear-gradient(rgba(246,239,227,0) 70%,var(--cream))}
+.hin{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 22px 60px}
+.hlogo{width:min(80vw,460px);opacity:0;filter:blur(8px);transform:translateY(6px);animation:in 1.4s .7s cubic-bezier(.2,.7,.2,1) forwards}
+.hin h1{font:300 clamp(22px,4.6vw,34px)/1.3 Jost,sans-serif;margin:28px 0 0;max-width:20ch;opacity:0;animation:in 1.2s 1.7s ease forwards;letter-spacing:.005em}
+.hin h1 .serif{color:var(--maroon);font-size:1.12em}
+.hact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px;opacity:0;animation:in 1s 2.3s ease forwards}
+@keyframes in{to{opacity:1;filter:none;transform:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:13px 22px;text-decoration:none;font:500 11px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s,transform .2s}
+.btn.fill{background:var(--maroon);color:var(--cream)}
+.btn.fill:hover{background:#561221}
+.btn.line{border:1px solid currentColor}
+.btn.line:hover{background:var(--ink);color:var(--cream)}
+.skip{position:absolute;z-index:3;right:clamp(16px,4vw,40px);bottom:24px;opacity:.75}
+.cue{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);width:26px;height:40px;border:1.5px solid rgba(43,30,30,.45);border-radius:14px;opacity:0;animation:in 1s 3s forwards}
+.cue::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--maroon);animation:cue 1.8s 3.2s infinite}
+@keyframes cue{0%{transform:none;opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
 
-/* gallery */
-.gal{position:relative;margin-top:clamp(18px,4vw,34px);background:radial-gradient(120% 70% at 50% 34%,#F8F3EA 0,#F1EADC 62%,#E9E0CF 100%)}
-.gal::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(rgba(232,223,205,0),#e8dfcd 70%);z-index:0;pointer-events:none}
-.bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px clamp(18px,4vw,44px) 0}
-.bar .mono{color:var(--mute)}
-.tog{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:rgba(255,255,255,.5)}
-.tog button{font:500 10.5px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:7px 13px;border-radius:99px}
-.tog button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
-.arrows{display:none;gap:8px}
-.arrows button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(30,26,22,.3);display:grid;place-items:center;font-size:16px;background:rgba(255,255,255,.4)}
-.arrows button:hover{background:var(--ink);color:var(--cream)}
-.wall{position:relative;z-index:1;display:flex;gap:var(--gap);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:26px calc(50vw - var(--fw) / 2) 24px;overscroll-behavior-x:contain;cursor:grab}
-.wall::-webkit-scrollbar{display:none}
-.wall.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
-.fr{flex:0 0 var(--fw);scroll-snap-align:center;transform:perspective(1000px) rotateY(var(--r,0deg)) translateZ(var(--z,0px));will-change:transform}
-.pic{display:block;width:100%;aspect-ratio:3/4;border:5px solid #B88D58;background:#fff;box-shadow:0 22px 30px -16px rgba(60,40,20,.45),0 2px 4px rgba(60,40,20,.15);transition:transform .25s}
-.pic img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
-.pic:hover{transform:translateY(-4px)}
-.plac{padding:16px 2px 0}
-.plac .no{color:var(--mute);font-size:10.5px}
-.plac h3{font:400 30px/1.05 "Instrument Serif",Georgia,serif;margin:4px 0 4px}
-.plac p{margin:0;font-size:13.5px;line-height:1.45;color:#4a423a}
-.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
-.tags i{font:normal 500 9.5px/1 "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 18%,#fff);color:color-mix(in srgb,var(--c) 70%,#000)}
-.price{display:flex;align-items:baseline;gap:8px;margin-top:10px;font:500 12px "DM Mono",monospace;letter-spacing:.06em}
-.price b{font-weight:500;font-size:15px}
-.price s{color:var(--mute)}
-.tl{position:relative;z-index:1;width:min(86vw,640px);margin:4px auto 0;padding:0 0 30px}
-.tl .ln{position:relative;height:1px;background:rgba(30,26,22,.28);margin:0 6px}
-.tl .dot{position:absolute;top:-6px;left:0;width:13px;height:13px;border-radius:50%;background:var(--acc);transform:translateX(-50%);transition:left .12s linear}
-.tl .ticks{display:flex;justify-content:space-between;margin-top:12px}
-.tl .ticks button{font:500 10px "DM Mono",monospace;letter-spacing:.12em;color:var(--mute);padding:6px 0}
-.tl .ticks button.on{color:var(--acc)}
-.tl .ticks button span{display:none}
-.promo{position:relative;z-index:1;text-align:center;color:var(--mute);font-size:10px;padding:0 18px 30px;margin:0}
+/* shop */
+.shop{max-width:1180px;margin:0 auto;padding:clamp(40px,7vw,80px) clamp(16px,4vw,40px) 30px}
+.shead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 30px;margin-bottom:22px}
+.shead h2{font:300 clamp(34px,6vw,54px)/1.05 Jost,sans-serif;margin:8px 0 0;letter-spacing:-.01em}
+.shead h2 .serif{color:var(--maroon)}
+.shead p{margin:10px 0 0;color:var(--mute);max-width:46ch}
+.kick{color:var(--blue2)}
+.promo{display:inline-flex;align-items:center;gap:8px;background:var(--mist);color:#3e5378;border-radius:99px;padding:8px 14px;font-size:13px}
+.promo i{width:7px;height:7px;border-radius:50%;background:var(--maroon);display:inline-block}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 26px;padding:2px 16px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.6);border-radius:99px;padding:9px 16px;font-size:14px;transition:.2s}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.chips button span{opacity:.55;margin-left:4px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(12px,2.4vw,26px)}
+@media (min-width:820px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.prod{display:flex;flex-direction:column}
+.pbox{display:block;width:100%;text-align:left;border-radius:22px;background:color-mix(in srgb,var(--c) 13%,var(--paper));position:relative;overflow:hidden;aspect-ratio:3/4;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.pbox::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.65),rgba(255,255,255,0) 62%)}
+.pbox:hover{transform:translateY(-3px)}
+.scene{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14%}
+/* the phone */
+.phone{position:relative;z-index:2;width:46%;aspect-ratio:1/2.04;background:#1E1A1A;border-radius:clamp(14px,2.4vw,24px);padding:clamp(3px,.45vw,5px);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 18px 22px -14px rgba(30,20,20,.55);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.pbox:hover .phone{transform:translateY(-4px) rotate(-1deg)}
+.phone::before{content:"";position:absolute;z-index:3;top:calc(4% + 1px);left:50%;width:28%;height:2.6%;transform:translateX(-50%);border-radius:99px;background:#111}
+.scr{position:relative;width:100%;height:100%;border-radius:clamp(11px,2vw,20px);overflow:hidden;background:#000}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .9s ease}
+.scr img.on{opacity:1}
+/* the acrylic shelf it stands on: below the phone, never in front of it */
+.shelf{position:absolute;z-index:1;left:9%;right:9%;bottom:calc(14% - 9px);height:12px;border-radius:3px;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.35) 45%,rgba(255,255,255,.55));box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 16px -8px rgba(40,30,30,.28)}
+.shelf::after{content:"";position:absolute;left:4%;right:4%;top:100%;height:20px;background:linear-gradient(rgba(43,30,30,.10),rgba(43,30,30,0));filter:blur(3px)}
+.badges{position:absolute;z-index:3;top:12px;left:12px;display:flex;flex-wrap:wrap;gap:5px}
+.badges i{font:normal 500 9.5px/1 "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;border-radius:99px;background:rgba(255,255,255,.85);color:var(--ink)}
+.badges i.new{background:var(--maroon);color:var(--cream)}
+.pinfo{padding:14px 4px 0}
+.pinfo h3{font:400 21px/1.15 Jost,sans-serif;margin:0;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pinfo p{margin:5px 0 0;color:var(--mute);font-size:14px;line-height:1.45}
+.price{white-space:nowrap;font-size:15px}
+.price b{font-weight:500;color:var(--maroon)}
+.price s{color:var(--mute);font-size:12px;margin-left:5px}
+@media (max-width:520px){.pinfo h3{font-size:17px;flex-direction:column;gap:2px}.pinfo p{font-size:13px}.badges i{font-size:8.5px;padding:5px 7px}}
 
-/* list: shelves */
-.shelves{position:relative;z-index:1;padding:20px clamp(18px,4vw,44px) 40px;max-width:1100px;margin:0 auto;display:grid;gap:34px}
-.shelf .sh-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
-.shelf h3{font:400 26px/1 "Instrument Serif",Georgia,serif;margin:0}
-.shelf .sh-h .mono{color:var(--mute);font-size:10px}
-.stage{position:relative;display:flex;gap:16px;padding:0 14px}
-.stage .plank{position:absolute;left:0;right:0;top:118px;height:44px;border-radius:5px;background:color-mix(in srgb,var(--pc) 72%,transparent);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 18px -10px rgba(0,0,0,.35);pointer-events:none;z-index:2}
-.stage .plank::before,.stage .plank::after{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:rgba(255,255,255,.75);left:10px}
-.stage .plank::after{left:auto;right:10px}
-.sb{display:flex;flex-direction:column;align-items:flex-start;width:118px;text-align:left}
-.sb img{width:118px;height:157px;object-fit:cover;box-shadow:0 10px 16px -8px rgba(60,40,20,.4)}
-.sb b{font:400 20px/1.1 "Instrument Serif",Georgia,serif;margin-top:14px}
-.sb span{font-size:12px;color:var(--mute)}
+/* sections */
+.sec{max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(16px,4vw,40px)}
+.sec h2{font:300 clamp(30px,5vw,44px)/1.1 Jost,sans-serif;margin:8px 0 26px}
+.sec h2 .serif{color:var(--maroon)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+@media (min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px}
+.steps .n{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;background:var(--mist);color:#3e5378;font:500 13px "DM Mono",monospace}
+.steps h3{font:400 20px/1.25 Jost,sans-serif;margin:14px 0 6px}
+.steps p{margin:0;color:var(--mute)}
+.cmp{display:grid;grid-template-columns:1.3fr 1fr 1fr;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--paper)}
+.cmp>div{padding:13px 16px;border-top:1px solid var(--line);font-size:15px}
+.cmp>.h{border-top:0;padding-top:20px;padding-bottom:18px}
+.cmp>.h b{display:block;font:400 22px/1.1 Jost,sans-serif}
+.cmp>.h .price{display:block;margin-top:6px}
+.cmp>.c{text-align:center}
+.cmp>.alt{background:color-mix(in srgb,var(--blue) 16%,var(--paper))}
+.yes{color:var(--maroon);font-weight:500}.no{color:#bdb3aa}
+@media (max-width:520px){.cmp>div{padding:11px 10px;font-size:13.5px}.cmp>.h b{font-size:17px}}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 36px 18px 0;position:relative;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font:300 26px/1 Jost,sans-serif;color:var(--maroon);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 18px;color:var(--mute);max-width:64ch}
+.more{display:inline-block;margin-top:20px}
+.cta{background:var(--maroon);color:var(--cream);text-align:center;padding:clamp(60px,9vw,110px) 22px;position:relative;overflow:hidden}
+.cta h2{font:300 clamp(32px,6vw,52px)/1.1 Jost,sans-serif;margin:0 0 26px}
+.cta h2 .serif{color:var(--blue)}
+.cta .btn.fill{background:var(--blue);color:var(--ink)}
+.cta .btn.fill:hover{background:#c3d3ee}
+.cta .btn.line{color:var(--cream)}
+.cta .btn.line:hover{background:var(--cream);color:var(--maroon)}
+.cta .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+footer{padding:50px 20px 56px;text-align:center}
+footer .flogo{width:190px;margin:0 auto}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:22px 0 0;font-size:13px}
+.flinks a{color:var(--mute)}
+footer small{display:block;margin-top:14px;color:var(--mute);font-size:12px}
 
-/* how */
-.how{max-width:1100px;margin:0 auto;padding:clamp(56px,10vw,110px) clamp(18px,4vw,44px)}
-.how>.mono{color:var(--mute)}
-.how h2{font:400 clamp(38px,8vw,64px)/1 "Instrument Serif",Georgia,serif;margin:10px 0 34px}
-.steps{display:grid;gap:0;border-top:1px solid var(--line)}
-.step{display:grid;grid-template-columns:64px 1fr;gap:8px 16px;padding:22px 0;border-bottom:1px solid var(--line)}
-.step .n{font:400 46px/1 "Instrument Serif",Georgia,serif;color:var(--acc)}
-.step h3{font:400 27px/1.1 "Instrument Serif",Georgia,serif;margin:4px 0 6px}
-.step p{margin:0;color:#4a423a;font-size:15px;grid-column:2}
-.feat{margin-top:40px;display:flex;flex-wrap:wrap;gap:8px}
-.feat .mono{color:var(--mute);width:100%;margin-bottom:6px}
-.feat span{border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px;background:rgba(255,255,255,.4)}
-
-.cta{text-align:center;padding:clamp(60px,10vw,110px) 20px;background:var(--ink);color:var(--cream)}
-.cta h2{font:400 clamp(40px,9vw,76px)/1 "Instrument Serif",Georgia,serif;margin:0 auto 26px;max-width:14ch}
-.cta h2 em{color:#E9845F}
-.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;text-decoration:none;font:500 11.5px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor}
-.btn.fill{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--cream)}
-footer{padding:40px 20px 50px;text-align:center}
-.mark{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink)}
-.mark .s{font:400 40px/1 "Pinyon Script",cursive}
-.mark .c{font:500 10px "DM Mono",monospace;letter-spacing:.42em;margin-top:6px;padding-left:.42em}
-footer p{margin:16px 0 0;color:var(--mute);font-size:12px}
-footer p a{color:var(--mute)}
-.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px}
-
-/* detail: the poster's colour floods the screen from where it was tapped */
-#ov{position:fixed;inset:0;z-index:60;background:var(--oc);color:var(--of);overflow-y:auto;overscroll-behavior:contain;clip-path:circle(0px at var(--x,50%) var(--y,50%));transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
-#ov.open{clip-path:circle(var(--R,150vmax) at var(--x,50%) var(--y,50%))}
-#ov[hidden]{display:none}
-.ovin{max-width:1180px;margin:0 auto;padding:16px clamp(18px,4vw,44px) 50px;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .45s}
-#ov.open .ovin{opacity:1;transform:none;transition-delay:.32s}
-.ohd{display:flex;justify-content:space-between;align-items:center;padding:4px 0 12px}
-.ohd .mono{opacity:.8}
-#oX{display:inline-flex;align-items:center;gap:8px;font:500 11px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;border-radius:99px;padding:9px 14px}
-.obody{display:grid;gap:26px}
-.otitle h2{font:400 clamp(56px,15vw,120px)/.92 "Instrument Serif",Georgia,serif;margin:10px 0 10px}
-.otitle p{margin:0;font-size:17px;max-width:38ch;opacity:.92}
-.oprice{display:flex;align-items:baseline;gap:10px;margin-top:14px;font:500 13px "DM Mono",monospace;letter-spacing:.06em}
-.oprice b{font:400 34px/1 "Instrument Serif",Georgia,serif;letter-spacing:0}
-.oprice s{opacity:.65}
-.oprice small{opacity:.75;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-.fanw{display:flex;flex-direction:column;align-items:center}
-.fan{position:relative;width:100%;height:min(62svh,540px);perspective:1400px;touch-action:pan-y;cursor:pointer}
-.fan img{position:absolute;left:50%;top:0;height:100%;width:auto;aspect-ratio:1/2;border-radius:16px;box-shadow:0 24px 40px -18px rgba(0,0,0,.55);transform-origin:0% 50%;transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity .5s;background:#ddd}
-.fdots{display:flex;gap:7px;margin-top:16px}
-.fdots button{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.3}
-.fdots button.on{opacity:1;width:22px;border-radius:9px}
-.fhint{margin-top:10px;opacity:.7;font-size:10px}
-.oinfo h3{margin:6px 0 10px;opacity:.75}
-.otags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.otags i{font:normal 500 10px/1 "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border-radius:99px;border:1px solid color-mix(in srgb,currentColor 45%,transparent)}
-.oact{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.oact .btn{flex:1 1 200px}
-.oact .use{background:var(--of);color:var(--oc);border-color:var(--of)}
-
-@media (min-width:760px){
-  :root{--fw:min(26vw,320px)}
-  .arrows{display:flex}
-  .tl .ticks button span{display:inline;margin-left:6px}
-  .step{grid-template-columns:110px 1fr 1.2fr;align-items:baseline}
-  .step .n{font-size:60px}
-  .step p{grid-column:3}
-  .step h3{grid-column:2;grid-row:1}
-}
-@media (min-width:960px){
-  .obody{grid-template-columns:1.05fr .95fr;grid-template-areas:"fan title" "fan rest";align-items:start;gap:26px 50px}
-  .otitle{grid-area:title}.oinfo{grid-area:rest}
-  .fanw{grid-area:fan;position:sticky;top:20px}
-  .shelves{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-  .fan{height:min(76svh,640px)}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  #ov,.ovin,.fan img,.pic{transition:none!important}
-}
+/* product sheet */
+#ov{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+#ov .bg{position:absolute;inset:0;background:rgba(43,30,30,.42);opacity:0;transition:opacity .35s}
+#ov.open .bg{opacity:1}
+.sheet{position:relative;width:100%;max-width:980px;max-height:94svh;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border-radius:26px 26px 0 0;transform:translateY(104%);transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 50px rgba(43,30,30,.2)}
+#ov.open .sheet{transform:none}
+@media (min-width:820px){#ov{align-items:center;padding:24px}.sheet{border-radius:26px;transform:translateY(30px) scale(.98);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}#ov.open .sheet{transform:none;opacity:1}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:10px auto 0}
+@media (min-width:820px){.grab{display:none}}
+.close{position:absolute;z-index:5;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 2px 10px rgba(0,0,0,.08);font-size:18px}
+.sbody{display:grid;gap:22px;padding:14px 20px 26px}
+@media (min-width:820px){.sbody{grid-template-columns:1fr 1.05fr;gap:40px;padding:34px 40px 38px;align-items:center}}
+.gal{border-radius:22px;background:color-mix(in srgb,var(--c) 14%,var(--paper));padding:24px 0 18px;position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 calc(50% - 31%)}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 62%;scroll-snap-align:center;display:flex;justify-content:center;padding:0 6px}
+.slide .phone{width:100%;max-width:240px}
+.slide:first-child{margin-left:auto}.slide:last-child{margin-right:auto}
+.slide .scr img{opacity:1}
+.gdots{display:flex;justify-content:center;gap:6px;margin-top:16px}
+.gdots button{width:7px;height:7px;border-radius:50%;background:rgba(43,30,30,.2);transition:.2s}
+.gdots button.on{background:var(--maroon);width:20px;border-radius:9px}
+.sinfo h2{font:300 clamp(34px,5vw,46px)/1 Jost,sans-serif;margin:10px 0 8px}
+.sinfo .lead{color:var(--mute);margin:0 0 14px;font-size:16.5px}
+.sinfo .price{font-size:22px}
+.sinfo .price s{font-size:15px}
+.sinfo .pn{display:block;color:var(--mute);font-size:12.5px;margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.tags i{font:normal 500 10px/1 "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,#fff)}
+.incl{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:14px}
+.incl li::before{content:"";display:inline-block;width:6px;height:9px;margin-right:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--blue2);transform:translateY(-1px)}
+.sact{display:flex;gap:10px;flex-wrap:wrap}
+.sact .btn{flex:1 1 auto;justify-content:center}
 </style>
 </head>
 <body>
-<header class="top">
-  <a class="logo" href="/">Titik Rintik<i aria-hidden="true"></i></a>
-  <nav aria-label="Utama"><a class="mono" href="#pameran">Reka bentuk</a><a class="mono" href="#cara">Cara</a><a class="mono" href="/akaun">Akaun</a></nav>
+<header class="top" id="top">
+  <a class="logo" href="#" aria-label="Titik Rintik Creation"><svg aria-hidden="true" focusable="false" style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="-60 -825 3771 895"><path d="M9.0 -460.0V-411.0H211.0V-460.0ZM84.0 -620.0V0.0H136.0V-620.0Z M320.0 -460.0V0.0H372.0V-460.0Z M481.0 -460.0V-411.0H683.0V-460.0ZM556.0 -620.0V0.0H608.0V-620.0Z M792.0 -460.0V0.0H844.0V-460.0Z M1018.0 -780.0V0.0H1070.0V-780.0ZM1267.0 -460.0 1051.0 -270.0 1287.0 0.0H1353.0L1117.0 -270.0L1334.0 -460.0Z M1808.0 -460.0H1756.0V0.0H1808.0ZM1961.0 -399.0 1990.0 -442.0Q1974.0 -457.0 1954.5 -463.5Q1935.0 -470.0 1913.0 -470.0Q1877.0 -470.0 1847.5 -445.0Q1818.0 -420.0 1801.0 -377.5Q1784.0 -335.0 1784.0 -280.0H1808.0Q1808.0 -319.0 1817.0 -351.0Q1826.0 -383.0 1846.5 -402.0Q1867.0 -421.0 1901.0 -421.0Q1919.0 -421.0 1932.5 -415.5Q1946.0 -410.0 1961.0 -399.0Z M2099.0 -460.0V0.0H2151.0V-460.0Z M2625.0 -296.0V0.0H2677.0V-302.0Q2677.0 -379.0 2639.0 -424.5Q2601.0 -470.0 2529.0 -470.0Q2478.0 -470.0 2439.5 -442.0Q2401.0 -414.0 2382.0 -364.0V-460.0H2330.0V0.0H2382.0V-280.0Q2382.0 -320.0 2399.5 -352.0Q2417.0 -384.0 2447.5 -402.5Q2478.0 -421.0 2517.0 -421.0Q2573.0 -421.0 2599.0 -388.0Q2625.0 -355.0 2625.0 -296.0Z M2775.0 -460.0V-411.0H2977.0V-460.0ZM2850.0 -620.0V0.0H2902.0V-620.0Z M3086.0 -460.0V0.0H3138.0V-460.0Z M3312.0 -780.0V0.0H3364.0V-780.0ZM3561.0 -460.0 3345.0 -270.0 3581.0 0.0H3647.0L3411.0 -270.0L3628.0 -460.0Z" fill="#6A1729"/><path transform="translate(346.0 -617.6) scale(14.035)" d="M0-10.5C3.2-5.6 5.6-2.4 5.6 1a5.6 5.6 0 0 1-11.2 0c0-3.4 2.4-6.6 5.6-11.5z" fill="#A7BEE3"/><path transform="translate(818.0 -617.6) scale(14.035)" d="M0-10.5C3.2-5.6 5.6-2.4 5.6 1a5.6 5.6 0 0 1-11.2 0c0-3.4 2.4-6.6 5.6-11.5z" fill="#A7BEE3"/><path transform="translate(2125.0 -617.6) scale(14.035)" d="M0-10.5C3.2-5.6 5.6-2.4 5.6 1a5.6 5.6 0 0 1-11.2 0c0-3.4 2.4-6.6 5.6-11.5z" fill="#A7BEE3"/><path transform="translate(3112.0 -617.6) scale(14.035)" d="M0-10.5C3.2-5.6 5.6-2.4 5.6 1a5.6 5.6 0 0 1-11.2 0c0-3.4 2.4-6.6 5.6-11.5z" fill="#A7BEE3"/></svg></a>
+  <nav aria-label="Main">
+    <a class="mono nl" href="#designs"><span data-lang="en">Designs</span><span data-lang="ms">Reka bentuk</span></a>
+    <a class="mono nl" href="#how"><span data-lang="en">How it works</span><span data-lang="ms">Cara</span></a>
+    <a class="mono nl" href="#faq"><span data-lang="en">FAQ</span><span data-lang="ms">Soalan</span></a>
+    <div class="lang" role="group" aria-label="Language / Bahasa"><button type="button" data-setlang="en">EN</button><button type="button" data-setlang="ms">BM</button></div>
+    <a class="acct" href="/akaun"><span data-lang="en">Account</span><span data-lang="ms">Akaun</span></a>
+  </nav>
 </header>
 
 <main>
-<section class="hero">
-  <p class="mono kick">Bukan kad jemputan biasa</p>
-  <h1>Kenapa pilih kad <s>biasa</s>, kalau boleh yang <em>luar biasa</em>?</h1>
-  <div class="hrow">
-    <p class="lead">Setiap kad ada cerita kecil untuk tetamu anda. Jangan percaya cakap kami: pilih mana-mana poster di bawah dan cuba demonya sendiri.</p>
-    <a class="mono walk" href="#pameran">Leret untuk berjalan</a>
-  </div>
-</section>
-
-<section class="gal" id="pameran" aria-label="Pameran reka bentuk">
-  <div class="bar">
-    <span class="mono" id="passing">Anda sedang berjalan melepasi</span>
-    <div style="display:flex;gap:10px;align-items:center">
-      <div class="arrows"><button type="button" id="aPrev" aria-label="Sebelum">←</button><button type="button" id="aNext" aria-label="Seterusnya">→</button></div>
-      <div class="tog" role="group" aria-label="Paparan"><button type="button" id="vG" aria-pressed="true">Galeri</button><button type="button" id="vL" aria-pressed="false">Senarai</button></div>
+<section class="hero" id="hero" aria-label="Titik Rintik Creation">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="hin">
+    <div class="hlogo" role="img" aria-label="Titik Rintik Creation"><svg aria-hidden="true" focusable="false" style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="-60 -825 3771 1225"><path d="M9.0 -460.0V-411.0H211.0V-460.0ZM84.0 -620.0V0.0H136.0V-620.0Z M320.0 -460.0V0.0H372.0V-460.0Z M481.0 -460.0V-411.0H683.0V-460.0ZM556.0 -620.0V0.0H608.0V-620.0Z M792.0 -460.0V0.0H844.0V-460.0Z M1018.0 -780.0V0.0H1070.0V-780.0ZM1267.0 -460.0 1051.0 -270.0 1287.0 0.0H1353.0L1117.0 -270.0L1334.0 -460.0Z M1808.0 -460.0H1756.0V0.0H1808.0ZM1961.0 -399.0 1990.0 -442.0Q1974.0 -457.0 1954.5 -463.5Q1935.0 -470.0 1913.0 -470.0Q1877.0 -470.0 1847.5 -445.0Q1818.0 -420.0 1801.0 -377.5Q1784.0 -335.0 1784.0 -280.0H1808.0Q1808.0 -319.0 1817.0 -351.0Q1826.0 -383.0 1846.5 -402.0Q1867.0 -421.0 1901.0 -421.0Q1919.0 -421.0 1932.5 -415.5Q1946.0 -410.0 1961.0 -399.0Z M2099.0 -460.0V0.0H2151.0V-460.0Z M2625.0 -296.0V0.0H2677.0V-302.0Q2677.0 -379.0 2639.0 -424.5Q2601.0 -470.0 2529.0 -470.0Q2478.0 -470.0 2439.5 -442.0Q2401.0 -414.0 2382.0 -364.0V-460.0H2330.0V0.0H2382.0V-280.0Q2382.0 -320.0 2399.5 -352.0Q2417.0 -384.0 2447.5 -402.5Q2478.0 -421.0 2517.0 -421.0Q2573.0 -421.0 2599.0 -388.0Q2625.0 -355.0 2625.0 -296.0Z M2775.0 -460.0V-411.0H2977.0V-460.0ZM2850.0 -620.0V0.0H2902.0V-620.0Z M3086.0 -460.0V0.0H3138.0V-460.0Z M3312.0 -780.0V0.0H3364.0V-780.0ZM3561.0 -460.0 3345.0 -270.0 3581.0 0.0H3647.0L3411.0 -270.0L3628.0 -460.0Z" fill="#6A1729"/><path transform="translate(346.0 -617.6) scale(14.035)" d="M0-10.5C3.2-5.6 5.6-2.4 5.6 1a5.6 5.6 0 0 1-11.2 0c0-3.4 2.4-6.6 5.6-11.5z" fill="#A7BEE3"/><path transform="translate(818.0 -617.6) scale(14.035)" d="M0-10.5C3.2-5.6 5.6-2.4 5.6 1a5.6 5.6 0 0 1-11.2 0c0-3.4 2.4-6.6 5.6-11.5z" fill="#A7BEE3"/><path transform="translate(2125.0 -617.6) scale(14.035)" d="M0-10.5C3.2-5.6 5.6-2.4 5.6 1a5.6 5.6 0 0 1-11.2 0c0-3.4 2.4-6.6 5.6-11.5z" fill="#A7BEE3"/><path transform="translate(3112.0 -617.6) scale(14.035)" d="M0-10.5C3.2-5.6 5.6-2.4 5.6 1a5.6 5.6 0 0 1-11.2 0c0-3.4 2.4-6.6 5.6-11.5z" fill="#A7BEE3"/><path transform="translate(1207.0 0)" d="M43.614999999999995 331.716Q31.459999999999997 331.716 22.665499999999998 325.281Q13.870999999999999 318.846 9.2235 307.26300000000003Q4.576 295.68 4.576 279.95Q4.576 264.363 9.2235 252.70850000000002Q13.870999999999999 241.054 22.665499999999998 234.61900000000003Q31.459999999999997 228.18400000000003 43.614999999999995 228.18400000000003Q59.059 228.18400000000003 68.49699999999999 236.69250000000002Q77.93499999999999 245.20100000000002 79.508 259.358H66.20899999999999Q64.779 250.921 59.059 245.201Q53.339 239.481 43.614999999999995 239.481Q31.173999999999996 239.481 24.023999999999997 250.2775Q16.874 261.074 16.874 279.95Q16.874 298.969 24.023999999999997 309.69399999999996Q31.173999999999996 320.419 43.614999999999995 320.419Q53.767999999999994 320.419 59.2735 314.985Q64.779 309.551 66.20899999999999 300.971H79.508Q77.22 315.271 68.1395 323.49350000000004Q59.059 331.716 43.614999999999995 331.716Z M176.176 330.0V229.9H206.921Q218.504 229.9 226.01149999999998 233.76100000000002Q233.51899999999998 237.622 237.23699999999997 244.2715Q240.95499999999998 250.921 240.95499999999998 259.358Q240.95499999999998 269.225 235.87849999999997 276.7325Q230.80199999999996 284.24 220.363 287.243L242.099 330.0H227.79899999999998L207.636 288.959H206.921H188.188V330.0ZM188.188 277.948H206.492Q217.932 277.948 223.29449999999997 272.7285Q228.65699999999998 267.509 228.65699999999998 259.358Q228.65699999999998 250.77800000000002 223.4375 245.77300000000002Q218.218 240.768 206.349 240.768H188.188Z M341.198 330.0V229.9H403.68899999999996V240.768H353.21V274.087H399.399V284.955H353.21V319.132H403.68899999999996V330.0Z M498.06899999999996 330.0 529.386 229.9H543.257L574.4309999999999 330.0H561.275L553.982 305.118H518.5179999999999L511.22499999999997 330.0ZM535.9639999999999 246.774 521.521 295.108H550.9789999999999L536.536 246.774Z M694.694 330.0V240.768H667.81V229.9H733.5899999999999V240.768H706.7059999999999V330.0Z M836.407 330.0V319.561H859.144V240.339H836.407V229.9H893.893V240.339H871.156V319.561H893.893V330.0Z M1029.6000000000001 331.716Q1017.445 331.716 1008.722 325.281Q999.999 318.846 995.3515 307.1915Q990.7040000000001 295.53700000000003 990.7040000000001 279.95Q990.7040000000001 264.363 995.3515 252.70850000000002Q999.999 241.054 1008.722 234.61900000000003Q1017.445 228.18400000000003 1029.6000000000001 228.18400000000003Q1041.755 228.18400000000003 1050.478 234.61900000000003Q1059.201 241.054 1063.8485 252.70850000000002Q1068.496 264.363 1068.496 279.95Q1068.496 295.53700000000003 1063.8485 307.1915Q1059.201 318.846 1050.478 325.281Q1041.755 331.716 1029.6000000000001 331.716ZM1029.6000000000001 320.419Q1041.469 320.419 1048.8335000000002 309.837Q1056.198 299.255 1056.198 279.95Q1056.198 260.645 1048.8335000000002 250.063Q1041.469 239.481 1029.6000000000001 239.481Q1017.5880000000001 239.481 1010.2950000000001 250.063Q1003.0020000000001 260.645 1003.0020000000001 279.95Q1003.0020000000001 299.255 1010.2950000000001 309.837Q1017.5880000000001 320.419 1029.6000000000001 320.419Z M1159.3010000000002 330.0V229.9H1171.5990000000002L1217.073 308.979V229.9H1228.942V330.0H1216.5010000000002L1171.027 250.921V330.0Z" fill="#8EA9D6"/></svg></div>
+    <h1><span data-lang="en">Little drops of <span class="serif">joy</span>, delivered to every guest.</span><span data-lang="ms">Titis-titis <span class="serif">bahagia</span>, sampai ke setiap tetamu.</span></h1>
+    <div class="hact">
+      <a class="btn fill" href="#designs"><span data-lang="en">Explore designs</span><span data-lang="ms">Lihat reka bentuk</span> ↓</a>
     </div>
   </div>
-  <div id="gView">
-    <div class="wall" id="wall"></div>
-    <div class="tl" aria-hidden="false"><div class="ln"><span class="dot" id="dot"></span></div><div class="ticks" id="ticks"></div></div>
-  </div>
-  <div class="shelves" id="lView" hidden></div>
-  <p class="mono promo">Harga pelancaran · 20 pelanggan pertama atau sehingga 31 Januari 2027</p>
+  <a class="mono skip" href="#designs" id="skip"><span data-lang="en">Skip</span><span data-lang="ms">Langkau</span> →</a>
+  <span class="cue" aria-hidden="true"></span>
 </section>
 
-<section class="how" id="cara">
-  <p class="mono">Cara</p>
-  <h2>Tiga langkah, satu link.</h2>
-  <div class="steps">
-    <div class="step"><span class="n">1.</span><h3>Pilih reka bentuk</h3><p>Tengok demo setiap kad dahulu. Pilihan boleh ditukar bila-bila masa, link kekal sama.</p></div>
-    <div class="step"><span class="n">2.</span><h3>Isi butiran majlis</h3><p>Nama, tarikh, lokasi, aturcara, lagu dan nombor untuk dihubungi. Pratonton terus semasa mengisi.</p></div>
-    <div class="step"><span class="n">3.</span><h3>Kongsi di WhatsApp</h3><p>Satu link untuk semua tetamu, atau link dengan nama setiap tetamu. RSVP dan ucapan masuk terus ke akaun anda.</p></div>
+<section class="shop" id="designs">
+  <div class="shead">
+    <div>
+      <p class="mono kick" style="margin:0"><span data-lang="en">The collection</span><span data-lang="ms">Koleksi</span></p>
+      <h2><span data-lang="en">Pick your <span class="serif">invitation</span></span><span data-lang="ms">Pilih <span class="serif">kad jemputan</span> anda</span></h2>
+      <p><span data-lang="en">Tap any design to see it up close, then try the live demo exactly as your guests will.</span><span data-lang="ms">Tekan mana-mana reka bentuk untuk lihat dengan dekat, kemudian cuba demonya sama seperti tetamu anda.</span></p>
+    </div>
+    <span class="promo"><i></i><span data-lang="en">Launch price · first 20 couples or until 31 Jan 2027</span><span data-lang="ms">Harga pelancaran · 20 pasangan pertama atau sehingga 31 Jan 2027</span></span>
   </div>
-  <div class="feat"><span class="mono">Setiap kad ada</span><span>RSVP &amp; senarai tetamu</span><span>Ucapan secara langsung</span><span>Peta, Waze &amp; Google Maps</span><span>Muzik latar</span><span>Simpan ke kalendar</span><span>Link nama tetamu</span><span>Salam kaut</span><span>Dwibahasa BM / EN</span></div>
+  <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="sec" id="how">
+  <p class="mono kick" style="margin:0"><span data-lang="en">How it works</span><span data-lang="ms">Cara tempah</span></p>
+  <h2><span data-lang="en">Ready in an <span class="serif">evening</span></span><span data-lang="ms">Siap dalam <span class="serif">satu malam</span></span></h2>
+  <ol class="steps">
+    <li><span class="n">01</span><h3><span data-lang="en">Choose a design</span><span data-lang="ms">Pilih reka bentuk</span></h3><p><span data-lang="en">Browse the collection and try each live demo.</span><span data-lang="ms">Lihat koleksi dan cuba demo setiap reka bentuk.</span></p></li>
+    <li><span class="n">02</span><h3><span data-lang="en">Add your details</span><span data-lang="ms">Isi butiran majlis</span></h3><p><span data-lang="en">Names, date, venue, schedule and music. Preview it as often as you like before you pay.</span><span data-lang="ms">Nama, tarikh, tempat, aturcara dan lagu. Pratonton seberapa kerap yang anda mahu sebelum bayar.</span></p></li>
+    <li><span class="n">03</span><h3><span data-lang="en">Pay once, share the link</span><span data-lang="ms">Bayar sekali, kongsi link</span></h3><p><span data-lang="en">Your card goes live right away. Send it on WhatsApp; guests RSVP and leave their wishes.</span><span data-lang="ms">Kad terus aktif. Kongsi di WhatsApp; tetamu RSVP dan tinggalkan ucapan.</span></p></li>
+  </ol>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <p class="mono kick" style="margin:0"><span data-lang="en">Compare</span><span data-lang="ms">Perbandingan</span></p>
+  <h2><span data-lang="en">Classic or <span class="serif">interactive</span>?</span><span data-lang="ms">Klasik atau <span class="serif">interaktif</span>?</span></h2>
+  <div class="cmp" id="cmp"></div>
+</section>
+
+<section class="sec faq" id="faq" style="padding-top:0">
+  <p class="mono kick" style="margin:0"><span data-lang="en">Questions</span><span data-lang="ms">Soalan lazim</span></p>
+  <h2><span data-lang="en">Good to <span class="serif">know</span></span><span data-lang="ms">Perlu <span class="serif">tahu</span></span></h2>
+  <details><summary><span data-lang="en">How do guests receive the invitation?</span><span data-lang="ms">Macam mana tetamu dapat kad?</span></summary><p><span data-lang="en">You get your own link, like titikrintik.com/your-names. Share it on WhatsApp, Telegram or social media. Guests don't need to install anything.</span><span data-lang="ms">Anda dapat link sendiri, contohnya titikrintik.com/nama-anda. Kongsi di WhatsApp, Telegram atau media sosial. Tetamu tak perlu muat turun apa-apa.</span></p></details>
+  <details><summary><span data-lang="en">Can I change details after paying?</span><span data-lang="ms">Boleh ubah butiran selepas bayar?</span></summary><p><span data-lang="en">Yes. Update the time, venue, map or music yourself in your account at any time; guests always see the latest version.</span><span data-lang="ms">Boleh. Kemas kini masa, tempat, peta atau lagu sendiri dalam Akaun bila-bila masa; tetamu sentiasa nampak versi terkini.</span></p></details>
+  <details><summary><span data-lang="en">How long does the card stay online?</span><span data-lang="ms">Berapa lama kad boleh dibuka?</span></summary><p><span data-lang="en">Until 4 months after your wedding date, with unlimited guests, RSVPs and wishes.</span><span data-lang="ms">Sehingga 4 bulan selepas tarikh majlis, dengan tetamu, RSVP dan ucapan tanpa had.</span></p></details>
+  <details><summary><span data-lang="en">Can I get a refund?</span><span data-lang="ms">Boleh minta refund?</span></summary><p><span data-lang="en">Yes, a full refund any time before your card is activated.</span><span data-lang="ms">Boleh, refund penuh bila-bila masa sebelum kad diaktifkan.</span></p></details>
+  <a class="more mono" href="/soalan-lazim"><span data-lang="en">All questions</span><span data-lang="ms">Semua soalan</span> →</a>
 </section>
 
 <section class="cta">
-  <h2>Sedia untuk <em>menjemput</em>?</h2>
-  <div class="btns"><a class="btn fill" href="/akaun#baru">Buat kad anda</a><a class="btn" href="#pameran">Lihat reka bentuk</a></div>
+  <h2><span data-lang="en">Ready to <span class="serif">invite</span>?</span><span data-lang="ms">Sedia untuk <span class="serif">menjemput</span>?</span></h2>
+  <div class="row"><a class="btn fill" href="/akaun#baru"><span data-lang="en">Create your card</span><span data-lang="ms">Buat kad anda</span></a><a class="btn line" href="#designs"><span data-lang="en">See designs</span><span data-lang="ms">Lihat reka bentuk</span></a></div>
 </section>
 </main>
 
 <footer>
-  <a class="mark" href="/"><span class="s">Titik Rintik</span><span class="c">CREATION</span></a>
-  <p class="flinks"><a href="/soalan-lazim">Soalan lazim</a><a href="/terma">Terma</a><a href="/terma#refund">Polisi refund</a><a href="/terma#privasi">Privasi</a><a href="/hubungi">Hubungi</a><a href="/akaun">Akaun</a></p>
-  <p>© 2026 Titik Rintik Creation (KT0603774-U)</p>
+  <a class="flogo" href="#" aria-label="Titik Rintik Creation"><svg aria-hidden="true" focusable="false" style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="-60 -825 3771 1225"><path d="M9.0 -460.0V-411.0H211.0V-460.0ZM84.0 -620.0V0.0H136.0V-620.0Z M320.0 -460.0V0.0H372.0V-460.0Z M481.0 -460.0V-411.0H683.0V-460.0ZM556.0 -620.0V0.0H608.0V-620.0Z M792.0 -460.0V0.0H844.0V-460.0Z M1018.0 -780.0V0.0H1070.0V-780.0ZM1267.0 -460.0 1051.0 -270.0 1287.0 0.0H1353.0L1117.0 -270.0L1334.0 -460.0Z M1808.0 -460.0H1756.0V0.0H1808.0ZM1961.0 -399.0 1990.0 -442.0Q1974.0 -457.0 1954.5 -463.5Q1935.0 -470.0 1913.0 -470.0Q1877.0 -470.0 1847.5 -445.0Q1818.0 -420.0 1801.0 -377.5Q1784.0 -335.0 1784.0 -280.0H1808.0Q1808.0 -319.0 1817.0 -351.0Q1826.0 -383.0 1846.5 -402.0Q1867.0 -421.0 1901.0 -421.0Q1919.0 -421.0 1932.5 -415.5Q1946.0 -410.0 1961.0 -399.0Z M2099.0 -460.0V0.0H2151.0V-460.0Z M2625.0 -296.0V0.0H2677.0V-302.0Q2677.0 -379.0 2639.0 -424.5Q2601.0 -470.0 2529.0 -470.0Q2478.0 -470.0 2439.5 -442.0Q2401.0 -414.0 2382.0 -364.0V-460.0H2330.0V0.0H2382.0V-280.0Q2382.0 -320.0 2399.5 -352.0Q2417.0 -384.0 2447.5 -402.5Q2478.0 -421.0 2517.0 -421.0Q2573.0 -421.0 2599.0 -388.0Q2625.0 -355.0 2625.0 -296.0Z M2775.0 -460.0V-411.0H2977.0V-460.0ZM2850.0 -620.0V0.0H2902.0V-620.0Z M3086.0 -460.0V0.0H3138.0V-460.0Z M3312.0 -780.0V0.0H3364.0V-780.0ZM3561.0 -460.0 3345.0 -270.0 3581.0 0.0H3647.0L3411.0 -270.0L3628.0 -460.0Z" fill="#6A1729"/><path transform="translate(346.0 -617.6) scale(14.035)" d="M0-10.5C3.2-5.6 5.6-2.4 5.6 1a5.6 5.6 0 0 1-11.2 0c0-3.4 2.4-6.6 5.6-11.5z" fill="#A7BEE3"/><path transform="translate(818.0 -617.6) scale(14.035)" d="M0-10.5C3.2-5.6 5.6-2.4 5.6 1a5.6 5.6 0 0 1-11.2 0c0-3.4 2.4-6.6 5.6-11.5z" fill="#A7BEE3"/><path transform="translate(2125.0 -617.6) scale(14.035)" d="M0-10.5C3.2-5.6 5.6-2.4 5.6 1a5.6 5.6 0 0 1-11.2 0c0-3.4 2.4-6.6 5.6-11.5z" fill="#A7BEE3"/><path transform="translate(3112.0 -617.6) scale(14.035)" d="M0-10.5C3.2-5.6 5.6-2.4 5.6 1a5.6 5.6 0 0 1-11.2 0c0-3.4 2.4-6.6 5.6-11.5z" fill="#A7BEE3"/><path transform="translate(1207.0 0)" d="M43.614999999999995 331.716Q31.459999999999997 331.716 22.665499999999998 325.281Q13.870999999999999 318.846 9.2235 307.26300000000003Q4.576 295.68 4.576 279.95Q4.576 264.363 9.2235 252.70850000000002Q13.870999999999999 241.054 22.665499999999998 234.61900000000003Q31.459999999999997 228.18400000000003 43.614999999999995 228.18400000000003Q59.059 228.18400000000003 68.49699999999999 236.69250000000002Q77.93499999999999 245.20100000000002 79.508 259.358H66.20899999999999Q64.779 250.921 59.059 245.201Q53.339 239.481 43.614999999999995 239.481Q31.173999999999996 239.481 24.023999999999997 250.2775Q16.874 261.074 16.874 279.95Q16.874 298.969 24.023999999999997 309.69399999999996Q31.173999999999996 320.419 43.614999999999995 320.419Q53.767999999999994 320.419 59.2735 314.985Q64.779 309.551 66.20899999999999 300.971H79.508Q77.22 315.271 68.1395 323.49350000000004Q59.059 331.716 43.614999999999995 331.716Z M176.176 330.0V229.9H206.921Q218.504 229.9 226.01149999999998 233.76100000000002Q233.51899999999998 237.622 237.23699999999997 244.2715Q240.95499999999998 250.921 240.95499999999998 259.358Q240.95499999999998 269.225 235.87849999999997 276.7325Q230.80199999999996 284.24 220.363 287.243L242.099 330.0H227.79899999999998L207.636 288.959H206.921H188.188V330.0ZM188.188 277.948H206.492Q217.932 277.948 223.29449999999997 272.7285Q228.65699999999998 267.509 228.65699999999998 259.358Q228.65699999999998 250.77800000000002 223.4375 245.77300000000002Q218.218 240.768 206.349 240.768H188.188Z M341.198 330.0V229.9H403.68899999999996V240.768H353.21V274.087H399.399V284.955H353.21V319.132H403.68899999999996V330.0Z M498.06899999999996 330.0 529.386 229.9H543.257L574.4309999999999 330.0H561.275L553.982 305.118H518.5179999999999L511.22499999999997 330.0ZM535.9639999999999 246.774 521.521 295.108H550.9789999999999L536.536 246.774Z M694.694 330.0V240.768H667.81V229.9H733.5899999999999V240.768H706.7059999999999V330.0Z M836.407 330.0V319.561H859.144V240.339H836.407V229.9H893.893V240.339H871.156V319.561H893.893V330.0Z M1029.6000000000001 331.716Q1017.445 331.716 1008.722 325.281Q999.999 318.846 995.3515 307.1915Q990.7040000000001 295.53700000000003 990.7040000000001 279.95Q990.7040000000001 264.363 995.3515 252.70850000000002Q999.999 241.054 1008.722 234.61900000000003Q1017.445 228.18400000000003 1029.6000000000001 228.18400000000003Q1041.755 228.18400000000003 1050.478 234.61900000000003Q1059.201 241.054 1063.8485 252.70850000000002Q1068.496 264.363 1068.496 279.95Q1068.496 295.53700000000003 1063.8485 307.1915Q1059.201 318.846 1050.478 325.281Q1041.755 331.716 1029.6000000000001 331.716ZM1029.6000000000001 320.419Q1041.469 320.419 1048.8335000000002 309.837Q1056.198 299.255 1056.198 279.95Q1056.198 260.645 1048.8335000000002 250.063Q1041.469 239.481 1029.6000000000001 239.481Q1017.5880000000001 239.481 1010.2950000000001 250.063Q1003.0020000000001 260.645 1003.0020000000001 279.95Q1003.0020000000001 299.255 1010.2950000000001 309.837Q1017.5880000000001 320.419 1029.6000000000001 320.419Z M1159.3010000000002 330.0V229.9H1171.5990000000002L1217.073 308.979V229.9H1228.942V330.0H1216.5010000000002L1171.027 250.921V330.0Z" fill="#8EA9D6"/></svg></a>
+  <p class="flinks"><a href="/soalan-lazim"><span data-lang="en">FAQ</span><span data-lang="ms">Soalan lazim</span></a><a href="/terma"><span data-lang="en">Terms</span><span data-lang="ms">Terma</span></a><a href="/terma#refund"><span data-lang="en">Refund policy</span><span data-lang="ms">Polisi refund</span></a><a href="/terma#privasi"><span data-lang="en">Privacy</span><span data-lang="ms">Privasi</span></a><a href="/hubungi"><span data-lang="en">Contact</span><span data-lang="ms">Hubungi</span></a><a href="/akaun"><span data-lang="en">Account</span><span data-lang="ms">Akaun</span></a></p>
+  <small>© 2026 Titik Rintik Creation (KT0603774-U)</small>
 </footer>
 
-<div id="ov" role="dialog" aria-modal="true" aria-labelledby="oN" hidden>
-  <div class="ovin">
-    <div class="ohd"><span class="mono" id="oNo"></span><button type="button" id="oX">Tutup <span aria-hidden="true">✕</span></button></div>
-    <div class="obody">
-      <div class="otitle"><h2 id="oN"></h2><p id="oL"></p><div class="oprice" id="oP"></div></div>
-      <div class="fanw">
-        <div class="fan" id="fan" role="group" aria-label="Contoh skrin kad"></div>
-        <div class="fdots" id="fd"></div>
-        <p class="mono fhint">Sentuh atau leret untuk selak</p>
-      </div>
-      <div class="oinfo">
-        <div class="otags" id="oT"></div>
-        <div class="oact"><a class="btn" id="oDemo" href="#">Lihat demo ↗</a><a class="btn use" id="oUse" href="#">Guna reka bentuk ini</a></div>
-      </div>
-    </div>
+<div id="ov" hidden>
+  <div class="bg" id="ovBg"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sN">
+    <div class="grab"></div>
+    <button type="button" class="close" id="ovX" aria-label="Close">✕</button>
+    <div class="sbody" id="sBody"></div>
   </div>
 </div>
 
 <script>
 const T=[
-  {k:'klasik',n:'Klasik',c:'#8C2A3B',f:'#F6EEDF',line:'Sampul berlilin dan kad berenda. Tradisional, tenang dan elegan.',tags:['Cop lilin','Renda','Elegan'],p:[49,59]},
-  {k:'piring',n:'Piring Hitam',c:'#E4AA30',f:'#1E1A16',line:'Jemputan dalam bentuk piring hitam. Setiap trek satu bahagian majlis.',tags:['Muzik','Trek','Gelap'],p:[69,89]},
-  {k:'jalan',n:'Jalan',c:'#8FAA86',f:'#1E1A16',line:'Tetamu bantu pengantin ketuk pintu, kemudian ikut kereta ke majlis.',tags:['Ketuk pintu','Perjalanan','Hadiah Shopee'],p:[69,89]},
-  {k:'surat',n:'Surat',c:'#3D6CB4',f:'#F6EEDF',line:'Posmen datang ke depan rumah membawa sepucuk surat jemputan.',tags:['Posmen','Tarik pita','Selak halaman'],p:[69,89]},
-  {k:'bonceng',n:'Bonceng',c:'#EE93B6',f:'#1E1A16',line:'Pengantin naik kapcai berhias. Jalan bergerak mengikut tatal skrin.',tags:['Kapcai','Tatal','Ceria'],p:[69,89]}
+ {k:'klasik',n:'Klasik',c:'#8C2A3B',cat:['classic'],b:[],p:[49,59],
+  en:'A wax-sealed envelope and a lace card. Traditional, calm and elegant.',ms:'Sampul berlilin dan kad berenda. Tradisional, tenang dan elegan.',
+  tags:{en:['Wax seal','Lace','Elegant'],ms:['Cop lilin','Renda','Elegan']}},
+ {k:'piring',n:'Piring Hitam',c:'#E4AA30',cat:['interactive','music'],b:['music'],p:[69,89],
+  en:'Your invitation as a vinyl record. Every track is one part of the day.',ms:'Jemputan dalam bentuk piring hitam. Setiap trek satu bahagian majlis.',
+  tags:{en:['Vinyl','Tracks','Moody'],ms:['Muzik','Trek','Gelap']}},
+ {k:'jalan',n:'Jalan',c:'#8FAA86',cat:['interactive'],b:[],p:[69,89],
+  en:'Guests help the groom knock on the door, then follow the car to the venue.',ms:'Tetamu bantu pengantin ketuk pintu, kemudian ikut kereta ke majlis.',
+  tags:{en:['Door knock','Road trip','Gift list'],ms:['Ketuk pintu','Perjalanan','Hadiah Shopee']}},
+ {k:'surat',n:'Surat',c:'#3D6CB4',cat:['interactive'],b:['new'],p:[69,89],
+  en:'A postman arrives at the gate with your invitation in a letter.',ms:'Posmen datang ke depan rumah membawa sepucuk surat jemputan.',
+  tags:{en:['Postman','Pull ribbon','Page turn'],ms:['Posmen','Tarik pita','Selak halaman']}},
+ {k:'bonceng',n:'Bonceng',c:'#EE93B6',cat:['interactive'],b:['new'],p:[69,89],
+  en:'The couple rides a decorated kapcai, and the road moves as guests scroll.',ms:'Pengantin naik kapcai berhias. Jalan bergerak mengikut tatal skrin.',
+  tags:{en:['Kapcai','Scroll','Playful'],ms:['Kapcai','Tatal','Ceria']}}
 ];
-const SHELVES=[['Elegan','#E59A3C',['klasik','surat']],['Interaktif','#5B97D6',['jalan','bonceng']],['Muzik','#8E7CC3',['piring']]];
+const L=(en,ms)=>`<span data-lang="en">${en}</span><span data-lang="ms">${ms}</span>`;
+const BADGE={interactive:L('Interactive','Interaktif'),classic:L('Classic','Klasik'),music:L('Music','Muzik'),new:L('New','Baru')};
+const CHIPS=[['all',L('All','Semua')],['classic',L('Classic','Klasik')],['interactive',L('Interactive','Interaktif')],['music',L('With music','Bermuzik')],['new',L('New','Baru')]];
+const INCL=[['RSVP & guest list','RSVP & senarai tetamu'],['Live wishes','Ucapan secara langsung'],['Waze & Google Maps','Waze & Google Maps'],['Background music','Muzik latar'],['Countdown & calendar','Kiraan detik & kalendar'],['Named guest links','Link nama tetamu'],['Money gift QR','Salam kaut (QR)'],['Malay & English','BM & English']];
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const two=i=>String(i+1).padStart(2,'0');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const price=t=>`<b>RM${t.p[0]}</b><s>RM${t.p[1]}</s>`;
 const demo=k=>k==='klasik'?'/contoh':'/contoh?tpl='+k;
+const price=t=>`<span class="price"><b>RM${t.p[0]}</b><s>RM${t.p[1]}</s></span>`;
+const phone=(k,lazy)=>`<div class="phone"><div class="scr">${[1,2,3,4].map(i=>`<img src="/img/tpl/${k}-${i}.webp" alt="" width="390" height="780" ${i===1?'class="on"':''} ${lazy||i>1?'loading="lazy"':''}>`).join('')}</div></div>`;
+const badges=t=>[t.cat.includes('classic')?'classic':'interactive',...t.b].map(b=>`<i class="${b==='new'?'new':''}">${BADGE[b]}</i>`).join('');
 
-// ---- the wall
-const wall=$('wall');
-wall.innerHTML=T.map((t,i)=>`<article class="fr" style="--c:${t.c}" data-i="${i}">
-  <button type="button" class="pic" data-k="${t.k}" aria-label="Buka ${esc(t.n)}"><img src="/img/tpl/${t.k}-poster.webp" alt="" width="300" height="400" ${i>1?'loading="lazy"':''}></button>
-  <div class="plac"><span class="mono no">No. ${two(i)}</span><h3>${esc(t.n)}</h3><p>${esc(t.line)}</p>
-  <div class="tags">${t.tags.map(x=>`<i>${esc(x)}</i>`).join('')}</div><div class="price">${price(t)}</div></div></article>`).join('');
-$('ticks').innerHTML=T.map((t,i)=>`<button type="button" data-i="${i}">${two(i)}<span>${esc(t.n)}</span></button>`).join('');
-const frames=[...wall.children],ticks=[...$('ticks').children];
-let cur=0;
-function lay(){
-  const mid=wall.scrollLeft+wall.clientWidth/2,step=frames[0].offsetWidth+parseFloat(getComputedStyle(wall).columnGap||0);
-  let best=0,bd=1e9;
-  frames.forEach((f,i)=>{const d=(f.offsetLeft+f.offsetWidth/2-mid)/step,a=Math.max(-2.2,Math.min(2.2,d));
-    f.style.setProperty('--r',(-a*26).toFixed(2)+'deg');f.style.setProperty('--z',(-Math.abs(a)*80).toFixed(1)+'px');
-    f.style.opacity=(1-Math.min(.5,Math.abs(a)*.22)).toFixed(3);if(Math.abs(d)<bd){bd=Math.abs(d);best=i}});
-  const max=wall.scrollWidth-wall.clientWidth;$('dot').style.left=(max>0?wall.scrollLeft/max*100:0)+'%';
-  if(best!==cur||!ticks[cur].classList.contains('on')){ticks.forEach((b,i)=>b.classList.toggle('on',i===best));cur=best}
-}
-let raf=0;const sched=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;lay()})};
-wall.addEventListener('scroll',sched,{passive:true});addEventListener('resize',sched);
-const go=i=>{i=Math.max(0,Math.min(T.length-1,i));const f=frames[i];wall.scrollTo({left:f.offsetLeft+f.offsetWidth/2-wall.clientWidth/2,behavior:reduce?'auto':'smooth'})};
-ticks.forEach(b=>b.onclick=()=>go(+b.dataset.i));
-$('aPrev').onclick=()=>go(cur-1);$('aNext').onclick=()=>go(cur+1);
-// a mouse wheel walks one print at a time, until the wall runs out
-let wheelT=0;
-wall.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const dir=Math.sign(e.deltaY);
-  if(!dir||(dir<0&&cur===0)||(dir>0&&cur===T.length-1))return;e.preventDefault();const now=Date.now();if(now-wheelT<420)return;wheelT=now;go(cur+dir)},{passive:false});
-// a mouse can drag the wall
-let dg=null,moved=false;
-wall.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;dg={x:e.clientX,s:wall.scrollLeft};moved=false});
-addEventListener('pointermove',e=>{if(!dg)return;const dx=e.clientX-dg.x;if(Math.abs(dx)>5&&!moved){moved=true;wall.classList.add('drag')}if(moved)wall.scrollLeft=dg.s-dx});
-addEventListener('pointerup',()=>{if(!dg)return;dg=null;if(moved){wall.classList.remove('drag');go(cur)}});
-wall.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;return}const b=e.target.closest('.pic');if(b)openT(b.dataset.k,e)},true);
-addEventListener('keydown',e=>{if(!$('ov').hidden)return;if(document.activeElement&&wall.contains(document.activeElement)){if(e.key==='ArrowRight'){go(cur+1)}if(e.key==='ArrowLeft'){go(cur-1)}}});
+// ---- header: solid once past the rain
+const hdr=$('top'),hero=$('hero');
+const solid=()=>hdr.classList.toggle('solid',scrollY>hero.offsetHeight*.55);addEventListener('scroll',solid,{passive:true});solid();
 
-// ---- the shelves
-$('lView').innerHTML=SHELVES.map(([n,c,ks])=>`<div class="shelf"><div class="sh-h"><h3>${n}</h3><span class="mono">${ks.length} reka bentuk</span></div>
-  <div class="stage" style="--pc:${c}"><span class="plank"></span>${ks.map(k=>{const t=T.find(x=>x.k===k);return `<button type="button" class="sb" data-k="${k}" aria-label="Buka ${esc(t.n)}"><img src="/img/tpl/${k}-poster.webp" alt="" loading="lazy"><b>${esc(t.n)}</b><span>RM${t.p[0]} · <s>RM${t.p[1]}</s></span></button>`}).join('')}</div></div>`).join('');
-$('lView').addEventListener('click',e=>{const b=e.target.closest('.sb');if(b)openT(b.dataset.k,e)});
-const view=g=>{$('vG').setAttribute('aria-pressed',g);$('vL').setAttribute('aria-pressed',!g);$('gView').hidden=!g;$('lView').hidden=g;$('passing').textContent=g?'Anda sedang berjalan melepasi':'Semua reka bentuk';document.querySelector('.arrows').style.visibility=g?'':'hidden';if(g)sched()};
-$('vG').onclick=()=>view(true);$('vL').onclick=()=>view(false);
+// ---- the shop
+$('grid').innerHTML=T.map((t,i)=>`<article class="prod" data-k="${t.k}" style="--c:${t.c}">
+  <button type="button" class="pbox" data-k="${t.k}" aria-label="${t.n}"><div class="badges">${badges(t)}</div><div class="scene">${phone(t.k,i>3)}<span class="shelf"></span></div></button>
+  <div class="pinfo"><h3>${t.n} ${price(t)}</h3><p>${L(t.en,t.ms)}</p></div></article>`).join('');
+const count=c=>c==='all'?T.length:T.filter(t=>t.cat.includes(c)||t.b.includes(c)).length;
+$('chips').innerHTML=CHIPS.map(([c,l],i)=>`<button type="button" data-c="${c}" aria-pressed="${i===0}">${l}<span>${count(c)}</span></button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;
+  [...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+  [...$('grid').children].forEach(p=>{const t=T.find(x=>x.k===p.dataset.k);p.hidden=!(c==='all'||t.cat.includes(c)||t.b.includes(c))})});
+// each phone quietly flips through its screens while it is on screen
+if(!reduce){const live=new Set();
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?live.add(e.target):live.delete(e.target)),{threshold:.5});
+  document.querySelectorAll('#grid .scr').forEach(s=>io.observe(s));
+  let tick=0;setInterval(()=>{tick++;[...live].forEach((s,i)=>{if((tick+i)%2)return;const im=[...s.children],c=im.findIndex(x=>x.classList.contains('on'));im[c].classList.remove('on');im[(c+1)%im.length].classList.add('on')})},1500)}
 
-// ---- the detail page
-const ov=$('ov'),fan=$('fan');let fi=0,openK=null,opener=null;
-function layFan(){[...fan.children].forEach((im,j)=>{const o=j-fi;let tr,op=1;
-  if(o===0)tr='translateX(-50%)';
-  else if(o>0)tr=`translateX(calc(-50% + ${o*30}px)) translateZ(${-o*70}px) rotateY(${-o*9}deg)`;
-  else{tr=`translateX(calc(-50% - 6px)) rotateY(${o===-1?78:86}deg)`;op=o===-1?.55:0}
-  im.style.transform=tr;im.style.opacity=op;im.style.zIndex=10-Math.abs(o)});
-  [...$('fd').children].forEach((d,j)=>d.classList.toggle('on',j===fi))}
-const flipTo=j=>{fi=(j+4)%4;layFan()};
-fan.addEventListener('click',()=>{if(!swiped)flipTo(fi+1)});
-let sx=null,swiped=false;
-fan.addEventListener('pointerdown',e=>{sx=e.clientX;swiped=false});
-fan.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){swiped=true;flipTo(fi+(dx<0?1:-1));setTimeout(()=>swiped=false,50)}});
-function openT(k,e,push=true){
-  const i=T.findIndex(t=>t.k===k);if(i<0)return;const t=T[i];openK=k;opener=e&&e.target&&e.target.closest('button');
-  $('oNo').textContent=`No. ${two(i)} / ${two(T.length-1)}`;$('oN').textContent=t.n;$('oL').textContent=t.line;
-  $('oP').innerHTML=`${price(t)}<small>Harga pelancaran</small>`;
-  $('oT').innerHTML=t.tags.map(x=>`<i>${esc(x)}</i>`).join('');
-  $('oDemo').href=demo(k);$('oUse').href='/akaun?tpl='+k+'#baru';
-  fan.innerHTML=[1,2,3,4].map(n=>`<img src="/img/tpl/${k}-${n}.webp" alt="Contoh skrin ${n} kad ${esc(t.n)}" width="390" height="780">`).join('');
-  $('fd').innerHTML=[0,1,2,3].map(j=>`<button type="button" aria-label="Skrin ${j+1}"></button>`).join('');
-  [...$('fd').children].forEach((b,j)=>b.onclick=()=>flipTo(j));fi=0;layFan();
-  const x=e&&e.clientX!=null&&e.clientX?e.clientX:innerWidth/2,y=e&&e.clientY?e.clientY:innerHeight/2;
-  ov.style.setProperty('--oc',t.c);ov.style.setProperty('--of',t.f);ov.style.setProperty('--x',x+'px');ov.style.setProperty('--y',y+'px');
-  ov.style.setProperty('--R',Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+20+'px');
-  document.querySelector('meta[name=theme-color]').content=t.c;
-  ov.hidden=false;ov.scrollTop=0;document.documentElement.style.overflow='hidden';
-  requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('open')));
-  if(push)history.pushState({k},'','#'+k);
-  setTimeout(()=>$('oX').focus({preventScroll:true}),reduce?0:400);
-}
-function closeT(pop){if(ov.hidden)return;
-  if(!pop&&history.state&&history.state.k){history.back();return}
-  const b=opener;if(b){const r=b.getBoundingClientRect();ov.style.setProperty('--x',r.left+r.width/2+'px');ov.style.setProperty('--y',r.top+r.height/2+'px')}
-  ov.classList.remove('open');document.querySelector('meta[name=theme-color]').content='#F1EADC';
-  const done=()=>{ov.hidden=true;document.documentElement.style.overflow='';if(b)b.focus({preventScroll:true})};
-  reduce?done():setTimeout(done,700);openK=null;
-  if(!pop&&location.hash)history.replaceState(null,'',location.pathname+location.search);
-}
-$('oX').onclick=()=>closeT(false);
-addEventListener('keydown',e=>{if(e.key==='Escape')closeT(false)});
-addEventListener('popstate',e=>{if(e.state&&e.state.k)openT(e.state.k,null,false);else closeT(true)});
+// ---- compare
+$('cmp').innerHTML=(()=>{const y='<span class="yes">●</span>',n='<span class="no">—</span>';
+  const rows=[[L('Wax-seal envelope opening','Pembukaan sampul cop lilin'),y,n],[L('Guests take part in the story','Tetamu terlibat dalam cerita'),n,y],[L('RSVP & guest list','RSVP & senarai tetamu'),y,y],[L('Live wishes','Ucapan secara langsung'),y,y],[L('Maps, music & countdown','Peta, muzik & kiraan detik'),y,y],[L('Online until 4 months after','Aktif hingga 4 bulan selepas majlis'),y,y]];
+  return `<div class="h"></div><div class="h c"><b>${L('Classic','Klasik')}</b><span class="price"><b>RM49</b><s>RM59</s></span></div><div class="h c alt"><b>${L('Interactive','Interaktif')}</b><span class="price"><b>RM69</b><s>RM89</s></span></div>`+
+  rows.map(([a,b,c])=>`<div>${a}</div><div class="c">${b}</div><div class="c alt">${c}</div>`).join('')})();
 
-// start: centre the first print; a shared link to #jalan opens that design
-requestAnimationFrame(()=>{lay();const h=location.hash.slice(1);if(T.some(t=>t.k===h)){const i=T.findIndex(t=>t.k===h);wall.scrollLeft=frames[i].offsetLeft+frames[i].offsetWidth/2-wall.clientWidth/2;history.replaceState(null,'',location.pathname);openT(h,null,true)}});
+// ---- product sheet
+const ov=$('ov');let opener=null;
+function openT(k,push=true){const t=T.find(x=>x.k===k);if(!t)return;opener=document.activeElement;
+  $('sBody').style.setProperty('--c',t.c);
+  $('sBody').innerHTML=`<div class="gal" style="--c:${t.c}"><div class="track" id="trk">${[1,2,3,4].map(i=>`<div class="slide"><div class="phone"><div class="scr"><img src="/img/tpl/${k}-${i}.webp" alt="" width="390" height="780"></div></div></div>`).join('')}</div><div class="gdots" id="gd">${[0,1,2,3].map(i=>`<button type="button" aria-label="${i+1}" class="${i?'':'on'}"></button>`).join('')}</div></div>
+   <div class="sinfo" style="--c:${t.c}"><div class="badges" style="position:static">${badges(t)}</div><h2 id="sN">${t.n}</h2><p class="lead">${L(t.en,t.ms)}</p>
+   ${price(t)}<span class="pn">${L('Launch price · one payment, no hidden fees','Harga pelancaran · bayar sekali, tiada caj tersembunyi')}</span>
+   <div class="tags">${t.tags.en.map((x,i)=>`<i>${L(x,t.tags.ms[i])}</i>`).join('')}</div>
+   <p class="mono" style="color:var(--mute);margin:0 0 10px">${L('Included in every card','Ada dalam setiap kad')}</p>
+   <ul class="incl">${INCL.map(([a,b])=>`<li>${L(a,b)}</li>`).join('')}</ul>
+   <div class="sact"><a class="btn line" href="${demo(k)}" target="_blank" rel="noopener">${L('Try the demo','Cuba demo')} ↗</a><a class="btn fill" href="/akaun?tpl=${k}#baru">${L('Choose this design','Pilih reka bentuk ini')}</a></div></div>`;
+  const trk=$('trk'),dots=[...$('gd').children];
+  trk.addEventListener('scroll',()=>{const i=Math.round(trk.scrollLeft/trk.children[0].offsetWidth);dots.forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true});
+  dots.forEach((d,i)=>d.onclick=()=>trk.scrollTo({left:trk.children[i].offsetLeft-(trk.clientWidth-trk.children[i].offsetWidth)/2,behavior:'smooth'}));
+  ov.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('open')));
+  ov.querySelector('.sheet').scrollTop=0;$('ovX').focus({preventScroll:true});
+  if(push)history.pushState({k},'','#'+k)}
+function closeT(fromPop){if(ov.hidden)return;ov.classList.remove('open');document.body.style.overflow='';
+  setTimeout(()=>{ov.hidden=true},reduce?0:420);if(opener)opener.focus({preventScroll:true});
+  if(!fromPop&&history.state&&history.state.k)history.back()}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.pbox');if(b)openT(b.dataset.k)});
+$('ovX').onclick=()=>closeT();$('ovBg').onclick=()=>closeT();
+addEventListener('keydown',e=>{if(e.key==='Escape')closeT()});
+addEventListener('popstate',()=>{const k=location.hash.slice(1);if(T.some(t=>t.k===k))openT(k,false);else closeT(true)});
+{const k=location.hash.slice(1);if(T.some(t=>t.k===k)){history.replaceState({k},'','#'+k);openT(k,false)}}
+
+// ---- the opening: once per visit, the rain gives way to the shop unless the visitor is already moving
+(()=>{let moved=false;['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,()=>{moved=true},{once:true,passive:true}));
+  if(sessionStorage.getItem('tr-intro')||location.hash)return;sessionStorage.setItem('tr-intro','1');
+  setTimeout(()=>{if(!moved&&scrollY<40&&ov.hidden)$('designs').scrollIntoView({behavior:reduce?'auto':'smooth'})},reduce?1500:6200)})();
 </script>
+<script src="/js/rain.js" defer></script>
 </body>
 </html>
