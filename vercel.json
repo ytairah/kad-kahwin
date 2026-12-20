@@ -22,5 +22,18 @@
       "path": "/api/luput",
       "schedule": "0 17 * * *"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "kad-kahwin-peach.vercel.app"
+        }
+      ],
+      "destination": "https://titikrintik.com/:path",
+      "permanent": true
+    }
   ]
 }
