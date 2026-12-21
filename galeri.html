@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1b1513">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mrs+Saint+Delafield&family=Jost:wght@400;500&display=swap">
 <style>
 :root{--bg:#1b1513;--card:#261e1b;--cream:#f3e6cc;--mute:#b5a48f;--gold:#c9a45c;--line:rgba(243,230,204,.16);--wine:#8a2639}
 *{box-sizing:border-box;min-width:0}
@@ -77,22 +77,18 @@ button{font:inherit;cursor:pointer}
 .sheet.a6{width:210mm;height:297mm;grid-template:1fr 1fr/1fr 1fr}
 .sheet.a5 .pc+.pc,.sheet.a6 .pc:nth-child(even){border-left:.2mm dashed #bbb}
 .sheet.a6 .pc:nth-child(n+3){border-top:.2mm dashed #bbb}
-.pc{--k:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#2e2724;font-family:Jost,sans-serif;padding:calc(var(--k)*22mm) calc(var(--k)*18mm);overflow:hidden}
+.pc{--k:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#1f1d1b;font-family:"Cormorant Garamond",serif;padding:calc(var(--k)*24mm) calc(var(--k)*16mm) calc(var(--k)*30mm);overflow:hidden;background:#fff}
 .sheet.a5 .pc{--k:.705}.sheet.a6 .pc{--k:.5}
-.pc::before{content:"";position:absolute;inset:calc(var(--k)*9mm);border:calc(var(--k)*.5mm) solid var(--c);pointer-events:none}
-.pc::after{content:"";position:absolute;inset:calc(var(--k)*11.5mm);border:calc(var(--k)*.25mm) solid var(--c);opacity:.45;pointer-events:none}
-.pc .kk{font-size:calc(var(--k)*3.6mm);letter-spacing:.34em;text-transform:uppercase;color:var(--c)}
-.pc h1{font:italic 500 calc(var(--k)*19mm)/1 "Cormorant Garamond",serif;margin:calc(var(--k)*3mm) 0 0;color:var(--c)}
-.pc .cam{width:calc(var(--k)*20mm);height:auto;margin:calc(var(--k)*6mm) 0 calc(var(--k)*4mm);color:var(--c)}
-.pc ol{list-style:none;padding:0;margin:0 0 calc(var(--k)*5mm);font-size:calc(var(--k)*4.4mm);line-height:1.5;letter-spacing:.04em;text-transform:uppercase}
-.pc ol b{color:var(--c);font-weight:500}
-.pc .qr{width:calc(var(--k)*62mm);margin:0 auto}
+.pc .sw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.pc .t1{font-weight:500;font-size:calc(var(--k)*12.5mm);letter-spacing:.14em;text-transform:uppercase;line-height:1;margin-right:-.14em}
+.pc .t2{position:relative;display:inline-block;font:400 calc(var(--k)*44mm)/1 "Mrs Saint Delafield",cursive;margin:calc(var(--k)*-4mm) 0 calc(var(--k)*12mm);padding:0 .08em}
+.pc .ins{font-weight:500;font-size:calc(var(--k)*4.6mm);letter-spacing:.16em;text-transform:uppercase;line-height:1.6;margin:0 0 calc(var(--k)*7mm)}
+.pc .qr{width:calc(var(--k)*68mm);margin:0 auto}
 .pc .qr svg{width:100%;height:auto;display:block}
-.pc .nm{font-size:calc(var(--k)*6mm);letter-spacing:.26em;text-transform:uppercase;margin-top:calc(var(--k)*6mm)}
-.pc .dt{font-size:calc(var(--k)*4mm);letter-spacing:.2em;color:#7a6a5f;margin-top:calc(var(--k)*1.5mm)}
-.pc .ht{font:italic 500 calc(var(--k)*7mm) "Cormorant Garamond",serif;color:var(--c);margin-top:calc(var(--k)*3mm)}
-.pc .lg{position:absolute;left:0;right:0;bottom:calc(var(--k)*14mm);display:flex;justify-content:center;align-items:center;gap:calc(var(--k)*2mm);font-size:calc(var(--k)*2.6mm);letter-spacing:.14em;color:#9a8b7f}
-.pc .lg img{height:calc(var(--k)*3.6mm);width:auto;opacity:.75}
+.pc .nm{font-weight:500;font-size:calc(var(--k)*6mm);letter-spacing:.14em;margin-top:calc(var(--k)*12mm)}
+.pc .dt{font-weight:500;font-size:calc(var(--k)*5.4mm);letter-spacing:.16em;margin-top:calc(var(--k)*1.5mm)}
+.pc .lg{position:absolute;left:0;right:0;bottom:calc(var(--k)*11mm);display:flex;justify-content:center;align-items:center;gap:calc(var(--k)*2mm);font-family:Jost,sans-serif;font-size:calc(var(--k)*2.5mm);letter-spacing:.14em;color:#a39a92}
+.pc .lg img{height:calc(var(--k)*3.4mm);width:auto;opacity:.6}
 @media print{
   body{background:#fff!important}.noprint{display:none!important}.wrap{padding:0;max-width:none}
   .sheetw{overflow:visible;width:auto!important;height:auto!important}.sheet{box-shadow:none;transform:none!important}
@@ -107,7 +103,6 @@ button{font:inherit;cursor:pointer}
 import {firestore,authLib,DEMO,demoNama,esc,toDate} from '/js/lib.js';
 import {cleanTag} from '/js/hashtag.js';
 import qrcode from '/js/qr.js';
-import {TEMA,temaNo} from '/js/tema.js';
 
 const $=id=>document.getElementById(id);
 const parts=location.pathname.split('/').filter(Boolean),qs=new URLSearchParams(location.search);
@@ -151,26 +146,31 @@ async function load(){
 
 const title=()=>{const D=card.d,tag=cleanTag(D.hashtag);return {tag,names:`${D.lelaki.panggilan} & ${D.perempuan.panggilan}`}};
 
-// the camera mark on the poster: a thin line drawing with a heart for a lens
-const CAM='<svg class="cam" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h11l4-6h22l4 6h11v28H6z"/><path d="M32 36c-6-4-10-7-10-11a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-4 7-10 11z"/><circle cx="52" cy="20" r="1.4" fill="currentColor"/></svg>';
 function poster(){
   const {tag,names}=title(),D=card.d;
-  const t=(TEMA[D.tpl||'klasik']||[])[temaNo(D.tpl||'klasik',D.tema)-1],c=(t&&t.c)||'#6a1729';
-  const P=L==='en'?{kk:'Capture the love',h:'Share your photos',s1:'1. Scan the QR code with your phone camera',s2:'2. Tap <b>Share photos</b> and choose your pictures',
+  const P=L==='en'?{t1:'Share the',t2:'love',ins:'Scan here to share your<br>photos with us',
       tip:'Print on thick paper (250 gsm or more). A5 and A6 sheets have dashed lines to cut along.',sz:['A4 poster','A5 · 2 per sheet','A6 · 4 per sheet']}
-    :{kk:'Abadikan kenangan',h:'Kongsi gambar anda',s1:'1. Imbas kod QR dengan kamera telefon',s2:'2. Tekan <b>Kongsi gambar</b> dan pilih gambar',
+    :{t1:'Kongsi',t2:'kenangan',ins:'Imbas di sini untuk kongsi<br>gambar anda bersama kami',
       tip:'Cetak atas kertas tebal (250 gsm ke atas). Untuk A5 dan A6, gunting ikut garis putus-putus.',sz:['Poster A4','A5 · 2 sekeping','A6 · 4 sekeping']};
-  const one=`<div class="pc" style="--c:${esc(c)}"><div class="kk">${esc(P.kk)}</div><h1>${esc(P.h)}</h1>${CAM}
-    <ol><li>${P.s1}</li><li>${P.s2}</li></ol><div class="qr">${qrSvg(pageUrl())}</div>
-    <div class="nm">${esc(names)}</div>${D.tarikh?`<div class="dt">${esc(tarikh(D.tarikh))}</div>`:''}${tag?`<div class="ht">${esc(tag)}</div>`:''}
+  const ini=`${(D.lelaki.panggilan||'?')[0]} & ${(D.perempuan.panggilan||'?')[0]}`.toUpperCase();
+  const tm=(()=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(D.tarikh||'');return m?`${+m[3]}.${+m[2]}.${m[1]}`:''})();
+  const one=`<div class="pc"><svg class="sw" aria-hidden="true"></svg><div class="t1">${esc(P.t1)}</div><div class="t2">${esc(P.t2)}</div>
+    <div class="ins">${P.ins}</div><div class="qr">${qrSvg(pageUrl())}</div>
+    <div class="nm">${esc(ini)}</div>${tm?`<div class="dt">${esc(tm)}</div>`:''}
     <div class="lg"><img src="/brand/logo-utama-tanpa-creation.svg" alt="Titik Rintik">titikrintik.com</div></div>`;
+  // the thin flourish that runs across the card into and out of the script word
+  const swash=()=>document.querySelectorAll('.pc').forEach(pc=>{const w=pc.offsetWidth,h=pc.offsetHeight,t=pc.querySelector('.t2'),sv=pc.querySelector('.sw');
+    const x0=t.offsetLeft+t.offsetWidth*.04,x1=t.offsetLeft+t.offsetWidth*.97,y=t.offsetTop+t.offsetHeight*.72,yo=t.offsetTop+t.offsetHeight*.42,sw=Math.max(.6,w/520);
+    sv.setAttribute('viewBox',`0 0 ${w} ${h}`);
+    sv.innerHTML=`<path d="M0 ${y+h*.004} C ${x0*.45} ${y+h*.012}, ${x0*.8} ${y+h*.006}, ${x0} ${y-h*.004}" fill="none" stroke="#1f1d1b" stroke-width="${sw}" stroke-linecap="round"/>
+      <path d="M${x1} ${yo} C ${x1+(w-x1)*.35} ${yo+h*.012}, ${x1+(w-x1)*.7} ${yo-h*.012}, ${w} ${yo-h*.035}" fill="none" stroke="#1f1d1b" stroke-width="${sw}" stroke-linecap="round"/>`});
   document.body.style.background='#3a302b';
   app.innerHTML=`<div class="noprint"><div class="pbar"><div class="sz" role="group">${['a4','a5','a6'].map((k,i)=>`<button data-sz="${k}">${esc(P.sz[i])}</button>`).join('')}</div>
     <button class="btn fill sm" id="pr">${esc(T.cetak)}</button><a class="btn sm" href="/g/${esc(slug)}">← ${esc(T.k)}</a></div><p class="ptip">${esc(P.tip)}</p></div>
     <div class="sheetw" id="sw"><div class="sheet" id="sheet"></div></div><style id="pg"></style>`;
   const set=sz=>{const n={a4:1,a5:2,a6:4}[sz],sh=$('sheet');sh.className='sheet '+sz;sh.innerHTML=one.repeat(n);
     $('pg').textContent=`@page{size:A4 ${sz==='a5'?'landscape':'portrait'};margin:0}`;
-    document.querySelectorAll('[data-sz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sz===sz));fit()};
+    document.querySelectorAll('[data-sz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sz===sz));fit();swash();document.fonts.ready.then(swash)};
   // on screen the sheet is scaled to fit; printing uses its real size
   const fit=()=>{const sh=$('sheet'),w=sh.offsetWidth,h=sh.offsetHeight,k=Math.min(1,(app.clientWidth-8)/w);sh.style.transform=`scale(${k})`;$('sw').style.width=w*k+'px';$('sw').style.height=h*k+'px'};
   document.querySelectorAll('[data-sz]').forEach(b=>b.onclick=()=>set(b.dataset.sz));addEventListener('resize',fit);
