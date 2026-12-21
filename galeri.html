@@ -137,7 +137,7 @@ const keadaan=()=>{if(demo)return 'demo';const t=tempoh(card.d.tarikh),n=Date.no
 const pageUrl=()=>`${location.origin}/g/${slug}`;
 const qrSvg=(text,cell=6)=>{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:cell,margin:2,scalable:true})};
 // a small square from Cloudinary for the grid, the full picture for viewing
-const kecil=u=>String(u).replace('/image/upload/','/image/upload/c_fill,w_420,h_420,q_auto,f_auto/');
+const kecil=u=>/^\/contoh-galeri\//.test(u)?u.replace(/\/(\d+)\.jpg$/,'/t$1.jpg'):String(u).replace('/image/upload/','/image/upload/c_fill,w_420,h_420,q_auto,f_auto/');
 const besar=u=>String(u).replace('/image/upload/','/image/upload/q_auto,f_auto/');
 
 async function load(){
@@ -290,7 +290,9 @@ async function muatTurun(b){const list=photos.filter(p=>!p.demo);if(!list.length
   if(!card||!card.galeri){app.innerHTML=`<p class="note">${esc(W.ms.tiada)}<br><small>${esc(W.en.tiada)}</small></p>`;return}
   L=card.d.bahasa==='en'?'en':'ms';T=W[L];document.documentElement.lang=L;
   if(qs.get('poster'))return poster();
-  if(demo){photos=['#5b2a2f','#3d4a2c','#6b5434','#2f3b4a','#4a2f45','#5a4a3a','#2f4a44','#4b3a2a'].map((bg,i)=>({id:'d'+i,demo:true,bg:`linear-gradient(135deg,${bg},#1b1513)`}));page();return}
+  // sample gallery: a few real-looking photos, the rest as placeholders
+  if(demo){const C=[['Kak Ina'],['Hafiz'],['Mak Long']].map(([nama],i)=>({id:'c'+i,url:`/contoh-galeri/${i+1}.jpg`,nama,w:1080,h:1080}));
+    photos=C.concat(['#2f3b4a','#4a2f45','#5a4a3a','#2f4a44','#4b3a2a'].map((bg,i)=>({id:'d'+i,demo:true,bg:`linear-gradient(135deg,${bg},#1b1513)`})));page();return}
   page();
   F.onSnapshot(F.query(F.collection(F.db,'weddings',slug,'galeri'),F.orderBy('at','desc'),F.limit(500)),s=>{
     const before=photos.length;photos=s.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.url);draw();if(photos.length>before&&window.__showNew)window.__showNew()},()=>{});
