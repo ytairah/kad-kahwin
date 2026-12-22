@@ -134,3 +134,7 @@ th{font-weight:500;color:var(--mute);font-size:12.5px;letter-spacing:.06em;text-
 .gsteps li span{font-size:14px;color:var(--mute)}
 
 .agpv{font-size:12.5px;line-height:1.55;color:var(--mute);background:rgba(0,0,0,.03);border-radius:10px;padding:9px 12px;margin-top:-4px}
+/* Jawi name fields (Batik) */
+.jwW .chip{border:1px dashed var(--line);background:#fff;border-radius:99px;min-height:44px;padding:6px 16px;font:500 14px/1 Jost,sans-serif;color:var(--wine);cursor:pointer}
+.jwK{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:8px;direction:rtl}.jwK[hidden]{display:none}
+.jwK button{min-height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;color:inherit;font-size:23px;line-height:1;cursor:pointer}.jwK .lb{grid-column:span 2;font:500 14px/1 Jost,sans-serif}

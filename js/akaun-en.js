@@ -121,6 +121,7 @@ const D={
   '+ Tambah acara':'+ Add item','Masa':'Time','Acara':'Item','Keterangan':'Description','Ikon':'Icon',
   'Tarikh akhir RSVP':'RSVP deadline','Bilangan maksimum orang bagi setiap RSVP':'Maximum people per RSVP',
   'Paparkan bahagian kod pakaian':'Show the dress code section','Tajuk':'Title','+ Tambah warna':'+ Add colour','Warna':'Colour','Nama warna':'Colour name',
+  'Nama Jawi pengantin perempuan':"Bride's name in Jawi",'Nama Jawi pengantin lelaki':"Groom's name in Jawi",'Nama panggilan, ditulis besar dalam kad. Isi kedua-duanya; jika kosong, nama Rumi dipaparkan.':'The short name, written large on the card. Fill in both; if left empty, the names appear in Rumi.','Papan kekunci Jawi':'Jawi keyboard','Jarak':'Space',
   'Gambar polaroid 1':'Polaroid photo 1','Gambar polaroid 2':'Polaroid photo 2','Gambar polaroid 3':'Polaroid photo 3','Jika tiada, huruf awal nama pengantin dipaparkan.':"If none, the couple's initials are shown.",
   'Gambar dalam bingkai oval':'Photo in the oval frame','Gambar pasangan atau pelamin. Jika tiada, gambar pelamin asal digunakan.':"A photo of the couple or the dais. If none, the default dais photo is used.",
   'Tiada':'None','Buang gambar':'Remove photo',
