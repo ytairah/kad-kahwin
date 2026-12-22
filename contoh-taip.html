@@ -25,7 +25,7 @@ body.kunci{overflow:hidden;height:100svh}
 .latar{left:0;top:calc(-620*var(--s));width:100%;height:calc(2540*var(--s));background:url(/img/taip/latar.jpg?v=1) 0 0/100% 100%}
 #video{left:0;top:calc(1095*var(--s));width:100%;height:calc(825*var(--s));object-fit:fill;-webkit-mask:linear-gradient(transparent 0,#000 7%);mask:linear-gradient(transparent 0,#000 7%)}
 #tingkap{left:calc(98*var(--s));width:calc(884*var(--s));top:-2000px;height:calc(2000px + 956*var(--s));overflow:hidden}
-#helai{position:absolute;left:0;right:0;bottom:0;background:var(--kertas) url(/img/taip/kertas.webp?v=1) 0 0/calc(512*var(--s));will-change:transform}
+#helai{position:absolute;left:0;right:0;bottom:0;background:var(--kertas) url(/img/taip/kertas.webp?v=2) 0 0/calc(512*var(--s));will-change:transform}
 .bar{left:0;top:calc(862*var(--s));width:100%;pointer-events:none}
 #tukul{left:calc(538*var(--s));top:calc(1070*var(--s));width:calc(7*var(--s));height:100px;transform-origin:50% 0;background:linear-gradient(90deg,#8d6a35,#f0d79a 45%,#8d6a35);border-radius:3px;opacity:0;pointer-events:none}
 .b{position:absolute;left:0;right:0;text-align:center;white-space:pre;line-height:1}
@@ -183,7 +183,7 @@ function lukis(ms){
 let auto_=0;
 function buka(){mula=true;document.body.classList.remove('kunci');document.body.classList.add('jalan')}
 $('#taip').onclick=()=>{hidupBunyi();vid.play().then(()=>{if(!main)vid.pause()}).catch(()=>{});buka();const z=brs.find(b=>b.el.textContent.includes('Assalam'));auto_=0;auto=(z.a-1)*PX};
-$('#biasa').onclick=()=>{terus=true;buka();siapTaip=JUM;const z=brs.find(b=>b.el.textContent.includes('Assalam'));scrollTo(0,(z.a-1)*PX)};
+$('#biasa').onclick=()=>{terus=true;ajak.textContent='Skrol untuk terus baca';buka();siapTaip=JUM;const z=brs.find(b=>b.el.textContent.includes('Assalam'));scrollTo(0,(z.a-1)*PX)};
 for(const e of['touchstart','wheel','keydown'])addEventListener(e,()=>{if(performance.now()>600)auto=0},{passive:true});
 helai.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new FormData(f),n=d.get('nama').trim();if(!n)return;
   const p=f.querySelector('.nota'),t=d.get('hadir')==='ya'?`Jumpa nanti, ${n}!`:`Terima kasih, ${n}.`;hidupBunyi();document.activeElement.blur();p.textContent='';let i=0;const j=setInterval(()=>{p.textContent=t.slice(0,++i);tak();if(i>=t.length){clearInterval(j);loceng()}},70)});
