@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Secret Garden · contoh</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a1d10">
+<link rel="icon" href="/brand/favicon.ico">
+<link rel="preload" as="image" href="/img/taman3/pintu.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Pinyon+Script&display=swap">
+<style>
+:root{--krim:#fff4dc;--tanah:#3a2a18;--ros:#72243a;--W:100vw;--H:100vh}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#2a1d10}
+body{color:var(--tanah);font:400 17px/1.45 "EB Garamond",Georgia,serif;-webkit-tap-highlight-color:transparent}
+body.kunci{overflow:hidden;height:100svh}
+#jalan{height:640vh;height:640lvh}
+.tepi{position:fixed;inset:0;background:url(/img/taman3/pintu.jpg) center/cover;filter:blur(26px) brightness(.6);transform:scale(1.15)}
+#pentas{position:fixed;top:0;left:50%;width:var(--W);height:var(--H);margin-left:calc(var(--W)/-2);overflow:hidden;isolation:isolate;background:#2a1d10 url(/img/taman3/pintu.jpg) center/cover}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.adegan{position:absolute;inset:0;z-index:20;pointer-events:none;visibility:hidden}
+#s0{text-align:center;color:var(--krim);text-shadow:0 2px 16px rgba(34,22,6,.85),0 0 4px rgba(34,22,6,.7)}
+#s0::before{content:"";position:absolute;inset:0 0 52%;background:linear-gradient(rgba(34,24,8,.62),rgba(34,24,8,.42) 62%,transparent)}
+#s0 div{position:absolute;left:0;right:0;top:7%}
+#s0 small{font-size:17px;font-weight:500;letter-spacing:.16em}
+#s0 h1{font:400 clamp(50px,calc(var(--H)*.082),80px)/1 "Pinyon Script",cursive;padding:.1em .1em 0}
+#s0 em{display:block;font:400 30px/1 "Pinyon Script",cursive}
+#s0 p{font-size:20px;letter-spacing:.14em;margin-top:12px}
+#s1{display:grid;place-items:center}
+.kaca{--o:0;position:relative;width:min(84%,390px);padding:26px 18px;text-align:center;text-shadow:0 0 8px rgba(255,250,236,.7)}
+.kaca>*{opacity:var(--o)}
+/* kaca duduk di lapisan sendiri supaya tepinya boleh pudar tanpa memudarkan tulisan */
+.kaca::before{content:"";position:absolute;z-index:-1;inset:-46px -30px;opacity:var(--o);background:rgba(252,243,222,.74);-webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);
+  --m1:linear-gradient(90deg,transparent,rgba(0,0,0,.5) 26px,#000 56px,#000 calc(100% - 56px),rgba(0,0,0,.5) calc(100% - 26px),transparent);--m2:linear-gradient(transparent,rgba(0,0,0,.5) 36px,#000 74px,#000 calc(100% - 74px),rgba(0,0,0,.5) calc(100% - 36px),transparent);
+  -webkit-mask-image:var(--m1),var(--m2);mask-image:var(--m1),var(--m2);-webkit-mask-composite:source-in;mask-composite:intersect}
+.kaca h2{white-space:nowrap;font:400 clamp(31px,calc(var(--W)*.091),40px)/1.15 "Pinyon Script",cursive;color:var(--ros);padding:.2em 0 .06em}
+.kaca p{text-wrap:balance}
+.kaca p+p,.kaca h2+p{margin-top:9px}
+.kaca .besar{font-size:19px;font-weight:500}
+.kaca i{color:#5e5c2d}
+#ajak{position:absolute;z-index:30;left:0;right:0;bottom:6%;text-align:center;border:0;background:none;width:100%;color:var(--ros);font:500 18px/1.4 "EB Garamond",Georgia,serif;cursor:pointer;transition:opacity .5s,visibility .5s}
+#ajak span{display:inline-block;padding:10px 24px 11px;border-radius:99px;background:rgba(253,245,226,.93);box-shadow:0 4px 18px rgba(30,16,4,.35)}
+#ajak svg{display:block;margin:2px auto 0;animation:turun 1.8s ease-in-out infinite}
+#ajak:focus-visible{outline:none}#ajak:focus-visible span{outline:2px solid var(--krim);outline-offset:3px}
+@keyframes turun{50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){#ajak svg{animation:none}}
+</style>
+</head>
+<body class="kunci">
+<div class="tepi"></div>
+<main id="pentas">
+  <canvas id="gambar" aria-hidden="true"></canvas>
+  <section class="adegan" id="s0"><div>
+    <small>Walimatul Urus</small>
+    <h1>Irfan</h1><em>&amp;</em><h1 style="padding-top:0">Nadia</h1>
+    <p>17 April 2027</p>
+  </div></section>
+  <section class="adegan" id="s1"><div class="kaca">
+    <p><i>Assalamualaikum dan salam sejahtera</i></p>
+    <p class="besar">Zulkifli bin Osman<br>&amp; Rohana binti Yusof</p>
+    <p>Dengan penuh kesyukuran, kami menjemput tuan dan puan ke majlis perkahwinan putera kami</p>
+    <h2>Irfan bin Zulkifli</h2>
+    <p style="margin:0"><i>dengan pasangannya</i></p>
+    <h2>Nadia binti Hakim</h2>
+  </div></section>
+  <button id="ajak" disabled><span>Menyiapkan taman…</span></button>
+</main>
+<div id="jalan"></div>
+
+<script>
+const $=s=>document.querySelector(s),R='/img/taman3/',VER='?v=1';
+const tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const had=(v,a=0,b=1)=>v<a?a:v>b?b:v,licin=(a,b,v)=>{v=had((v-a)/(b-a));return v*v*(3-2*v)};
+const cv=$('#gambar'),cx=cv.getContext('2d',{alpha:true});
+let W=0,H=0,dpr=1;
+function ukur(){
+  const w=innerWidth,h=$('.tepi').clientHeight;if(w===ukur.w&&Math.abs(h-H)<130)return;ukur.w=w;
+  H=h;W=Math.min(w,Math.round(h*.62));const s=document.documentElement.style;s.setProperty('--W',W+'px');s.setProperty('--H',H+'px');
+  dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);lukisan=-1;
+}
+let lukisan=-1;ukur();addEventListener('resize',ukur);
+
+/* ---------- filem yang digerakkan oleh skrol ----------
+   Bingkai dibuka sekumpulan (12) di sekitar kedudukan tetamu sahaja, supaya ingatan telefon tidak penuh. */
+class Filem{
+  constructor(n){this.n=n;this.b=new Map;this.kerja=false;this.mahu=0}
+  async mula(kemajuan){
+    let jenis=null;
+    if('VideoDecoder'in window)for(const[x,c]of[['v','vp09.00.31.08'],['h','avc1.640028']]){
+      try{if((await VideoDecoder.isConfigSupported({codec:c,codedWidth:720,codedHeight:1280})).supported){jenis=x;break}}catch(_){}}
+    if(jenis&&!/video/.test(location.hash)){
+      const d=await ambil(R+this.n+'-'+jenis+'.bin'+VER,kemajuan),n=new DataView(d).getUint32(0,true);
+      this.k=JSON.parse(new TextDecoder().decode(new Uint8Array(d,4,n)));this.jum=this.k.s.length;
+      let p=4+n;this.d=this.k.s.map(s=>{const u=new Uint8Array(d,p,s);p+=s;return u});
+      await this.buka(0);
+    }else{ // pelayar lama: gerakkan video biasa
+      const d=await ambil(R+this.n+'.mp4'+VER,kemajuan),v=this.v=document.createElement('video');
+      v.muted=v.playsInline=true;v.preload='auto';v.src=URL.createObjectURL(new Blob([d],{type:'video/mp4'}));
+      await new Promise((ya,tak)=>{v.onloadeddata=ya;v.onerror=()=>tak(Error('video'))});this.jum=Math.round(v.duration*12);
+    }
+  }
+  async buka(g){ // satu kumpulan bingkai
+    const G=this.k.g,a=g*G,z=Math.min(this.jum,a+G),janji=[];let silap;
+    const dc=new VideoDecoder({output:f=>{const i=Math.round(f.timestamp/1e5);janji.push(createImageBitmap(f).then(b=>{this.b.get(i)?.close();this.b.set(i,b)}).finally(()=>f.close()))},error:e=>silap=e});
+    dc.configure({codec:this.k.codec,codedWidth:this.k.w,codedHeight:this.k.h,optimizeForLatency:true});
+    for(let i=a;i<z;i++)dc.decode(new EncodedVideoChunk({type:i===a?'key':'delta',timestamp:i*1e5,data:this.d[i]}));
+    await dc.flush();await Promise.all(janji);dc.close();if(silap)throw silap;
+  }
+  async sedia(){
+    if(this.v||this.kerja)return;this.kerja=true;
+    try{for(;;){
+      const G=this.k.g,n=Math.ceil(this.jum/G),g=Math.min(n-1,Math.floor(this.mahu/G)),arah=(this.mahu%G)/G>.5?1:-1;
+      for(const[i,b]of this.b)if(Math.abs(Math.floor(i/G)-g)>1){b.close();this.b.delete(i)}
+      const c=[g,g+arah,g-arah].find(x=>x>=0&&x<n&&!this.b.has(Math.min(this.jum,x*G+G)-1));
+      if(c===undefined)break;await this.buka(c);
+    }}catch(e){console.error(e)}this.kerja=false;
+  }
+  dekat(i){for(let k=0;k<14;k++){if(this.b.has(i-k))return this.b.get(i-k);if(this.b.has(i+k))return this.b.get(i+k)}}
+  lukis(t){ // t: kedudukan bingkai, pecahan dibaurkan
+    this.mahu=t;
+    if(this.v){const s=Math.min(this.v.duration-.02,t/12);if(!this.v.seeking&&Math.abs(this.v.currentTime-s)>.03)this.v.currentTime=s;tutup(this.v,720,1280,1);return}
+    this.sedia();const i=Math.floor(t),f=t-i,a=this.dekat(i);if(!a)return;
+    tutup(a,a.width,a.height,1);const b=this.b.get(i+1);if(b&&f>.02&&this.b.has(i))tutup(b,b.width,b.height,f);
+  }
+}
+function tutup(im,w,h,a){const k=Math.max(cv.width/w,cv.height/h);cx.globalAlpha=a;cx.drawImage(im,(cv.width-w*k)/2,(cv.height-h*k)/2,w*k,h*k);cx.globalAlpha=1}
+async function ambil(u,kemajuan){
+  const r=await fetch(u);if(!r.ok)throw Error(u+r.status);const n=+r.headers.get('content-length'),b=r.body.getReader(),p=[];let s=0;
+  for(;;){const{done,value}=await b.read();if(done)break;p.push(value);s+=value.length;if(n)kemajuan(Math.min(1,s/n))}
+  const o=new Uint8Array(s);let q=0;for(const x of p){o.set(x,q);q+=x.length}return o.buffer;
+}
+
+/* ---------- habuk cahaya dan kelopak: taman tetap hidup walaupun skrol berhenti ---------- */
+const glo=document.createElement('canvas');glo.width=glo.height=48;{const g=glo.getContext('2d'),r=g.createRadialGradient(24,24,0,24,24,24);r.addColorStop(0,'rgba(255,240,200,1)');r.addColorStop(.3,'rgba(255,222,150,.45)');r.addColorStop(1,'rgba(255,205,120,0)');g.fillStyle=r;g.fillRect(0,0,48,48)}
+const habuk=Array.from({length:tenang?0:30},()=>({x:Math.random(),y:Math.random(),d:.4+Math.random()*1.2,f:Math.random()*6.3}));
+function hidup(t,dt,k,gerak){
+  if(k<.01)return;cx.globalCompositeOperation='lighter';
+  for(const c of habuk){c.y-=dt*.014*c.d;if(c.y<-.05){c.y=1.05;c.x=Math.random()}
+    const z=1+gerak*c.d*.5,x=((c.x-.5)*z+.5)*cv.width+Math.sin(t*.5+c.f)*14*dpr,y=((c.y-.42)*z+.42)*cv.height+Math.cos(t*.4+c.f)*8*dpr,r=(c.d>1.2?7:3.2)*c.d*dpr;
+    cx.globalAlpha=k*(.25+.55*Math.sin(t*.9*c.d+c.f)**2)*(c.d>1.2?.5:1);cx.drawImage(glo,x-r,y-r,r*2,r*2)}
+  cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+}
+
+/* ---------- jalan ---------- */
+const filem=new Filem('pintu'),AKHIR=.74;let kini=0,akhir=0,siap=false;
+history.scrollRestoration='manual';scrollTo(0,0);
+const panjang=()=>document.documentElement.scrollHeight-innerHeight;
+function lukis(ms){
+  const t=ms/1000,dt=Math.min(.05,t-akhir||.016);akhir=t;
+  const p=had(scrollY/panjang()),sas=Math.round(had(p/AKHIR)*(filem.jum-1)); // berhenti tepat pada satu bingkai supaya tajam
+  kini+=(sas-kini)*(tenang?1:1-Math.exp(-dt*8));if(Math.abs(sas-kini)<.01)kini=sas;
+  const q=kini/(filem.jum-1);
+  filem.lukis(kini);hidup(t,dt,licin(.2,.6,q),q);
+  const a=licin(.6,.74,q)*(1-licin(.79,.84,p)),b=licin(.86,.93,p),s0=$('#s0'),s1=$('#s1');
+  s0.style.visibility=a>.01?'visible':'hidden';s0.style.opacity=a;s0.firstElementChild.style.transform=`translateY(${(1-licin(.6,.74,q))*18}px)`;
+  s1.style.visibility=b>.01?'visible':'hidden';s1.firstElementChild.style.setProperty('--o',b);s1.style.transform=`scale(${.94+.06*b})`;
+  const j=$('#ajak');if(q>.03!==j._h){j._h=q>.03;j.style.opacity=j._h?0:1;j.style.visibility=j._h?'hidden':'visible'}
+  requestAnimationFrame(lukis);
+}
+/* sentuh butang: berjalan sendiri masuk ke taman */
+let auto=0;const henti=()=>{cancelAnimationFrame(auto);auto=0};
+$('#ajak').onclick=()=>{const a=scrollY,z=panjang()*.76,m=performance.now(),l=tenang?1:7500;
+  const f=n=>{const k=had((n-m)/l);scrollTo(0,a+(z-a)*(k<.5?2*k*k:1-2*(1-k)**2));if(k<1)auto=requestAnimationFrame(f)};auto=requestAnimationFrame(f)};
+for(const e of['touchstart','wheel','keydown'])addEventListener(e,henti,{passive:true});
+
+filem.mula(k=>{$('#ajak span').textContent=`Menyiapkan taman… ${Math.round(k*100)}%`}).then(()=>{
+  siap=true;document.body.classList.remove('kunci');const j=$('#ajak');j.disabled=false;
+  j.innerHTML='<span>Skrol untuk buka pintu<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l9 8 9-8"/></svg></span>';
+  requestAnimationFrame(lukis);
+}).catch(e=>{console.error(e);$('#ajak span').textContent='Taman tidak dapat dibuka. Cuba muat semula halaman.'});
+</script>
+</body>
+</html>
