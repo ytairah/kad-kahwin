@@ -36,7 +36,12 @@ body.kunci{overflow:hidden;height:100svh}
 .nama em{display:block;font:400 34px/1.1 "Pinyon Script",cursive}
 .nama p{position:absolute;left:0;right:0;top:59%;font-size:20px;letter-spacing:.14em}
 /* kaca berkabus */
-.kaca{width:min(84%,400px);padding:30px 24px 28px;text-align:center;border-radius:22px;background:linear-gradient(160deg,rgba(38,46,24,.5),rgba(24,30,14,.62));-webkit-backdrop-filter:blur(13px) saturate(1.25);backdrop-filter:blur(13px) saturate(1.25);border:1px solid rgba(255,246,230,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 18px 50px rgba(8,12,2,.4)}
+.kaca{--o:0;position:relative;width:min(84%,400px);padding:30px 20px 28px;text-align:center;text-shadow:0 1px 6px rgba(16,20,8,.55)}
+.kaca>*{opacity:var(--o)}
+/* kaca duduk di lapisan sendiri supaya tepinya boleh pudar tanpa memudarkan tulisan */
+.kaca::before{content:"";position:absolute;z-index:-1;inset:-46px -30px;opacity:var(--o);background:rgba(28,35,17,.6);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  --m1:linear-gradient(90deg,transparent,rgba(0,0,0,.5) 26px,#000 56px,#000 calc(100% - 56px),rgba(0,0,0,.5) calc(100% - 26px),transparent);--m2:linear-gradient(transparent,rgba(0,0,0,.5) 36px,#000 76px,#000 calc(100% - 76px),rgba(0,0,0,.5) calc(100% - 36px),transparent);
+  -webkit-mask-image:var(--m1),var(--m2);mask-image:var(--m1),var(--m2);-webkit-mask-composite:source-in;mask-composite:intersect}
 .kaca h2{white-space:nowrap;font:400 clamp(31px,calc(var(--W)*.091),40px)/1.15 "Pinyon Script",cursive;padding:.22em 0 .08em}
 .kaca p{text-wrap:balance}
 .kaca p+p,.kaca h2+p{margin-top:10px}
@@ -76,7 +81,7 @@ body.kunci{overflow:hidden;height:100svh}
     <p>17 April 2027</p>
   </div></section>
 
-  <section class="adegan" id="s1"><div class="kaca" style="opacity:0">
+  <section class="adegan" id="s1"><div class="kaca">
     <p><i>Assalamualaikum dan salam sejahtera</i></p>
     <p class="besar">Zulkifli bin Osman<br>&amp; Rohana binti Yusof</p>
     <p>Dengan penuh kesyukuran, kami menjemput tuan dan puan ke majlis perkahwinan putera kami</p>
@@ -85,7 +90,7 @@ body.kunci{overflow:hidden;height:100svh}
     <h2>Nadia binti Hakim</h2>
   </div></section>
 
-  <section class="adegan" id="s2"><div class="kaca" style="opacity:0">
+  <section class="adegan" id="s2"><div class="kaca">
     <p>Ya Allah, berkatilah majlis ini. Satukanlah hati kedua mempelai dengan kasih sayang, dan kurniakanlah mereka rumah tangga yang bahagia hingga ke syurga.</p>
     <h2>Terima kasih</h2>
     <p>Kehadiran anda melengkapkan taman kami.</p>
@@ -224,7 +229,7 @@ function lukis(ms){
     const d=cam-z;let o=1-licin(.18,.75,Math.abs(d));
     if(i===0)o*=mulaNama?licin(0,1.4,t-mulaNama):0;
     kot.style.visibility=o<.01?'hidden':'visible';if(o<.01)return;
-    isi.style.opacity=o;
+    i?isi.style.setProperty('--o',o):isi.style.opacity=o;
     const muncul=i===0?.94+.06*licin(0,1.8,t-mulaNama):1;
     kot.style.transform=`scale(${(d<0?1+d*.32:1+d*.5)*muncul})`;
     if(i===0)kot.style.filter=o<.99&&!tenang?`blur(${(1-o)*7}px)`:'none';
