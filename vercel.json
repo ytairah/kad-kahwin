@@ -42,6 +42,11 @@
       "permanent": false
     },
     {
+      "source": "/contoh-taman3",
+      "destination": "/contoh?tpl=taman",
+      "permanent": false
+    },
+    {
       "source": "/:path((?!api/).*)",
       "has": [
         {

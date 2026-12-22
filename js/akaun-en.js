@@ -141,6 +141,7 @@ const D={
   'Jemputan dalam bentuk piring hitam: setiap trek satu bahagian majlis.':'An invitation shaped like a vinyl record: each track is one part of the event.',
   'Tetamu bantu pengantin ketuk pintu, kemudian berjalan ke majlis. Ada senarai hadiah Shopee.':'Guests help the couple knock on the door, then walk to the event. Includes a Shopee gift list.',
   'Sampul pos di peti surat depan rumah, dibuka seperti surat yang sampai.':'A posted envelope in the letterbox, opened like a letter that just arrived.',
+  'Tetamu buka pagar dan berjalan dalam taman mawar sampai ke pelamin. Setiap sentuhan menumbuhkan bunga.':'Guests open the gate and walk through a rose garden to the dais. Every touch grows a flower.',
   'Tetamu tolong pengantin taip surat jemputan. Peta, RSVP dan hadiah terus atas kertas.':'Guests help the couple type the invitation. Map, RSVP and gifts are right on the paper.',
   'Pengantin naik kapcai berhias; jalan bergerak mengikut tatal skrin.':'The couple ride a decorated kapcai; the road moves as you scroll.',
   // RSVP
