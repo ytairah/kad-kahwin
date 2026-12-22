@@ -148,6 +148,7 @@ const D={
   'Kereta pengantin lalu atas kad, reben mengikut skrol tetamu. Boleh letak gambar anda dalam polaroid.':'The wedding car drives over the card, and a ribbon follows your guests as they scroll. Your own photos can go in the polaroids.',
   'Bunga batik terbuka dari tengah, kemudian nama pengantin keluar perlahan dalam tulisan Jawi.':'Batik flowers part from the middle, then your names appear slowly in Jawi script.',
   'Sampul berlapik bunga dengan cop lilin. Nama pengantin ditulis perlahan di depan mata tetamu.':'A flower-lined envelope with a wax seal. The couple\'s names are written slowly before your guests\' eyes.',
+  'Skrin tetamu bertukar jadi telefon pengantin. Setiap app satu bahagian majlis.':"The guest's screen turns into the couple's phone. Every app is one part of the day.",
   'Tetamu buka pagar dan berjalan dalam taman mawar sampai ke pelamin. Setiap sentuhan menumbuhkan bunga.':'Guests open the gate and walk through a rose garden to the dais. Every touch grows a flower.',
   'Tetamu tolong pengantin taip surat jemputan. Peta, RSVP dan hadiah terus atas kertas.':'Guests help the couple type the invitation. Map, RSVP and gifts are right on the paper.',
   'Pengantin naik kapcai berhias; jalan bergerak mengikut tatal skrin.':'The couple ride a decorated kapcai; the road moves as you scroll.',

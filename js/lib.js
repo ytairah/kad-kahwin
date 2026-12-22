@@ -65,6 +65,7 @@ export const TEMPLATES=[
   ['bonceng','Bonceng','Pengantin naik kapcai berhias; jalan bergerak mengikut tatal skrin.'],
   ['taip','Typewriter','Tetamu tolong pengantin taip surat jemputan. Peta, RSVP dan hadiah terus atas kertas.'],
   ['taman','Secret Garden','Tetamu buka pagar dan berjalan dalam taman mawar sampai ke pelamin. Setiap sentuhan menumbuhkan bunga.'],
+  ['telefon','Telefon Pengantin','Skrin tetamu bertukar jadi telefon pengantin. Setiap app satu bahagian majlis.'],
   ['melur','Melur','Sampul berlapik bunga dengan cop lilin. Nama pengantin ditulis perlahan di depan mata tetamu.'],
   ['kereta','Kereta Pengantin','Kereta pengantin lalu atas kad, reben mengikut skrol tetamu. Boleh letak gambar anda dalam polaroid.'],
   ['batik','Batik','Bunga batik terbuka dari tengah, kemudian nama pengantin keluar perlahan dalam tulisan Jawi.']

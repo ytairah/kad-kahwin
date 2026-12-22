@@ -350,7 +350,10 @@ const T=[
   tags:{en:['Typewriter','Tap to type','Letter'],ms:['Mesin taip','Tekan & taip','Surat']}},
  {k:'taman',n:'Secret Garden',c:'#E3A3A8',cat:['interactive'],b:['new'],p:[69,89],
   en:'Guests open the gate and walk through a painted rose garden to the wedding dais. Every touch grows a flower.',ms:'Tetamu buka pagar dan berjalan dalam taman mawar sampai ke pelamin. Setiap sentuhan menumbuhkan bunga.',
-  tags:{en:['Rose garden','Walk to the dais','Touch to bloom'],ms:['Taman mawar','Jalan ke pelamin','Sentuh & kembang']}}
+  tags:{en:['Rose garden','Walk to the dais','Touch to bloom'],ms:['Taman mawar','Jalan ke pelamin','Sentuh & kembang']}},
+ {k:'telefon',n:'Telefon Pengantin',c:'#8B729C',cat:['interactive','music'],b:['new'],p:[69,89],
+  en:"A guest's screen turns into the couple's own phone. They swipe to unlock, and every app is one part of the day.",ms:'Skrin tetamu bertukar jadi telefon pengantin. Leret untuk buka, dan setiap app satu bahagian majlis.',
+  tags:{en:['Lock screen','Apps','8 colours'],ms:['Lock screen','App','8 warna']}}
 ].filter(t=>!t.sorok);
 const L=(en,ms)=>`<span data-lang="en">${en}</span><span data-lang="ms">${ms}</span>`;
 const BADGE={interactive:L('Interactive','Interaktif'),classic:L('Classic','Klasik'),music:L('Music','Muzik'),new:L('New','Baru')};
