@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#7c1027">
 <link rel="icon" href="/brand/favicon.ico">
 <link rel="preload" as="image" href="/img/taip/latar.jpg?v=1">
+<link rel="preload" as="image" href="/img/taip/kertas-mula.jpg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap">
@@ -59,20 +60,19 @@ body.kunci{overflow:hidden;height:100svh}
 .jalan #bunyi{display:grid}
 #bunyi svg{width:22px}
 #bunyi[aria-pressed=false] .g{display:none}#bunyi[aria-pressed=true] .x{display:none}
-/* penutup: pandangan turun ke meja, sampul dicop */
-#cop{position:absolute;inset:0;z-index:7;visibility:hidden;overflow:hidden;--f:0px;-webkit-mask:linear-gradient(transparent,#000 var(--f));mask:linear-gradient(transparent,#000 var(--f))}
-#cop>.alas,#cop>video{position:absolute;top:0;left:calc(-40*var(--s));width:calc(1080*var(--s))}
-#cop>.alas{height:calc(2480*var(--s));background:url(/img/taip/cop-mula.jpg?v=1) 0 0/100% 100%}
-#cop.siap>.alas{background-image:url(/img/taip/cop-akhir.jpg?v=1)}
-#cop>video{height:calc(1920*var(--s));-webkit-mask:linear-gradient(#000 92%,transparent);mask:linear-gradient(#000 92%,transparent)}
-#cop::after{content:"";position:absolute;left:0;right:0;bottom:0;top:calc(1360*var(--s));background:linear-gradient(transparent,rgba(74,16,14,.62) 45%);opacity:0;transition:opacity .8s}
-#cop.siap::after{opacity:1}
-#salam{position:absolute;z-index:2;left:0;right:0;top:calc(1360*var(--s));bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff4dc;text-align:center;padding-bottom:env(safe-area-inset-bottom)}
-#salam p{min-height:1.1em;line-height:1.1;font-size:clamp(27px,calc(84*var(--s)),40px)}
-#salam small{font-size:16px}
-#salam small,#salam button{opacity:0;transition:opacity .8s}
-#salam.k small,#salam.k button{opacity:1}
-#salam button{min-height:44px;border:0;background:none;color:inherit;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:4px 16px 0}
+/* filem: kertas masuk di awal, surat ditarik keluar di akhir. Tulisan tetap HTML dan menumpang gerak kertas */
+.filem{left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 2.4%);mask:linear-gradient(transparent,#000 2.4%)}
+#sambung{left:0;top:0;transform-origin:0 0;width:calc(884*var(--s));background:var(--kertas);display:none}
+.main-filem #sambung{display:block}
+#sambung.pj{z-index:1;-webkit-mask:linear-gradient(#000 calc(100% - 140*var(--s)),transparent);mask:linear-gradient(#000 calc(100% - 140*var(--s)),transparent)}
+#set>#tingkap{z-index:2}#set>.bar,#set>#tukul{z-index:3}
+.main-filem .filem.k{opacity:1}
+.main-filem .bar,.main-filem #tukul{visibility:hidden}
+.main-filem #helai{background:none}
+#tingkap{transform-origin:50% calc(2000px + 78*var(--s))}
+#set.cair .filem.k{transition:opacity .32s;opacity:0}
+#lagi{position:fixed;z-index:9;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:auto;min-height:44px;padding:12px 22px 8px;border:0;border-radius:99px;background:rgba(124,16,39,.94);color:#fff2d8;font:inherit;font-size:16px;white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+#lagi.k{opacity:1;visibility:visible}
 #ajak{position:fixed;z-index:8;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:9px 18px 6px;border-radius:99px;background:rgba(124,16,39,.92);color:#fff2d8;font-size:15px;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
 #ajak.k{opacity:1}
 </style>
@@ -80,17 +80,19 @@ body.kunci{overflow:hidden;height:100svh}
 <body class="kunci">
 <div class="tepi"></div><div id="tinggi"></div>
 <main id="pentas">
-  <div id="set">
+  <div id="set" class="main-filem">
     <div class="latar"></div>
     <video id="video" muted playsinline loop preload="auto" poster="/img/taip/tangan.jpg?v=1" src="/img/taip/tangan.mp4?v=1" aria-hidden="true" tabindex="-1"></video>
+    <div id="sambung"></div>
+    <video class="filem k" id="masuk" muted playsinline preload="auto" poster="/img/taip/kertas-mula.jpg?v=1" src="/img/taip/masuk.mp4?v=1" aria-hidden="true" tabindex="-1"></video>
+    <video class="filem" id="keluar" muted playsinline preload="none" src="/img/taip/keluar.mp4?v=1" aria-hidden="true" tabindex="-1"></video>
     <div id="tingkap"><div id="helai">
       <div id="mula"><p>Ada surat untuk anda</p><button class="bt isi" id="taip">Mula menaip</button><button class="teks" id="biasa">Baca terus tanpa menaip</button></div>
     </div></div>
     <img class="bar" src="/img/taip/bar.webp?v=1" alt="">
     <div id="tukul"></div>
   </div>
-  <section id="cop" aria-label="Penutup"><div class="alas"></div><video id="vcop" muted playsinline preload="none" src="/img/taip/cop.mp4?v=1" aria-hidden="true" tabindex="-1"></video>
-    <div id="salam"><p aria-label="Jumpa di sana!"></p><small>Sabtu, 17 April 2027</small><button>Baca semula surat</button></div></section>
+  <button id="lagi">Baca semula surat</button>
   <div id="ajak">Skrol untuk terus menaip</div>
   <button id="bunyi" aria-pressed="true" aria-label="Bunyi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z"/><path class="g" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
 </main>
@@ -118,11 +120,11 @@ const SURAT=[
  ['ATUR CARA',1.15,'ros'],['11.00  Ketibaan tetamu ',1],['12.30  Ketibaan mempelai',1],['1.00   Makan beradab   ',1],['4.00   Majlis bersurai ',1],1.6,
  ['SUDI HADIR?',1.15,'ros'],.3,{b:'t-rsvp'},1.6,
  ['SENARAI HADIAH',1.15,'ros'],['Tanda satu jika sudi',.92],.2,{b:'t-hadiah'},1.6,
- ['Kehadiran dan doa tuan puan amat kami hargai',1],.8,['Salam sayang,',1],['Irfan & Nadia',1.7,'ros'],1.2];
+ 5,['Kehadiran dan doa tuan puan amat kami hargai',1],1,['Salam sayang,',1],['Irfan & Nadia',1.9,'ros'],1,['Jumpa di sana!',1.3],5.2];
 
 const helai=$('#helai'),vid=$('#video'),tukul=$('#tukul'),ajak=$('#ajak');
 let W,H,s,brs=[],JUM=0,TINGGI=0,cetak=0,pos=0,siapTaip=0,terus=false,mula=false;
-const PX=7,TUTUP=1000,cukur=document.createElement('canvas').getContext('2d');
+const PX=7,TUTUP=420,cukur=document.createElement('canvas').getContext('2d');
 function ukur(paksa){
   // tinggi penuh telefon semasa bar alamat tersorok, supaya tiada ruang kosong di bawah
   const w=innerWidth,h=Math.max($('#tinggi').clientHeight,innerHeight);
@@ -182,24 +184,33 @@ function tangan(laju,t){
 }
 let tk=0;function pukul(x){const dx=x+98*s-541*s,dy=(1070-884)*s;tukul.style.height=Math.hypot(dx,dy)+'px';tukul.style.transform=`rotate(${Math.PI+Math.atan2(dx,dy)}rad)`;tukul.style.opacity=1;tk=3}
 
-/* ---------- penutup: pandangan turun ke meja, kemudian cop ditekan sekali ---------- */
-const cop=$('#cop'),vc=$('#vcop'),salam=$('#salam'),set=$('#set');let kc=0,capai=0,bCop=0,tSalam=0;
-const HENTAK=2.4,KILAU=6.3;
-function tup(){if(!ac||bisu)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.16);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.24);o.connect(g).connect(ac.destination);o.start();o.stop(t+.26)}
-function kilau(){if(!ac||bisu)return;[1047,1319,1568,2093,2637].forEach((f,i)=>{const t=ac.currentTime+i*.09,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.055,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.15)})}
-function salamKan(){if(capai>=2)return;capai=2;cop.classList.add('siap');const p=salam.firstElementChild,t='Jumpa di sana!';let i=0;clearInterval(tSalam);tSalam=setInterval(()=>{p.textContent=t.slice(0,++i);if(t[i-1]!==' ')tak();if(i>=t.length){clearInterval(tSalam);salam.classList.add('k');loceng()}},85)}
-function semula(){capai=bCop=0;clearInterval(tSalam);cop.classList.remove('siap');salam.classList.remove('k');salam.firstElementChild.textContent='';vc.pause();if(vc.readyState)vc.currentTime=0;vc.style.visibility=''}
-function penutup(dt){
-  if(siapTaip>JUM*.55&&vc.preload==='none'){vc.preload='auto';vc.load();for(const n of['mula','akhir'])new Image().src='/img/taip/cop-'+n+'.jpg?v=1'}
-  const sk=pos>=JUM-.05?had((scrollY-JUM*PX)/(TUTUP-60)):0;kc+=(sk-kc)*(tenang?1:1-Math.exp(-dt*9));if(Math.abs(sk-kc)<.001)kc=sk;
-  if(kc===penutup.k)return jaga();penutup.k=kc;const k=kc*kc*(3-2*kc);
-  set.style.transform=k?`translateY(${-k*H*.9}px)`:'';cop.style.visibility=k>0?'visible':'hidden';cop.style.transform=`translateY(${(1-k)*H}px)`;cop.style.setProperty('--f',(1-k)*150+'px');jaga()}
-function jaga(){
-  if(kc<.15&&capai)semula();
-  if(kc>.93&&!capai){capai=1;if(tenang){vc.style.visibility='hidden';salamKan()}else{vc.playbackRate=1.25;vc.play().catch(()=>{vc.style.visibility='hidden';salamKan()})}}
-  if(capai===1){const t=vc.currentTime;if(bCop<1&&t>=HENTAK){bCop=1;tup()}if(bCop<2&&t>=KILAU){bCop=2;kilau()}if(vc.ended||t>7.6)salamKan()}}
-vc.onerror=()=>{vc.style.visibility='hidden';if(capai===1)salamKan()};
-salam.querySelector('button').onclick=()=>scrollTo({top:0,behavior:tenang?'auto':'smooth'});
+/* ---------- filem: jejak kertas setiap bingkai [tengah x, atas y, skala] dalam piksel lukisan ---------- */
+const JEJAK=[[540.0,-302.0,1.069],[540.0,-302.0,1.069],[540.0,-302.0,1.069],[540.0,-302.0,1.069],[540.0,-302.0,1.069],[540.0,-302.0,1.069],[540.0,-302.0,1.069],[540.0,-302.0,1.069],[540.0,-301.9,1.069],[540.0,-301.7,1.069],[540.0,-301.0,1.069],[540.0,-299.8,1.069],[540.0,-297.8,1.069],[540.0,-295.0,1.069],[540.0,-291.4,1.068],[540.0,-286.9,1.067],[540.0,-281.6,1.066],[540.0,-275.3,1.065],[540.0,-268.1,1.064],[540.0,-259.6,1.064],[540.0,-249.7,1.063],[540.0,-238.1,1.062],[540.0,-225.0,1.062],[540.0,-210.9,1.061],[540.0,-196.2,1.059],[540.0,-181.4,1.057],[540.0,-166.3,1.055],[540.0,-151.0,1.052],[540.0,-135.4,1.048],[540.0,-119.5,1.044],[540.0,-103.7,1.04],[540.0,-88.2,1.035],[540.0,-72.9,1.03],[540.0,-57.7,1.025],[540.0,-42.6,1.02],[540.0,-26.8,1.016],[540.0,-8.4,1.012],[540.0,14.7,1.008],[540.0,40.5,1.005],[540.0,62.9,1.003],[540.0,79.3,1.002],[540.0,92.4,1.001],[540.0,105.6,1.001],[540.0,118.8,1.001],[540.0,130.7,1.0],[540.0,140.5,1.0],[540.0,147.0,1.0],[540.0,147.7,1.0],[540.0,140.5,1.0],[540.0,127.2,1.0],[540.0,112.4,1.0],[540.0,99.7,1.0],[540.0,89.9,1.0],[540.0,83.6,1.0],[540.0,80.7,1.0],[540.0,79.7,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0]],set=$('#set'),masuk=$('#masuk'),keluar=$('#keluar'),sambung=$('#sambung');
+let adegan='tunggu',bunyiF=0;                  // tunggu > masuk > taip > keluar > habis
+function tumpang(i){const j=had(i,0,JEJAK.length-1),a=JEJAK[Math.floor(j)],b=JEJAK[Math.ceil(j)],f=j%1,m=k=>a[k]+(b[k]-a[k])*f,x=m(0),y=m(1),z=m(2);
+  $('#tingkap').style.transform=`translate(${(x-540)*s}px,${(y-78)*s}px) scale(${z})`;
+  // di penutup surat sudah panjang: kertas bersambung hingga ke luar skrin
+  const pj=adegan==='keluar'||adegan==='habis',a0=pj?-1100:y;sambung.classList.toggle('pj',pj);
+  sambung.style.transform=`translate(${(x-442*z)*s}px,${a0*s}px) scaleX(${z})`;sambung.style.height=Math.max(0,(pj?Math.max(y,0)+210:60)-a0)*s+'px'}
+function pakai(v){for(const e of[masuk,keluar])e.classList.toggle('k',e===v);set.classList.remove('cair');set.classList.toggle('main-filem',!!v)}
+function lepas(){set.classList.add('cair');set.classList.remove('main-filem');$('#tingkap').style.transform='';setTimeout(()=>{if(adegan==='taip')pakai(null)},340)}
+const nada=(f0,f1,l,v,j='sine')=>{if(!ac||bisu)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=j;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+l);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g).connect(ac.destination);o.start();o.stop(t+l)};
+function gesel(l,v,a,b){if(!ac||bisu)return;const n=ac.createBufferSource(),B=ac.createBuffer(1,ac.sampleRate*l,ac.sampleRate),d=B.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length)*(.6+.4*Math.sin(i/ac.sampleRate*260));n.buffer=B;const f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;f.type='bandpass';f.Q.value=.7;f.frequency.setValueAtTime(a,t);f.frequency.linearRampToValueAtTime(b,t+l);g.gain.value=v;n.connect(f).connect(g).connect(ac.destination);n.start()}
+const krrk=()=>{for(let i=0;i<6;i++)setTimeout(()=>nada(900,300,.03,.09,'square'),i*55)};
+function mainkan(v,nama){adegan=nama;bunyiF=0;pakai(v);v.currentTime=0;v.playbackRate=1;v.play().catch(()=>{tamatFilem()})}
+function tamatFilem(){if(adegan==='masuk'){adegan='taip';loceng();lepas();const f=lepasMasuk;lepasMasuk=null;f&&f()}else if(adegan==='keluar'){adegan='habis';$('#lagi').classList.add('k')}}
+let lepasMasuk=null;
+function filem(){
+  if(adegan==='tunggu'){tumpang(0);return}
+  if(siapTaip>JUM*.4&&keluar.preload==='none'){keluar.preload='auto';keluar.load()}
+  const lepasHujung=pos>=JUM-.05?scrollY-JUM*PX:0;
+  if(adegan==='taip'&&lepasHujung>150){if(tenang){adegan='habis';$('#lagi').classList.add('k')}else{if(keluar.preload==='none')keluar.preload='auto';mainkan(keluar,'keluar')}}
+  else if((adegan==='keluar'||adegan==='habis')&&lepasHujung<60){keluar.pause();adegan='taip';$('#lagi').classList.remove('k');lepas()}
+  if(adegan==='masuk'){const i=masuk.currentTime*24;tumpang(i);if(bunyiF<1&&i>14){bunyiF=1;gesel(.7,.35,1800,3200)}if(bunyiF<2&&i>40){bunyiF=2;krrk()}if(masuk.ended)tamatFilem()}
+  if(adegan==='keluar'){const i=keluar.currentTime*24;tumpang(JEJAK.length-1-i);if(bunyiF<1&&i>38){bunyiF=1;krrk()}if(bunyiF<2&&i>48){bunyiF=2;gesel(.75,.5,3000,1500)}if(keluar.ended)tamatFilem()}
+}
+for(const v of[masuk,keluar])v.onerror=()=>{if(adegan==='masuk'||adegan==='keluar')tamatFilem()};
+$('#lagi').onclick=()=>scrollTo({top:0,behavior:tenang?'auto':'smooth'});
 
 /* ---------- gelung utama ---------- */
 let akhir=0,auto=0,diam=0;
@@ -214,15 +225,17 @@ function lukis(ms){
   siapTaip=Math.max(siapTaip,pos);const x=tunjuk(siapTaip);angkat(pos);
   if(x!==null&&!terus&&mula){tak();if(!tenang)pukul(x)}else if(tk&&!--tk)tukul.style.opacity=0;
   const b=brs.find(b=>siapTaip<b.b);tangan(!terus&&!tenang&&siapTaip>lama&&b&&b.lx&&siapTaip>=b.a?(siapTaip-lama)/dt:0,t);
-  penutup(dt);if(Math.abs(jarak)>.1||auto||kc!==penutup.a)diam=t;penutup.a=kc;
-  const tamat=pos>=JUM-1;if(tamat!==penutup.t){penutup.t=tamat;ajak.textContent=tamat?'Skrol untuk tutup surat':terus?'Skrol untuk terus baca':'Skrol untuk terus menaip'}
-  ajak.classList.toggle('k',mula&&kc<.6&&t-diam>2.2&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName));
+  filem();if(Math.abs(jarak)>.1||auto||adegan!=='taip')diam=t;
+  const tamat=pos>=JUM-1;if(tamat!==ajak.t){ajak.t=tamat;ajak.textContent=tamat?'Skrol untuk ambil surat':terus?'Skrol untuk terus baca':'Skrol untuk terus menaip'}
+  ajak.classList.toggle('k',adegan==='taip'&&t-diam>2.2&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName));
   requestAnimationFrame(lukis);
 }
 let auto_=0;
 function buka(){mula=true;document.body.classList.remove('kunci');document.body.classList.add('jalan')}
-$('#taip').onclick=()=>{hidupBunyi();vid.play().then(()=>{if(!main)vid.pause()}).catch(()=>{});buka();const z=brs.find(b=>b.el.textContent.includes('Assalam'));auto_=0;auto=(z.a-1)*PX};
-$('#biasa').onclick=()=>{terus=true;penutup.t=null;buka();siapTaip=JUM;const z=brs.find(b=>b.el.textContent.includes('Assalam'));scrollTo(0,(z.a-1)*PX)};
+const keNama=()=>{const z=brs.find(b=>b.el.textContent.includes('Assalam'));return(z.a-1)*PX};
+$('#taip').onclick=()=>{hidupBunyi();vid.play().then(()=>{if(!main)vid.pause()}).catch(()=>{});document.body.classList.add('jalan');
+  lepasMasuk=()=>{buka();auto_=0;auto=keNama()};if(tenang){adegan='masuk';tamatFilem()}else mainkan(masuk,'masuk')};
+$('#biasa').onclick=()=>{terus=true;ajak.t=null;adegan='taip';pakai(null);$('#tingkap').style.transform='';buka();siapTaip=JUM;scrollTo(0,keNama())};
 for(const e of['touchstart','wheel','keydown'])addEventListener(e,()=>{if(performance.now()>600)auto=0},{passive:true});
 helai.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new FormData(f),n=d.get('nama').trim();if(!n)return;
   const p=f.querySelector('.nota'),t=d.get('hadir')==='ya'?`Jumpa nanti, ${n}!`:`Terima kasih, ${n}.`;hidupBunyi();document.activeElement.blur();p.textContent='';let i=0;const j=setInterval(()=>{p.textContent=t.slice(0,++i);tak();if(i>=t.length){clearInterval(j);loceng()}},70)});
