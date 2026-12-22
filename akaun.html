@@ -295,7 +295,7 @@ async function editForm(slug,D,setT,st){
     if(st!=='draf')return `<div class="full addon"><div class="row" style="justify-content:space-between"><b>📷 Galeri gambar tetamu · RM10</b><button type="button" class="qbtn" data-ginfo aria-label="Macam mana galeri berfungsi">?</button></div><p class="small muted" style="margin:6px 0 10px">Tetamu berkongsi gambar majlis dalam satu galeri live.</p><button type="button" class="btn sm fill" data-gtab>Tambah galeri</button></div>`;
     return `<div class="full addon${D.mahuGaleri?' on':''}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><label class="check" style="margin:0"><input type="checkbox" data-p="mahuGaleri" ${D.mahuGaleri?'checked':''}><b>📷 Galeri gambar tetamu (+RM10)</b></label><button type="button" class="qbtn" data-ginfo aria-label="Macam mana galeri berfungsi">?</button></div>
       <p class="small muted" style="margin:6px 0 0">Tetamu tekan butang <b>📷 Kongsi gambar majlis</b> dalam kad, atau imbas poster QR, untuk berkongsi gambar. Bila ditanda, butang itu keluar dalam pratonton dan harga dikemas kini.</p></div>`};
-  const secs=()=>SECTIONS.filter(([t])=>t!=='Gambar'||jenisTpl(window.__tplNow)==='klasik').map(s=>s[0]==='Gambar'&&window.__tplNow==='melur'?['Gambar',[{...s[1][0],label:'Gambar pengantin',hint:'Terselit di sebelah kad tarikh. Jika tiada, corak bunga dipaparkan.'}],s[2]]:D.agama!=='bukan'?s:
+  const secs=()=>SECTIONS.filter(([t])=>t!=='Gambar'||jenisTpl(window.__tplNow)==='klasik').map(s=>s[0]==='Gambar'&&window.__tplNow==='kereta'?['Gambar',['photo','photo2','photo3'].map((m,i)=>({media:m,label:'Gambar polaroid '+(i+1),hint:'Jika tiada, huruf awal nama pengantin dipaparkan.',max:700,q:.8}))]:s[0]==='Gambar'&&window.__tplNow==='melur'?['Gambar',[{...s[1][0],label:'Gambar pengantin',hint:'Terselit di sebelah kad tarikh. Jika tiada, corak bunga dipaparkan.'}],s[2]]:D.agama!=='bukan'?s:
     s[0]==='Doa dan muzik'?['Ucapan & harapan dan muzik',[F_('doa','Ucapan & harapan untuk pengantin','textarea',{full:1}),{lagu:1}],s[2]]:
     [s[0],s[1].filter(f=>f.p!=='hijrah'),s[2]]);
   const harga=async()=>{const el=document.getElementById('hrg');if(!el)return;const H=await hargaKini(),K=window.__kad||{};
@@ -344,7 +344,7 @@ async function editForm(slug,D,setT,st){
     let ok=false;delete D.baru;
     const b=document.getElementById('saveB');b.disabled=true;b.textContent='Menyimpan…';
     try{await F.updateDoc(F.doc(F.db,'weddings',slug),{d:D,updatedAt:F.serverTimestamp()});
-      if(mediaDirty){await F.setDoc(mref,{photo:media.photo||'',qr:media.qr||''});mediaDirty=false}
+      if(mediaDirty){await F.setDoc(mref,{photo:media.photo||'',qr:media.qr||'',...(media.photo2?{photo2:media.photo2}:{}),...(media.photo3?{photo3:media.photo3}:{})});mediaDirty=false}
       dirty=false;document.getElementById('sv').textContent='Disimpan ✓';ok=true;buangNanti.splice(0).forEach(id=>id&&api('/api/muat',{padam:id}).catch(()=>{}));say('Butiran kad telah disimpan. Tekan <b>Pratonton</b> untuk melihat kad.','ok')}
     catch(e){say('Tidak dapat disimpan ('+esc(e.code||e.message)+'). Jika gambar terlalu besar, cuba gambar yang lebih kecil.')}
     b.disabled=false;b.textContent='Simpan';return ok}

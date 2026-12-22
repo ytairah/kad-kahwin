@@ -121,6 +121,7 @@ const D={
   '+ Tambah acara':'+ Add item','Masa':'Time','Acara':'Item','Keterangan':'Description','Ikon':'Icon',
   'Tarikh akhir RSVP':'RSVP deadline','Bilangan maksimum orang bagi setiap RSVP':'Maximum people per RSVP',
   'Paparkan bahagian kod pakaian':'Show the dress code section','Tajuk':'Title','+ Tambah warna':'+ Add colour','Warna':'Colour','Nama warna':'Colour name',
+  'Gambar polaroid 1':'Polaroid photo 1','Gambar polaroid 2':'Polaroid photo 2','Gambar polaroid 3':'Polaroid photo 3','Jika tiada, huruf awal nama pengantin dipaparkan.':"If none, the couple's initials are shown.",
   'Gambar dalam bingkai oval':'Photo in the oval frame','Gambar pasangan atau pelamin. Jika tiada, gambar pelamin asal digunakan.':"A photo of the couple or the dais. If none, the default dais photo is used.",
   'Tiada':'None','Buang gambar':'Remove photo',
   'Paparkan bahagian salam kaut':'Show the money gift section','No. akaun':'Account no.','Nama pemegang akaun':'Account holder name',
