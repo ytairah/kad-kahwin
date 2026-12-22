@@ -18,6 +18,7 @@ html{background:#6d0f24}
 body{color:var(--dakwat);font:400 16px/1.4 "Special Elite","Courier New",monospace;-webkit-tap-highlight-color:transparent}
 body.kunci{overflow:hidden;height:100svh}
 .tepi{position:fixed;inset:0;background:url(/img/taip/latar.jpg?v=1) center/cover;filter:blur(30px) brightness(.75);transform:scale(1.15)}
+#tinggi{position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden}
 #pentas{position:fixed;top:0;left:50%;overflow:hidden;isolation:isolate}
 /* semua di dalam #set guna piksel asal lukisan (1080 lebar), didarab --s */
 #set{position:absolute;left:calc(-40*var(--s));width:calc(1080*var(--s));height:calc(1920*var(--s))}
@@ -54,16 +55,16 @@ body.kunci{overflow:hidden;height:100svh}
 #mula .bt{width:auto;display:inline-block;padding:14px 26px 10px;font-size:17px}
 #mula .teks{display:block;margin:12px auto 0;min-height:44px;padding:0 16px;border:0;background:none;color:var(--dakwat);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .jalan #mula{opacity:0;visibility:hidden}
-#bunyi{position:absolute;z-index:9;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:44px;height:44px;border:0;border-radius:50%;background:rgba(124,16,39,.92);color:#fff2d8;display:none;place-items:center;cursor:pointer}
+#bunyi{position:fixed;z-index:9;right:calc(50% - var(--W)/2 + 10px);bottom:calc(10px + env(safe-area-inset-bottom));width:44px;height:44px;border:0;border-radius:50%;background:rgba(124,16,39,.92);color:#fff2d8;display:none;place-items:center;cursor:pointer}
 .jalan #bunyi{display:grid}
 #bunyi svg{width:22px}
 #bunyi[aria-pressed=false] .g{display:none}#bunyi[aria-pressed=true] .x{display:none}
-#ajak{position:absolute;z-index:8;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:9px 18px 6px;border-radius:99px;background:rgba(124,16,39,.92);color:#fff2d8;font-size:15px;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
+#ajak{position:fixed;z-index:8;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:9px 18px 6px;border-radius:99px;background:rgba(124,16,39,.92);color:#fff2d8;font-size:15px;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
 #ajak.k{opacity:1}
 </style>
 </head>
 <body class="kunci">
-<div class="tepi"></div>
+<div class="tepi"></div><div id="tinggi"></div>
 <main id="pentas">
   <div id="set">
     <div class="latar"></div>
@@ -107,10 +108,11 @@ const helai=$('#helai'),vid=$('#video'),tukul=$('#tukul'),ajak=$('#ajak');
 let W,H,s,brs=[],JUM=0,TINGGI=0,cetak=0,pos=0,siapTaip=0,terus=false,mula=false;
 const PX=7,cukur=document.createElement('canvas').getContext('2d');
 function ukur(paksa){
-  const w=innerWidth,h=$('.tepi').clientHeight;
-  if(!paksa&&w===ukur.w&&(Math.abs(h-H)<130||/INPUT|TEXTAREA/.test(document.activeElement.tagName)))return;
+  // tinggi penuh telefon semasa bar alamat tersorok, supaya tiada ruang kosong di bawah
+  const w=innerWidth,h=Math.max($('#tinggi').clientHeight,innerHeight);
+  if(!paksa&&w===ukur.w&&h<=H&&(H-h<130||/INPUT|TEXTAREA/.test(document.activeElement.tagName)))return;
   const baru=w!==ukur.w;ukur.w=w;H=h;W=Math.min(w,Math.round(h*.62));s=W/1000;
-  const p=$('#pentas').style;p.width=W+'px';p.height=H+'px';p.marginLeft=-W/2+'px';document.documentElement.style.setProperty('--s',s+'px');
+  const p=$('#pentas').style;p.width=W+'px';p.height=H+'px';p.marginLeft=-W/2+'px';document.documentElement.style.setProperty('--s',s+'px');document.documentElement.style.setProperty('--W',W+'px');
   $('#set').style.top=H-1920*s+(H/W<1.95?320:200)*s+'px';
   if(baru||paksa)bina();
 }
