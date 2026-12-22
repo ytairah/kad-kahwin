@@ -63,7 +63,8 @@ export const TEMPLATES=[
   ['bonceng','Bonceng','Pengantin naik kapcai berhias; jalan bergerak mengikut tatal skrin.'],
   ['taip','Typewriter','Tetamu tolong pengantin taip surat jemputan. Peta, RSVP dan hadiah terus atas kertas.'],
   ['taman','Secret Garden','Tetamu buka pagar dan berjalan dalam taman mawar sampai ke pelamin. Setiap sentuhan menumbuhkan bunga.'],
-  ['melur','Melur','Sampul berlapik bunga dengan cop lilin. Nama pengantin ditulis perlahan di depan mata tetamu.']
+  ['melur','Melur','Sampul berlapik bunga dengan cop lilin. Nama pengantin ditulis perlahan di depan mata tetamu.'],
+  ['kereta','Kereta Pengantin','Kereta pengantin lalu atas kad, reben mengikut skrol tetamu. Boleh letak gambar anda dalam polaroid.']
 ];
 // designs sold at the Classic price
 export const jenisTpl=k=>!k||k==='klasik'||k==='melur'||k==='kereta'?'klasik':'interaktif';
@@ -110,7 +111,7 @@ const PASANGAN=[
   [{panggilan:'Rasyad',penuh:'Amrun Rasyad',bin:'bin Abdullah'},{panggilan:'Anggun',penuh:'Anggun Ariana',bin:'binti Saiful Nizam'},['Saiful Nizam','bin Kamarudin'],['Haslinda','binti Yaakob']],
   [{panggilan:'Irfan',penuh:'Irfan Hakimi',bin:'bin Zulkifli'},{panggilan:'Nadia',penuh:'Nadia Safiya',bin:'binti Hakim'},['Hakim','bin Rahman'],['Salmah','binti Yusof']]
 ];
-const PASANGAN_TPL={klasik:0,kad:0,jalan:2,piring:1,surat:3,bonceng:0,taip:4,taman:4,melur:4};
+const PASANGAN_TPL={klasik:0,kad:0,jalan:2,piring:1,surat:3,bonceng:0,taip:4,taman:4,melur:4,kereta:0};
 let DEMO_NAMA=['Irfan','Nadia'];
 // The names part of a design's demo, laid over the demo data `base` (Malay, or English with en)
 export const demoNama=(tpl,base,en)=>{
