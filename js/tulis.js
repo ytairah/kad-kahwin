@@ -1,6 +1,6 @@
 // Writes text as if an unseen pen were moving: ink spreads along the strokes of the letters.
 // tulis(canvas, text, {font, saiz, min, lebar, warna, masa}) -> {main(), habis(), henti()}
-export function tulis(cv,teks,{font,saiz=90,min=44,lebar,warna='#2d4468',masa=2600}){
+export function tulis(cv,teks,{font,saiz=90,min=44,jarak=.92,tebal=0,lebar,warna='#2d4468',masa=2600}){
   const d=Math.min(devicePixelRatio||1,2),c=cv.getContext('2d',{willReadFrequently:true}),W=lebar||cv.parentElement.clientWidth;
   const f=z=>c.font=`${z}px "${font}"`;
   const kira=(baris,z)=>{f(z);return baris.map(t=>{const m=c.measureText(t);return{t,l:m.actualBoundingBoxLeft,r:m.actualBoundingBoxRight,a:m.actualBoundingBoxAscent,b:m.actualBoundingBoxDescent}})};
@@ -9,13 +9,13 @@ export function tulis(cv,teks,{font,saiz=90,min=44,lebar,warna='#2d4468',masa=26
   let h=muat([teks]);
   // A long name goes on two lines rather than becoming tiny
   if(h.z<min&&/\s/.test(teks)){const p=teks.split(/\s+/);let best=null;for(let i=1;i<p.length;i++){const q=muat([p.slice(0,i).join(' '),p.slice(i).join(' ')]);if(!best||q.z>best.z)best=q}h=best}
-  const rapat=h.z*.92;let y=6+h.k[0].a;const ys=h.k.map((x,i)=>i?y+=rapat:y),H=Math.ceil(y+h.k.at(-1).b+6);
+  const rapat=h.z*jarak;let y=6+h.k[0].a;const ys=h.k.map((x,i)=>i?y+=rapat:y),H=Math.ceil(y+h.k.at(-1).b+6);
   const w=cv.width=Math.round(W*d),hh=cv.height=Math.round(H*d);cv.style.width=W+'px';cv.style.height=H+'px';
-  c.setTransform(d,0,0,d,0,0);f(h.z);c.fillStyle=warna;
+  c.setTransform(d,0,0,d,0,0);f(h.z);c.fillStyle=c.strokeStyle=warna;c.lineWidth=tebal;c.lineJoin='round';
   const urut=[],tamat=[];let t0=0; // pixel order and the moment each one is inked
   let penuh;
   h.k.forEach((x,i)=>{
-    c.clearRect(0,0,W,H);c.fillText(x.t,(W-x.l-x.r)/2+x.l,ys[i]);
+    c.clearRect(0,0,W,H);const X0=(W-x.l-x.r)/2+x.l;c.fillText(x.t,X0,ys[i]);if(tebal)c.strokeText(x.t,X0,ys[i]);
     const im=c.getImageData(0,0,w,hh);if(!penuh)penuh=im;else for(let q=0;q<im.data.length;q+=4)if(im.data[q+3]>penuh.data[q+3])penuh.data.set(im.data.subarray(q,q+4),q);
     const A=im.data,lihat=new Uint8Array(w*hh),kump=[];
     for(let X=0;X<w;X++)for(let Y=0;Y<hh;Y++){const s=Y*w+X;if(lihat[s]||A[s*4+3]<8)continue;

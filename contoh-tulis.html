@@ -1,25 +1,25 @@
 <!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Pilih tulisan · Titik Rintik</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond&display=swap">
 <style>
-@font-face{font-family:t1;src:url(/font/tulis/mr-de-haviland.woff2)}@font-face{font-family:t2;src:url(/font/tulis/herr-von-muellerhoff.woff2)}@font-face{font-family:t3;src:url(/font/tulis/ms-madi.woff2)}@font-face{font-family:t4;src:url(/font/tulis/windsong.woff2)}@font-face{font-family:t5;src:url(/font/tulis/la-belle-aurore.woff2)}@font-face{font-family:t6;src:url(/font/tulis/whisper.woff2)}
+@font-face{font-family:t1;src:url(/font/tulis/monsieur-la-doulaise.woff2)}
 *{box-sizing:border-box;margin:0}body{background:#eceef1;color:#26364f;font:17px/1.5 'EB Garamond',Georgia,serif;padding-bottom:60px}
 header{position:sticky;top:0;z-index:2;background:#eceef1;padding:14px 16px 12px;border-bottom:1px solid #cfd5dd}
 form{display:flex;gap:8px;max-width:440px;margin:auto}label{flex:1;min-width:0;font-size:14px}input{display:block;width:100%;font:inherit;font-size:17px;padding:9px 11px;border:1px solid #9aa7b8;background:#fff;color:inherit;border-radius:6px}
 main{max-width:440px;margin:auto;padding:0 16px}
 section{margin-top:26px}h2{font-size:18px;font-weight:400;margin-bottom:8px}
-.kad{display:block;width:100%;border:0;font:inherit;color:inherit;background:#fdfcfa;border-radius:210px 210px 6px 6px;padding:92px 26px 54px;text-align:center;box-shadow:0 1px 2px rgba(38,54,79,.18),0 16px 34px -14px rgba(38,54,79,.35);cursor:pointer;min-height:470px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.kad{display:block;width:100%;border:0;font:inherit;color:inherit;background:#fdfcfa;border-radius:210px 210px 6px 6px;padding:92px 16px 54px;text-align:center;box-shadow:0 1px 2px rgba(38,54,79,.18),0 16px 34px -14px rgba(38,54,79,.35);cursor:pointer;min-height:470px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .kad:focus-visible,input:focus-visible{outline:2px solid #2d4468;outline-offset:3px}.kad canvas{display:block;margin:0 auto}.dan{margin:2px 0}.tarikh{margin-top:20px}
 </style></head><body>
 <header><form onsubmit="return false"><label>Nama 1<input id="a" value="Nadia" maxlength="40" autocomplete="off"></label><label>Nama 2<input id="b" value="Irfan" maxlength="40" autocomplete="off"></label></form></header>
 <main id="m"></main>
 <script type="module">
-import{tulis}from'/js/tulis.js?v=1';
-const $=i=>document.getElementById(i),F=[['t1',94],['t2',98],['t3',84],['t4',62],['t5',70],['t6',88]],tunggu=ms=>new Promise(r=>setTimeout(r,ms));
-$('m').innerHTML=F.map((f,i)=>`<section><h2>Tulisan ${i+1}</h2><button class="kad" data-i="${i}"><p>Walimatulurus</p><canvas></canvas><canvas class="dan"></canvas><canvas></canvas><p class="tarikh">Sabtu, 20 Mac 2027</p></button></section>`).join('');
+import{tulis}from'/js/tulis.js?v=2';
+const $=i=>document.getElementById(i),F=[['t1',104]],tunggu=ms=>new Promise(r=>setTimeout(r,ms));
+$('m').innerHTML=F.map((f,i)=>`<section><button class="kad" data-i="${i}"><p>Walimatulurus</p><canvas></canvas><canvas class="dan"></canvas><canvas></canvas><p class="tarikh">Sabtu, 20 Mac 2027</p></button></section>`).join('');
 const giliran=new Map();
 async function main(k){const n=(giliran.get(k)?.n||0)+1;giliran.get(k)?.t.forEach(x=>x.henti());const[f,z]=F[k.dataset.i],cv=k.querySelectorAll('canvas');
-  await document.fonts.load(`${z}px ${f}`,'Ab&');const L=k.clientWidth-52,a=$('a').value.trim()||'Nadia',b=$('b').value.trim()||'Irfan';k.setAttribute('aria-label',`Tulisan ${+k.dataset.i+1}: ${a} & ${b}. Tekan untuk tulis semula`);
-  if((giliran.get(k)?.n||0)>=n)return;const p=s=>Math.min(4200,1100+s.length*230),t=[tulis(cv[0],a,{font:f,saiz:z,lebar:L,masa:p(a)}),tulis(cv[1],'&',{font:f,saiz:z*.5,lebar:L,masa:750}),tulis(cv[2],b,{font:f,saiz:z,lebar:L,masa:p(b)})];
+  await document.fonts.load(`${z}px ${f}`,'Ab&');const L=k.clientWidth-32,a=$('a').value.trim()||'Nadia',b=$('b').value.trim()||'Irfan';k.setAttribute('aria-label',`${a} & ${b}. Tekan untuk tulis semula`);
+  if((giliran.get(k)?.n||0)>=n)return;const p=s=>Math.min(5000,1600+s.length*230),t=[tulis(cv[0],a,{font:f,saiz:z,min:66,jarak:1.18,tebal:.7,lebar:L,masa:p(a)}),tulis(cv[1],'&',{font:f,saiz:z*.5,tebal:.5,lebar:L,masa:750}),tulis(cv[2],b,{font:f,saiz:z,min:66,jarak:1.18,tebal:.7,lebar:L,masa:p(b)})];
   giliran.set(k,{n,t});for(const x of t){await x.main();if(giliran.get(k).n!==n)return;await tunggu(160)}}
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting&&x.intersectionRatio>.35&&!x.target.dataset.s){x.target.dataset.s=1;main(x.target)}}),{threshold:[0,.4]});
 document.querySelectorAll('.kad').forEach(k=>{k.onclick=()=>main(k);io.observe(k)});
