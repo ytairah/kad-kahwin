@@ -5,54 +5,55 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Secret Garden · contoh</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1a1626">
+<meta name="theme-color" content="#f3c9cf">
 <link rel="icon" href="/brand/favicon.ico">
-<link rel="preload" as="image" href="/img/taman2/pagar-kiri.webp"><link rel="preload" as="image" href="/img/taman2/pagar-kanan.webp">
+<link rel="preload" as="image" href="/img/taman2/pagar-kiri.webp?v=2"><link rel="preload" as="image" href="/img/taman2/pagar-kanan.webp?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Pinyon+Script&display=swap">
 <style>
-:root{--krim:#fff6e6;--emas:#f5dcae;--malam:#1a1626;--W:100vw;--H:100vh}
+:root{--krim:#fffaf5;--plum:#4b1f3d;--ros:#a3204f;--malam:#e9c4cf;--W:100vw;--H:100vh}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--malam)}
-body{color:var(--krim);font:400 17px/1.45 "EB Garamond",Georgia,serif;-webkit-tap-highlight-color:transparent}
+body{color:var(--plum);font:400 17px/1.45 "EB Garamond",Georgia,serif;-webkit-tap-highlight-color:transparent}
 body.kunci{overflow:hidden;height:100svh}
 button,input{font:inherit;color:inherit}
 #jalan{height:1500vh;height:1500lvh}
-.tepi{position:fixed;inset:0;background:url(/img/taman2/malam.jpg) center/cover;filter:brightness(.35) blur(24px);transform:scale(1.1)}
+.tepi{position:fixed;inset:0;background:url(/img/taman2/malam.jpg) center/cover;filter:brightness(1.5) blur(24px);transform:scale(1.1)}
 #pentas{position:fixed;top:0;left:50%;width:var(--W);height:var(--H);margin-left:calc(var(--W)/-2);overflow:hidden;isolation:isolate;background:var(--malam)}
 #dunia{position:absolute;inset:0;width:100%;height:100%}
-.lit{position:absolute;inset:0;pointer-events:none;background:radial-gradient(100% 70% at 50% 50%,transparent 52%,rgba(12,8,22,.55) 100%)}
+.lit{position:absolute;inset:0;pointer-events:none;background:radial-gradient(100% 70% at 50% 50%,transparent 60%,rgba(255,214,226,.22) 100%)}
 .adegan{position:absolute;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none;visibility:hidden}
-.nama{position:absolute;left:0;right:0;top:19%;text-align:center;text-shadow:0 2px 12px rgba(30,8,34,.9),0 0 5px rgba(30,8,34,.75)}
-.nama::before{content:"";position:absolute;z-index:-1;inset:-14% 10% -12%;background:radial-gradient(closest-side,rgba(38,12,40,.66),rgba(38,12,40,.42) 58%,transparent)}
+.nama{position:absolute;left:0;right:0;top:19%;text-align:center;text-shadow:0 0 16px rgba(255,244,238,.95),0 0 5px rgba(255,244,238,.8)}
+.nama h1,.nama em{color:var(--ros)}
+.nama::before{content:"";position:absolute;z-index:-1;inset:-14% 10% -12%;background:radial-gradient(closest-side,rgba(255,243,238,.78),rgba(255,240,238,.5) 58%,transparent)}
 .nama small{font-size:17px;font-weight:500;letter-spacing:.16em}
 .nama h1{font:400 clamp(50px,calc(var(--H)*.08),78px)/1 "Pinyon Script",cursive;padding:.1em .1em 0}
 .nama em{display:block;font:400 32px/1.1 "Pinyon Script",cursive}
 .nama p{font-size:20px;letter-spacing:.14em;margin-top:14px}
 /* kaca berkabus: lapisan sendiri supaya tepinya pudar tanpa memudarkan tulisan */
-.kaca{--o:0;position:relative;width:min(84%,390px);padding:26px 18px;text-align:center;text-shadow:0 1px 6px rgba(16,10,24,.6)}
+.kaca{--o:0;position:relative;width:min(84%,390px);padding:26px 18px;text-align:center;text-shadow:0 0 8px rgba(255,250,246,.7)}
 .kaca>*{opacity:var(--o)}
-.kaca::before{content:"";position:absolute;z-index:-1;inset:-44px -30px;opacity:var(--o);background:rgba(30,22,40,.56);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);
+.kaca::before{content:"";position:absolute;z-index:-1;inset:-44px -30px;opacity:var(--o);background:rgba(255,247,246,.7);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
   --m1:linear-gradient(90deg,transparent,rgba(0,0,0,.5) 26px,#000 56px,#000 calc(100% - 56px),rgba(0,0,0,.5) calc(100% - 26px),transparent);--m2:linear-gradient(transparent,rgba(0,0,0,.5) 34px,#000 70px,#000 calc(100% - 70px),rgba(0,0,0,.5) calc(100% - 34px),transparent);
   -webkit-mask-image:var(--m1),var(--m2);mask-image:var(--m1),var(--m2);-webkit-mask-composite:source-in;mask-composite:intersect}
-.kaca h2{white-space:nowrap;font:400 clamp(31px,calc(var(--W)*.091),40px)/1.15 "Pinyon Script",cursive;padding:.2em 0 .06em}
+.kaca h2{white-space:nowrap;font:400 clamp(31px,calc(var(--W)*.091),40px)/1.15 "Pinyon Script",cursive;color:var(--ros);padding:.2em 0 .06em}
 .kaca h2.tajuk{padding-top:0}
 .kaca p{text-wrap:balance}
 .kaca p+p,.kaca h2+p{margin-top:9px}
 .kaca .besar{font-size:19px;font-weight:500;letter-spacing:.02em}
-.kaca i{color:var(--emas)}
+.kaca i{color:#7d3557}
 .aktif a,.aktif button,.aktif input{pointer-events:auto}
 .dua{display:flex;gap:10px;justify-content:center;margin-top:16px}
-.btn{display:inline-block;min-height:44px;padding:9px 20px 11px;border-radius:99px;border:1px solid rgba(245,220,174,.65);background:rgba(20,12,28,.35);color:var(--krim);text-decoration:none;cursor:pointer}
-.btn[aria-pressed=true],.btn.utama{background:var(--emas);color:#33200f;border-color:var(--emas);text-shadow:none;font-weight:500}
-:focus-visible{outline:2px solid var(--krim);outline-offset:3px}
+.btn{display:inline-block;min-height:44px;padding:9px 20px 11px;border-radius:99px;border:1px solid rgba(163,32,79,.5);background:rgba(255,255,255,.55);color:var(--ros);text-decoration:none;cursor:pointer}
+.btn[aria-pressed=true],.btn.utama{background:var(--ros);color:#fff;border-color:var(--ros);text-shadow:none;font-weight:500}
+:focus-visible{outline:2px solid var(--ros);outline-offset:3px}
 .kaca dl{display:grid;grid-template-columns:auto auto;gap:7px 14px;justify-content:center;text-align:left;margin-top:10px;font-size:18px}
-.kaca dt{color:var(--emas);text-align:right;white-space:nowrap}
+.kaca dt{color:var(--ros);text-align:right;white-space:nowrap}
 .kaca label{display:block;font-size:16px}
-.kaca input{width:100%;height:46px;margin-top:4px;border:0;border-bottom:1px solid rgba(245,220,174,.7);background:rgba(20,12,28,.3);border-radius:8px 8px 0 0;text-align:center;font-size:19px;padding:0 10px}
+.kaca input{width:100%;height:46px;margin-top:4px;border:0;border-bottom:1px solid rgba(163,32,79,.6);background:rgba(255,255,255,.65);border-radius:8px 8px 0 0;text-align:center;font-size:19px;padding:0 10px}
 #s4{place-items:start center;padding-top:7%}
-#s6 .atas{position:absolute;left:0;right:0;top:4.5%;text-align:center;text-shadow:0 2px 14px rgba(8,8,30,.95),0 0 5px rgba(8,8,30,.8)}
+#s6 .atas{position:absolute;left:0;right:0;top:4.5%;text-align:center;color:#fff;text-shadow:0 2px 14px rgba(70,30,110,.85),0 0 5px rgba(70,30,110,.6)}
 #s6 .atas b{display:block;white-space:nowrap;font:400 clamp(42px,calc(var(--W)*.142),68px)/1.2 "Pinyon Script",cursive}
 #s6{place-items:end center;padding-bottom:3%}
 #s6 .kaca{padding:6px 10px}
@@ -62,11 +63,12 @@ button,input{font:inherit;color:inherit}
 #pagar:focus-visible{outline:none}
 #pagar:focus-visible~#ajak span{outline:2px solid var(--krim);outline-offset:4px}
 .daun{position:absolute;top:-1%;height:102%;width:var(--gw);background-size:100% 100%;will-change:transform,opacity}
-.kiri{right:50%;background-image:url(/img/taman2/pagar-kiri.webp)}
-.kanan{left:50%;background-image:url(/img/taman2/pagar-kanan.webp)}
+.kiri{right:50%;background-image:url(/img/taman2/pagar-kiri.webp?v=2)}
+.kanan{left:50%;background-image:url(/img/taman2/pagar-kanan.webp?v=2)}
 #ajak{position:absolute;z-index:46;left:0;right:0;bottom:9%;text-align:center;pointer-events:none;transition:opacity .4s}
-#ajak span{display:inline-block;padding:10px 20px 11px;border-radius:99px;background:rgba(26,16,34,.82);font-size:18px}
-#skrol{position:absolute;z-index:46;left:0;right:0;bottom:26px;text-align:center;opacity:0;transition:opacity .6s;pointer-events:none;text-shadow:0 1px 8px #100818,0 0 3px #100818;font-size:18px}
+#ajak span{display:inline-block;padding:10px 20px 11px;border-radius:99px;background:rgba(255,247,246,.92);color:var(--ros);font-weight:500;font-size:18px}
+#skrol{position:absolute;z-index:46;left:0;right:0;bottom:26px;text-align:center;opacity:0;transition:opacity .6s;pointer-events:none;color:var(--ros);font-weight:500;font-size:18px}
+#skrol span{display:inline-block;padding:9px 22px 10px;border-radius:99px;background:rgba(255,247,246,.88)}
 #skrol svg{display:block;margin:2px auto 0;animation:turun 1.8s ease-in-out infinite}
 @keyframes turun{50%{transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){#skrol svg{animation:none}}
@@ -121,12 +123,12 @@ button,input{font:inherit;color:inherit}
 
   <section class="adegan" id="s6">
     <div class="atas"><b>Irfan &amp; Nadia</b></div>
-    <div class="kaca"><p class="besar">Terima kasih kerana berjalan bersama kami.</p><p style="margin-top:2px">Jumpa anda di pelamin.</p><img src="/brand/logo-untuk-latar-maroon.svg" alt="Titik Rintik Creation"></div>
+    <div class="kaca"><p class="besar">Terima kasih kerana berjalan bersama kami.</p><p style="margin-top:2px">Jumpa anda di pelamin.</p><img src="/brand/logo-utama.svg" alt="Titik Rintik Creation"></div>
   </section>
 
   <button id="pagar" aria-label="Buka pagar taman"><div class="daun kiri"></div><div class="daun kanan"></div></button>
   <div id="ajak"><span>Taman sedang disiapkan…</span></div>
-  <div id="skrol">Skrol untuk berjalan<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l9 8 9-8"/></svg></div>
+  <div id="skrol"><span>Skrol untuk berjalan<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l9 8 9-8"/></svg></span></div>
 </main>
 <div id="jalan"></div>
 
@@ -173,9 +175,11 @@ B.sort((a,b)=>b.z-a.z);
 /* ---------- WebGL ---------- */
 const prog=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
   gl.linkProgram(p);const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}return{p,u}};
-const WARNA=`
+const GRED=`
+vec3 gred(vec3 c,float k){c=pow(max(c,0.),vec3(k));float l=dot(c,vec3(.3,.55,.15));return clamp(mix(vec3(l),c,1.16),0.,1.);}`;
+const WARNA=GRED+`
 uniform vec3 tint,kabus;uniform float kab,lit,alfa;
-vec4 siap(vec4 c){if(c.a<.004)discard;vec3 r=c.rgb/c.a;
+vec4 siap(vec4 c){if(c.a<.004)discard;vec3 r=gred(c.rgb/c.a,.7);
   float e=smoothstep(.62,.95,r.r*.6+r.g*.4)*smoothstep(.04,.26,r.r-r.b);
   r*=mix(tint,vec3(lit),e);r=mix(r,kabus,kab*(1.-.6*e));return vec4(r*c.a,c.a)*alfa;}`;
 const KABUR=`
@@ -194,34 +198,42 @@ vec2 p=kotak.xy+vec2(o.x*c-o.y*s,o.x*s+o.y*c);gl_Position=vec4(p.x/skrin.x*2.-1.
   `in vec2 uv;out vec4 o;${KABUR}${WARNA}void main(){o=siap(ambil(uv));}`);
   // langit: senja bertukar malam
   P.l=prog(`uniform vec2 skrin;uniform vec4 kotak;out vec2 uv;void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1);uv=q;vec2 p=kotak.xy+q*kotak.zw;gl_Position=vec4(p.x/skrin.x*2.-1.,1.-p.y/skrin.y*2.,0,1);}`,
-  `in vec2 uv;out vec4 o;${KABUR}uniform sampler2D m;uniform float mlm;void main(){vec3 a=ambil(uv).rgb,b=textureLod(m,uv,lod).rgb;o=vec4(mix(a,b,mlm),1);}`);
+  `in vec2 uv;out vec4 o;${KABUR}${GRED}uniform sampler2D m;uniform float mlm;void main(){vec3 a=ambil(uv).rgb,b=textureLod(m,uv,lod).rgb;
+  float h=smoothstep(0.,.56,uv.y);
+  a=gred(a,.62);a=1.-(1.-a)*(1.-mix(vec3(.30,.20,.42),vec3(.42,.24,.16),h));
+  b=gred(b,.56);b=1.-(1.-b)*(1.-mix(vec3(.20,.16,.42),vec3(.52,.30,.44),h));
+  o=vec4(mix(a,b,mlm),1);}`);
   // lantai: setiap piksel di bawah ufuk dikira balik ke tanah
   P.t=prog(`uniform vec2 skrin;uniform float hy;out vec2 px;void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1);px=vec2(q.x*skrin.x,mix(hy+1.,skrin.y,q.y));gl_Position=vec4(px.x/skrin.x*2.-1.,1.-px.y/skrin.y*2.,0,1);}`,
-  `in vec2 px;out vec4 o;uniform sampler2D g,j;uniform vec2 skrin;uniform vec3 tint,kabus;uniform float hy,f,mata,cam,camx,c0,c1,lebar,panjang,mlm,masa,lod,tenang;uniform vec4 jb;
+  `in vec2 px;out vec4 o;${GRED}uniform sampler2D g,j;uniform vec2 skrin;uniform vec3 tint,kabus;uniform float hy,f,mata,cam,camx,c0,c1,lebar,panjang,mlm,masa,lod,tenang;uniform vec4 jb;
 float bl(float z){return tenang>0.?0.:.5*sin(z*.2)*(1.-smoothstep(38.,46.,z))*smoothstep(0.,6.,z);}
 float lipat(float t){t=mod(t,.44);return t<.22?t:.44-t;}
 void main(){float d=f*mata/(px.y-hy),z=cam+d,x=(px.x-skrin.x*.5)*d/f-(bl(z)-c0-c1*d)+camx;
   float u=x/lebar+.5;vec2 uv=vec2(u<0.?lipat(-u):u>1.?1.-lipat(u-1.):u,-z/panjang);
   float e=d*mata;vec2 gx=vec2(d/f/lebar,0),gy=vec2(0,d*d/(f*mata)/panjang);float k=exp2(lod);
-  vec3 c=textureGrad(g,uv,gx*k,gy*k).rgb*tint;
+  vec3 c=gred(textureGrad(g,uv,gx*k,gy*k).rgb,.6)*tint;
   float ax=abs(x),lm=0.;
   // lampu lorong jatuh atas batu
   float zl=(z-44.55)/1.9;if(z>43.4&&z<60.){float r=(fract(zl+.5)-.5)*1.9;lm=exp(-(r*r+pow(ax-.98,2.))*2.2)*smoothstep(cam+9.,cam+6.5,z);}
-  lm+=exp(-pow(max(0.,60.5-z),2.)*.08)*smoothstep(3.6,.4,ax)*.8*step(z,63.);
-  c+=c*vec3(3.4,2.1,.95)*lm*mlm*1.5;
+  lm+=exp(-pow(max(0.,60.5-z),2.)*.08)*smoothstep(3.6,.4,ax)*.45*step(z,63.);
+  c+=c*vec3(1.1,.62,.3)*lm*mlm;
   // kolam di bawah jambatan
   float w=smoothstep(jb.x-.7,jb.x-.1,z)*(1.-smoothstep(jb.x+jb.y+.1,jb.x+jb.y+.7,z))*smoothstep(.5,.62,ax);
   float rp=(sin(z*17.+sin(x*7.+masa*.9)*1.8+masa*1.3)+sin(z*29.-x*6.+sin(x*11.-masa)*1.5-masa*1.7)*.8+sin(x*9.+z*7.+masa*.6)*.6)/4.8+.5;rp=mix(rp,.5,smoothstep(3.,11.,d));
-  vec3 air=mix(vec3(.05,.09,.16),vec3(.15,.2,.34),smoothstep(.35,.9,rp)*.75)+vec3(.95,.62,.25)*smoothstep(.55,1.,rp)*exp(-pow((ax-.85)*3.2,2.))*.75;
+  vec3 air=mix(vec3(.42,.46,.80),vec3(.86,.74,.96),smoothstep(.3,.9,rp)*.8)+vec3(.95,.62,.25)*smoothstep(.55,1.,rp)*exp(-pow((ax-.85)*3.2,2.))*.75;
   c=mix(c,air,w);
   // lantai kayu jambatan, diambil dari gambar pada sudut asalnya
-  float dz=z-jb.x+jb.z;if(z>jb.x&&z<jb.x+jb.y&&ax<.6){vec2 p=vec2(512.+x*jb.w/dz,693.+1.5*jb.w/dz)/vec2(1024.,1536.);vec4 q=textureGrad(j,p,dFdx(p),dFdy(p));c=mix(c*(1.-q.a),q.rgb*mix(vec3(1),vec3(.8,.78,.85),mlm)+c*(1.-q.a),1.);}
-  float kb=.8*(1.-exp(-d*d/260.));c=mix(c,kabus,kb);
+  float dz=z-jb.x+jb.z;if(z>jb.x&&z<jb.x+jb.y&&ax<.6){vec2 p=vec2(512.+x*jb.w/dz,693.+1.5*jb.w/dz)/vec2(1024.,1536.);vec4 q=textureGrad(j,p,dFdx(p),dFdy(p));c=mix(c*(1.-q.a),gred(q.rgb/max(q.a,.01),.7)*q.a+c*(1.-q.a),1.);}
+  float kb=.72*(1.-exp(-d*d/300.));c=mix(c,kabus,kb);
   float a=1.-smoothstep(13.,30.,d);o=vec4(c*a,a);}`);
   // pagar jambatan: satah menegak kiri kanan, gambar ditayang dari sudut asal
   P.r=prog(`uniform vec2 skrin;uniform vec4 bucu[4];uniform float hy,f;out vec3 w;void main(){vec4 b=bucu[gl_VertexID];w=vec3(b.w,b.y,0);float d=b.z;
 w.z=d;gl_Position=vec4((f*b.x)/skrin.x*2.,(skrin.y*.5-hy)*2./skrin.y*d-f*b.y/skrin.y*2.,0,d);}`,
-  `in vec3 w;out vec4 o;uniform sampler2D g;uniform vec4 jb;uniform float dz0,sisi;${WARNA}void main(){float dz=w.x;vec2 p=vec2(512.+sisi*.54*jb.w/dz,693.+w.y*jb.w/dz)/vec2(1024.,1536.);o=siap(textureGrad(g,p,dFdx(p),dFdy(p)));}`);
+  `in vec3 w;out vec4 o;uniform sampler2D g;uniform vec4 jb;uniform float dz0,sisi;${WARNA}void main(){float dz=w.x;vec2 p=vec2(512.+sisi*.54*jb.w/dz,693.+w.y*jb.w/dz)/vec2(1024.,1536.);o=siap(textureGrad(g,p,dFdx(p),dFdy(p)))*smoothstep(1.5,2.6,w.z)*(1.-smoothstep(5.6,6.8,w.x));}`);
+  P.b=prog(`out vec2 uv;void main(){uv=vec2(gl_VertexID&1,gl_VertexID>>1);gl_Position=vec4(uv*2.-1.,0,1);}`,
+  `in vec2 uv;out vec4 o;uniform sampler2D g;uniform float k;void main(){vec3 c=vec3(0);vec2 r=vec2(1)/vec2(textureSize(g,0));
+  for(int i=0;i<8;i++){float a=float(i)*.785;vec2 q=vec2(cos(a),sin(a))*r;c+=textureLod(g,uv+q*3.5,1.5).rgb+textureLod(g,uv+q*11.,3.2).rgb;}
+  c/=16.;float l=max(c.r,max(c.g,c.b));o=vec4(c*smoothstep(.6,1.,l)*k*vec3(1.,.93,.95),1);}`);
   gl.bindVertexArray(gl.createVertexArray());gl.enable(gl.BLEND);gl.disable(gl.DEPTH_TEST);
 }
 const an=()=>gl.getExtension('EXT_texture_filter_anisotropic');
@@ -245,7 +257,7 @@ function tulisBuku(nama){
 async function mula(){
   if(!gl)throw Error('webgl2');
   sediaGL();
-  const nm=['senja','malam'].map(n=>[n,R+n+'.jpg']).concat([['lantai',R+'lantai.jpg']],['pelamin','gerbang','pokok','jambatan','meja','kerusi','bunga','tanglung','semak','semak2','lilin'].map(n=>[n,R+n+'.webp']),[1,2,3,4].map(i=>['k'+i,`/img/taman/kelopak${i}.webp`]),[['br1','/img/taman/burung1.webp'],['br2','/img/taman/burung2.webp']]);
+  const nm=['senja','malam'].map(n=>[n,R+n+'.jpg']).concat([['lantai',R+'lantai.jpg']],['pelamin','gerbang','pokok','jambatan','meja','kerusi','bunga','tanglung','semak','semak2','lilin'].map(n=>[n,R+n+'.webp?v=2']),[1,2,3,4].map(i=>['k'+i,`/img/taman/kelopak${i}.webp`]),[['br1','/img/taman/burung1.webp'],['br2','/img/taman/burung2.webp']]);
   const im={};await Promise.all(nm.map(async([n,u])=>im[n]=await muat(u)).concat(document.fonts.load('40px "Pinyon Script"').catch(()=>0)));
   for(const[n]of nm)if(!['pokok','meja'].includes(n))muatTex(n,im[n],n==='lantai');
   // papan tanda bertulis
@@ -275,7 +287,7 @@ $('#nm').oninput=()=>$('#rsvp .utama').textContent='Tulis dalam buku';
 
 /* ---------- lukisan ---------- */
 const N=HENTI.length-1,rr=(a,b)=>a+Math.random()*(b-a);
-const kelip=Array.from({length:tenang?20:46},()=>({x:rr(-2.8,2.8),y:rr(.15,2.9),z:rr(0,13),f:rr(0,6.3),s:rr(.6,1.4)}));
+const kelip=Array.from({length:tenang?24:64},()=>({x:rr(-2.8,2.8),y:rr(.15,2.9),z:rr(0,13),f:rr(0,6.3),s:rr(.6,1.4)}));
 const klp=Array.from({length:tenang?0:44},(_,i)=>({x:rr(-1.8,1.8),y:rr(0,3.4),z:rr(.8,9),f:rr(0,6.3),n:'k'+(i%4+1),v:rr(.16,.34)}));
 const kot=HENTI.map((_,i)=>$('#s'+i));
 let cam=-.6,camS=-.6,akhir=0,langkah=0,rentak=0,letup=0,kemS=0,lembap=0;
@@ -293,6 +305,16 @@ function hias(t,x,y,w,h,o){ // piksel skrin, titik tengah
 }
 function cahaya(x,y,r,k,w=[1,.68,.3]){if(k<.01)return;gl.blendFunc(gl.ONE,gl.ONE);hias(tex.cahaya,x,y,r*2,r*2,{a:1,tint:w.map(v=>v*k),lit:0,kb:0});gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)}
 
+let SB;
+function sinar(k){ // cahaya terang melimpah lembut ke sekeliling
+  const w=Math.max(8,cv.width>>2),h=Math.max(8,cv.height>>2);
+  if(!SB||SB.w!==w||SB.h!==h){if(SB){gl.deleteTexture(SB.t);gl.deleteFramebuffer(SB.f)}SB={w,h,t:gl.createTexture(),f:gl.createFramebuffer()};gl.bindTexture(gl.TEXTURE_2D,SB.t);gl.texStorage2D(gl.TEXTURE_2D,5,gl.RGBA8,w,h);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,SB.f);gl.framebufferTexture2D(gl.DRAW_FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,SB.t,0)}
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER,null);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,SB.f);gl.blitFramebuffer(0,0,cv.width,cv.height,0,0,w,h,gl.COLOR_BUFFER_BIT,gl.LINEAR);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  const u=guna(P.b);ikat(0,SB);gl.generateMipmap(gl.TEXTURE_2D);gl.uniform1f(u.k,k);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_COLOR);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+}
 function lukis(ms){
   const t=ms/1000,dt=Math.min(.05,t-akhir||.016);akhir=t;
   // telefon perlahan: turunkan ketajaman supaya langkah kekal licin
@@ -319,7 +341,7 @@ function lukis(ms){
   const camx=elak+Math.sin(langkah*2.2)*.022*bob;
   const c0=belok(cam),c1=(belok(cam+.05)-belok(cam-.05))/.1;
   const mlm=licin(9,30,cam),fokus=g*g*(3-2*g);kaburAm=(1-fokus)*H*.013;
-  T1=[adun(.98,.5,mlm),adun(.84,.54,mlm),adun(.88,.72,mlm)];KB=[adun(.58,.13,mlm),adun(.37,.17,mlm),adun(.46,.31,mlm)];
+  T1=[adun(1.04,.94,mlm),adun(.97,.9,mlm),adun(.98,1.04,mlm)];KB=[adun(1,.76,mlm),adun(.8,.68,mlm),adun(.78,.94,mlm)];
   const X=(x,z,d)=>W/2+(x-camx+belok(z)-c0-c1*d)*F/d,Y=(y,d)=>HY+(mata-y)*F/d;
   gl.viewport(0,0,cv.width,cv.height);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   // langit
@@ -328,10 +350,10 @@ function lukis(ms){
   // lantai
   {const u=guna(P.t);ikat(0,tex.lantai);ikat(1,tex.jambatan);gl.uniform1i(u.j,1);gl.uniform2f(u.skrin,W,H);
    for(const[n,v]of Object.entries({hy:HY,f:F,mata,cam,camx,c0,c1,lebar:3.8,panjang:5.25,mlm,masa:t%600,lod:kaburAm>.6?Math.log2(kaburAm):0,tenang:tenang?1:0}))gl.uniform1f(u[n],v);
-   gl.uniform4f(u.jb,JB.z,JB.panjang,JB.d0,JB.fi);gl.uniform3f(u.tint,adun(.86,.36,mlm),adun(.72,.44,mlm),adun(.78,.62,mlm));gl.uniform3fv(u.kabus,KB);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+   gl.uniform4f(u.jb,JB.z,JB.panjang,JB.d0,JB.fi);gl.uniform3f(u.tint,adun(1.08,.92,mlm),adun(.98,.86,mlm),adun(.96,1.02,mlm));gl.uniform3fv(u.kabus,KB);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
   // cahaya pelamin dari jauh
   const dp=TAMAT-cam,sampai=licin(17,8.5,dp);
-  {const z=TAMAT,d=dp,den=.9+.1*Math.sin(t*1.7);cahaya(X(0,z,d),Y(2,d),Math.max(W*.3,3.6*F/d),(.55+.25*mlm)*den*(1-sampai*.45))}
+  {const z=TAMAT,d=dp,den=.9+.1*Math.sin(t*1.7);cahaya(X(0,z,d),Y(2,d),Math.max(W*.3,3.6*F/d),(.55+.25*mlm)*den*(1-sampai*.85))}
   // hiasan, paling jauh dahulu
   let siapJ=false;
   for(const b of B){
@@ -342,7 +364,7 @@ function lukis(ms){
     const a=(b.jauh?1:licin(27,20,d))*licin(.22,.75,d),kab=.72*(1-Math.exp(-d*d/300))*(b.jauh?.36:1);
     const nyala=b.lorong?licin(9,6.4,d):1,kb=d<2.3?(2.3-d)*H*.0085:0;
     const o={a,b:b.b,kab,kb,lit:b.lorong?adun(.35,1.1,nyala):1.08};
-    if(b.jauh){const q=adun(.98,1.04,sampai);o.tint=[q,q*.96,q*.95];o.lit=adun(1,1.16,sampai)}
+    if(b.jauh){const q=adun(1.02,.93,sampai);o.tint=[q,q*.96,q*.95];o.lit=1}
     hias(m,x,y,w,h,o);
     if(b.lampu)for(const[lx,ly,r]of b.lampu)cahaya(x+(b.b?-lx:lx)*w,Y(0,d)-ly*h,r*sk,a*nyala*(1-kab)*adun(.3,.62,mlm)*(.88+.12*Math.sin(t*7+b.z*9+lx*30)));
   }
@@ -353,23 +375,28 @@ function lukis(ms){
     const u=guna(P.r);ikat(0,tex.jambatan);gl.uniform2f(u.skrin,W,H);gl.uniform1f(u.hy,HY);gl.uniform1f(u.f,F);gl.uniform4f(u.jb,JB.z,JB.panjang,JB.d0,JB.fi);
     gl.uniform3fv(u.tint,T1.map(v=>Math.min(1,v*1.25)));gl.uniform3fv(u.kabus,KB);gl.uniform1f(u.kab,Math.max(0,kab));gl.uniform1f(u.lit,1.08);gl.uniform1f(u.alfa,a);
     for(const sisi of[-1,1]){gl.uniform1f(u.sisi,sisi);
-      for(let k=5;k>=0;k--){const z1=k*.86,z2=z1+.86,v=[];if(dn+z2<.12)continue;
+      for(let k=4;k>=0;k--){const z1=k*.86,z2=z1+.86,v=[];if(dn+z2<.12)continue;
         for(const[q,yy]of[[z1,.03],[z2,.03],[z1,-1.62],[z2,-1.62]]){const d=dn+q,xx=sisi*.54-camx+belok(JB.z+q)-c0-c1*d,atas=MATA+yy;v.push(xx,atas-MATA+mata,d,JB.d0+q)}
         // y dalam ruang mata: 0 = paras mata asal gambar
         gl.uniform4fv(u['bucu[0]'],v);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}
     if(dn>.25){const w=1.892*F/dn,h=w*1.5;hias(tex.tiang,X(0,JB.z,dn),Y(-.057,dn)-h/2,w,h,{a:a*licin(.25,.8,dn),kab,kb:dn<2?(2-dn)*H*.0085:0,tint:T1.map(v=>Math.min(1,v*1.25)),lit:1.08})}
     for(const[x,y,q,r]of[[-.61,1.28,0,.6],[.61,1.28,0,.6],[-.56,1.28,2.2,.4],[.56,1.28,2.2,.4]]){const d=dn+q;if(d>.5)cahaya(X(x,JB.z+q,d),Y(y,d),r*F/d,a*(1-kab)*.6*(.88+.12*Math.sin(t*6+x*20+q)))}
   }
+  // untaian lampu melintang atas jalan
+  for(let z=60;z>16;z-=3.2){const d=z-cam;if(d<1||d>24||(z>19&&z<25))continue;const a=licin(24,17,d)*licin(1,2.6,d);
+    for(let q=0;q<11;q++){const v=q/5-1,x=v*2.7,y=3.95-.95*(1-v*v)+(Math.round(z/3.2)%2)*.2;
+      cahaya(X(x,z,d),Y(y,d),Math.max(3.5,.15*F/d),a*(.62+.3*Math.sin(t*2.4+q*1.9+z)),q%2?[1,.86,.62]:[1,.74,.82])}}
   // burung melintas dekat muka selepas pagar
   {const q=(cam-1.5)/2.2;if(q>0&&q<1&&!tenang){const w=W*(.3+q*.45),m=Math.sin(t*15)>0?tex.br1:tex.br2;hias(m,-w+q*(W+w*2),H*(.62-.4*q)+(m===tex.br2?w*.06:0),w,w*m.h/m.w,{a:1,kb:had((q-.4)*3)*H*.014,r:-.12})}}
   // kelip-kelip dan kelopak
-  for(const c of kelip){const d=((c.z-cam)%13+13)%13+.5,k=(.25+.75*mlm)*Math.pow(.5+.5*Math.sin(t*1.5*c.s+c.f),2)*licin(13.4,9,d)*licin(.5,1.1,d)*fokus;
-    cahaya(X(c.x+Math.sin(t*.4+c.f)*.3,cam+d,d),Y(c.y+Math.sin(t*.6*c.s+c.f*2)*.16,d),Math.max(3,.075*c.s*F/d),k*(d<2?.55:1),[1,.86,.45])}
+  for(const c of kelip){const d=((c.z-cam)%13+13)%13+.5,k=(.6+.4*mlm)*Math.pow(.5+.5*Math.sin(t*1.5*c.s+c.f),2)*licin(13.4,9,d)*licin(.5,1.1,d)*fokus;
+    cahaya(X(c.x+Math.sin(t*.4+c.f)*.3,cam+d,d),Y(c.y+Math.sin(t*.6*c.s+c.f*2)*.16,d),Math.max(3.5,.085*c.s*F/d),k*(d<2?.55:1),c.f>3?[1,.9,.62]:[1,.78,.92])}
   letup=Math.max(0,letup-dt*.25);kemS=Math.max(letup,licin(9.6,8,dp));
   const banyak=Math.round(klp.length*(.16+.84*kemS));
   for(let k=0;k<banyak;k++){const c=klp[k];c.y-=dt*c.v*(1+kemS*.6);if(c.y<0){c.y=3.3;c.x=rr(-1.8,1.8)}
     const d=((c.z-cam)%8.4+8.4)%8.4+.7,w=.085*F/d,m=tex[c.n];
     hias(m,X(c.x+Math.sin(t*.8+c.f)*.18,cam+d,d),Y(c.y,d),w*(.5+.5*Math.abs(Math.cos(t*.9+c.f))),w*m.h/m.w,{a:fokus*licin(9,7.4,d)*licin(.7,1,d),r:c.f+t*.6*(k%2?1:-1),kb:d<1.7?(1.7-d)*9:0,tint:T1.map(v=>adun(v,1,.45))})}
+  sinar(.42-.14*sampai);
   // tulisan ikut tempat
   HENTI.forEach((z,n)=>{
     const j=n<N?HENTI[n+1]-z:9,j0=n?z-HENTI[n-1]:9,dl=cam-z;
