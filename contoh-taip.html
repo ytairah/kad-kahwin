@@ -160,7 +160,7 @@ function bina(){
 }
 function tunjuk(u){let hit=null;
   for(const b of brs){const n=b.lx?had(Math.floor(u-b.a+1e-6),0,b.n):(u>b.a?1:0);if(n===b.k)continue;
-    if(b.lx){const c=b.el.children;for(let i=0;i<b.n;i++)c[i].classList.toggle('k',i<n);if(n>b.k&&n&&c[n-1].textContent.trim())hit=b.lx[n-1];if(n===b.n&&b.k>=0&&b.n>3)loceng()}
+    if(b.lx){const c=b.el.children;for(let i=0;i<b.n;i++)c[i].classList.toggle('k',i<n);if(n>b.k&&n&&c[n-1].textContent.trim())hit=b.lx[n-1];if(n===b.n&&b.k>=0&&b.n>3)(b.el.classList.contains('ros')&&b.n>4?loceng:baris)()}
     else b.el.classList.toggle('k',!!n);b.k=n}
   return hit}
 function angkat(u){ // berapa tinggi kertas sudah ditarik
@@ -171,13 +171,27 @@ function angkat(u){ // berapa tinggi kertas sudah ditarik
   const t=TINGGI-y,a=2000+78*s-(2000+956*s-helai.offsetHeight);
   helai.style.transform=gerak?`translate(${gerak[0]}px,${gerak[1]*s-78*s+a+(t-a)*gerak[2]}px) scale(${gerak[2]})`:`translateY(${t}px)`}
 
-/* ---------- bunyi: dibuat terus oleh pelayar, tiada fail ---------- */
-let ac,bising,bisu=false,tAkhir=0,lAkhir=0;
-function hidupBunyi(){if(ac)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A;bising=ac.createBuffer(1,ac.sampleRate*.06,ac.sampleRate);const d=bising.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**5}
-function tak(){if(!ac||bisu||ac.currentTime-tAkhir<.062)return;tAkhir=ac.currentTime;const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=bising;n.playbackRate.value=.8+Math.random()*.5;f.type='bandpass';f.frequency.value=1500+Math.random()*1300;f.Q.value=.8;g.gain.value=.5+Math.random()*.25;n.connect(f).connect(g).connect(ac.destination);n.start();
-  const o=ac.createOscillator(),h=ac.createGain(),t=ac.currentTime;o.frequency.setValueAtTime(170,t);o.frequency.exponentialRampToValueAtTime(70,t+.04);h.gain.setValueAtTime(.22,t);h.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(h).connect(ac.destination);o.start();o.stop(t+.06)}
-function loceng(){if(!ac||bisu||ac.currentTime-lAkhir<1.6)return;lAkhir=ac.currentTime;const t=ac.currentTime;for(const[f,v]of[[2093,.07],[4310,.025]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(g).connect(ac.destination);o.start();o.stop(t+.95)}}
-$('#bunyi').onclick=e=>{bisu=!bisu;e.currentTarget.setAttribute('aria-pressed',!bisu)};
+/* ---------- bunyi: dipotong daripada audio klip sendiri (kekunci, kertas), loceng dijana ---------- */
+let ac,induk,gema,bisu=false,tAkhir=0,lAkhir=0,jeda=.09,kLama=-1,srcF=null;const bn={};
+const SUMBER={ketik:'ketik.wav',masuk:'bunyi-masuk.mp3',keluar:'bunyi-keluar.mp3'},mentah={};
+for(const k in SUMBER)mentah[k]=fetch('/img/taip/'+SUMBER[k]+'?v=1').then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>null);
+function hidupBunyi(){if(ac)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A;
+  induk=ac.createGain();const had=ac.createDynamicsCompressor();had.threshold.value=-14;had.ratio.value=4;induk.connect(had).connect(ac.destination);
+  // gema bilik kecil supaya semua bunyi terasa dalam bilik yang sama
+  const n=Math.round(ac.sampleRate*.32),ir=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**4}
+  gema=ac.createConvolver();gema.buffer=ir;const g=ac.createGain();g.gain.value=.16;gema.connect(g).connect(induk);
+  for(const k in mentah)mentah[k].then(b=>b&&new Promise((y,t)=>ac.decodeAudioData(b,y,t))).then(b=>{if(b)bn[k]=b}).catch(()=>{});induk.gain.value=bisu?0:1}
+function main1(b,mula,l,v,laju=1,arah=0,at=0){const n=ac.createBufferSource(),g=ac.createGain();n.buffer=b;n.playbackRate.value=laju;g.gain.value=v;let z=g;
+  if(ac.createStereoPanner){z=ac.createStereoPanner();z.pan.value=arah;g.connect(z)}n.connect(g);z.connect(induk);z.connect(gema);n.start(ac.currentTime+at,mula,l);return n}
+function kunci(v,laju,arah,at){let k;do k=Math.floor(Math.random()*8);while(k===kLama);kLama=k;main1(bn.ketik,k*.12,.119,v,laju,arah,at)}
+// rentak manusia: jarak dan kuat setiap ketukan tidak sama
+function tak(x){if(!bn.ketik||bisu||ac.currentTime-tAkhir<jeda)return;tAkhir=ac.currentTime;jeda=.078+Math.random()**2*.075;kunci(.42+Math.random()*.3,.94+Math.random()*.12,x?had((x/W-.5)*.7,-.35,.35):0,0)}
+let bAkhir=0;
+function baris(){if(!bn.ketik||bisu||ac.currentTime-bAkhir<.5)return;bAkhir=ac.currentTime;for(let i=0;i<4;i++)kunci(.1+i*.03,1.7,.3-i*.2,.07+i*.042)} // kertas naik sebaris
+function loceng(){if(!bn.ketik||bisu||ac.currentTime-lAkhir<4)return;lAkhir=ac.currentTime;main1(bn.ketik,1.08,1.5,.34,1,.25,.05)}
+function bunyiFilem(k,v){if(srcF||!bn[k]||v.currentTime<.02||v.paused)return;const m=(v.currentTime-(k==='keluar'?MULA_K:0))/1.2;if(m<bn[k].duration-.1)srcF=main1(bn[k],Math.max(0,m),bn[k].duration,.85)}
+function henti(){if(srcF){try{srcF.stop()}catch(_){}srcF=null}}
+$('#bunyi').onclick=e=>{bisu=!bisu;if(induk)induk.gain.value=bisu?0:1;e.currentTarget.setAttribute('aria-pressed',!bisu)};
 
 /* ---------- tangan: video hanya bergerak ketika ada huruf ditaip ---------- */
 let rehat=0,main=false;
@@ -197,10 +211,7 @@ function tumpang(i){const j=had(i,0,JEJAK.length-1),a=JEJAK[Math.floor(j)],b=JEJ
   sambung.style.transform=`translate(${(x-442*z)*s}px,${a0*s}px) scaleX(${z})`;sambung.style.height=Math.max(0,(pj?Math.max(y,0)+210:60)-a0)*s+'px'}
 function pakai(v){for(const e of[masuk,keluar])e.classList.toggle('k',e===v);set.classList.remove('cair');set.classList.toggle('main-filem',!!v)}
 function lepas(){set.classList.add('cair');set.classList.remove('main-filem');gerak=null;setTimeout(()=>{if(adegan==='taip')pakai(null)},340)}
-const nada=(f0,f1,l,v,j='sine')=>{if(!ac||bisu)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=j;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+l);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g).connect(ac.destination);o.start();o.stop(t+l)};
-function gesel(l,v,a,b){if(!ac||bisu)return;const n=ac.createBufferSource(),B=ac.createBuffer(1,ac.sampleRate*l,ac.sampleRate),d=B.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length)*(.6+.4*Math.sin(i/ac.sampleRate*260));n.buffer=B;const f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;f.type='bandpass';f.Q.value=.7;f.frequency.setValueAtTime(a,t);f.frequency.linearRampToValueAtTime(b,t+l);g.gain.value=v;n.connect(f).connect(g).connect(ac.destination);n.start()}
-const krrk=()=>{for(let i=0;i<6;i++)setTimeout(()=>nada(900,300,.03,.09,'square'),i*55)};
-function mainkan(v,nama){adegan=nama;bunyiF=0;pakai(v);v.currentTime=v===keluar?MULA_K:0;v.playbackRate=1.2;v.play().catch(()=>{tamatFilem()})}
+function mainkan(v,nama){henti();adegan=nama;bunyiF=0;pakai(v);v.currentTime=v===keluar?MULA_K:0;v.playbackRate=1.2;v.play().catch(()=>{tamatFilem()})}
 function tamatFilem(){if(adegan==='masuk'){adegan='taip';lepas();mulaTaip()}else if(adegan==='keluar'){adegan='habis';$('#lagi').classList.add('k')}}
 const MULA_K=1.6,mulaTaip=()=>{const f=lepasMasuk;lepasMasuk=null;f&&f()};
 let lepasMasuk=null;
@@ -209,12 +220,12 @@ function filem(){
   if(siapTaip>JUM*.4&&keluar.preload==='none'){keluar.preload='auto';keluar.load()}
   const lepasHujung=pos>=JUM-.3?scrollY-JUM*PX:0;
   if(adegan==='taip'&&lepasHujung>150){if(tenang){adegan='habis';$('#lagi').classList.add('k')}else{if(keluar.preload==='none')keluar.preload='auto';mainkan(keluar,'keluar')}}
-  else if((adegan==='keluar'||adegan==='habis')&&lepasHujung<60){keluar.pause();adegan='taip';$('#lagi').classList.remove('k');lepas()}
+  else if((adegan==='keluar'||adegan==='habis')&&lepasHujung<60){henti();keluar.pause();adegan='taip';$('#lagi').classList.remove('k');lepas()}
   if(adegan==='masuk'){const i=masuk.currentTime*24;tumpang(i);
-    if(bunyiF<1&&i>10){bunyiF=1;gesel(1.1,.35,1800,3200)}if(bunyiF<2&&i>66){bunyiF=2;krrk();setTimeout(krrk,330)}if(bunyiF<3&&i>174){bunyiF=3;loceng();mulaTaip()} // jari sudah di kekunci: terus menaip
+    bunyiFilem('masuk',masuk);if(bunyiF<3&&i>174){bunyiF=3;loceng();mulaTaip()} // jari sudah di kekunci: terus menaip
     if(masuk.ended)tamatFilem()}
   if(adegan==='keluar'){const i=keluar.currentTime*24;tumpang(JEJAK.length-1-i);
-    if(bunyiF<1&&i>104){bunyiF=1;krrk();setTimeout(krrk,330)}if(bunyiF<2&&i>146){bunyiF=2;gesel(1.1,.5,3000,1500)}if(keluar.ended)tamatFilem()}
+    bunyiFilem('keluar',keluar);if(keluar.ended)tamatFilem()}
 }
 for(const v of[masuk,keluar])v.onerror=()=>{if(adegan==='masuk'||adegan==='keluar')tamatFilem()};
 $('#lagi').onclick=()=>scrollTo({top:0,behavior:tenang?'auto':'smooth'});
@@ -230,7 +241,7 @@ function lukis(ms){
   else pos=Math.min(sas,pos+dt*Math.max(48,jarak*1.6)); // had laju menaip; kejar lebih cepat kalau tetamu skrol jauh
   if(Math.abs(sas-pos)<.02)pos=sas;
   siapTaip=Math.max(siapTaip,pos);const x=tunjuk(siapTaip);angkat(pos);
-  if(x!==null&&!terus&&mula){tak();if(!tenang)pukul(x)}else if(tk&&!--tk)tukul.style.opacity=0;
+  if(x!==null&&!terus&&mula){tak(x);if(!tenang)pukul(x)}else if(tk&&!--tk)tukul.style.opacity=0;
   const b=brs.find(b=>siapTaip<b.b);tangan(!terus&&!tenang&&siapTaip>lama&&b&&b.lx&&siapTaip>=b.a?(siapTaip-lama)/dt:0,t);
   filem();if(Math.abs(jarak)>.1||auto||adegan!=='taip')diam=t;
   const tamat=pos>=JUM-1;if(tamat!==ajak.t){ajak.t=tamat;ajak.textContent=tamat?'Skrol untuk ambil surat':terus?'Skrol untuk terus baca':'Skrol untuk terus menaip'}
@@ -242,7 +253,7 @@ function buka(){mula=true;document.body.classList.remove('kunci');document.body.
 const keNama=()=>{const z=brs.find(b=>b.el.textContent.includes('Assalam'));return(z.a-1)*PX};
 $('#taip').onclick=()=>{hidupBunyi();vid.play().then(()=>{if(!main)vid.pause()}).catch(()=>{});document.body.classList.add('jalan');
   lepasMasuk=()=>{buka();auto_=0;auto=keNama()};if(tenang){adegan='masuk';tamatFilem()}else mainkan(masuk,'masuk')};
-$('#biasa').onclick=()=>{terus=true;ajak.t=null;adegan='taip';pakai(null);gerak=null;buka();siapTaip=JUM;scrollTo(0,keNama())};
+$('#biasa').onclick=()=>{hidupBunyi();terus=true;ajak.t=null;adegan='taip';pakai(null);gerak=null;buka();siapTaip=JUM;scrollTo(0,keNama())};
 for(const e of['touchstart','wheel','keydown'])addEventListener(e,()=>{if(performance.now()>600)auto=0},{passive:true});
 helai.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new FormData(f),n=d.get('nama').trim();if(!n)return;
   const p=f.querySelector('.nota'),t=d.get('hadir')==='ya'?`Jumpa nanti, ${n}!`:`Terima kasih, ${n}.`;hidupBunyi();document.activeElement.blur();p.textContent='';let i=0;const j=setInterval(()=>{p.textContent=t.slice(0,++i);tak();if(i>=t.length){clearInterval(j);loceng()}},70)});
