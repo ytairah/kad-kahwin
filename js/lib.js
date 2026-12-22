@@ -40,9 +40,9 @@ export const authLib=async()=>{const [a,au]=await Promise.all([app(),import(G+'f
 export const BRAND='Titik Rintik Creation';
 // every visit to a demo starts fresh: forget any RSVP or gift a visitor made there before
 {const seg=decodeURIComponent(location.pathname.split('/')[1]||'').replace(/\.html$/,'').toLowerCase();
- if(['','index','kad','contoh','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','jodoh','emboss'].includes(seg))
+ if(['','index','kad','contoh','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','jodoh','emboss'].includes(seg))
   try{['kr','kr:contoh','kh:contoh'].forEach(k=>localStorage.removeItem(k))}catch(e){}}
-export const RESERVED=['akaun','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','jodoh','emboss','terma','soalan-lazim','hubungi','info','refund','privasi','galeri','g'];
+export const RESERVED=['akaun','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','jodoh','emboss','terma','soalan-lazim','hubungi','info','refund','privasi','galeri','g'];
 export const MUSIC={'its-you':["It's You (piano)",'/muzik/its-you.mp3'],'magical-mystery':['Magical Mystery','/muzik/magical-mystery.mp3'],'senja-sudut-kota':['Senja Sudut Kota (Samuel Cipta)','/muzik/senja-sudut-kota.mp3'],'selamat-pengantin-baru':['Selamat Pengantin Baru (Saloma)','/muzik/selamat-pengantin-baru.mp3'],'cinta-luar-biasa':['Cinta Luar Biasa (cover piano)','/muzik/cinta-luar-biasa.mp3'],'tiada':['Tiada muzik','']};
 // a template's own song: the demo always plays it; a card keeps the song its owner chose, unless that is still the form's default
 // A song the couple uploaded (Cloudinary only), as [name, url]; null when there is none
@@ -114,7 +114,7 @@ const PASANGAN=[
   [{panggilan:'Rasyad',penuh:'Amrun Rasyad',bin:'bin Abdullah'},{panggilan:'Anggun',penuh:'Anggun Ariana',bin:'binti Saiful Nizam'},['Saiful Nizam','bin Kamarudin'],['Haslinda','binti Yaakob']],
   [{panggilan:'Irfan',penuh:'Irfan Hakimi',bin:'bin Zulkifli'},{panggilan:'Nadia',penuh:'Nadia Safiya',bin:'binti Hakim'},['Hakim','bin Rahman'],['Salmah','binti Yusof']]
 ];
-const PASANGAN_TPL={klasik:0,kad:0,jalan:2,piring:1,surat:3,bonceng:0,taip:4,taman:4,melur:4,kereta:0,batik:0};
+const PASANGAN_TPL={klasik:0,kad:0,jalan:2,piring:1,surat:3,bonceng:0,taip:4,taman:4,melur:4,kereta:0,batik:0,telefon:0};
 let DEMO_NAMA=['Irfan','Nadia'];
 // The names part of a design's demo, laid over the demo data `base` (Malay, or English with en)
 export const demoNama=(tpl,base,en)=>{
