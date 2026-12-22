@@ -40,9 +40,9 @@ export const authLib=async()=>{const [a,au]=await Promise.all([app(),import(G+'f
 export const BRAND='Titik Rintik Creation';
 // every visit to a demo starts fresh: forget any RSVP or gift a visitor made there before
 {const seg=decodeURIComponent(location.pathname.split('/')[1]||'').replace(/\.html$/,'').toLowerCase();
- if(['','index','kad','contoh','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','jodoh','emboss'].includes(seg))
+ if(['','index','kad','contoh','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','group','jodoh','emboss'].includes(seg))
   try{['kr','kr:contoh','kh:contoh'].forEach(k=>localStorage.removeItem(k))}catch(e){}}
-export const RESERVED=['akaun','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','jodoh','emboss','terma','soalan-lazim','hubungi','info','refund','privasi','galeri','g'];
+export const RESERVED=['akaun','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','group','jodoh','emboss','terma','soalan-lazim','hubungi','info','refund','privasi','galeri','g'];
 export const MUSIC={'its-you':["It's You (piano)",'/muzik/its-you.mp3'],'magical-mystery':['Magical Mystery','/muzik/magical-mystery.mp3'],'senja-sudut-kota':['Senja Sudut Kota (Samuel Cipta)','/muzik/senja-sudut-kota.mp3'],'selamat-pengantin-baru':['Selamat Pengantin Baru (Saloma)','/muzik/selamat-pengantin-baru.mp3'],'cinta-luar-biasa':['Cinta Luar Biasa (cover piano)','/muzik/cinta-luar-biasa.mp3'],'tiada':['Tiada muzik','']};
 // a template's own song: the demo always plays it; a card keeps the song its owner chose, unless that is still the form's default
 // A song the couple uploaded (Cloudinary only), as [name, url]; null when there is none
@@ -115,7 +115,7 @@ const PASANGAN=[
   [{panggilan:'Rasyad',penuh:'Amrun Rasyad',bin:'bin Abdullah'},{panggilan:'Anggun',penuh:'Anggun Ariana',bin:'binti Saiful Nizam'},['Saiful Nizam','bin Kamarudin'],['Haslinda','binti Yaakob']],
   [{panggilan:'Irfan',penuh:'Irfan Hakimi',bin:'bin Zulkifli'},{panggilan:'Nadia',penuh:'Nadia Safiya',bin:'binti Hakim'},['Hakim','bin Rahman'],['Salmah','binti Yusof']]
 ];
-const PASANGAN_TPL={klasik:0,kad:0,jalan:2,piring:1,surat:3,bonceng:0,taip:4,taman:4,melur:4,kereta:0,batik:0,telefon:0};
+const PASANGAN_TPL={klasik:0,kad:0,jalan:2,piring:1,surat:3,bonceng:0,taip:4,taman:4,melur:4,kereta:0,batik:0,telefon:0,group:0};
 let DEMO_NAMA=['Irfan','Nadia'];
 // The names part of a design's demo, laid over the demo data `base` (Malay, or English with en)
 export const demoNama=(tpl,base,en)=>{
@@ -145,3 +145,14 @@ export const UMUM_T={
   en:{salam1:'Hello…',salam3:'Hello there!',jawab:'Welcome!',bantuS:'Tap the door three times to knock',
     doa:'Our Wishes',penutup:'Your presence and good wishes mean the world to us.',bism:'',
     cDoa:'For the love and good wishes that carry us',okNo:n=>`${n}, thank you for letting us know. Your good wishes mean a lot.`}};
+
+// Group Chat: the friends and cousins who chip in. The couple can rename them or change what they say;
+// lines left as they came follow the card's language and wedding type.
+const GENG={ms:[['Amir (sepupu)','Pukul berapa boleh makan? 😂'],['Kak Ngah','Aku datang awal, nak tolong rasa lauk 😌'],['Wan (kawan sekolah)','Siapa nak tumpang? Kereta aku muat 4 😎'],['Maya','Baju aku dah siap jahit. Tunggu hari je 💅'],['Makcik Ros','Alhamdulillah, tak sabar nak jumpa semua 🤗']],
+ en:[['Amir (cousin)','What time can we eat? 😂'],['Kak Ngah','I will come early to help taste the food 😌'],['Wan (school friend)','Who needs a ride? My car fits 4 😎'],['Maya','My outfit is ready. Just waiting for the day 💅'],['Makcik Ros','Alhamdulillah, I cannot wait to see everyone 🤗']],
+ msU:[['Kelvin (sepupu)','Pukul berapa boleh makan? 😂'],['Sarah','Aku datang awal, nak tolong rasa lauk 😌'],['Daniel (kawan sekolah)','Siapa nak tumpang? Kereta aku muat 4 😎'],['Maya','Baju aku dah siap jahit. Tunggu hari je 💅'],['Auntie Linda','Tak sabar nak jumpa semua 🤗']],
+ enU:[['Kelvin (cousin)','What time can we eat? 😂'],['Sarah','I will come early to help taste the food 😌'],['Daniel (school friend)','Who needs a ride? My car fits 4 😎'],['Maya','My outfit is ready. Just waiting for the day 💅'],['Auntie Linda','I cannot wait to see everyone 🤗']]};
+export const gengAsal=(en,umum)=>GENG[(en?'en':'ms')+(umum?'U':'')].map(([nama,ayat])=>({nama,ayat}));
+export const gengKad=(D,en,umum)=>{const mau=GENG[(en?'en':'ms')+(umum?'U':'')];if(!Array.isArray(D.geng))return gengAsal(en,umum);
+  const tukar=(v,j)=>{for(const s of Object.values(GENG)){const i=s.findIndex(r=>r[j]===v);if(i>=0)return mau[i][j]}return v};
+  return D.geng.filter(x=>x&&String(x.ayat||'').trim()).slice(0,8).map(x=>({nama:tukar(String(x.nama||'').trim(),0),ayat:tukar(String(x.ayat).trim(),1)}))};

@@ -41,6 +41,7 @@ details.sec>.in{padding:0 20px 20px}
 .rep{display:grid;gap:10px}
 .rep .it{display:grid;gap:8px;padding:12px;border:1px dashed var(--line);border-radius:10px;background:#fffaf0}
 .rep .it .row>*{flex:1 1 140px}
+.rep .it .row>label:has([data-r=geng]){flex-basis:100%}
 .rep .x{flex:0 0 auto!important}
 .badge{display:inline-block;padding:3px 10px;border-radius:20px;font:500 11.5px Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .badge.draf{background:#f1e4cf;color:#7a5a2a}.badge.aktif{background:#dcebd5;color:var(--ok)}.badge.tamat{background:#e6e0da;color:var(--mute)}
