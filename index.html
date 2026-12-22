@@ -339,7 +339,7 @@ const T=[
  {k:'jalan',n:'Jalan',c:'#8FAA86',cat:['interactive'],b:[],p:[69,89],
   en:'Guests help the groom knock on the door, then follow the car to the venue.',ms:'Tetamu bantu pengantin ketuk pintu, kemudian ikut kereta ke majlis.',
   tags:{en:['Door knock','Road trip','Gift list'],ms:['Ketuk pintu','Perjalanan','Hadiah Shopee']}},
- {k:'surat',n:'Surat',c:'#3D6CB4',cat:['interactive'],b:['new'],p:[69,89],
+ {k:'surat',sorok:1,n:'Surat',c:'#3D6CB4',cat:['interactive'],b:['new'],p:[69,89],
   en:'A postman arrives at the gate with your invitation in a letter.',ms:'Posmen datang ke depan rumah membawa sepucuk surat jemputan.',
   tags:{en:['Postman','Pull ribbon','Page turn'],ms:['Posmen','Tarik pita','Selak halaman']}},
  {k:'bonceng',n:'Bonceng',c:'#EE93B6',cat:['interactive'],b:['new'],p:[69,89],
@@ -351,7 +351,7 @@ const T=[
  {k:'taman',n:'Secret Garden',c:'#E3A3A8',cat:['interactive'],b:['new'],p:[69,89],
   en:'Guests open the gate and walk through a painted rose garden to the wedding dais. Every touch grows a flower.',ms:'Tetamu buka pagar dan berjalan dalam taman mawar sampai ke pelamin. Setiap sentuhan menumbuhkan bunga.',
   tags:{en:['Rose garden','Walk to the dais','Touch to bloom'],ms:['Taman mawar','Jalan ke pelamin','Sentuh & kembang']}}
-];
+].filter(t=>!t.sorok);
 const L=(en,ms)=>`<span data-lang="en">${en}</span><span data-lang="ms">${ms}</span>`;
 const BADGE={interactive:L('Interactive','Interaktif'),classic:L('Classic','Klasik'),music:L('Music','Muzik'),new:L('New','Baru')};
 const CHIPS=[['all',L('All','Semua')],['classic',L('Classic','Klasik')],['interactive',L('Interactive','Interaktif')],['music',L('With music','Bermuzik')],['new',L('New','Baru')]];

@@ -19,7 +19,7 @@
 <script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('tr-lang');document.documentElement.lang=l==='ms'?'ms':'en';document.querySelector('#app p').textContent=l==='ms'?'Memuatkan…':'Loading…'}catch(e){}</script>
 
 <script type="module">
-import {firestore,DEMO,BLANK,MUSIC,PIRING_DEF,ICONS,TEMPLATES,tplName,jenisTpl,esc,slugify,validSlug,tarikhPanjang,masa,DOA_UMUM} from '/js/lib.js';
+import {firestore,DEMO,BLANK,MUSIC,PIRING_DEF,ICONS,TEMPLATES,SOROK,tplName,jenisTpl,esc,slugify,validSlug,tarikhPanjang,masa,DOA_UMUM} from '/js/lib.js';
 import {withAuth,LG} from '/js/auth.js';
 import {TEMA,temaNo} from '/js/tema.js';
 import {cleanTag} from '/js/hashtag.js';
@@ -30,10 +30,10 @@ let USER=null,A=null,unsub=[];
 const clean=()=>{unsub.forEach(f=>f());unsub=[]};
 const STATUS={draf:'Draf',aktif:'Aktif',tamat:'Tamat'};
 const demoUrl=k=>k==='klasik'?'/contoh':'/contoh?tpl='+k;
-const tplHTML=(sel,attr='')=>`<div class="tplp" role="radiogroup" aria-label="Reka bentuk">${TEMPLATES.map(([k,n,s])=>`<label class="tpl"><input type="radio" name="tpl" value="${k}" ${attr} ${k===sel?'checked':''}><b>${esc(n)}</b><span>${esc(s)}</span><a href="${demoUrl(k)}" target="_blank" rel="noopener">Lihat demo ↗</a></label>`).join('')}</div>`;
+const tplHTML=(sel,attr='')=>`<div class="tplp" role="radiogroup" aria-label="Reka bentuk">${TEMPLATES.filter(t=>!SOROK.includes(t[0])||t[0]===sel).map(([k,n,s])=>`<label class="tpl"><input type="radio" name="tpl" value="${k}" ${attr} ${k===sel?'checked':''}><b>${esc(n)}</b><span>${esc(s)}</span><a href="${demoUrl(k)}" target="_blank" rel="noopener">Lihat demo ↗</a></label>`).join('')}</div>`;
 const temaHTML=(k,val,attr,locked=window.__temaLock)=>{const n=temaNo(k,val);return `<label>Warna tema<span class="hint">${locked?'Warna dikunci selepas kad aktif.':'Pilih satu warna. Boleh ditukar selagi kad masih draf; selepas bayar dan aktif, warna tidak boleh ditukar.'}</span></label>
   <div class="temap" role="radiogroup" aria-label="Warna tema">${(TEMA[k]||[]).map((t,i)=>`<label class="tema"><input type="radio" name="tema" value="${i+1}" ${attr} ${i+1===n?'checked':''} ${locked?'disabled':''}><i style="background:${t.c}"></i><span>${esc(t.n)}</span></label>`).join('')}</div>`};
-const pickedTpl=()=>{const q=new URLSearchParams(location.search).get('tpl');return TEMPLATES.some(t=>t[0]===q)?q:'klasik'};
+const pickedTpl=()=>{const q=new URLSearchParams(location.search).get('tpl');return TEMPLATES.some(t=>t[0]===q&&!SOROK.includes(q))?q:'klasik'};
 
 A=await withAuth(app,u=>{USER=u;clean();
   if(!u){who.innerHTML='';return}

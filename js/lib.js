@@ -55,6 +55,8 @@ export const PIRING_DEF=[
  {t:'Anugerah Terindah',s:{ms:'Saksofon',en:'Saxophone'},src:'/muzik/anugerah-terindah.mp3'}];
 export const songFor=(lagu,tpl,demo)=>MUSIC[(demo||!lagu||lagu==='its-you')?tpl:lagu]||MUSIC[tpl];
 // the designs a customer can choose; a card with no tpl is Klasik
+// designs not offered to new customers for now; cards already made with them keep working
+export const SOROK=['surat'];
 export const TEMPLATES=[
   ['klasik','Klasik','Sampul berlilin dan kad berenda, gaya tradisional.'],
   ['piring','Piring Hitam','Jemputan dalam bentuk piring hitam: setiap trek satu bahagian majlis.'],
