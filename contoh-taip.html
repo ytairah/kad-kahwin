@@ -203,7 +203,7 @@ let lepasMasuk=null;
 function filem(){
   if(adegan==='tunggu'){tumpang(0);return}
   if(siapTaip>JUM*.4&&keluar.preload==='none'){keluar.preload='auto';keluar.load()}
-  const lepasHujung=pos>=JUM-.05?scrollY-JUM*PX:0;
+  const lepasHujung=pos>=JUM-.3?scrollY-JUM*PX:0;
   if(adegan==='taip'&&lepasHujung>150){if(tenang){adegan='habis';$('#lagi').classList.add('k')}else{if(keluar.preload==='none')keluar.preload='auto';mainkan(keluar,'keluar')}}
   else if((adegan==='keluar'||adegan==='habis')&&lepasHujung<60){keluar.pause();adegan='taip';$('#lagi').classList.remove('k');lepas()}
   if(adegan==='masuk'){const i=masuk.currentTime*24;tumpang(i);if(bunyiF<1&&i>14){bunyiF=1;gesel(.7,.35,1800,3200)}if(bunyiF<2&&i>40){bunyiF=2;krrk()}if(masuk.ended)tamatFilem()}
