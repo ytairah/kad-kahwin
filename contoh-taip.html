@@ -51,13 +51,17 @@ body.kunci{overflow:hidden;height:100svh}
 .hadiah input{appearance:none;width:21px;height:21px;flex:none;border:1.6px solid var(--ros);border-radius:3px;font:inherit;line-height:1;display:grid;place-items:center;color:var(--ros)}
 .hadiah input:checked::after{content:"x";font-size:22px}
 .hadiah input:checked~span{text-decoration:line-through}
-#mula{position:absolute;z-index:5;left:0;right:0;text-align:center;transition:opacity .5s,visibility .5s}
-#mula p{margin-bottom:16px;font-size:18px}
-#mula .bt{width:auto;display:inline-block;padding:14px 26px 10px;font-size:17px}
-#mula .teks{display:block;margin:12px auto 0;min-height:44px;padding:0 16px;border:0;background:none;color:var(--dakwat);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.jalan #mula{opacity:0;visibility:hidden}
-#bunyi{position:fixed;z-index:9;right:calc(50% - var(--W)/2 + 10px);bottom:calc(10px + env(safe-area-inset-bottom));width:44px;height:44px;border:0;border-radius:50%;background:rgba(124,16,39,.92);color:#fff2d8;display:none;place-items:center;cursor:pointer}
-.jalan #bunyi{display:grid}
+#mula{position:absolute;z-index:5;left:6%;right:6%;text-align:center;opacity:0;transition:opacity .5s;pointer-events:none}
+#mula p{font-size:18px;line-height:1.45;text-wrap:balance}
+#mula b{display:inline-block;margin-top:16px;padding:13px 22px 9px;border-radius:4px;background:var(--ros);color:#fff7ea;font-weight:400;font-size:17px;animation:ajak 1.5s ease-in-out infinite}
+@keyframes ajak{50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){#mula b{animation:none}}
+.bantu #mula{opacity:1}
+.bantu.dah #mula{opacity:0}
+.bantu #pentas{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#biasa{position:fixed;z-index:9;left:calc(50% - var(--W)/2 + 10px);bottom:calc(10px + env(safe-area-inset-bottom));min-height:44px;padding:4px 16px 0;border:0;border-radius:99px;background:rgba(124,16,39,.92);color:#fff2d8;font:inherit;font-size:15px;cursor:pointer;transition:opacity .4s,visibility .4s}
+.jalan #biasa{opacity:0;visibility:hidden}
+#bunyi{position:fixed;z-index:9;right:calc(50% - var(--W)/2 + 10px);bottom:calc(10px + env(safe-area-inset-bottom));width:44px;height:44px;border:0;border-radius:50%;background:rgba(124,16,39,.92);color:#fff2d8;display:grid;place-items:center;cursor:pointer}
 #bunyi svg{width:22px}
 #bunyi[aria-pressed=false] .g{display:none}#bunyi[aria-pressed=true] .x{display:none}
 /* filem: kertas masuk di awal, surat ditarik keluar di akhir. Tulisan tetap HTML dan menumpang gerak kertas */
@@ -74,7 +78,7 @@ body.kunci{overflow:hidden;height:100svh}
 #set.cair .filem.k{transition:opacity .32s;opacity:0}
 #lagi{position:fixed;z-index:9;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:auto;min-height:44px;padding:12px 22px 8px;border:0;border-radius:99px;background:rgba(124,16,39,.94);color:#fff2d8;font:inherit;font-size:16px;white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
 #lagi.k{opacity:1;visibility:visible}
-#ajak{position:fixed;z-index:8;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:9px 18px 6px;border-radius:99px;background:rgba(124,16,39,.92);color:#fff2d8;font-size:15px;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
+#ajak{position:fixed;z-index:8;left:50%;bottom:calc(66px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:9px 18px 6px;border-radius:99px;background:rgba(124,16,39,.92);color:#fff2d8;font-size:15px;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
 #ajak.k{opacity:1}
 </style>
 </head>
@@ -88,11 +92,12 @@ body.kunci{overflow:hidden;height:100svh}
     <video class="filem k" id="masuk" muted playsinline preload="auto" poster="/img/taip/kertas-mula.jpg?v=2" src="/img/taip/masuk.mp4?v=2" aria-hidden="true" tabindex="-1"></video>
     <video class="filem" id="keluar" muted playsinline preload="none" src="/img/taip/keluar.mp4?v=2" aria-hidden="true" tabindex="-1"></video>
     <div id="tingkap"><div id="helai">
-      <div id="mula"><p>Ada surat untuk anda</p><button class="bt isi" id="taip">Mula menaip</button><button class="teks" id="biasa">Baca terus tanpa menaip</button></div>
+      <div id="mula"><p>Tolong Irfan &amp; Nadia siapkan surat jemputan ni</p><b>Tekan skrin untuk menaip</b></div>
     </div></div>
     <img class="bar" src="/img/taip/bar.webp?v=1" alt="">
     <div id="tukul"></div>
   </div>
+  <button id="biasa">Baca terus</button>
   <button id="lagi">Baca semula surat</button>
   <div id="ajak">Skrol untuk terus menaip</div>
   <button id="bunyi" aria-pressed="true" aria-label="Bunyi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z"/><path class="g" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
@@ -175,21 +180,23 @@ function angkat(u){ // berapa tinggi kertas sudah ditarik
 let ac,induk,gema,bisu=false,tAkhir=0,lAkhir=0,jeda=.09,kLama=-1,srcF=null;const bn={};
 const SUMBER={ketik:'ketik.wav',masuk:'bunyi-masuk.mp3',keluar:'bunyi-keluar.mp3'},mentah={};
 for(const k in SUMBER)mentah[k]=fetch('/img/taip/'+SUMBER[k]+'?v=1').then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>null);
-function hidupBunyi(){if(ac)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A;
+function sediaBunyi(){if(ac)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A;
   induk=ac.createGain();const had=ac.createDynamicsCompressor();had.threshold.value=-14;had.ratio.value=4;induk.connect(had).connect(ac.destination);
   // gema bilik kecil supaya semua bunyi terasa dalam bilik yang sama
   const n=Math.round(ac.sampleRate*.32),ir=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**4}
   gema=ac.createConvolver();gema.buffer=ir;const g=ac.createGain();g.gain.value=.16;gema.connect(g).connect(induk);
   for(const k in mentah)mentah[k].then(b=>b&&new Promise((y,t)=>ac.decodeAudioData(b,y,t))).then(b=>{if(b)bn[k]=b}).catch(()=>{});induk.gain.value=bisu?0:1}
+function hidupBunyi(){sediaBunyi();if(ac&&ac.state!=='running')ac.resume().catch(()=>{})}
+const senyap=()=>bisu||!bn.ketik||ac.state!=='running';
 function main1(b,mula,l,v,laju=1,arah=0,at=0){const n=ac.createBufferSource(),g=ac.createGain();n.buffer=b;n.playbackRate.value=laju;g.gain.value=v;let z=g;
   if(ac.createStereoPanner){z=ac.createStereoPanner();z.pan.value=arah;g.connect(z)}n.connect(g);z.connect(induk);z.connect(gema);n.start(ac.currentTime+at,mula,l);return n}
 function kunci(v,laju,arah,at){let k;do k=Math.floor(Math.random()*8);while(k===kLama);kLama=k;main1(bn.ketik,k*.12,.119,v,laju,arah,at)}
 // rentak manusia: jarak dan kuat setiap ketukan tidak sama
-function tak(x){if(!bn.ketik||bisu||ac.currentTime-tAkhir<jeda)return;tAkhir=ac.currentTime;jeda=.078+Math.random()**2*.075;kunci(.42+Math.random()*.3,.94+Math.random()*.12,x?had((x/W-.5)*.7,-.35,.35):0,0)}
+function tak(x){if(senyap()||ac.currentTime-tAkhir<jeda)return;tAkhir=ac.currentTime;jeda=.078+Math.random()**2*.075;kunci(.42+Math.random()*.3,.94+Math.random()*.12,x?had((x/W-.5)*.7,-.35,.35):0,0)}
 let bAkhir=0;
-function baris(){if(!bn.ketik||bisu||ac.currentTime-bAkhir<.5)return;bAkhir=ac.currentTime;for(let i=0;i<4;i++)kunci(.1+i*.03,1.7,.3-i*.2,.07+i*.042)} // kertas naik sebaris
-function loceng(){if(!bn.ketik||bisu||ac.currentTime-lAkhir<4)return;lAkhir=ac.currentTime;main1(bn.ketik,1.08,1.5,.34,1,.25,.05)}
-function bunyiFilem(k,v){if(srcF||!bn[k]||v.currentTime<.02||v.paused)return;const m=(v.currentTime-(k==='keluar'?MULA_K:0))/1.2;if(m<bn[k].duration-.1)srcF=main1(bn[k],Math.max(0,m),bn[k].duration,.85)}
+function baris(){if(senyap()||ac.currentTime-bAkhir<.5)return;bAkhir=ac.currentTime;for(let i=0;i<4;i++)kunci(.1+i*.03,1.7,.3-i*.2,.07+i*.042)} // kertas naik sebaris
+function loceng(){if(senyap()||ac.currentTime-lAkhir<4)return;lAkhir=ac.currentTime;main1(bn.ketik,1.08,1.5,.34,1,.25,.05)}
+function bunyiFilem(k,v){if(srcF||!bn[k]||ac.state!=='running'||v.currentTime<.02||v.paused)return;const m=(v.currentTime-(k==='keluar'?MULA_K:0))/1.2;if(m<bn[k].duration-.1)srcF=main1(bn[k],Math.max(0,m),bn[k].duration,.85)}
 function henti(){if(srcF){try{srcF.stop()}catch(_){}srcF=null}}
 $('#bunyi').onclick=e=>{bisu=!bisu;if(induk)induk.gain.value=bisu?0:1;e.currentTarget.setAttribute('aria-pressed',!bisu)};
 
@@ -231,11 +238,11 @@ for(const v of[masuk,keluar])v.onerror=()=>{if(adegan==='masuk'||adegan==='kelua
 $('#lagi').onclick=()=>scrollTo({top:0,behavior:tenang?'auto':'smooth'});
 
 /* ---------- gelung utama ---------- */
-let akhir=0,auto=0,diam=0;
+let akhir=0,diam=0;
 function lukis(ms){
   const t=ms/1000,dt=Math.min(.05,t-akhir||.016);akhir=t;
-  if(auto){const n=scrollY+dt*PX*17;if(n>=auto){scrollTo(0,auto);auto=0}else scrollTo(0,auto_=Math.max(n,auto_+dt*PX*17))}
-  const sas=mula?had(scrollY/PX,0,JUM):0,lama=siapTaip,jarak=sas-pos;
+  if(bantu)bantuan(t,dt);else sendiri(t,dt);
+  const sas=!mula?0:bantu?tekanU:had(scrollY/PX,0,JUM),lama=siapTaip,jarak=sas-pos;
   if(terus||tenang)pos=sas;
   else if(jarak<0||pos<siapTaip-.01){pos+=jarak*(1-Math.exp(-dt*12));if(jarak>0)pos=Math.min(pos,Math.max(siapTaip,pos))}
   else pos=Math.min(sas,pos+dt*Math.max(48,jarak*1.6)); // had laju menaip; kejar lebih cepat kalau tetamu skrol jauh
@@ -243,23 +250,57 @@ function lukis(ms){
   siapTaip=Math.max(siapTaip,pos);const x=tunjuk(siapTaip);angkat(pos);
   if(x!==null&&!terus&&mula){tak(x);if(!tenang)pukul(x)}else if(tk&&!--tk)tukul.style.opacity=0;
   const b=brs.find(b=>siapTaip<b.b);tangan(!terus&&!tenang&&siapTaip>lama&&b&&b.lx&&siapTaip>=b.a?(siapTaip-lama)/dt:0,t);
-  filem();if(Math.abs(jarak)>.1||auto||adegan!=='taip')diam=t;
-  const tamat=pos>=JUM-1;if(tamat!==ajak.t){ajak.t=tamat;ajak.textContent=tamat?'Skrol untuk ambil surat':terus?'Skrol untuk terus baca':'Skrol untuk terus menaip'}
-  ajak.classList.toggle('k',adegan==='taip'&&t-diam>2.2&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName));
+  filem();if(Math.abs(jarak)>.1||adegan!=='taip')diam=t;
+  const taip=/INPUT|TEXTAREA/.test(document.activeElement.tagName),kata=bantu?'Tekan lagi untuk menaip':t<ucap?'Terima kasih! Surat disambung sendiri':pos>=JUM-1?'Skrol untuk ambil surat':diRsvp()?'Isi RSVP, atau skrol untuk teruskan':terus?'Skrol untuk terus baca':'Skrol untuk terus menaip';
+  const nampak=mula&&adegan==='taip'&&!taip&&(bantu?kira>0&&t-diam>1.6:t<ucap||t-diam>2.6&&t>rehatA+1);
+  if(nampak&&kata!==ajak.t)ajak.textContent=ajak.t=kata;ajak.classList.toggle('k',nampak);
   requestAnimationFrame(lukis);
 }
-let auto_=0;
+/* ---------- tetamu menolong: setiap tekan menaip beberapa huruf, sehingga nama dan tarikh siap ---------- */
+let bantu=false,tekanU=0,kira=0,tekanAkhir=0,tahan=0,ucap=0;
+const baliknya=()=>brs.find(b=>b.el.textContent.includes('Assalam')).a; // di sini surat mula menaip sendiri
+function langkah(u,n){for(const b of brs){if(u>=b.c-.01)continue;const m=Math.max(u,b.a)+n;return m>=b.b-1?b.c:m}return u}
+function mulaBantu(){mula=true;bantu=true;tekanU=0;tekanAkhir=performance.now()/1000;document.body.classList.add('bantu')}
+function tekan(){hidupBunyi();if(!bantu)return;kira++;tekanAkhir=performance.now()/1000;document.body.classList.add('dah');tekanU=Math.min(baliknya(),langkah(tekanU,4));if(!senyap())kunci(.5,1,0,0)}
+function bantuan(t,dt){
+  if(tahan&&t-tahan>.35){tekanU=Math.min(baliknya(),tekanU+dt*15);tekanAkhir=t}
+  else if(t-tekanAkhir>8){document.body.classList.add('dah');tekanU=Math.min(baliknya(),tekanU+dt*14)} // tetamu diam: pengantin sambung
+  if(pos>=baliknya()-.05){bantu=false;tahan=0;document.body.classList.remove('bantu');buka();scrollTo(0,ap=baliknya()*PX);ucap=t+2.2;rehatA=t+1.5}
+}
+/* ---------- selepas itu surat menaip sendiri; sentuhan tetamu menghentikannya seketika ---------- */
+let ap=0,rehatA=0,rsvpSiap=false,singgah=null;
+const blok=k=>brs.find(b=>b.el.dataset.b===k),diRsvp=()=>!rsvpSiap&&Math.abs(pos-blok('t-rsvp').b)<3;
+function sendiri(t,dt){
+  if(!mula||terus||tenang||adegan!=='taip')return;
+  if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))rehatA=Math.max(rehatA,t+2);
+  if(Math.abs(scrollY-ap)>2.5)ap=scrollY;
+  const u=ap/PX,h=blok('t-rsvp').b;if(u>h+3)rsvpSiap=true;
+  if(t<rehatA||u<siapTaip-1.5||u>pos+3)return;             // sedang disentuh, membaca semula, atau menunggu tulisan
+  if(!rsvpSiap&&u>=h-.2)return;                            // berhenti di RSVP
+  if(u>=JUM-.3){if(singgah!=='hujung'){singgah='hujung';rehatA=t+1.8}else scrollTo(0,ap=JUM*PX+TUTUP);return}
+  const b=brs.find(b=>u<b.c);
+  if(b&&b!==singgah&&u>=b.b){singgah=b;const z=brs[brs.indexOf(b)+1];const l=b.el.dataset.b==='t-hadiah'?6:b.el.dataset.b==='t-peta'?2.6:z&&z.lx&&z.el.classList.contains('ros')&&z.n<15&&z.y-z.y0<b.y+99&&/^[A-Z ?]+$/.test(z.el.getAttribute('aria-label'))?1.3:0;if(l){rehatA=t+l;return}}
+  let n=u+dt*15;if(!rsvpSiap)n=Math.min(n,h);scrollTo(0,ap=Math.min(n,JUM)*PX);
+}
 function buka(){mula=true;document.body.classList.remove('kunci');document.body.classList.add('jalan')}
-const keNama=()=>{const z=brs.find(b=>b.el.textContent.includes('Assalam'));return(z.a-1)*PX};
-$('#taip').onclick=()=>{hidupBunyi();vid.play().then(()=>{if(!main)vid.pause()}).catch(()=>{});document.body.classList.add('jalan');
-  lepasMasuk=()=>{buka();auto_=0;auto=keNama()};if(tenang){adegan='masuk';tamatFilem()}else mainkan(masuk,'masuk')};
-$('#biasa').onclick=()=>{hidupBunyi();terus=true;ajak.t=null;adegan='taip';pakai(null);gerak=null;buka();siapTaip=JUM;scrollTo(0,keNama())};
-for(const e of['touchstart','wheel','keydown'])addEventListener(e,()=>{if(performance.now()>600)auto=0},{passive:true});
+lepasMasuk=mulaBantu;
+$('#biasa').onclick=()=>{hidupBunyi();henti();terus=true;bantu=false;lepasMasuk=null;adegan='taip';pakai(null);gerak=null;masuk.pause();document.body.classList.remove('bantu');buka();siapTaip=JUM;scrollTo(0,baliknya()*PX-PX)};
+const pentas=$('#pentas');
+pentas.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,input,textarea,label'))return;tahan=performance.now()/1000;tekan()});
+for(const e of['pointerup','pointercancel','blur'])addEventListener(e,()=>{tahan=0});
+for(const e of['touchend','click','keydown'])addEventListener(e,hidupBunyi,{passive:true});
+addEventListener('keydown',e=>{if(bantu&&!e.repeat&&!e.target.closest('button')&&(e.key.length===1||e.key==='Enter')){e.preventDefault();tekan()}});
+pentas.addEventListener('contextmenu',e=>{if(bantu)e.preventDefault()});
+for(const e of['touchstart','touchmove','wheel','keydown','pointerdown'])addEventListener(e,()=>{if(!bantu)rehatA=Math.max(rehatA,performance.now()/1000+3.5)},{passive:true});
+/* kad dibuka: kertas terus dimasukkan */
+function mulaFilem(){if(adegan!=='tunggu'||terus)return;if(document.hidden){document.addEventListener('visibilitychange',mulaFilem,{once:true});return}
+  if(tenang){adegan='masuk';tamatFilem();return}
+  mainkan(masuk,'masuk');setTimeout(()=>{if(adegan==='masuk'&&masuk.currentTime<.05)tamatFilem()},7000)}
 helai.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new FormData(f),n=d.get('nama').trim();if(!n)return;
-  const p=f.querySelector('.nota'),t=d.get('hadir')==='ya'?`Jumpa nanti, ${n}!`:`Terima kasih, ${n}.`;hidupBunyi();document.activeElement.blur();p.textContent='';let i=0;const j=setInterval(()=>{p.textContent=t.slice(0,++i);tak();if(i>=t.length){clearInterval(j);loceng()}},70)});
+  const p=f.querySelector('.nota'),t=d.get('hadir')==='ya'?`Jumpa nanti, ${n}!`:`Terima kasih, ${n}.`;hidupBunyi();document.activeElement.blur();rsvpSiap=true;rehatA=performance.now()/1000+4.5;p.textContent='';let i=0;const j=setInterval(()=>{p.textContent=t.slice(0,++i);tak();if(i>=t.length){clearInterval(j);loceng()}},70)});
 helai.addEventListener('input',e=>{if(/nama|ucap/.test(e.target.name))tak()});
 history.scrollRestoration='manual';scrollTo(0,0);
-Promise.race([document.fonts.load('20px "Special Elite"'),new Promise(r=>setTimeout(r,3500))]).then(()=>{ukur(true);addEventListener('resize',()=>ukur());requestAnimationFrame(lukis)});
+Promise.race([document.fonts.load('20px "Special Elite"'),new Promise(r=>setTimeout(r,3500))]).then(()=>{ukur(true);addEventListener('resize',()=>ukur());requestAnimationFrame(lukis);sediaBunyi();setTimeout(mulaFilem,600)});
 </script>
 </body>
 </html>
