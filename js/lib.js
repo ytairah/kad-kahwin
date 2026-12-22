@@ -105,7 +105,7 @@ export const DEMO={
 };
 // Each design's demo has its own couple: [groom, bride, bride's father, bride's mother]
 const PASANGAN=[
-  [{panggilan:'Adam',jawi:'آدم',penuh:'Adam Idris',bin:'bin Abdul Ghani'},{panggilan:'Sofea',jawi:'صوفيا',penuh:'Sofea Aisha',bin:'binti Muhammad Saifuddin'},['Muhammad Saifuddin','bin Ahmad'],['Rohani','binti Hassan']],
+  [{panggilan:'Adam',jawi:'ادم',penuh:'Adam Idris',bin:'bin Abdul Ghani'},{panggilan:'Sofea',jawi:'صوفيا',penuh:'Sofea Aisha',bin:'binti Muhammad Saifuddin'},['Muhammad Saifuddin','bin Ahmad'],['Rohani','binti Hassan']],
   [{panggilan:'Mateen',penuh:'Muhammad Mateen Haq',bin:'bin Muhamad Saiful'},{panggilan:'Shasha',penuh:'Nur Aulia Alisha',bin:'binti Mohd Yusoff'},['Mohd Yusoff','bin Ismail'],['Zaleha','binti Osman']],
   [{panggilan:'Irfan',penuh:'Ammar Irfan',bin:'bin Izuddin'},{panggilan:'Ayra',penuh:'Ayra Delisha',bin:'binti Mohd Noor'},['Mohd Noor','bin Hashim'],['Norlia','binti Ahmad']],
   [{panggilan:'Rasyad',penuh:'Amrun Rasyad',bin:'bin Abdullah'},{panggilan:'Anggun',penuh:'Anggun Ariana',bin:'binti Saiful Nizam'},['Saiful Nizam','bin Kamarudin'],['Haslinda','binti Yaakob']],
