@@ -24,7 +24,7 @@ service cloud.firestore {
       // a customer creates a draft; only an admin can make it live
       allow create: if signedIn()
         && slug.matches('^[a-z0-9][a-z0-9-]{2,39}$')
-        && !(slug in ['akaun', 'admin', 'kad', 'contoh', 'index', 'api', 'assets', 'js', 'muzik', 'borang', 'daftar', 'login', 'songket', 'piring', 'jalan', 'surat', 'tiket', 'bonceng', 'taip', 'taman', 'melur', 'kereta', 'jodoh', 'emboss', 'terma', 'soalan-lazim', 'hubungi', 'info', 'refund', 'privasi', 'galeri', 'g'])
+        && !(slug in ['akaun', 'admin', 'kad', 'contoh', 'index', 'api', 'assets', 'js', 'muzik', 'borang', 'daftar', 'login', 'songket', 'piring', 'jalan', 'surat', 'tiket', 'bonceng', 'taip', 'taman', 'melur', 'kereta', 'batik', 'jodoh', 'emboss', 'terma', 'soalan-lazim', 'hubungi', 'info', 'refund', 'privasi', 'galeri', 'g'])
         && request.resource.data.keys().hasOnly(['uid', 'email', 'status', 'd', 'createdAt', 'updatedAt', 'dari', 'hargaKhas'])
         && request.resource.data.uid == request.auth.uid
         // moving a draft to its chosen link: a custom price may only come from the customer's own draft

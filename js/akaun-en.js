@@ -145,6 +145,7 @@ const D={
   'Sampul pos di peti surat depan rumah, dibuka seperti surat yang sampai.':'A posted envelope in the letterbox, opened like a letter that just arrived.',
   'Gambar pengantin':'Photo of the couple','Terselit di sebelah kad tarikh. Jika tiada, corak bunga dipaparkan.':'Tucked beside the date card. Without one, the flower pattern is shown.',
   'Kereta pengantin lalu atas kad, reben mengikut skrol tetamu. Boleh letak gambar anda dalam polaroid.':'The wedding car drives over the card, and a ribbon follows your guests as they scroll. Your own photos can go in the polaroids.',
+  'Bunga batik terbuka dari tengah, kemudian nama pengantin keluar perlahan dalam tulisan Jawi.':'Batik flowers part from the middle, then your names appear slowly in Jawi script.',
   'Sampul berlapik bunga dengan cop lilin. Nama pengantin ditulis perlahan di depan mata tetamu.':'A flower-lined envelope with a wax seal. The couple\'s names are written slowly before your guests\' eyes.',
   'Tetamu buka pagar dan berjalan dalam taman mawar sampai ke pelamin. Setiap sentuhan menumbuhkan bunga.':'Guests open the gate and walk through a rose garden to the dais. Every touch grows a flower.',
   'Tetamu tolong pengantin taip surat jemputan. Peta, RSVP dan hadiah terus atas kertas.':'Guests help the couple type the invitation. Map, RSVP and gifts are right on the paper.',
