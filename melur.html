@@ -41,7 +41,7 @@ h2{font-weight:400;line-height:1}
 #buka{position:relative;padding:30rem 0 9rem}
 #kepada{position:absolute;left:0;right:0;top:0;z-index:3}
 #ajak{position:absolute;left:0;right:0;z-index:8}
-#terus{position:fixed;left:1.2rem;bottom:1.2rem;z-index:50;border:0;background:none;padding:1.2rem;min-height:4.6rem;text-decoration:underline;text-underline-offset:.3em;cursor:pointer}
+#terus{position:fixed;left:11.4rem;bottom:1.2rem;z-index:50;border:0;background:none;padding:1.2rem;min-height:4.6rem;text-decoration:underline;text-underline-offset:.3em;cursor:pointer}
 #bunyi{position:fixed;right:1.4rem;bottom:1.4rem;z-index:50;width:4.6rem;height:4.6rem;border-radius:50%;border:0;background:var(--ros);color:#fff;display:grid;place-items:center;cursor:pointer}
 #bunyi svg{width:2.2rem}#bunyi.x path+path{display:none}
 :focus-visible{outline:.2rem solid var(--daun);outline-offset:.3rem}
@@ -148,6 +148,7 @@ import {temaNo} from '/js/tema.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
 import {drafMode} from '/js/draf.js';
+import {menuKad,hingga} from '/js/menu.js';
 import {PV,pvCard,pvReady} from '/js/pv.js';
 const $=s=>document.querySelector(s),I=id=>document.getElementById(id),tidur=ms=>new Promise(r=>setTimeout(r,ms));
 const tenang=PV||matchMedia('(prefers-reduced-motion:reduce)').matches;if(PV)document.documentElement.classList.add('pv');
@@ -377,6 +378,7 @@ const fail=u=>{const i=new Image();i.src=u;return i.decode().catch(()=>{})};
  const saved=PV?null:local(RK);if(saved)showOk(saved);
  let lebar=innerWidth;addEventListener('resize',()=>{if(innerWidth===lebar)return;lebar=innerWidth;ukurRem();sediaNama();sediaTajuk();susunR();if(terbuka)T3.forEach(t=>t.habis());else tutupSampul()});
  I('load').classList.add('done');
+ if(!PV)menuKad(D,{en:L==='en',z:50,kiri:'1.2rem',bawah:'1.4rem',warna:{b:'var(--ros)',t:'#fff',k:'var(--kertas)',d:'var(--daun)'},ke:async el=>{if(!dibuka)await buka(true);await hingga(()=>terbuka);const r=el.getBoundingClientRect();scrollTo(0,r.top+scrollY-Math.max(20,Math.min(90,(innerHeight-r.height)/2)))}});
  if(PV){buka(true);pvReady(k=>{k={gambar:'tarikh'}[k]||k;const e=k!=='muka'&&document.querySelector(`section[data-k="${k}"]:not([hidden])`);if(!e)return scrollTo(0,k==='muka'?16*RM:0);const r=e.getBoundingClientRect();scrollTo(0,r.top+scrollY-Math.max(20,(innerHeight-r.height)/2))})}
 })();
 </script>

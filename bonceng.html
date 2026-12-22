@@ -372,6 +372,7 @@ import {firestore,authLib,DEMO,demoNama,MUSIC,songFor,laguSendiri,esc,toDate,waN
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
 import {drafMode} from '/js/draf.js';
+import {menuKad,hingga} from '/js/menu.js';
 import {PV,pvCard,pvReady,pvFind,pvScroll,pvGo} from '/js/pv.js';
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const reduce=PV||matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -879,6 +880,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
  if(document.fonts)document.fonts.ready.then(()=>measure());
  measure();requestAnimationFrame(loop);
  $('load').classList.add('done');
+ if(!PV)menuKad(c.d,{en:L==='en',z:52,warna:{b:'var(--ink)',t:'#fff',k:'var(--paper)',d:'var(--ink)'},css:'body:has(#draft:not([hidden])) #trmB{bottom:calc(36px + env(safe-area-inset-bottom))}',
+  ke:async el=>{done_=true;depart();await hingga(()=>$('gate').hidden);await new Promise(r=>setTimeout(r,80));scrollTo(0,el.getBoundingClientRect().top+scrollY-(60))}});
  if(PV){done_=true;depart();setTimeout(()=>pvReady(k=>pvGo(k,{gambar:'undangan'})),400)}
 })();
 </script>

@@ -49,7 +49,7 @@ i{color:var(--nota)}
 #sentuh span,#jalan{position:absolute;left:50%;bottom:calc(9% + env(safe-area-inset-bottom));transform:translateX(-50%);padding:12px 26px 13px;border-radius:99px;background:rgba(253,246,230,.94);color:var(--ros);font:500 19px/1.3 "EB Garamond",serif;white-space:nowrap;box-shadow:0 6px 24px rgba(20,28,14,.35)}
 #jalan{position:fixed;z-index:4;pointer-events:none;opacity:0;transition:opacity .6s;font-size:17px;padding:9px 20px 10px}#jalan.k{opacity:1}
 #terus,#bunyi{position:fixed;z-index:6;bottom:calc(10px + env(safe-area-inset-bottom));min-height:44px;border:0;background:none;color:#fdf6e6;font:500 16px/1 "EB Garamond",serif;text-shadow:0 1px 6px #000,0 0 2px #000;cursor:pointer}
-#terus{left:calc(50% - var(--W)/2 + 14px)}#bunyi{right:calc(50% - var(--W)/2 + 10px);width:44px}#bunyi svg{filter:drop-shadow(0 1px 4px #000)}
+#terus{left:calc(50% - var(--W)/2 + 116px)}#bunyi{right:calc(50% - var(--W)/2 + 10px);width:44px}#bunyi svg{filter:drop-shadow(0 1px 4px #000)}
 .hilang{opacity:0!important;visibility:hidden}
 #tamat{min-height:var(--H);display:grid;align-content:end;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 #akhir>h2,#akhir>p{color:var(--krim);text-shadow:0 1px 3px rgba(24,14,34,.95),0 0 12px rgba(24,14,34,.9),0 0 26px rgba(24,14,34,.8)}
@@ -126,6 +126,7 @@ import {temaNo} from '/js/tema.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
 import {drafMode} from '/js/draf.js';
+import {menuKad,hingga} from '/js/menu.js';
 import {PV,pvCard,pvReady} from '/js/pv.js';
 const $=s=>document.querySelector(s),I=id=>document.getElementById(id),had=(v,a=0,b=1)=>v<a?a:v>b?b:v,lic=(a,b,v)=>{v=had((v-a)/(b-a));return v*v*(3-2*v)};
 const tenang=PV||matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -492,6 +493,7 @@ function doneGift(x,n){const addr=[GD.penerima,GD.tel,GD.alamat].filter(Boolean)
   const my=mine();delete my[x.id];local(GK,my);drawGifts();closeSheet()}}
 function watchGifts(){if(demo||!GD||gUnsub)return;gUnsub=F.onSnapshot(F.collection(F.db,'weddings',slug,'hadiah'),s=>{claims={};s.docs.forEach(d=>{const v=d.data({serverTimestamps:'estimate'});claims[d.id]={name:v.name,at:msOf(v.at)}});drawGifts()},()=>{})}
 
+const keBhg=k=>{k={gambar:'undangan'}[k]||k;const e=document.querySelector(`section[data-k="${k}"]:not([hidden]),.kira[data-k="${k}"]`)||document.querySelector('section[data-k=muka]'),r=e.getBoundingClientRect();scrollTo(0,Math.max(ttk[1][0]+VH*.12,r.top+scrollY-Math.max(20,(innerHeight-r.height)/2)));w=wDari(scrollY)};
 /* ---------- mula ---------- */
 $('#semula').onclick=tutupPagar;
 const lukisan=n=>Promise.all(n.map(([a,i])=>muat(a,i)));
@@ -513,7 +515,8 @@ function muatNama(){for(const h of document.querySelectorAll('h1')){const g=h.st
  await Promise.all([Promise.race([Promise.all([document.fonts.load('40px "Pinyon Script"'),document.fonts.load('500 18px "EB Garamond"')]),new Promise(r=>setTimeout(r,3500))]),sediaGL().catch(()=>{siap=false})]);
  muatNama();ukur();pasangMata();let lebar=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lebar||Math.abs(cv.getBoundingClientRect().height-VH)>2){lebar=innerWidth;muatNama();ukur()}});
  requestAnimationFrame(gelung);I('load').classList.add('done');
- if(PV){buka(1);tunjuk=1e9;document.querySelectorAll('.mula').forEach(e=>e.classList.add('nampak'));pvReady(k=>{k={gambar:'undangan'}[k]||k;const e=document.querySelector(`section[data-k="${k}"]:not([hidden]),.kira[data-k="${k}"]`)||document.querySelector('section[data-k=muka]'),r=e.getBoundingClientRect();scrollTo(0,Math.max(ttk[1][0]+VH*.12,r.top+scrollY-Math.max(20,(innerHeight-r.height)/2)));w=wDari(scrollY)})}
+ if(!PV)menuKad(D,{en:L==='en',z:45,kiri:'calc(50% - var(--W)/2 + 10px)',bawah:'10px',warna:{b:'var(--ros)',t:'var(--krim)',k:'rgb(var(--kb))',d:'var(--daun)'},ke:async(el,k)=>{buka(1);auto=0;tunjuk=1e9;document.querySelectorAll('.mula').forEach(e=>e.classList.add('nampak'));await new Promise(r=>setTimeout(r,120));keBhg(k)}});
+ if(PV){buka(1);tunjuk=1e9;document.querySelectorAll('.mula').forEach(e=>e.classList.add('nampak'));pvReady(keBhg)}
 })();
 </script>
 </body>

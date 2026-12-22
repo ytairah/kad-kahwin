@@ -440,6 +440,7 @@ import {firestore,authLib,DEMO,demoNama,PIRING_DEF,awanUrl,esc,toDate,waNum,peca
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
 import {drafMode} from '/js/draf.js';
+import {menuKad,hingga} from '/js/menu.js';
 import {PV,pvCard,pvReady,pvFind,pvScroll} from '/js/pv.js';
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const reduce=PV||matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -627,9 +628,9 @@ function setRec(i){cur=i;const r=RECS[i];$('pdisc').innerHTML=label(i);$('mdisc'
 function fade(a,b,ms){const t0=performance.now();const k=t=>{const p=Math.max(0,Math.min(1,(t-t0)/ms));au.volume=a+(b-a)*p;if(p<1)requestAnimationFrame(k)};requestAnimationFrame(k)}
 function play(){au.volume=0;au.play().then(()=>{document.body.classList.remove('paused');document.body.classList.add('playing');armPlay();fade(0,.9,1800);$$('.bPlay').forEach(b=>b.setAttribute('aria-label',T.jeda))}).catch(()=>pausedUI())}
 function pausedUI(){document.body.classList.remove('playing');document.body.classList.add('paused');setArm(4);$$('.bPlay').forEach(b=>b.setAttribute('aria-label',T.main))}
-function choose(i){if(started)return;started=true;setRec(i);
+function choose(i,terus){if(started)return;started=true;setRec(i);
   au.volume=0;au.play().then(()=>au.pause()).catch(()=>{});  // the tap unlocks sound on phones
-  const k=reduce?0:1,btn=$$('.rec')[i];
+  const k=reduce||terus?0:1,btn=$$('.rec')[i];
   $$('.rec').forEach(b=>b.classList.toggle('on',b===btn));deck.classList.add('going');crackle(true);$('lang').hidden=true;
   setTimeout(()=>{// lift the record out of its sleeve and carry it to the platter
     const src=btn.querySelector('.disc'),a=src.getBoundingClientRect(),b=deck.querySelector('.plat .spin').getBoundingClientRect();
@@ -742,6 +743,8 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$
   if(c.status!=='aktif'){$('draft').textContent=T.draf;$('draft').hidden=false;drafMode(L==='en')}
   if(demo){const l=$('lang');l.hidden=false;l.textContent=L==='en'?'BM':'EN';l.href='?lang='+(L==='en'?'ms':'en')+location.hash}
   $('load').classList.add('done');
+  if(!PV)menuKad(c.d,{en:L==='en',z:40,warna:{b:'var(--gold)',t:'var(--ink)',k:'#1c1814',d:'var(--cream)'},css:'body.started #trmB{bottom:calc(88px + env(safe-area-inset-bottom))}',
+    ke:async el=>{choose(0,1);await hingga(()=>document.body.classList.contains('started'));setTimeout(()=>go(tracks.indexOf(el)),60)}});
   if(PV){choose(0);setTimeout(()=>pvReady(k=>{const el=k==='muka'?tracks[0]:pvFind(k,{gambar:'undangan'});const i=tracks.indexOf(el);if(i>=0)go(i)}),400)}
 })();
 </script>

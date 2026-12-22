@@ -82,7 +82,7 @@ details{border-bottom:1px dashed var(--ros)}summary{cursor:pointer;min-height:44
 .bantu #mula{opacity:1}
 .bantu.dah #mula{opacity:0}
 .bantu #pentas{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-#biasa{position:fixed;z-index:9;left:calc(50% - var(--W)/2 + 10px);bottom:calc(10px + env(safe-area-inset-bottom));min-height:44px;padding:4px 16px 0;border:0;border-radius:99px;background:var(--ros2);color:#fff2d8;font:inherit;font-size:15px;cursor:pointer;transition:opacity .4s,visibility .4s}
+#biasa{position:fixed;z-index:9;left:calc(50% - var(--W)/2 + 114px);bottom:calc(10px + env(safe-area-inset-bottom));min-height:44px;padding:4px 16px 0;border:0;border-radius:99px;background:var(--ros2);color:#fff2d8;font:inherit;font-size:15px;cursor:pointer;transition:opacity .4s,visibility .4s}
 .jalan #biasa{opacity:0;visibility:hidden}
 #bunyi{position:fixed;z-index:9;right:calc(50% - var(--W)/2 + 10px);bottom:calc(10px + env(safe-area-inset-bottom));width:44px;height:44px;border:0;border-radius:50%;background:var(--ros2);color:#fff2d8;display:grid;place-items:center;cursor:pointer}
 #bunyi svg{width:22px}
@@ -156,6 +156,7 @@ import {temaNo} from '/js/tema.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
 import {drafMode} from '/js/draf.js';
+import {menuKad,hingga} from '/js/menu.js';
 import {PV,pvCard,pvReady} from '/js/pv.js';
 const $=s=>document.querySelector(s),I=id=>document.getElementById(id),had=(v,a=0,b=1)=>v<a?a:v>b?b:v;
 const tenang=PV||matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -511,6 +512,8 @@ function doneGift(x,n){const addr=[GD.penerima,GD.tel,GD.alamat].filter(Boolean)
   const my=mine();delete my[x.id];local(GK,my);drawGifts();closeSheet()}}
 function watchGifts(){if(demo||!GD||gUnsub)return;gUnsub=F.onSnapshot(F.collection(F.db,'weddings',slug,'hadiah'),s=>{claims={};s.docs.forEach(d=>{const v=d.data({serverTimestamps:'estimate'});claims[d.id]={name:v.name,at:msOf(v.at)}});drawGifts()},()=>{})}
 
+const keBhg=k=>{const b=brs.find(b=>b.k===(k==='gambar'?'undangan':k)&&b.lx)||(k==='kira'?blok(k):null);
+   const y=b&&k!=='muka'?b.y0+Math.min(H*.42,330):0,z=y?brs.find(b=>b.y>=y)||brs.at(-1):null;scrollTo(0,ap=(z?(z.lx?z.b:z.a+(z.b-z.a)*had((y-z.y0)/(z.y-z.y0))):baliknya()-.5)*PX)};
 /* ---------- mula ---------- */
 (async()=>{
  history.scrollRestoration='manual';scrollTo(0,0);
@@ -524,8 +527,8 @@ function watchGifts(){if(demo||!GD||gUnsub)return;gUnsub=F.onSnapshot(F.collecti
  const tr=PV?null:laguSendiri(D,demo)||songFor(D.lagu,'its-you',demo);if(tr&&tr[1]){lagu=new Audio(tr[1]);lagu.loop=true;lagu.preload='none'}
  await Promise.race([document.fonts.load('20px "Special Elite"'),new Promise(r=>setTimeout(r,3500))]);
  ukur(true);addEventListener('resize',()=>ukur());brs.filter(b=>!b.lx).forEach(b=>RO.observe(b.el));requestAnimationFrame(lukis);I('load').classList.add('done');
- if(PV){bacaTerus();setTimeout(()=>pvReady(k=>{const b=brs.find(b=>b.k===(k==='gambar'?'undangan':k)&&b.lx)||(k==='kira'?blok(k):null);
-   const y=b&&k!=='muka'?b.y0+Math.min(H*.42,330):0,z=y?brs.find(b=>b.y>=y)||brs.at(-1):null;scrollTo(0,ap=(z?(z.lx?z.b:z.a+(z.b-z.a)*had((y-z.y0)/(z.y-z.y0))):baliknya()-.5)*PX)}),200)}
+ if(!PV)menuKad(D,{en:L==='en',z:45,kiri:'calc(50% - var(--W)/2 + 10px)',bawah:'10px',warna:{b:'var(--ros)',t:'#fff2d8',k:'var(--kertas)',d:'var(--dakwat)'},ada:k=>brs.some(b=>b.k===k),ke:async(el,k)=>{if(!terus)bacaTerus();await new Promise(r=>setTimeout(r,120));keBhg(k)}});
+ if(PV){bacaTerus();setTimeout(()=>pvReady(keBhg),200)}
  else{sediaBunyi();setTimeout(mulaFilem,600)}
 })();
 </script>

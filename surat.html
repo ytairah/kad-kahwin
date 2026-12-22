@@ -227,7 +227,7 @@ form .btn{width:100%;margin-top:4px}
 .ty{font:italic 600 clamp(38px,11vw,52px)/1 "Cormorant Garamond",serif;color:var(--red);margin-top:26px}
 .note{color:var(--mute);font-style:italic;margin:8px 0 20px}
 .credit{margin:30px 0 0;font:400 10px/1 "Special Elite",monospace;letter-spacing:.2em;text-transform:uppercase;color:#aaa69c}
-#pnav{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:center;gap:14px;transition:opacity .6s}
+#pnav{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:flex-end;gap:9px;padding-right:14px;transition:opacity .6s}
 #pnav[hidden]{display:flex;opacity:0;pointer-events:none}
 #pnav button{height:44px;min-width:44px;padding:0 16px;border-radius:99px;background:rgba(251,247,238,.95);box-shadow:0 3px 10px -4px rgba(0,0,0,.35);font:400 12px/1 "Special Elite",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 #pnav button:disabled{opacity:.35}
@@ -482,6 +482,7 @@ import {firestore,authLib,DEMO,demoNama,MUSIC,laguSendiri,esc,toDate,waNum,pecah
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
 import {drafMode} from '/js/draf.js';
+import {menuKad,hingga} from '/js/menu.js';
 import {PV,pvCard,pvReady,pvFind,pvScroll} from '/js/pv.js';
 const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
 const reduce=PV||matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1003,6 +1004,10 @@ $('again').onclick=()=>go(0);
  $('iSkip').addEventListener('click',()=>{audio();startMusic();$('iGo').classList.add('gone');endIntro()});
  if(reduce)endIntro();else playIntro();
  $('load').classList.add('done');
+ if(!PV)menuKad(c.d,{en:L==='en',z:56,warna:{b:'var(--ink)',t:'#fbf7ee',k:'var(--paper)',d:'var(--ink)'},css:'body:has(#intro:not([hidden])) #trmB{bottom:auto;top:calc(16px + env(safe-area-inset-top))}body:has(#draft:not([hidden])) #trmB{bottom:calc(36px + env(safe-area-inset-bottom))}',
+  ke:async el=>{const e=$('env');endIntro();
+   if(!opened){opened=true;startMusic();setP(1);e.classList.add('opened','out','gone');e.hidden=true;$('letter').classList.remove('pre');document.body.classList.remove('locked');fitH();$('pnav').hidden=false;startData()}
+   await hingga(()=>e.hidden&&!busy);if(!$('fin').hidden)closeFinale();go(PAGES.indexOf(el));scrollTo(0,0)}});
  if(PV){opened=true;setP(1);open().then(()=>pvReady(k=>{const el=pvFind(k,{gambar:'undangan',muka:'undangan'});const i=PAGES.indexOf(el);if(i>=0){busy=false;go(i)}}))}
 })();
 </script>

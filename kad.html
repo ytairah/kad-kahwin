@@ -152,7 +152,7 @@ body.opened .scrl{opacity:.9}
 .btn.fill{background:var(--wine);color:#fbefe0;box-shadow:0 6px 16px rgba(106,23,41,.22)}
 .btn.lt{border-color:rgba(246,234,210,.8);color:#fbf0dc}
 .btn svg{width:17px;height:17px}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,#menuB:focus-visible,#menu a:focus-visible,#mclose:focus-visible,#mus:focus-visible{outline:2px solid var(--olive2);outline-offset:3px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,#mus:focus-visible{outline:2px solid var(--olive2);outline-offset:3px}
 
 /* timeline: a gold thread down the middle, stops alternating left and right */
 .tl{list-style:none;margin:8px 0 0;padding:0;position:relative}
@@ -249,16 +249,6 @@ form .btn{width:100%}
 .top{display:inline-block;margin-top:26px;color:#f3e6cc;font-weight:600;font-size:12px;letter-spacing:.3em;text-decoration:underline;text-underline-offset:6px}
 
 /* floating menu */
-#menuB{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:45;transform:translate(-50%,160%);transition:transform .8s 2s ease;min-height:46px;padding:0 26px;border:1px solid rgba(243,230,204,.6);border-radius:40px;background:rgba(106,23,41,.92);color:#fbefe0;font:600 12.5px "Cormorant Garamond",serif;letter-spacing:.3em;cursor:pointer;box-shadow:0 8px 22px rgba(58,10,20,.35);display:flex;align-items:center;gap:10px}
-#menuB svg{width:16px;height:16px}
-body.opened #menuB{transform:translate(-50%,0)}
-#menu{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:rgba(246,239,226,.97);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
-#menu.open{opacity:1;visibility:visible;transition:opacity .4s}
-#menu nav{display:grid;gap:4px;text-align:center}
-#menu .script{font-size:44px;color:var(--wine);margin-bottom:10px}
-#menu a{display:block;padding:9px 12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.28em;text-transform:uppercase}
-#menu a:hover{color:var(--wine)}
-#mclose{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--wine);font-size:26px;line-height:1;cursor:pointer}
 #mus{position:fixed;right:14px;top:max(14px,env(safe-area-inset-top));z-index:101;width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,230,204,.7);background:rgba(106,23,41,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fbefe0;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(58,10,20,.25)}
 #mus svg{width:18px;height:18px}
 #mus.on svg{animation:spin 6s linear infinite}
@@ -478,25 +468,6 @@ body.opened #menuB{transform:translate(-50%,0)}
   </section>
 </main>
 
-<button id="menuB" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>MENU</button>
-<div id="menu" role="dialog" aria-label="Menu">
-  <button id="mclose" aria-label="Tutup menu">×</button>
-  <nav>
-    <div class="script" id="mName"></div>
-    <a href="#butiran">Jemputan</a>
-    <a href="#tempat">Tempat</a>
-    <a href="#aturcara">Aturcara</a>
-    <a href="#kira">Kiraan Detik</a>
-    <a href="#pakaian">Kod Pakaian</a>
-    <a href="#lokasi">Lokasi</a>
-    <a href="#rsvp">RSVP</a>
-    <a href="#ucapan">Ucapan</a>
-    <a href="#salam">Salam Kaut</a>
-    <a href="#soalan">Soalan Lazim</a>
-    <a href="#hubungi">Hubungi</a>
-    <a class="gcal" href="#" target="_blank" rel="noopener">Simpan ke Kalendar</a>
-  </nav>
-</div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <script type="module">
@@ -505,6 +476,7 @@ import {firestore,authLib,DEMO,demoNama,MUSIC,laguSendiri,esc,toDate,tarikhPanja
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
 import {drafMode} from '/js/draf.js';
+import {menuKad,hingga} from '/js/menu.js';
 import {PV,pvCard,pvReady,pvFind,pvScroll,pvGo} from '/js/pv.js';
 const $=id=>document.getElementById(id);
 // ---- language: a demo follows the site's language (English unless BM was picked); a real card follows its own setting
@@ -621,7 +593,7 @@ function render(D,media){
   if(D.doa)$('doaT').textContent=`“${D.doa}”`;else hide('doa');
   const ct=(D.hubungi||[]).filter(c=>c.nama);
   if(ct.length)$('ct').innerHTML=ct.map(c=>`<div class="ct"><div><b>${esc(c.nama)}</b><span>${esc(c.peranan)}${c.tel?' · '+esc(c.tel):''}</span></div>${c.tel?`<a class="btn" href="https://wa.me/${waNum(c.tel)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div>`).join('');else hide('hubungi');
-  $('fName').textContent=pair;$('mName').textContent=pair;
+  $('fName').textContent=pair;
   monogram((L.panggilan||'?')[0].toUpperCase(),(P.panggilan||'?')[0].toUpperCase());
   const s=toDate(D.tarikh,D.mula),e=toDate(D.tarikh,D.tamat||D.mula);
   const f=d=>d?d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00':'';
@@ -631,7 +603,7 @@ function render(D,media){
   tick();setInterval(tick,1000);
   $('gcard').innerHTML=$('hcard').innerHTML.replace(/<(\/?)h1/g,'<$1div');
 }
-function hide(id){$(id).hidden=true;const a=document.querySelector(`#menu a[href="#${id}"]`);if(a)a.hidden=true}
+function hide(id){$(id).hidden=true}
 function fakeQR(){let r='',seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#6a1729"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#6a1729"/>`;
   for(let y=0;y<29;y++)for(let x=0;x<29;x++){const inF=(x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20);if(!inF&&rnd()<.48)r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#3a2a24"/>`}
   $('qrsvg').innerHTML=r+fin(0,0)+fin(22,0)+fin(0,22)}
@@ -642,12 +614,6 @@ function monogram(a,b){let s='<circle cx="75" cy="75" r="52" fill="none" stroke=
   s+=`<text x="75" y="66" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="30" fill="currentColor">${esc(a)}</text><path d="M58 75h34" stroke="currentColor" stroke-width=".8"/><text x="75" y="106" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="30" fill="currentColor">${esc(b)}</text>`;
   $('mono').innerHTML=s}
 
-// ---- floating menu
-const menu=$('menu'),menuB=$('menuB');
-const setMenu=o=>{menu.classList.toggle('open',o);menuB.setAttribute('aria-expanded',o);if(o)$('mclose').focus();else menuB.focus({preventScroll:true})};
-menuB.addEventListener('click',()=>setMenu(true));$('mclose').addEventListener('click',()=>setMenu(false));
-menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');menuB.setAttribute('aria-expanded',false)}));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))setMenu(false)});
 
 // guest name from the link: /irfan-nadia#Encik-Ali → "Encik Ali"
 const hk=location.hash.slice(1),hn=decodeURIComponent(hk).replace(/-/g,' ').trim();
@@ -766,6 +732,9 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$
   if(c.status!=='aktif'){$('draft').hidden=false;drafMode(LG==='en')}
   startData();
   $('load').classList.add('done');
+  if(!PV)menuKad(c.d,{en:LG==='en',z:102,warna:{b:'#6a1729',t:'#fbefe0',k:'#f6efe2',d:'#3a2a24'},alias:{tarikh:()=>$('lpDl').closest('section')},ke:async el=>{
+    if(!opened){opened=true;startMusic();document.body.classList.remove('locked');document.body.classList.add('opened');document.querySelectorAll('.rv').forEach(e=>io.observe(e));document.querySelectorAll('.wr').forEach(e=>io2.observe(e));gate.classList.add('gone');if(!reduce&&!fliesOn){fliesOn=true;requestAnimationFrame(draw)}}
+    await hingga(()=>gate.classList.contains('gone'));scrollTo({top:el.getBoundingClientRect().top+scrollY-(el.id==='ucapan'||el.id==='aturcara'?44:0),behavior:'instant'})}});
   if(PV){open();setTimeout(()=>pvReady(k=>pvGo(k,{undangan:'butiran',tarikh:()=>$('lpDl').closest('section'),gambar:'tempat'})),1000)}
 })();
 </script>
