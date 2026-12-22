@@ -37,6 +37,11 @@
   ],
   "redirects": [
     {
+      "source": "/contoh-taip",
+      "destination": "/contoh?tpl=taip",
+      "permanent": false
+    },
+    {
       "source": "/:path((?!api/).*)",
       "has": [
         {

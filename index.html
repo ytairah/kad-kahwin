@@ -335,7 +335,10 @@ const T=[
   tags:{en:['Postman','Pull ribbon','Page turn'],ms:['Posmen','Tarik pita','Selak halaman']}},
  {k:'bonceng',n:'Bonceng',c:'#EE93B6',cat:['interactive'],b:['new'],p:[69,89],
   en:'The couple rides a decorated kapcai, and the road moves as guests scroll.',ms:'Pengantin naik kapcai berhias. Jalan bergerak mengikut tatal skrin.',
-  tags:{en:['Kapcai','Scroll','Playful'],ms:['Kapcai','Tatal','Ceria']}}
+  tags:{en:['Kapcai','Scroll','Playful'],ms:['Kapcai','Tatal','Ceria']}},
+ {k:'taip',n:'Typewriter',c:'#A7BEE3',cat:['interactive'],b:['new'],p:[69,89],
+  en:'Guests tap to help the couple type their letter. Map, RSVP and gifts are right on the paper.',ms:'Tetamu tekan skrin untuk tolong pengantin taip surat. Peta, RSVP dan hadiah terus atas kertas.',
+  tags:{en:['Typewriter','Tap to type','Letter'],ms:['Mesin taip','Tekan & taip','Surat']}}
 ];
 const L=(en,ms)=>`<span data-lang="en">${en}</span><span data-lang="ms">${ms}</span>`;
 const BADGE={interactive:L('Interactive','Interaktif'),classic:L('Classic','Klasik'),music:L('Music','Muzik'),new:L('New','Baru')};
@@ -380,7 +383,7 @@ function openT(k,push=true){const t=T.find(x=>x.k===k);if(!t)return;opener=docum
   $('sBody').innerHTML=`<div class="gal" style="--c:${t.c}"><div class="track" id="trk">${[1,2,3,4].map(i=>`<div class="slide"><div class="phone"><div class="scr"><img src="/img/tpl/${k}-${i}.webp" alt="" width="390" height="780"></div></div></div>`).join('')}</div><div class="gdots" id="gd">${[0,1,2,3].map(i=>`<button type="button" aria-label="${i+1}" class="${i?'':'on'}"></button>`).join('')}</div></div>
    <div class="sinfo" style="--c:${t.c}"><div class="badges" style="position:static">${badges(t)}</div><h2 id="sN">${t.n}</h2><p class="lead">${L(t.en,t.ms)}</p>
    ${price(t)}<span class="pn">${L('Launch price · one payment, no hidden fees','Harga pelancaran · bayar sekali, tiada caj tersembunyi')}</span>
-   <p class="mono" style="color:var(--mute);margin:14px 0 8px">${L('4 colours · pick one','4 warna · pilih satu')}</p><div class="swc" id="swc"></div>
+   <p class="mono" style="color:var(--mute);margin:14px 0 8px"><span id="swcL"></span></p><div class="swc" id="swc"></div>
    <div class="tags">${t.tags.en.map((x,i)=>`<i>${L(x,t.tags.ms[i])}</i>`).join('')}</div>
    <p class="mono" style="color:var(--mute);margin:0 0 10px">${L('Included in every card','Ada dalam setiap kad')}</p>
    <ul class="incl">${INCL.map(([a,b])=>`<li>${L(a,b)}</li>`).join('')}</ul>
@@ -391,6 +394,7 @@ function openT(k,push=true){const t=T.find(x=>x.k===k);if(!t)return;opener=docum
     const pick=n=>{[...trk.querySelectorAll('img')].forEach((im,i)=>im.src=`/img/tpl/${k}${n>1?'-t'+n:''}-${i+1}.webp`);
       const q=n>1?'tema='+n:'';$('sDemo').href=demo(k)+(q?(demo(k).includes('?')?'&':'?')+q:'');$('sPick').href=`/akaun?tpl=${k}${q?'&'+q:''}#baru`;
       [...$('swc').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',i+1===n));$('swcN').innerHTML=L(th[n-1].e,th[n-1].n)};
+    $('swcL').innerHTML=L(`${th.length} colours · pick one`,`${th.length} warna · pilih satu`);
     $('swc').innerHTML=th.map((x,i)=>`<button type="button" style="--s:${x.c}" aria-label="${x.e} / ${x.n}" aria-pressed="${!i}"></button>`).join('')+`<span id="swcN">${th[0]?L(th[0].e,th[0].n):''}</span>`;
     $('swc').onclick=e=>{const b=e.target.closest('button');if(b)pick([...$('swc').querySelectorAll('button')].indexOf(b)+1)}}).catch(()=>{});
   trk.addEventListener('scroll',()=>{const i=Math.round(trk.scrollLeft/trk.children[0].offsetWidth);dots.forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true});
