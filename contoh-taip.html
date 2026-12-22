@@ -59,6 +59,20 @@ body.kunci{overflow:hidden;height:100svh}
 .jalan #bunyi{display:grid}
 #bunyi svg{width:22px}
 #bunyi[aria-pressed=false] .g{display:none}#bunyi[aria-pressed=true] .x{display:none}
+/* penutup: pandangan turun ke meja, sampul dicop */
+#cop{position:absolute;inset:0;z-index:7;visibility:hidden;overflow:hidden;--f:0px;-webkit-mask:linear-gradient(transparent,#000 var(--f));mask:linear-gradient(transparent,#000 var(--f))}
+#cop>.alas,#cop>video{position:absolute;top:0;left:calc(-40*var(--s));width:calc(1080*var(--s))}
+#cop>.alas{height:calc(2480*var(--s));background:url(/img/taip/cop-mula.jpg?v=1) 0 0/100% 100%}
+#cop.siap>.alas{background-image:url(/img/taip/cop-akhir.jpg?v=1)}
+#cop>video{height:calc(1920*var(--s));-webkit-mask:linear-gradient(#000 92%,transparent);mask:linear-gradient(#000 92%,transparent)}
+#cop::after{content:"";position:absolute;left:0;right:0;bottom:0;top:calc(1360*var(--s));background:linear-gradient(transparent,rgba(74,16,14,.62) 45%);opacity:0;transition:opacity .8s}
+#cop.siap::after{opacity:1}
+#salam{position:absolute;z-index:2;left:0;right:0;top:calc(1360*var(--s));bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff4dc;text-align:center;padding-bottom:env(safe-area-inset-bottom)}
+#salam p{min-height:1.1em;line-height:1.1;font-size:clamp(27px,calc(84*var(--s)),40px)}
+#salam small{font-size:16px}
+#salam small,#salam button{opacity:0;transition:opacity .8s}
+#salam.k small,#salam.k button{opacity:1}
+#salam button{min-height:44px;border:0;background:none;color:inherit;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:4px 16px 0}
 #ajak{position:fixed;z-index:8;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:9px 18px 6px;border-radius:99px;background:rgba(124,16,39,.92);color:#fff2d8;font-size:15px;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
 #ajak.k{opacity:1}
 </style>
@@ -75,6 +89,8 @@ body.kunci{overflow:hidden;height:100svh}
     <img class="bar" src="/img/taip/bar.webp?v=1" alt="">
     <div id="tukul"></div>
   </div>
+  <section id="cop" aria-label="Penutup"><div class="alas"></div><video id="vcop" muted playsinline preload="none" src="/img/taip/cop.mp4?v=1" aria-hidden="true" tabindex="-1"></video>
+    <div id="salam"><p aria-label="Jumpa di sana!"></p><small>Sabtu, 17 April 2027</small><button>Baca semula surat</button></div></section>
   <div id="ajak">Skrol untuk terus menaip</div>
   <button id="bunyi" aria-pressed="true" aria-label="Bunyi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z"/><path class="g" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
 </main>
@@ -106,7 +122,7 @@ const SURAT=[
 
 const helai=$('#helai'),vid=$('#video'),tukul=$('#tukul'),ajak=$('#ajak');
 let W,H,s,brs=[],JUM=0,TINGGI=0,cetak=0,pos=0,siapTaip=0,terus=false,mula=false;
-const PX=7,cukur=document.createElement('canvas').getContext('2d');
+const PX=7,TUTUP=1000,cukur=document.createElement('canvas').getContext('2d');
 function ukur(paksa){
   // tinggi penuh telefon semasa bar alamat tersorok, supaya tiada ruang kosong di bawah
   const w=innerWidth,h=Math.max($('#tinggi').clientHeight,innerHeight);
@@ -137,7 +153,7 @@ function bina(){
   const kepala=cetak-78*s,bawah=956*s-cetak;TINGGI=y;
   for(const b of brs){b.el.style.marginTop=kepala+'px'}
   helai.style.height=kepala+y+bawah+'px';$('#mula').style.top=kepala*.34+'px';
-  $('#jalan').style.height=JUM*PX+innerHeight+'px';siapTaip=nisbah*JUM;for(const b of brs)b.k=-1;tunjuk(siapTaip);angkat(pos=Math.min(pos,JUM));
+  $('#jalan').style.height=JUM*PX+TUTUP+innerHeight+'px';siapTaip=nisbah*JUM;for(const b of brs)b.k=-1;tunjuk(siapTaip);angkat(pos=Math.min(pos,JUM));
 }
 function tunjuk(u){let hit=null;
   for(const b of brs){const n=b.lx?had(Math.floor(u-b.a+1e-6),0,b.n):(u>b.a?1:0);if(n===b.k)continue;
@@ -166,6 +182,25 @@ function tangan(laju,t){
 }
 let tk=0;function pukul(x){const dx=x+98*s-541*s,dy=(1070-884)*s;tukul.style.height=Math.hypot(dx,dy)+'px';tukul.style.transform=`rotate(${Math.PI+Math.atan2(dx,dy)}rad)`;tukul.style.opacity=1;tk=3}
 
+/* ---------- penutup: pandangan turun ke meja, kemudian cop ditekan sekali ---------- */
+const cop=$('#cop'),vc=$('#vcop'),salam=$('#salam'),set=$('#set');let kc=0,capai=0,bCop=0,tSalam=0;
+const HENTAK=2.4,KILAU=6.3;
+function tup(){if(!ac||bisu)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.16);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.24);o.connect(g).connect(ac.destination);o.start();o.stop(t+.26)}
+function kilau(){if(!ac||bisu)return;[1047,1319,1568,2093,2637].forEach((f,i)=>{const t=ac.currentTime+i*.09,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.055,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.15)})}
+function salamKan(){if(capai>=2)return;capai=2;cop.classList.add('siap');const p=salam.firstElementChild,t='Jumpa di sana!';let i=0;clearInterval(tSalam);tSalam=setInterval(()=>{p.textContent=t.slice(0,++i);if(t[i-1]!==' ')tak();if(i>=t.length){clearInterval(tSalam);salam.classList.add('k');loceng()}},85)}
+function semula(){capai=bCop=0;clearInterval(tSalam);cop.classList.remove('siap');salam.classList.remove('k');salam.firstElementChild.textContent='';vc.pause();if(vc.readyState)vc.currentTime=0;vc.style.visibility=''}
+function penutup(dt){
+  if(siapTaip>JUM*.55&&vc.preload==='none'){vc.preload='auto';vc.load();for(const n of['mula','akhir'])new Image().src='/img/taip/cop-'+n+'.jpg?v=1'}
+  const sk=pos>=JUM-.05?had((scrollY-JUM*PX)/(TUTUP-60)):0;kc+=(sk-kc)*(tenang?1:1-Math.exp(-dt*9));if(Math.abs(sk-kc)<.001)kc=sk;
+  if(kc===penutup.k)return jaga();penutup.k=kc;const k=kc*kc*(3-2*kc);
+  set.style.transform=k?`translateY(${-k*H*.9}px)`:'';cop.style.visibility=k>0?'visible':'hidden';cop.style.transform=`translateY(${(1-k)*H}px)`;cop.style.setProperty('--f',(1-k)*150+'px');jaga()}
+function jaga(){
+  if(kc<.15&&capai)semula();
+  if(kc>.93&&!capai){capai=1;if(tenang){vc.style.visibility='hidden';salamKan()}else{vc.playbackRate=1.25;vc.play().catch(()=>{vc.style.visibility='hidden';salamKan()})}}
+  if(capai===1){const t=vc.currentTime;if(bCop<1&&t>=HENTAK){bCop=1;tup()}if(bCop<2&&t>=KILAU){bCop=2;kilau()}if(vc.ended||t>7.6)salamKan()}}
+vc.onerror=()=>{vc.style.visibility='hidden';if(capai===1)salamKan()};
+salam.querySelector('button').onclick=()=>scrollTo({top:0,behavior:tenang?'auto':'smooth'});
+
 /* ---------- gelung utama ---------- */
 let akhir=0,auto=0,diam=0;
 function lukis(ms){
@@ -179,13 +214,15 @@ function lukis(ms){
   siapTaip=Math.max(siapTaip,pos);const x=tunjuk(siapTaip);angkat(pos);
   if(x!==null&&!terus&&mula){tak();if(!tenang)pukul(x)}else if(tk&&!--tk)tukul.style.opacity=0;
   const b=brs.find(b=>siapTaip<b.b);tangan(!terus&&!tenang&&siapTaip>lama&&b&&b.lx&&siapTaip>=b.a?(siapTaip-lama)/dt:0,t);
-  if(Math.abs(jarak)>.1||auto)diam=t;ajak.classList.toggle('k',mula&&pos<JUM-4&&t-diam>2.2&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName));
+  penutup(dt);if(Math.abs(jarak)>.1||auto||kc!==penutup.a)diam=t;penutup.a=kc;
+  const tamat=pos>=JUM-1;if(tamat!==penutup.t){penutup.t=tamat;ajak.textContent=tamat?'Skrol untuk tutup surat':terus?'Skrol untuk terus baca':'Skrol untuk terus menaip'}
+  ajak.classList.toggle('k',mula&&kc<.6&&t-diam>2.2&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName));
   requestAnimationFrame(lukis);
 }
 let auto_=0;
 function buka(){mula=true;document.body.classList.remove('kunci');document.body.classList.add('jalan')}
 $('#taip').onclick=()=>{hidupBunyi();vid.play().then(()=>{if(!main)vid.pause()}).catch(()=>{});buka();const z=brs.find(b=>b.el.textContent.includes('Assalam'));auto_=0;auto=(z.a-1)*PX};
-$('#biasa').onclick=()=>{terus=true;ajak.textContent='Skrol untuk terus baca';buka();siapTaip=JUM;const z=brs.find(b=>b.el.textContent.includes('Assalam'));scrollTo(0,(z.a-1)*PX)};
+$('#biasa').onclick=()=>{terus=true;penutup.t=null;buka();siapTaip=JUM;const z=brs.find(b=>b.el.textContent.includes('Assalam'));scrollTo(0,(z.a-1)*PX)};
 for(const e of['touchstart','wheel','keydown'])addEventListener(e,()=>{if(performance.now()>600)auto=0},{passive:true});
 helai.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new FormData(f),n=d.get('nama').trim();if(!n)return;
   const p=f.querySelector('.nota'),t=d.get('hadir')==='ya'?`Jumpa nanti, ${n}!`:`Terima kasih, ${n}.`;hidupBunyi();document.activeElement.blur();p.textContent='';let i=0;const j=setInterval(()=>{p.textContent=t.slice(0,++i);tak();if(i>=t.length){clearInterval(j);loceng()}},70)});
