@@ -2,7 +2,7 @@
 // tulis(canvas, text, {font, saiz, min, lebar, warna, masa}) -> {main(), habis(), henti()}
 export function tulis(cv,teks,{font,saiz=90,min=44,jarak=.92,tebal=0,lebar,warna='#2d4468',masa=2600}){
   const d=Math.min(devicePixelRatio||1,2),c=cv.getContext('2d',{willReadFrequently:true}),W=lebar||cv.parentElement.clientWidth;
-  const f=z=>c.font=`${z}px "${font}"`;
+  const f=z=>c.font=`${z}px "${font}",Bellefair,Georgia,serif`;
   const kira=(baris,z)=>{f(z);return baris.map(t=>{const m=c.measureText(t);return{t,l:m.actualBoundingBoxLeft,r:m.actualBoundingBoxRight,a:m.actualBoundingBoxAscent,b:m.actualBoundingBoxDescent}})};
   const lebarnya=k=>Math.max(...k.map(x=>x.l+x.r));
   const muat=baris=>{let z=saiz,k=kira(baris,z);while(lebarnya(k)>W-10&&z>18){z-=2;k=kira(baris,z)}return{z,k}};

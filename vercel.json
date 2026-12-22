@@ -56,6 +56,16 @@
       ],
       "destination": "https://titikrintik.com/:path",
       "permanent": true
+    },
+    {
+      "source": "/contoh-melur",
+      "destination": "/contoh?tpl=melur",
+      "permanent": false
+    },
+    {
+      "source": "/contoh-tulis",
+      "destination": "/contoh?tpl=melur",
+      "permanent": false
     }
   ]
 }

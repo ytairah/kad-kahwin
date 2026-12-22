@@ -5,9 +5,9 @@ const BIASA = { klasik: 5900, interaktif: 8900 };
 const PROMO = { klasik: 4900, interaktif: 6900 };
 // The guest photo gallery, bought with the card or added later
 export const GALERI_SEN = 1000;
-export const NAMA = { klasik: 'Klasik', piring: 'Piring Hitam', jalan: 'Jalan', surat: 'Surat', bonceng: 'Bonceng', taip: 'Typewriter', taman: 'Secret Garden' };
+export const NAMA = { klasik: 'Klasik', piring: 'Piring Hitam', jalan: 'Jalan', surat: 'Surat', bonceng: 'Bonceng', taip: 'Typewriter', taman: 'Secret Garden', melur: 'Melur' };
 
-export const jenis = tpl => (tpl === 'klasik' || !NAMA[tpl] ? 'klasik' : 'interaktif');
+export const jenis = tpl => (tpl === 'klasik' || tpl === 'melur' || !NAMA[tpl] ? 'klasik' : 'interaktif');
 export const promoAktif = (dibayar, now = Date.now()) => now < PROMO_TAMAT && dibayar < PROMO_HAD;
 export function harga(tpl, dibayar, now = Date.now()) {
   const j = jenis(tpl);

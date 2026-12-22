@@ -19,7 +19,7 @@
 <script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('tr-lang');document.documentElement.lang=l==='ms'?'ms':'en';document.querySelector('#app p').textContent=l==='ms'?'Memuatkan…':'Loading…'}catch(e){}</script>
 
 <script type="module">
-import {firestore,DEMO,BLANK,MUSIC,PIRING_DEF,ICONS,TEMPLATES,tplName,esc,slugify,validSlug,tarikhPanjang,masa,DOA_UMUM} from '/js/lib.js';
+import {firestore,DEMO,BLANK,MUSIC,PIRING_DEF,ICONS,TEMPLATES,tplName,jenisTpl,esc,slugify,validSlug,tarikhPanjang,masa,DOA_UMUM} from '/js/lib.js';
 import {withAuth,LG} from '/js/auth.js';
 import {TEMA,temaNo} from '/js/tema.js';
 import {cleanTag} from '/js/hashtag.js';
@@ -160,7 +160,7 @@ function payBox(slug,w,D,msg,full){
     document.getElementById('toPay').onclick=async e=>{e.preventDefault();if(window.__simpan&&!(await window.__simpan()))return;location.hash='bayar/'+slug};
     return}
   const tmp=isTmp(slug);
-  const k=(D.tpl&&D.tpl!=='klasik')?'interaktif':'klasik';
+  const k=jenisTpl(D.tpl);
   el.innerHTML=`<div class="box pay"><h2 style="font-size:26px;margin:0">Aktifkan kad anda</h2>
     <p class="muted small" style="margin:6px 0 12px">Kad ini masih <b>draf</b>, jadi hanya anda boleh melihatnya. Selepas bayaran, kad terus aktif supaya tetamu boleh membuka, RSVP dan menghantar ucapan sehingga 4 bulan selepas majlis.</p>
     ${tmp?`<label style="margin:4px 0 14px">Pilih link kad anda<span class="hint">Huruf kecil, nombor dan tanda sempang sahaja. Link ini dikongsi kepada tetamu dan tidak boleh ditukar selepas bayaran.</span>
@@ -175,7 +175,7 @@ function payBox(slug,w,D,msg,full){
   let lastH=null,GAL=1000;const gal=()=>$('pG')&&$('pG').checked?GAL:0;
   const showP=h=>{lastH=h;$('pP').textContent=rm(h.sen+gal());$('pS').textContent=h.promo?rm(h.biasa+gal()):'';$('pN').textContent=h.sen===+w.hargaKhas?'Harga design khas':h.promo?'Harga pelancaran':''};
   if($('pG')){$('pG').onchange=()=>lastH&&showP(lastH);$('pGi').onclick=e=>{e.preventDefault();galeriInfo()}}
-  let H=HARGA0;const kOf=t=>(t&&t!=='klasik')?'interaktif':'klasik';
+  let H=HARGA0;const kOf=jenisTpl;
   const khas=Math.round(+w.hargaKhas||0)>=100?{sen:Math.round(+w.hargaKhas),promo:false}:null;
   if(khas){showP(khas);$('pN').textContent='Harga design khas'}else{
   showP(H[k]);
@@ -295,11 +295,11 @@ async function editForm(slug,D,setT,st){
     if(st!=='draf')return `<div class="full addon"><div class="row" style="justify-content:space-between"><b>📷 Galeri gambar tetamu · RM10</b><button type="button" class="qbtn" data-ginfo aria-label="Macam mana galeri berfungsi">?</button></div><p class="small muted" style="margin:6px 0 10px">Tetamu berkongsi gambar majlis dalam satu galeri live.</p><button type="button" class="btn sm fill" data-gtab>Tambah galeri</button></div>`;
     return `<div class="full addon${D.mahuGaleri?' on':''}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><label class="check" style="margin:0"><input type="checkbox" data-p="mahuGaleri" ${D.mahuGaleri?'checked':''}><b>📷 Galeri gambar tetamu (+RM10)</b></label><button type="button" class="qbtn" data-ginfo aria-label="Macam mana galeri berfungsi">?</button></div>
       <p class="small muted" style="margin:6px 0 0">Tetamu tekan butang <b>📷 Kongsi gambar majlis</b> dalam kad, atau imbas poster QR, untuk berkongsi gambar. Bila ditanda, butang itu keluar dalam pratonton dan harga dikemas kini.</p></div>`};
-  const secs=()=>SECTIONS.filter(([t])=>t!=='Gambar'||(window.__tplNow||'klasik')==='klasik').map(s=>D.agama!=='bukan'?s:
+  const secs=()=>SECTIONS.filter(([t])=>t!=='Gambar'||jenisTpl(window.__tplNow)==='klasik').map(s=>s[0]==='Gambar'&&window.__tplNow==='melur'?['Gambar',[{...s[1][0],label:'Gambar pengantin',hint:'Terselit di sebelah kad tarikh. Jika tiada, corak bunga dipaparkan.'}],s[2]]:D.agama!=='bukan'?s:
     s[0]==='Doa dan muzik'?['Ucapan & harapan dan muzik',[F_('doa','Ucapan & harapan untuk pengantin','textarea',{full:1}),{lagu:1}],s[2]]:
     [s[0],s[1].filter(f=>f.p!=='hijrah'),s[2]]);
   const harga=async()=>{const el=document.getElementById('hrg');if(!el)return;const H=await hargaKini(),K=window.__kad||{};
-    const khas=Math.round(+K.hargaKhas||0)>=100?Math.round(+K.hargaKhas):0,asas=khas||H[(D.tpl&&D.tpl!=='klasik')?'interaktif':'klasik'].sen,g=D.mahuGaleri?H.galeri:0;
+    const khas=Math.round(+K.hargaKhas||0)>=100?Math.round(+K.hargaKhas):0,asas=khas||H[jenisTpl(D.tpl)].sen,g=D.mahuGaleri?H.galeri:0;
     el.innerHTML=`Harga: <b>${rm(asas)}</b>${khas?' (design khas)':''}${g?` + Galeri <b>${rm(g)}</b> = <b class="tot">${rm(asas+g)}</b>`:''}`};
   const draw=()=>{pane.innerHTML=secs().map(([t,fs,open])=>`<details class="sec" data-t="${t}" ${open?'open':''}><summary>${t}</summary><div class="in grid">${fs.map(f=>f.rep?`<div class="full rep" data-rep="${f.rep}">${repHTML(f)}</div>`:f.lagu?laguHTML():f.tambahan?tambahanHTML():f.media?mediaHTML(f):fieldHTML(f,get(D,f.p),`data-p="${f.p}"`)).join('')}</div></details>`).join('')+
     `${st==='draf'?'<div class="hrg" id="hrg"></div>':''}<div class="save"><span class="small muted" id="sv"></span><a class="btn" href="/${esc(slug)}" target="_blank" rel="noopener">Pratonton ↗</a><button class="btn${st==='draf'?'':' fill'}" id="saveB" type="button">Simpan</button>${st==='draf'?`<button class="btn fill" id="nextB" type="button">Seterusnya: Bayar →</button>`:''}</div><div id="sM"></div>`;
