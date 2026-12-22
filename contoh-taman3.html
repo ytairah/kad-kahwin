@@ -210,7 +210,7 @@ const gam=n=>{const i=new Image();i.src='/img/taman3/'+n+'.webp?v=1';return i},i
 const BD=[[154,149,101,184],[133,129,97,172],[99,77,96,126],[150,135,101,174],[138,122,93,160],[116,92,124,130]];
 function lepasRama(n,x,y,ke){for(let i=0;i<n;i++){const d=rw(.55,1);rama.push({x:x+rw(-14,14),y:y+rw(-14,14),vx:rw(-90,90),vy:rw(-150,-50),f:rw(0,6),s:VW*.135*d,u:0,h:rw(6,10),i:Math.random()*6|0,hd:Math.random()<.5?-1:1,kp:rw(8,11),ke})}}
 /* rama-rama yang sentiasa ada, seekor jadi pemandu jalan */
-const tetap=[0,1,2].map(i=>({x:0,y:0,vx:0,vy:0,f:i*2.1,s:0,u:1,h:1e9,i:[4,2,1][i],hd:1,kp:[8.5,10,9][i],t:i}));
+const tetap=[0,1].map(i=>({x:0,y:0,vx:0,vy:0,f:i*2.1,s:0,u:1,h:1e9,i:[4,2,1][i],hd:1,kp:[8.5,10,9][i],t:i}));
 function lukisRama(b,t){if(!sR)return;const[hx,hy,ex,ey]=BD[b.i],mx=(hx+ex)/2,my=(hy+ey)/2,ax=Math.atan2(hy-ey,hx-ex),depan=b.i===2||b.i===5,laj=Math.hypot(b.vx,b.vy);
  // kepak: laju bila naik, melayang seketika bila turun
  const layang=had(.5+.5*Math.sin(t*.9+b.f*3)-(b.vy<0?.35:0)),fz=t*b.kp+b.f*5,kp=.60+.40*Math.sin(fz+.5*Math.sin(fz)),buka=.24+.76*(kp*(1-layang*.75)+.93*layang*.75);
@@ -256,7 +256,7 @@ const peta={};function petaDaun(g){if(peta[g])return peta[g];const im=GB[g];if(!
  for(let b=3;b<164;b++)for(let a=3;a<91;a++){if(b>84&&a>30&&a<62)continue;let n=0;for(let i=-2;i<3;i+=2)for(let j=-2;j<3;j+=2)n+=ok(a+i,b+j);if(n>7)o.push([a*10+5,b*10+5])}return peta[g]=o}
 function tanamBunga(X,Y){let[g,x,y]=balik(X,Y);const P=petaDaun(g);if(P&&P.length){let m=1e9,q=null;for(const a of P){const z=tempat(g,a[0],a[1]);if(!z||z[0]<12||z[0]>VW-12||z[1]<20||z[1]>VH-20)continue;const e=Math.hypot(z[0]-X,z[1]-Y)+(tanam.some(o=>o.g===g&&Math.hypot(o.x-a[0],o.y-a[1])<(o.r||0)*1.3)?160:0);if(e<m){m=e;q=[...a,z]}}if(q){x=q[0];y=q[1]}}
  taburSerbuk(X,Y,8);const z=tempat(g,x,y);if(!z)return;const o={g,x,y,r:VW*rw(.066,.09)/z[2],m:Math.random()*6|0,w:-1,b:0,p:rw(-.6,.6)};tanam.push(o);if(tanam.length>16)tanam.shift();taburSerbuk(z[0],z[1],10);
- const b=tetap.reduce((a,c)=>Math.hypot(c.x-X,c.y-Y)<Math.hypot(a.x-X,a.y-Y)?c:a);b.ke=()=>tempat(g,x,y);b.ku=4.5;lepasRama(1,X,Y);petik()}
+ const b=tetap.reduce((a,c)=>Math.hypot(c.x-X,c.y-Y)<Math.hypot(a.x-X,a.y-Y)?c:a);b.ke=()=>tempat(g,x,y);b.ku=4.5;petik()}
 {let d=null;addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY,performance.now()]},{passive:true});addEventListener('pointerup',e=>{if(!terbuka||!d||Math.hypot(e.clientX-d[0],e.clientY-d[1])>9||performance.now()-d[2]>450||e.target.closest('button,a,input,label,form,.qr'))return;const r=cv.getBoundingClientRect(),X=e.clientX-r.left;if(X<0||X>VW)return;tanamBunga(X,e.clientY-r.top)},{passive:true})}
 /* bunyi burung + loceng kecil (dibuat dalam kod) */
 let ac=null;const mulaBunyi=()=>{try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();burungLagi()}catch(e){}};
@@ -294,17 +294,17 @@ let laju=0,tunjuk=1e9;
 const lagu=new Audio('/muzik/magical-mystery.mp3');lagu.loop=true;lagu.preload='none';lagu.volume=.6;let bisu=false;
 $('#bunyi').onclick=()=>{bisu=!bisu;$('#ombak').style.display=bisu?'none':'';bisu||!terbuka?lagu.pause():lagu.play().catch(()=>{})};
 document.addEventListener('visibilitychange',()=>{document.hidden?lagu.pause():terbuka&&!bisu&&lagu.play().catch(()=>{})});
-function buka(terus){if(terbuka)return;terbuka=true;if(!bisu)lagu.play().catch(()=>{});mulaBunyi();lepasRama(tenang?0:8,VW*.5,VH*.56);$('#sentuh').classList.add('hilang');$('#terus').classList.add('hilang');$('#isi').classList.add('k');document.body.classList.remove('kunci');ukur();
+function buka(terus){if(terbuka)return;terbuka=true;if(!bisu)lagu.play().catch(()=>{});mulaBunyi();lepasRama(tenang?0:4,VW*.5,VH*.56);$('#sentuh').classList.add('hilang');$('#terus').classList.add('hilang');$('#isi').classList.add('k');document.body.classList.remove('kunci');ukur();
  const y1=ttk[1][0]+VH*.12;tunjuk=performance.now()/1000+7;$('#jalan').textContent='Skrol untuk berjalan, sentuh untuk tanam bunga';
  if(terus){gS=1;scrollTo(0,y1);w=1;diam();return}
  // berjalan masuk melalui pagar
  const a=performance.now()/1000;rehat=a+14;auto=2;const jln=()=>{if(auto!==2)return;const k=had((performance.now()/1000-a-1.3)/5.2);scrollTo(0,y1*k*k*(3-2*k));if(k<1)requestAnimationFrame(jln);else{auto=0;diam(6)}};jln()}
 $('#sentuh').onclick=()=>buka();$('#terus').onclick=()=>buka(1);
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('nampak');if(e.target.id==='akhir'){akhirT=1;lepasRama(5,VW*.5,VH*.55)}}}),{threshold:.18}).observe($('#akhir'));
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('nampak');if(e.target.id==='akhir'){akhirT=1;lepasRama(2,VW*.5,VH*.55)}}}),{threshold:.18}).observe($('#akhir'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('nampak');const l=e.target.closest('[data-l]');if(l)for(let i=0;i<+l.dataset.l;i++)lamT[i]=1}),{threshold:.18});
 document.querySelectorAll('.kabus').forEach(e=>{io.observe(e)});document.querySelectorAll('.mula').forEach(e=>[...e.children].forEach((c,i)=>c.style.setProperty('--i',i)));
 /* contoh sahaja: jawapan tidak dihantar ke mana-mana */
-$('#rf').onsubmit=e=>{e.preventDefault();const n=$('#rn').value.trim();if(!n){$('#rn').focus();return}document.activeElement.blur();$('#rf').hidden=true;const m=$('#rm');m.hidden=false;m.textContent=`Terima kasih, ${n}! Jumpa di majlis nanti.`;rsvpDah=true;const r=m.getBoundingClientRect();lepasRama(10,VW/2,r.top+20);diam(6)};
+$('#rf').onsubmit=e=>{e.preventDefault();const n=$('#rn').value.trim();if(!n){$('#rn').focus();return}document.activeElement.blur();$('#rf').hidden=true;const m=$('#rm');m.hidden=false;m.textContent=`Terima kasih, ${n}! Jumpa di majlis nanti.`;rsvpDah=true;const r=m.getBoundingClientRect();lepasRama(4,VW/2,r.top+20);diam(6)};
 $('#semula').onclick=()=>{scrollTo(0,0);location.reload()};
 {let s=5,o='';const R=()=>(s=(s*9301+49297)%233280)/233280,F=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;for(let y=0;y<25;y++)for(let x=0;x<25;x++)if(!((x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16))&&R()<.48)o+=`<rect x="${x}" y="${y}" width="1" height="1"/>`;$('#qr').innerHTML=`<svg viewBox="0 0 25 25" fill="#24351f" shape-rendering="crispEdges">${o+F(0,0)+F(18,0)+F(0,18)}</svg>`}
 TEMA.forEach((T,i)=>{const b=document.createElement('button'),l=T.l?T.l[0]:'#b9a3d6',d=T.d?T.d[1]:'#5f7a45';b.setAttribute('aria-label',T.n);b.title=T.n;b.style.backgroundImage=`conic-gradient(${T.f[0]} 0 34%,${T.f[1]} 0 50%,${d} 0 76%,${l} 0)`;b.onclick=()=>{warnai(i);history.replaceState(null,'','?warna='+(i+1));$('#palet').hidden=true;$('#bw').setAttribute('aria-expanded','false')};$('#palet').append(b)});
