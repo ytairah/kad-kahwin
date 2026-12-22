@@ -78,7 +78,7 @@ body.kunci{overflow:hidden;height:100svh}
 #set.cair .filem.k{transition:opacity .32s;opacity:0}
 #lagi{position:fixed;z-index:9;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:auto;min-height:44px;padding:12px 22px 8px;border:0;border-radius:99px;background:rgba(124,16,39,.94);color:#fff2d8;font:inherit;font-size:16px;white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
 #lagi.k{opacity:1;visibility:visible}
-#ajak{position:fixed;z-index:8;left:50%;bottom:calc(66px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:9px 18px 6px;border-radius:99px;background:rgba(124,16,39,.92);color:#fff2d8;font-size:15px;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
+#ajak{position:fixed;z-index:8;left:50%;bottom:calc(66px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:9px 18px 6px;border-radius:24px;background:rgba(124,16,39,.94);color:#fff2d8;font-size:15px;line-height:1.45;text-align:center;white-space:pre;opacity:0;transition:opacity .4s;pointer-events:none}
 #ajak.k{opacity:1}
 </style>
 </head>
@@ -251,7 +251,7 @@ function lukis(ms){
   if(x!==null&&!terus&&mula){tak(x);if(!tenang)pukul(x)}else if(tk&&!--tk)tukul.style.opacity=0;
   const b=brs.find(b=>siapTaip<b.b);tangan(!terus&&!tenang&&siapTaip>lama&&b&&b.lx&&siapTaip>=b.a?(siapTaip-lama)/dt:0,t);
   filem();if(Math.abs(jarak)>.1||adegan!=='taip')diam=t;
-  const taip=/INPUT|TEXTAREA/.test(document.activeElement.tagName),kata=bantu?'Tekan lagi untuk menaip':t<ucap?'Terima kasih! Surat disambung sendiri':pos>=JUM-1?'Skrol untuk ambil surat':diRsvp()?'Isi RSVP, atau skrol untuk teruskan':terus?'Skrol untuk terus baca':'Skrol untuk terus menaip';
+  const taip=/INPUT|TEXTAREA/.test(document.activeElement.tagName),kata=bantu?'Tekan lagi untuk menaip':t<ucap?'Terima kasih!\nTeruskan skrol untuk baca jemputan ↑':pos>=JUM-1?'Skrol untuk ambil surat':diRsvp()?'Isi RSVP, atau skrol untuk teruskan':terus?'Skrol untuk terus baca':'Skrol untuk terus menaip';
   const nampak=mula&&adegan==='taip'&&!taip&&(bantu?kira>0&&t-diam>1.6:t<ucap||t-diam>2.6&&t>rehatA+1);
   if(nampak&&kata!==ajak.t)ajak.textContent=ajak.t=kata;ajak.classList.toggle('k',nampak);
   requestAnimationFrame(lukis);
@@ -265,7 +265,7 @@ function tekan(){hidupBunyi();if(!bantu)return;kira++;tekanAkhir=performance.now
 function bantuan(t,dt){
   if(tahan&&t-tahan>.35){tekanU=Math.min(baliknya(),tekanU+dt*15);tekanAkhir=t}
   else if(t-tekanAkhir>8){document.body.classList.add('dah');tekanU=Math.min(baliknya(),tekanU+dt*14)} // tetamu diam: pengantin sambung
-  if(pos>=baliknya()-.05){bantu=false;tahan=0;document.body.classList.remove('bantu');buka();scrollTo(0,ap=baliknya()*PX);ucap=t+2.2;rehatA=t+1.5}
+  if(pos>=baliknya()-.05){bantu=false;tahan=0;document.body.classList.remove('bantu');buka();scrollTo(0,ap=baliknya()*PX);ucap=t+7;rehatA=t+7}
 }
 /* ---------- selepas itu surat menaip sendiri; sentuhan tetamu menghentikannya seketika ---------- */
 let ap=0,rehatA=0,rsvpSiap=false,singgah=null;
@@ -273,7 +273,7 @@ const blok=k=>brs.find(b=>b.el.dataset.b===k),diRsvp=()=>!rsvpSiap&&Math.abs(pos
 function sendiri(t,dt){
   if(!mula||terus||tenang||adegan!=='taip')return;
   if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))rehatA=Math.max(rehatA,t+2);
-  if(Math.abs(scrollY-ap)>2.5)ap=scrollY;
+  if(Math.abs(scrollY-ap)>2.5){ap=scrollY;ucap=0} // tetamu dah skrol: ucapan hilang
   const u=ap/PX,h=blok('t-rsvp').b;if(u>h+3)rsvpSiap=true;
   if(t<rehatA||u<siapTaip-1.5||u>pos+3)return;             // sedang disentuh, membaca semula, atau menunggu tulisan
   if(!rsvpSiap&&u>=h-.2)return;                            // berhenti di RSVP
@@ -291,7 +291,7 @@ for(const e of['pointerup','pointercancel','blur'])addEventListener(e,()=>{tahan
 for(const e of['touchend','click','keydown'])addEventListener(e,hidupBunyi,{passive:true});
 addEventListener('keydown',e=>{if(bantu&&!e.repeat&&!e.target.closest('button')&&(e.key.length===1||e.key==='Enter')){e.preventDefault();tekan()}});
 pentas.addEventListener('contextmenu',e=>{if(bantu)e.preventDefault()});
-for(const e of['touchstart','touchmove','wheel','keydown','pointerdown'])addEventListener(e,()=>{if(!bantu)rehatA=Math.max(rehatA,performance.now()/1000+3.5)},{passive:true});
+for(const e of['touchstart','touchmove','wheel','keydown','pointerdown'])addEventListener(e,()=>{if(!bantu)rehatA=Math.max(rehatA,performance.now()/1000+6)},{passive:true});
 /* kad dibuka: kertas terus dimasukkan */
 function mulaFilem(){if(adegan!=='tunggu'||terus)return;if(document.hidden){document.addEventListener('visibilitychange',mulaFilem,{once:true});return}
   if(tenang){adegan='masuk';tamatFilem();return}
