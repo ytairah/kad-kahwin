@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#7c1027">
 <link rel="icon" href="/brand/favicon.ico">
 <link rel="preload" as="image" href="/img/taip/latar.jpg?v=1">
-<link rel="preload" as="image" href="/img/taip/kertas-mula.jpg?v=1">
+<link rel="preload" as="image" href="/img/taip/kertas-mula.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap">
@@ -69,7 +69,8 @@ body.kunci{overflow:hidden;height:100svh}
 .main-filem .filem.k{opacity:1}
 .main-filem .bar,.main-filem #tukul{visibility:hidden}
 .main-filem #helai{background:none}
-#tingkap{transform-origin:50% calc(2000px + 78*var(--s))}
+.main-filem #tingkap{clip-path:inset(0 0 calc(88*var(--s)) 0)}
+#helai{transform-origin:50% 0}
 #set.cair .filem.k{transition:opacity .32s;opacity:0}
 #lagi{position:fixed;z-index:9;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:auto;min-height:44px;padding:12px 22px 8px;border:0;border-radius:99px;background:rgba(124,16,39,.94);color:#fff2d8;font:inherit;font-size:16px;white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
 #lagi.k{opacity:1;visibility:visible}
@@ -84,8 +85,8 @@ body.kunci{overflow:hidden;height:100svh}
     <div class="latar"></div>
     <video id="video" muted playsinline loop preload="auto" poster="/img/taip/tangan.jpg?v=1" src="/img/taip/tangan.mp4?v=1" aria-hidden="true" tabindex="-1"></video>
     <div id="sambung"></div>
-    <video class="filem k" id="masuk" muted playsinline preload="auto" poster="/img/taip/kertas-mula.jpg?v=1" src="/img/taip/masuk.mp4?v=1" aria-hidden="true" tabindex="-1"></video>
-    <video class="filem" id="keluar" muted playsinline preload="none" src="/img/taip/keluar.mp4?v=1" aria-hidden="true" tabindex="-1"></video>
+    <video class="filem k" id="masuk" muted playsinline preload="auto" poster="/img/taip/kertas-mula.jpg?v=2" src="/img/taip/masuk.mp4?v=2" aria-hidden="true" tabindex="-1"></video>
+    <video class="filem" id="keluar" muted playsinline preload="none" src="/img/taip/keluar.mp4?v=2" aria-hidden="true" tabindex="-1"></video>
     <div id="tingkap"><div id="helai">
       <div id="mula"><p>Ada surat untuk anda</p><button class="bt isi" id="taip">Mula menaip</button><button class="teks" id="biasa">Baca terus tanpa menaip</button></div>
     </div></div>
@@ -123,7 +124,7 @@ const SURAT=[
  5,['Kehadiran dan doa tuan puan amat kami hargai',1],1,['Salam sayang,',1],['Irfan & Nadia',1.9,'ros'],1,['Jumpa di sana!',1.3],5.2];
 
 const helai=$('#helai'),vid=$('#video'),tukul=$('#tukul'),ajak=$('#ajak');
-let W,H,s,brs=[],JUM=0,TINGGI=0,cetak=0,pos=0,siapTaip=0,terus=false,mula=false;
+let gerak=null,W,H,s,brs=[],JUM=0,TINGGI=0,cetak=0,pos=0,siapTaip=0,terus=false,mula=false;
 const PX=7,TUTUP=420,cukur=document.createElement('canvas').getContext('2d');
 function ukur(paksa){
   // tinggi penuh telefon semasa bar alamat tersorok, supaya tiada ruang kosong di bawah
@@ -166,7 +167,9 @@ function angkat(u){ // berapa tinggi kertas sudah ditarik
   let y=brs[0].y;for(let i=0;i<brs.length;i++){const b=brs[i],z=brs[i+1];
     if(u<b.a)break;y=b.y;if(!b.lx)y=b.y0+(b.y-b.y0)*had((u-b.a)/(b.b-b.a));
     if(z&&u>b.b){const k=had((u-b.b)/(b.c-b.b)),kk=k*k*(3-2*k);y=b.y+((z.lx?z.y:z.y0)-b.y)*kk}}
-  helai.style.transform=`translateY(${TINGGI-y}px)`}
+  // gerak: anjakan kertas dalam filem [x, atas y, skala]; titik jangkar ialah tepi atas kertas di mesin (78)
+  const t=TINGGI-y,a=2000+78*s-(2000+956*s-helai.offsetHeight);
+  helai.style.transform=gerak?`translate(${gerak[0]}px,${gerak[1]*s-78*s+a+(t-a)*gerak[2]}px) scale(${gerak[2]})`:`translateY(${t}px)`}
 
 /* ---------- bunyi: dibuat terus oleh pelayar, tiada fail ---------- */
 let ac,bising,bisu=false,tAkhir=0,lAkhir=0;
@@ -185,20 +188,21 @@ function tangan(laju,t){
 let tk=0;function pukul(x){const dx=x+98*s-541*s,dy=(1070-884)*s;tukul.style.height=Math.hypot(dx,dy)+'px';tukul.style.transform=`rotate(${Math.PI+Math.atan2(dx,dy)}rad)`;tukul.style.opacity=1;tk=3}
 
 /* ---------- filem: jejak kertas setiap bingkai [tengah x, atas y, skala] dalam piksel lukisan ---------- */
-const JEJAK=[[540.0,-302.0,1.069],[540.0,-302.0,1.069],[540.0,-302.0,1.069],[540.0,-302.0,1.069],[540.0,-302.0,1.069],[540.0,-302.0,1.069],[540.0,-302.0,1.069],[540.0,-302.0,1.069],[540.0,-301.9,1.069],[540.0,-301.7,1.069],[540.0,-301.0,1.069],[540.0,-299.8,1.069],[540.0,-297.8,1.069],[540.0,-295.0,1.069],[540.0,-291.4,1.068],[540.0,-286.9,1.067],[540.0,-281.6,1.066],[540.0,-275.3,1.065],[540.0,-268.1,1.064],[540.0,-259.6,1.064],[540.0,-249.7,1.063],[540.0,-238.1,1.062],[540.0,-225.0,1.062],[540.0,-210.9,1.061],[540.0,-196.2,1.059],[540.0,-181.4,1.057],[540.0,-166.3,1.055],[540.0,-151.0,1.052],[540.0,-135.4,1.048],[540.0,-119.5,1.044],[540.0,-103.7,1.04],[540.0,-88.2,1.035],[540.0,-72.9,1.03],[540.0,-57.7,1.025],[540.0,-42.6,1.02],[540.0,-26.8,1.016],[540.0,-8.4,1.012],[540.0,14.7,1.008],[540.0,40.5,1.005],[540.0,62.9,1.003],[540.0,79.3,1.002],[540.0,92.4,1.001],[540.0,105.6,1.001],[540.0,118.8,1.001],[540.0,130.7,1.0],[540.0,140.5,1.0],[540.0,147.0,1.0],[540.0,147.7,1.0],[540.0,140.5,1.0],[540.0,127.2,1.0],[540.0,112.4,1.0],[540.0,99.7,1.0],[540.0,89.9,1.0],[540.0,83.6,1.0],[540.0,80.7,1.0],[540.0,79.7,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0],[540.0,79.5,1.0]],set=$('#set'),masuk=$('#masuk'),keluar=$('#keluar'),sambung=$('#sambung');
+const JEJAK=[[543,-274,1.066],[543,-274,1.066],[543,-274,1.066],[543,-274,1.066],[543,-274,1.066],[544,-274,1.066],[544,-274,1.066],[544,-273,1.066],[544,-270,1.066],[544,-263,1.066],[544,-254,1.066],[544,-243,1.065],[544,-231,1.063],[545,-219,1.062],[545,-206,1.061],[545,-193,1.06],[545,-179,1.058],[545,-166,1.057],[545,-153,1.056],[545,-139,1.054],[545,-126,1.053],[546,-112,1.052],[546,-99,1.05],[546,-85,1.049],[546,-72,1.048],[546,-59,1.046],[546,-46,1.045],[546,-33,1.044],[546,-20,1.043],[546,-5,1.041],[547,15,1.04],[547,39,1.037],[547,68,1.035],[547,99,1.032],[547,128,1.029],[547,154,1.027],[547,178,1.024],[547,200,1.021],[548,221,1.019],[548,241,1.016],[548,260,1.013],[548,273,1.011],[548,278,1.008],[548,278,1.005],[548,278,1.003],[548,279,1.0],[549,281,1.0],[549,284,1.0],[549,287,1.0],[549,289,1.0],[549,292,1.0],[549,295,1.0],[549,300,1.0],[549,305,1.0],[550,308,1.0],[550,309,1.0],[550,309,1.0],[550,309,1.0],[550,309,1.0],[550,309,1.0],[550,309,1.0],[551,309,1.0],[551,309,1.0],[551,309,1.0],[551,309,1.0],[551,306,1.0],[551,299,1.0],[552,287,1.0],[552,270,1.0],[552,252,1.0],[552,234,1.0],[553,216,1.0],[553,198,1.0],[554,181,1.0],[555,164,1.0],[555,148,1.0],[556,133,1.0],[556,119,1.0],[557,107,1.0],[558,96,1.0],[558,87,1.0],[559,80,1.0],[560,76,1.0],[560,74,1.0],[561,74,1.0],[561,75,1.0],[561,76,1.0],[561,76,1.0],[561,77,1.0],[561,78,1.0],[561,78,1.0],[561,78,1.0],[561,78,1.0],[561,78,1.0],[561,78,1.0],[561,78,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[561,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[562,80,1.0],[561,80,1.0],[561,80,1.0],[560,80,1.0],[559,80,1.0],[558,80,1.0],[557,80,1.0],[556,80,1.0],[554,80,1.0],[553,80,1.0],[552,80,1.0],[551,80,1.0],[550,80,1.0],[548,80,1.0],[547,80,1.0],[546,80,1.0],[545,80,1.0],[544,80,1.0],[543,80,1.0],[542,80,1.0],[541,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0],[540,80,1.0]],set=$('#set'),masuk=$('#masuk'),keluar=$('#keluar'),sambung=$('#sambung');
 let adegan='tunggu',bunyiF=0;                  // tunggu > masuk > taip > keluar > habis
 function tumpang(i){const j=had(i,0,JEJAK.length-1),a=JEJAK[Math.floor(j)],b=JEJAK[Math.ceil(j)],f=j%1,m=k=>a[k]+(b[k]-a[k])*f,x=m(0),y=m(1),z=m(2);
-  $('#tingkap').style.transform=`translate(${(x-540)*s}px,${(y-78)*s}px) scale(${z})`;
+  gerak=[(x-540)*s,y,z];angkat(pos);
   // di penutup surat sudah panjang: kertas bersambung hingga ke luar skrin
   const pj=adegan==='keluar'||adegan==='habis',a0=pj?-1100:y;sambung.classList.toggle('pj',pj);
   sambung.style.transform=`translate(${(x-442*z)*s}px,${a0*s}px) scaleX(${z})`;sambung.style.height=Math.max(0,(pj?Math.max(y,0)+210:60)-a0)*s+'px'}
 function pakai(v){for(const e of[masuk,keluar])e.classList.toggle('k',e===v);set.classList.remove('cair');set.classList.toggle('main-filem',!!v)}
-function lepas(){set.classList.add('cair');set.classList.remove('main-filem');$('#tingkap').style.transform='';setTimeout(()=>{if(adegan==='taip')pakai(null)},340)}
+function lepas(){set.classList.add('cair');set.classList.remove('main-filem');gerak=null;setTimeout(()=>{if(adegan==='taip')pakai(null)},340)}
 const nada=(f0,f1,l,v,j='sine')=>{if(!ac||bisu)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=j;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+l);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g).connect(ac.destination);o.start();o.stop(t+l)};
 function gesel(l,v,a,b){if(!ac||bisu)return;const n=ac.createBufferSource(),B=ac.createBuffer(1,ac.sampleRate*l,ac.sampleRate),d=B.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length)*(.6+.4*Math.sin(i/ac.sampleRate*260));n.buffer=B;const f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;f.type='bandpass';f.Q.value=.7;f.frequency.setValueAtTime(a,t);f.frequency.linearRampToValueAtTime(b,t+l);g.gain.value=v;n.connect(f).connect(g).connect(ac.destination);n.start()}
 const krrk=()=>{for(let i=0;i<6;i++)setTimeout(()=>nada(900,300,.03,.09,'square'),i*55)};
-function mainkan(v,nama){adegan=nama;bunyiF=0;pakai(v);v.currentTime=0;v.playbackRate=1;v.play().catch(()=>{tamatFilem()})}
-function tamatFilem(){if(adegan==='masuk'){adegan='taip';loceng();lepas();const f=lepasMasuk;lepasMasuk=null;f&&f()}else if(adegan==='keluar'){adegan='habis';$('#lagi').classList.add('k')}}
+function mainkan(v,nama){adegan=nama;bunyiF=0;pakai(v);v.currentTime=v===keluar?MULA_K:0;v.playbackRate=1.2;v.play().catch(()=>{tamatFilem()})}
+function tamatFilem(){if(adegan==='masuk'){adegan='taip';lepas();mulaTaip()}else if(adegan==='keluar'){adegan='habis';$('#lagi').classList.add('k')}}
+const MULA_K=1.6,mulaTaip=()=>{const f=lepasMasuk;lepasMasuk=null;f&&f()};
 let lepasMasuk=null;
 function filem(){
   if(adegan==='tunggu'){tumpang(0);return}
@@ -206,8 +210,11 @@ function filem(){
   const lepasHujung=pos>=JUM-.3?scrollY-JUM*PX:0;
   if(adegan==='taip'&&lepasHujung>150){if(tenang){adegan='habis';$('#lagi').classList.add('k')}else{if(keluar.preload==='none')keluar.preload='auto';mainkan(keluar,'keluar')}}
   else if((adegan==='keluar'||adegan==='habis')&&lepasHujung<60){keluar.pause();adegan='taip';$('#lagi').classList.remove('k');lepas()}
-  if(adegan==='masuk'){const i=masuk.currentTime*24;tumpang(i);if(bunyiF<1&&i>14){bunyiF=1;gesel(.7,.35,1800,3200)}if(bunyiF<2&&i>40){bunyiF=2;krrk()}if(masuk.ended)tamatFilem()}
-  if(adegan==='keluar'){const i=keluar.currentTime*24;tumpang(JEJAK.length-1-i);if(bunyiF<1&&i>38){bunyiF=1;krrk()}if(bunyiF<2&&i>48){bunyiF=2;gesel(.75,.5,3000,1500)}if(keluar.ended)tamatFilem()}
+  if(adegan==='masuk'){const i=masuk.currentTime*24;tumpang(i);
+    if(bunyiF<1&&i>10){bunyiF=1;gesel(1.1,.35,1800,3200)}if(bunyiF<2&&i>66){bunyiF=2;krrk();setTimeout(krrk,330)}if(bunyiF<3&&i>174){bunyiF=3;loceng();mulaTaip()} // jari sudah di kekunci: terus menaip
+    if(masuk.ended)tamatFilem()}
+  if(adegan==='keluar'){const i=keluar.currentTime*24;tumpang(JEJAK.length-1-i);
+    if(bunyiF<1&&i>104){bunyiF=1;krrk();setTimeout(krrk,330)}if(bunyiF<2&&i>146){bunyiF=2;gesel(1.1,.5,3000,1500)}if(keluar.ended)tamatFilem()}
 }
 for(const v of[masuk,keluar])v.onerror=()=>{if(adegan==='masuk'||adegan==='keluar')tamatFilem()};
 $('#lagi').onclick=()=>scrollTo({top:0,behavior:tenang?'auto':'smooth'});
@@ -235,7 +242,7 @@ function buka(){mula=true;document.body.classList.remove('kunci');document.body.
 const keNama=()=>{const z=brs.find(b=>b.el.textContent.includes('Assalam'));return(z.a-1)*PX};
 $('#taip').onclick=()=>{hidupBunyi();vid.play().then(()=>{if(!main)vid.pause()}).catch(()=>{});document.body.classList.add('jalan');
   lepasMasuk=()=>{buka();auto_=0;auto=keNama()};if(tenang){adegan='masuk';tamatFilem()}else mainkan(masuk,'masuk')};
-$('#biasa').onclick=()=>{terus=true;ajak.t=null;adegan='taip';pakai(null);$('#tingkap').style.transform='';buka();siapTaip=JUM;scrollTo(0,keNama())};
+$('#biasa').onclick=()=>{terus=true;ajak.t=null;adegan='taip';pakai(null);gerak=null;buka();siapTaip=JUM;scrollTo(0,keNama())};
 for(const e of['touchstart','wheel','keydown'])addEventListener(e,()=>{if(performance.now()>600)auto=0},{passive:true});
 helai.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new FormData(f),n=d.get('nama').trim();if(!n)return;
   const p=f.querySelector('.nota'),t=d.get('hadir')==='ya'?`Jumpa nanti, ${n}!`:`Terima kasih, ${n}.`;hidupBunyi();document.activeElement.blur();p.textContent='';let i=0;const j=setInterval(()=>{p.textContent=t.slice(0,++i);tak();if(i>=t.length){clearInterval(j);loceng()}},70)});
