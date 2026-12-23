@@ -256,11 +256,11 @@ form .btn{width:100%}
 @media(prefers-reduced-motion:reduce){#mus.on svg,.scrl svg{animation:none}.rv{opacity:1;transform:none;transition:none}.scrl{transition:none}}
 
 /* loading, not-found and draft states */
-#load{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:16px;background:#4a0f1c;color:#f3e6cc;text-align:center;padding:24px;transition:opacity .5s,visibility 0s .5s}
+#load{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:16px;background:#f6efe2;color:#3a2a24;text-align:center;padding:24px;transition:opacity .5s,visibility 0s .5s}
 #load.done{opacity:0;visibility:hidden}
-#load .spin{width:34px;height:34px;border-radius:50%;border:2px solid rgba(243,230,204,.25);border-top-color:#f3e6cc;animation:spin 1s linear infinite}
+#load .spin{width:34px;height:34px;border-radius:50%;border:2px solid rgba(168,132,74,.25);border-top-color:#a8844a;animation:spin 1s linear infinite}
 #load.msg .spin{display:none}
-#load p{font-size:20px;margin:0}#load small{font-size:15px;opacity:.85}#load a{color:#f0d9a8}
+#load p{font-size:20px;margin:0}#load small{font-size:15px;opacity:.85}#load a{color:inherit}
 #draft{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:150;padding:6px 14px;border-radius:20px;background:#f3e6cc;color:var(--wine);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .credit{margin-top:34px;font-size:13px;letter-spacing:.08em;color:#d8c8a8}.credit a{color:#f0d9a8}
 .trlogo{display:block;width:150px;max-width:70%;height:auto;margin:6px auto 0}
@@ -469,7 +469,7 @@ form .btn{width:100%}
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <script type="module">
-import {warnakan,temaNo} from '/js/tema.js';
+import {warnakan,temaNo,TEMA} from '/js/tema.js';
 import {firestore,authLib,DEMO,demoNama,MUSIC,laguSendiri,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum,pecahNama,bukanMuslim} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
@@ -544,8 +544,8 @@ const cardP=loadCard().catch(()=>null);
   const qs=new URLSearchParams(location.search);
   const t=demo?qs.get('tpl'):(c&&c.d&&c.d.tpl);
   const k=TPLS.includes(t)?t:'klasik',n=temaNo(k,demo?qs.get('tema'):(c&&c.d&&c.d.tema));
-  // another design, or Klasik in another colour: load that page (recoloured) at this same link
-  if(TPLS.includes(t)||(n>1&&!window.__trTema)){
+  // another design, or Klasik in its colour: load that page (recoloured) at this same link
+  if(TPLS.includes(t)||((TEMA[k][n-1]||{}).m&&!window.__trTema)){
     try{
       const r=await fetch('/'+(k==='klasik'?'kad':k)+'.html');
       if(r.ok){const h=warnakan(await r.text(),k,n);window.__trTema=1;document.open();document.write(h);document.close();await new Promise(()=>{})}

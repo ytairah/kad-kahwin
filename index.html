@@ -341,7 +341,7 @@ body.adatik{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
 
 <script>
 const T=[
- {k:'klasik',n:'Klasik',c:'#8C2A3B',cat:['classic'],b:[],p:[29,49],
+ {k:'klasik',n:'Klasik',c:'#0f4f3f',cat:['classic'],b:[],p:[29,49],
   en:'A wax-sealed envelope and a lace card. Traditional, calm and elegant.',ms:'Sampul berlilin dan kad berenda. Tradisional, tenang dan elegan.',
   tags:{en:['Wax seal','Lace','Elegant'],ms:['Cop lilin','Renda','Elegan']}},
  {k:'melur',n:'Melur',c:'#4A6DA4',cat:['classic'],b:['new'],p:[29,49],
@@ -353,9 +353,9 @@ const T=[
  {k:'batik',n:'Batik',c:'#015258',cat:['classic'],b:['new'],p:[29,49],
   en:'Batik flowers part from the middle, then your names appear slowly in Jawi script, with Rumi underneath.',ms:'Bunga batik terbuka dari tengah, kemudian nama pengantin keluar perlahan dalam tulisan Jawi, dengan Rumi di bawahnya.',
   tags:{en:['Batik sarong','Names in Jawi','8 colours'],ms:['Batik sarung','Nama Jawi','8 warna']}},
- {k:'piring',n:'Piring Hitam',c:'#E4AA30',cat:['interactive','music'],b:['music'],p:[59,79],
+ {k:'piring',n:'Piring Hitam',c:'#9EC8ED',cat:['interactive','music'],b:['music'],p:[59,79],
   en:'Your invitation as a vinyl record. Every track is one part of the day.',ms:'Jemputan dalam bentuk piring hitam. Setiap trek satu bahagian majlis.',
-  tags:{en:['Vinyl','Tracks','Moody'],ms:['Muzik','Trek','Gelap']}},
+  tags:{en:['Vinyl','Your own songs','6 colours'],ms:['Piring hitam','Lagu sendiri','6 warna']}},
  {k:'jalan',n:'Jalan',c:'#8FAA86',cat:['interactive'],b:[],p:[59,79],
   en:'Guests help the groom knock on the door, then follow the car to the venue.',ms:'Tetamu bantu pengantin ketuk pintu, kemudian ikut kereta ke majlis.',
   tags:{en:['Door knock','Road trip','Gift list'],ms:['Ketuk pintu','Perjalanan','Hadiah Shopee']}},
@@ -371,9 +371,9 @@ const T=[
  {k:'taman',n:'Secret Garden',c:'#E3A3A8',cat:['interactive'],b:['new'],p:[59,79],
   en:'Guests open the gate and walk through a painted rose garden to the wedding dais. Every touch grows a flower.',ms:'Tetamu buka pagar dan berjalan dalam taman mawar sampai ke pelamin. Setiap sentuhan menumbuhkan bunga.',
   tags:{en:['Rose garden','Walk to the dais','Touch to bloom'],ms:['Taman mawar','Jalan ke pelamin','Sentuh & kembang']}},
- {k:'telefon',n:'Telefon Pengantin',c:'#8B729C',cat:['interactive','music'],b:['new'],p:[59,79],
+ {k:'telefon',n:'Telefon Pengantin',c:'#E9B3C8',cat:['interactive','music'],b:['new'],p:[59,79],
   en:"A guest's screen turns into the couple's own phone. They swipe to unlock, and every app is one part of the day.",ms:'Skrin tetamu bertukar jadi telefon pengantin. Leret untuk buka, dan setiap app satu bahagian majlis.',
-  tags:{en:['Lock screen','Apps','8 colours'],ms:['Lock screen','App','8 warna']}},
+  tags:{en:['5 wallpapers','Apps','Or your own photo'],ms:['5 wallpaper','App','Atau gambar sendiri']}},
  {k:'group',n:'Group Chat',c:'#2f5d3a',cat:['interactive','music'],b:['new'],p:[59,79],
   en:'Guests are added to the family group chat. They tap to ask, and the couple reply with the date, the map and the dress code.',ms:'Tetamu ditambah ke dalam group chat keluarga. Tekan untuk tanya, pengantin balas dengan tarikh, peta dan kod pakaian.',
   tags:{en:['Family chat','Cat stickers','Your own gang'],ms:['Chat keluarga','Sticker kucing','Geng sendiri']}},
@@ -389,7 +389,7 @@ const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const demo=k=>k==='klasik'?'/contoh':'/contoh?tpl='+k;
 const price=t=>`<span class="price"><b>RM${t.p[0]}</b><s>RM${t.p[1]}</s></span>`;
-const phone=(k,lazy)=>`<div class="phone"><div class="scr">${[1,2,3,4].map(i=>`<img src="/img/tpl/${k}-${i}.webp" alt="" width="390" height="780" ${i===1?'class="on"':''} ${lazy||i>1?'loading="lazy"':''}>`).join('')}</div></div>`;
+const phone=(k,lazy)=>`<div class="phone"><div class="scr">${[1,2,3,4].map(i=>`<img src="/img/tpl/${k}-${i}.webp?v=2" alt="" width="390" height="780" ${i===1?'class="on"':''} ${lazy||i>1?'loading="lazy"':''}>`).join('')}</div></div>`;
 const badges=t=>[t.cat.includes('classic')?'classic':'interactive',...t.b].map(b=>`<i class="${b==='new'?'new':''}">${BADGE[b]}</i>`).join('');
 
 // ---- header: solid once past the rain
@@ -433,7 +433,7 @@ $('cmp').innerHTML=(()=>{const y='<span class="yes">●</span>',n='<span class="
 const ov=$('ov');let opener=null;
 function openT(k,push=true){const t=T.find(x=>x.k===k);if(!t)return;opener=document.activeElement;
   $('sBody').style.setProperty('--c',t.c);
-  $('sBody').innerHTML=`<div class="gal" style="--c:${t.c}"><div class="track" id="trk">${[1,2,3,4].map(i=>`<div class="slide"><div class="phone"><div class="scr"><img src="/img/tpl/${k}-${i}.webp" alt="" width="390" height="780"></div></div></div>`).join('')}</div><div class="gdots" id="gd">${[0,1,2,3].map(i=>`<button type="button" aria-label="${i+1}" class="${i?'':'on'}"></button>`).join('')}</div></div>
+  $('sBody').innerHTML=`<div class="gal" style="--c:${t.c}"><div class="track" id="trk">${[1,2,3,4].map(i=>`<div class="slide"><div class="phone"><div class="scr"><img src="/img/tpl/${k}-${i}.webp?v=2" alt="" width="390" height="780"></div></div></div>`).join('')}</div><div class="gdots" id="gd">${[0,1,2,3].map(i=>`<button type="button" aria-label="${i+1}" class="${i?'':'on'}"></button>`).join('')}</div></div>
    <div class="sinfo" style="--c:${t.c}"><div class="badges" style="position:static">${badges(t)}</div><h2 id="sN">${t.n}</h2><p class="lead">${L(t.en,t.ms)}</p>
    ${price(t)}<span class="pn">${L('<span class="pl">Launch price · </span>one payment, no hidden fees','<span class="pl">Harga pelancaran · </span>bayar sekali, tiada caj tersembunyi')}</span>
    <p class="mono" style="color:var(--mute);margin:14px 0 8px"><span id="swcL"></span></p><div class="swc" id="swc"></div>
@@ -444,7 +444,7 @@ function openT(k,push=true){const t=T.find(x=>x.k===k);if(!t)return;opener=docum
   const trk=$('trk'),dots=[...$('gd').children];
   // colour themes: swap the phone screens and point the buttons at that colour
   import('/js/tema.js').then(({TEMA})=>{const th=TEMA[k]||[],nampak=th.filter(x=>!x.x).length;
-    const pick=n=>{[...trk.querySelectorAll('img')].forEach((im,i)=>im.src=`/img/tpl/${k}${n>1?'-t'+n:''}-${i+1}.webp`);
+    const pick=n=>{[...trk.querySelectorAll('img')].forEach((im,i)=>im.src=`/img/tpl/${k}${n>1?'-t'+n:''}-${i+1}.webp?v=2`);
       const q=n>1?'tema='+n:'';$('sDemo').href=demo(k)+(q?(demo(k).includes('?')?'&':'?')+q:'');$('sPick').href=`/akaun?tpl=${k}${q?'&'+q:''}#baru`;
       [...$('swc').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',i+1===n));$('swcN').innerHTML=L(th[n-1].e,th[n-1].n)};
     $('swcL').innerHTML=L(`${nampak} colours · pick one`,`${nampak} warna · pilih satu`);
