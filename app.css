@@ -142,3 +142,9 @@ th{font-weight:500;color:var(--mute);font-size:12.5px;letter-spacing:.06em;text-
 .jwK button{min-height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;color:inherit;font-size:23px;line-height:1;cursor:pointer}.jwK .lb{grid-column:span 2;font:500 14px/1 Jost,sans-serif}
 /* tick boxes keep their size next to long text */
 label input[type=checkbox]{flex:none;width:20px!important;height:20px;accent-color:var(--wine)}
+/* phones: more room for the form (a smaller preview, one row of buttons, and neither in the way while typing) */
+@media (max-width:999px){
+  .pvph{height:26vh;min-height:180px;margin-top:4px}
+  .save .pvl{display:none}.save{flex-wrap:wrap}.save #sv{flex:1 0 100%;text-align:right}.save #sv:empty{display:none}
+  .pvlay.taip .pvw:not(.big),.pvlay.taip .save{position:static}
+}

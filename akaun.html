@@ -21,6 +21,7 @@
 <script type="module">
 import {firestore,DEMO,BLANK,MUSIC,LAGU_TPL,PIRING_DEF,ICONS,TEMPLATES,SOROK,tplName,jenisTpl,esc,slugify,validSlug,tarikhPanjang,masa,DOA_UMUM,DOA_UMUM_EN,tukarBahasa,gengAsal} from '/js/lib.js';
 import {withAuth,LG} from '/js/auth.js';
+{const q=new URLSearchParams(location.search);if(q.get('baru')==='1'){q.delete('baru');history.replaceState(null,'','/akaun?'+q+(location.hash||'#baru'))}}
 import {TEMA,temaNo} from '/js/tema.js';
 import {cleanTag} from '/js/hashtag.js';
 if(LG==='en')(await import('/js/akaun-en.js')).englishPage();
@@ -320,7 +321,7 @@ async function editForm(slug,D,setT,st){
     const khas=Math.round(+K.hargaKhas||0)>=100?Math.round(+K.hargaKhas):0,asas=khas||H[jenisTpl(D.tpl)].sen,g=D.mahuGaleri?H.galeri:0;
     el.innerHTML=`Harga: <b>${rm(asas)}</b>${khas?' (design khas)':''}${g?` + Galeri <b>${rm(g)}</b> = <b class="tot">${rm(asas+g)}</b>`:''}`};
   const draw=()=>{if(window.__tplNow==='group'&&!Array.isArray(D.geng))D.geng=gengAsal(D.bahasa==='en',D.agama==='bukan');pane.innerHTML=secs().map(([t,fs,open])=>`<details class="sec" data-t="${t}" ${open?'open':''}><summary>${t}</summary><div class="in grid">${fs.map(f=>f.rep?`<div class="full rep" data-rep="${f.rep}">${repHTML(f)}</div>`:f.lagu?laguHTML():f.tambahan?tambahanHTML():f.media?mediaHTML(f):fieldHTML(f,get(D,f.p),`data-p="${f.p}"`)).join('')}</div></details>`).join('')+
-    `${st==='draf'?'<div class="hrg" id="hrg"></div>':''}<div class="save"><span class="small muted" id="sv"></span><a class="btn" href="/${esc(slug)}" target="_blank" rel="noopener">Pratonton ↗</a><button class="btn${st==='draf'?'':' fill'}" id="saveB" type="button">Simpan</button>${st==='draf'?`<button class="btn fill" id="nextB" type="button">Seterusnya: Bayar →</button>`:''}</div><div id="sM"></div>`;
+    `${st==='draf'?'<div class="hrg" id="hrg"></div>':''}<div class="save"><span class="small muted" id="sv"></span><a class="btn pvl" href="/${esc(slug)}" target="_blank" rel="noopener">Pratonton ↗</a><button class="btn${st==='draf'?'':' fill'}" id="saveB" type="button">Simpan</button>${st==='draf'?`<button class="btn fill" id="nextB" type="button">Seterusnya: Bayar →</button>`:''}</div><div id="sM"></div>`;
     bind()};
   const openNow=()=>Object.fromEntries([...pane.querySelectorAll('details.sec')].map(d=>[d.dataset.t,d.open]));
   const redraw=()=>{const o=openNow();draw();pane.querySelectorAll('details.sec').forEach(d=>{if(d.dataset.t in o)d.open=o[d.dataset.t]})};
@@ -397,7 +398,10 @@ function preview(D,getMedia){
   addEventListener('message',onMsg);
   const go=()=>{if(live){live.dataset.k=k;try{live.contentWindow.postMessage({pvGo:k},location.origin)}catch(e){}}};
   const pick=e=>{const d=e.target.closest&&e.target.closest('details.sec');if(!d||(e.type==='toggle'&&!d.open))return;const nk=PVKEY[d.dataset.t]||'muka';if(nk!==k){k=nk;go()}};
-  const form=$('pvf');form.addEventListener('focusin',pick);form.addEventListener('toggle',pick,true);form.addEventListener('click',pick);
+  const form=$('pvf');form.addEventListener('focusin',pick);
+  // on a phone the keyboard needs the room: while a field is being typed in, the preview and the buttons stop following the screen
+  const lay=w.parentNode;let tt=0;form.addEventListener('focusin',e=>{if(e.target.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea')){clearTimeout(tt);lay.classList.add('taip')}});form.addEventListener('focusout',()=>{clearTimeout(tt);tt=setTimeout(()=>lay.classList.remove('taip'),250)});
+  form.addEventListener('toggle',pick,true);form.addEventListener('click',pick);
   const setHid=h=>{w.classList.toggle('hid',h);$('pvHide').textContent=h?'Tunjuk pratonton':'Sembunyi';try{localStorage.setItem('tr-pvhide',h?'1':'')}catch(e){}if(!h){fit();load()}};
   $('pvHide').onclick=()=>setHid(!w.classList.contains('hid'));
   const big=b=>{w.classList.toggle('big',b);$('pvBig').innerHTML=BIG[+b];$('pvBig').setAttribute('aria-label',b?'Tutup':'Besarkan pratonton');document.body.style.overflow=b?'hidden':'';requestAnimationFrame(fit)};
