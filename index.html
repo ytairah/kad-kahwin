@@ -18,12 +18,12 @@
 <script src="/js/lang.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Sacramento&display=swap">
 <style>
 /* IDEA: a quiet rainy morning seen through a window, then a small boutique of invitations, each one standing
-   on an acrylic shelf inside a phone. TYPE: Jost (as in the logo), Instrument Serif italic for a soft accent,
-   DM Mono for labels. COLOUR: cream, maroon, pastel ice blue. */
-:root{--cream:#F6EFE3;--paper:#FBF7F0;--ink:#2B1E1E;--mute:#7A6B62;--line:rgba(43,30,30,.12);--maroon:#6A1729;--blue:#A7BEE3;--blue2:#8EA9D6;--mist:#DCE6F5;--hdr:64px}
+   on an acrylic shelf inside a phone. TYPE: Jost (as in the logo) with the logo's drops as the dots of every heading,
+   Sacramento, a monoline pen hand, for the one word that matters. COLOUR: cream, maroon, pastel ice blue. */
+:root{--cream:#F6EFE3;--paper:#FBF7F0;--ink:#2B1E1E;--mute:#7A6B62;--line:rgba(43,30,30,.12);--maroon:#6A1729;--blue:#A7BEE3;--blue2:#8EA9D6;--mist:#DCE6F5;--hdr:64px;--titis:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 30'%3E%3Cpath d='M10 0c1.500 6 9 12 9 20a9 9.500 0 0 1-18 0C1 12 8.500 6 10 0z' fill='%23A5BBE2'/%3E%3C/svg%3E")}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--hdr)}
 html:not([lang=ms]) [data-lang=ms],html[lang=ms] [data-lang=en]{display:none!important}
@@ -32,8 +32,10 @@ body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Jost,system
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 img{display:block;max-width:100%}
-.mono{font-family:"DM Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.mono{font-size:14px;line-height:1.4}
+.pena{font-family:Sacramento,cursive;font-weight:400;font-size:1.34em;line-height:.6;letter-spacing:0;padding:0 .05em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ti{position:relative}.ti::before{content:"";position:absolute;left:50%;top:.2em;width:.17em;height:.26em;transform:translateX(-50%);background:var(--titis) center/contain no-repeat}
 :focus-visible{outline:2px solid var(--maroon);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
@@ -48,9 +50,9 @@ img{display:block;max-width:100%}
 .nl{display:none}
 @media (min-width:760px){.nl{display:inline}}
 .lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:2px;background:rgba(255,255,255,.55)}
-.lang button{font:500 10.5px "DM Mono",monospace;letter-spacing:.1em;padding:6px 9px;border-radius:99px}
+.lang button{font:500 13px/1.3 Jost,sans-serif;padding:5px 9px;border-radius:99px}
 .lang button[aria-pressed=true]{background:var(--maroon);color:var(--cream)}
-.acct{font:500 10.5px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--maroon);color:var(--maroon);border-radius:99px;padding:7px 12px}
+.acct{font:500 13.5px/1.3 Jost,sans-serif;text-decoration:none;border:1px solid var(--maroon);color:var(--maroon);border-radius:99px;padding:7px 12px}
 .acct:hover{background:var(--maroon);color:var(--cream)}
 
 /* hero: rain on a window */
@@ -60,10 +62,10 @@ img{display:block;max-width:100%}
 .hin{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 22px 60px}
 .hlogo{width:min(80vw,460px);opacity:0;filter:blur(8px);transform:translateY(6px);animation:in 1.4s .7s cubic-bezier(.2,.7,.2,1) forwards}
 .hin h1{font:300 clamp(22px,4.6vw,34px)/1.3 Jost,sans-serif;margin:28px 0 0;max-width:20ch;opacity:0;animation:in 1.2s 1.7s ease forwards;letter-spacing:.005em}
-.hin h1 .serif{color:var(--maroon);font-size:1.12em}
+.hin h1 .pena{color:var(--maroon)}
 .hact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px;opacity:0;animation:in 1s 2.3s ease forwards}
 @keyframes in{to{opacity:1;filter:none;transform:none}}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:13px 22px;text-decoration:none;font:500 11px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s,transform .2s}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:13px 22px;text-decoration:none;font:500 16px/1.25 Jost,sans-serif;transition:background .2s,color .2s,transform .2s}
 .btn.fill{background:var(--maroon);color:var(--cream)}
 .btn.fill:hover{background:#561221}
 .btn.line{border:1px solid currentColor}
@@ -77,16 +79,16 @@ img{display:block;max-width:100%}
 .shop{max-width:1180px;margin:0 auto;padding:clamp(40px,7vw,80px) clamp(16px,4vw,40px) 30px}
 .shead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 30px;margin-bottom:22px}
 .shead h2{font:300 clamp(34px,6vw,54px)/1.05 Jost,sans-serif;margin:8px 0 0;letter-spacing:-.01em}
-.shead h2 .serif{color:var(--maroon)}
-.shead p{margin:10px 0 0;color:var(--mute);max-width:46ch}
-.kick{color:var(--blue2)}
+.shead h2 .pena{color:var(--maroon)}
+.shead p{margin:22px 0 0;color:var(--mute);max-width:46ch}.shead p.kick{color:#5f7db4}
+.kick{color:#5f7db4}.kick::before{content:"";display:inline-block;width:9px;height:13px;margin-right:8px;vertical-align:-1px;background:var(--titis) center/contain no-repeat}
 .promo{display:inline-flex;align-items:center;gap:8px;background:var(--mist);color:#3e5378;border-radius:99px;padding:8px 14px;font-size:13px}
 .promo i{width:7px;height:7px;border-radius:50%;background:var(--maroon);display:inline-block}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 26px;padding:2px 16px}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.6);border-radius:99px;padding:9px 16px;font-size:14px;transition:.2s}
 .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
-.chips button span{opacity:.55;margin-left:4px;font-size:12px}
+.chips button>span:last-child{opacity:.6;margin-left:5px;font-size:12px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(12px,2.4vw,26px)}
 @media (min-width:820px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -106,7 +108,7 @@ img{display:block;max-width:100%}
 .shelf{position:absolute;z-index:1;left:9%;right:9%;bottom:calc(14% - 9px);height:12px;border-radius:3px;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.35) 45%,rgba(255,255,255,.55));box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 16px -8px rgba(40,30,30,.28)}
 .shelf::after{content:"";position:absolute;left:4%;right:4%;top:100%;height:20px;background:linear-gradient(rgba(43,30,30,.10),rgba(43,30,30,0));filter:blur(3px)}
 .badges{position:absolute;z-index:3;top:12px;left:12px;display:flex;flex-wrap:wrap;gap:5px}
-.badges i{font:normal 500 9.5px/1 "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;border-radius:99px;background:rgba(255,255,255,.85);color:var(--ink)}
+.badges i{font:normal 500 12px/1 Jost,sans-serif;padding:6px 9px;border-radius:99px;background:rgba(255,255,255,.85);color:var(--ink)}
 .badges i.new{background:var(--maroon);color:var(--cream)}
 .pinfo{padding:14px 4px 0}
 .pinfo h3{font:400 21px/1.15 Jost,sans-serif;margin:0;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
@@ -119,11 +121,11 @@ img{display:block;max-width:100%}
 /* sections */
 .sec{max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(16px,4vw,40px)}
 .sec h2{font:300 clamp(30px,5vw,44px)/1.1 Jost,sans-serif;margin:8px 0 26px}
-.sec h2 .serif{color:var(--maroon)}
+.sec h2 .pena{color:var(--maroon)}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 @media (min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
 .steps li{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px}
-.steps .n{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;background:var(--mist);color:#3e5378;font:500 13px "DM Mono",monospace}
+.steps .n{display:inline-flex;width:34px;height:48px;align-items:center;justify-content:center;padding-top:16px;background:var(--titis) center/contain no-repeat;color:#2c3f66;font:500 15px/1 Jost,sans-serif}
 .steps h3{font:400 20px/1.25 Jost,sans-serif;margin:14px 0 6px}
 .steps p{margin:0;color:var(--mute)}
 .cmp{display:grid;grid-template-columns:1.3fr 1fr 1fr;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--paper)}
@@ -145,7 +147,7 @@ img{display:block;max-width:100%}
 .more{display:inline-block;margin-top:20px}
 .addon .steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .addon .steps li{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
-.addon .steps .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--maroon);color:var(--cream);display:grid;place-items:center;font:500 13px "DM Mono",monospace}
+.addon .steps .n{flex:none}
 .addon .note{color:var(--mute);font-size:14px;margin:16px 0 0}
 .addon .wa{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px}
 .cust .steps .n{width:auto;padding:0 12px;border-radius:99px;background:var(--maroon);color:var(--cream)}
@@ -154,7 +156,7 @@ img{display:block;max-width:100%}
 .cust .wa small{color:var(--mute);font-size:13px;max-width:52ch}
 .cta{background:var(--maroon);color:var(--cream);text-align:center;padding:clamp(60px,9vw,110px) 22px;position:relative;overflow:hidden}
 .cta h2{font:300 clamp(32px,6vw,52px)/1.1 Jost,sans-serif;margin:0 0 26px}
-.cta h2 .serif{color:var(--blue)}
+.cta h2 .pena{color:var(--blue)}
 .cta .btn.fill{background:var(--blue);color:var(--ink)}
 .cta .btn.fill:hover{background:#c3d3ee}
 .cta .btn.line{color:var(--cream)}
@@ -198,7 +200,7 @@ footer small{display:block;margin-top:14px;color:var(--mute);font-size:12px}
 .swc button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink,#2a1d1d)}
 .swc span{font-size:13px;color:var(--mute);margin-left:4px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
-.tags i{font:normal 500 10px/1 "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,#fff)}
+.tags i{font:normal 500 13px/1 Jost,sans-serif;padding:7px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,#fff)}
 .incl{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:14px}
 .incl li::before{content:"";display:inline-block;width:6px;height:9px;margin-right:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--blue2);transform:translateY(-1px)}
 .sact{display:flex;gap:10px;flex-wrap:wrap}
@@ -239,7 +241,7 @@ body.adatik{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
   <canvas id="rain" aria-hidden="true"></canvas>
   <div class="hin">
     <div class="hlogo" role="img" aria-label="Titik Rintik Creation"><svg aria-hidden="true" focusable="false" style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="-60 -825 3771 1225"><path d="M9.0 -460.0V-411.0H211.0V-460.0ZM84.0 -620.0V0.0H136.0V-620.0Z M320.0 -460.0V0.0H372.0V-460.0Z M481.0 -460.0V-411.0H683.0V-460.0ZM556.0 -620.0V0.0H608.0V-620.0Z M792.0 -460.0V0.0H844.0V-460.0Z M1018.0 -780.0V0.0H1070.0V-780.0ZM1267.0 -460.0 1051.0 -270.0 1287.0 0.0H1353.0L1117.0 -270.0L1334.0 -460.0Z M1808.0 -460.0H1756.0V0.0H1808.0ZM1961.0 -399.0 1990.0 -442.0Q1974.0 -457.0 1954.5 -463.5Q1935.0 -470.0 1913.0 -470.0Q1877.0 -470.0 1847.5 -445.0Q1818.0 -420.0 1801.0 -377.5Q1784.0 -335.0 1784.0 -280.0H1808.0Q1808.0 -319.0 1817.0 -351.0Q1826.0 -383.0 1846.5 -402.0Q1867.0 -421.0 1901.0 -421.0Q1919.0 -421.0 1932.5 -415.5Q1946.0 -410.0 1961.0 -399.0Z M2099.0 -460.0V0.0H2151.0V-460.0Z M2625.0 -296.0V0.0H2677.0V-302.0Q2677.0 -379.0 2639.0 -424.5Q2601.0 -470.0 2529.0 -470.0Q2478.0 -470.0 2439.5 -442.0Q2401.0 -414.0 2382.0 -364.0V-460.0H2330.0V0.0H2382.0V-280.0Q2382.0 -320.0 2399.5 -352.0Q2417.0 -384.0 2447.5 -402.5Q2478.0 -421.0 2517.0 -421.0Q2573.0 -421.0 2599.0 -388.0Q2625.0 -355.0 2625.0 -296.0Z M2775.0 -460.0V-411.0H2977.0V-460.0ZM2850.0 -620.0V0.0H2902.0V-620.0Z M3086.0 -460.0V0.0H3138.0V-460.0Z M3312.0 -780.0V0.0H3364.0V-780.0ZM3561.0 -460.0 3345.0 -270.0 3581.0 0.0H3647.0L3411.0 -270.0L3628.0 -460.0Z" fill="#6A1729"/><path transform="translate(346.0 -617.6) scale(14.035)" d="M0-10.5C3.2-5.6 5.6-2.4 5.6 1a5.6 5.6 0 0 1-11.2 0c0-3.4 2.4-6.6 5.6-11.5z" fill="#A7BEE3"/><path transform="translate(818.0 -617.6) scale(14.035)" d="M0-10.5C3.2-5.6 5.6-2.4 5.6 1a5.6 5.6 0 0 1-11.2 0c0-3.4 2.4-6.6 5.6-11.5z" fill="#A7BEE3"/><path transform="translate(2125.0 -617.6) scale(14.035)" d="M0-10.5C3.2-5.6 5.6-2.4 5.6 1a5.6 5.6 0 0 1-11.2 0c0-3.4 2.4-6.6 5.6-11.5z" fill="#A7BEE3"/><path transform="translate(3112.0 -617.6) scale(14.035)" d="M0-10.5C3.2-5.6 5.6-2.4 5.6 1a5.6 5.6 0 0 1-11.2 0c0-3.4 2.4-6.6 5.6-11.5z" fill="#A7BEE3"/><path transform="translate(1207.0 0)" d="M43.614999999999995 331.716Q31.459999999999997 331.716 22.665499999999998 325.281Q13.870999999999999 318.846 9.2235 307.26300000000003Q4.576 295.68 4.576 279.95Q4.576 264.363 9.2235 252.70850000000002Q13.870999999999999 241.054 22.665499999999998 234.61900000000003Q31.459999999999997 228.18400000000003 43.614999999999995 228.18400000000003Q59.059 228.18400000000003 68.49699999999999 236.69250000000002Q77.93499999999999 245.20100000000002 79.508 259.358H66.20899999999999Q64.779 250.921 59.059 245.201Q53.339 239.481 43.614999999999995 239.481Q31.173999999999996 239.481 24.023999999999997 250.2775Q16.874 261.074 16.874 279.95Q16.874 298.969 24.023999999999997 309.69399999999996Q31.173999999999996 320.419 43.614999999999995 320.419Q53.767999999999994 320.419 59.2735 314.985Q64.779 309.551 66.20899999999999 300.971H79.508Q77.22 315.271 68.1395 323.49350000000004Q59.059 331.716 43.614999999999995 331.716Z M176.176 330.0V229.9H206.921Q218.504 229.9 226.01149999999998 233.76100000000002Q233.51899999999998 237.622 237.23699999999997 244.2715Q240.95499999999998 250.921 240.95499999999998 259.358Q240.95499999999998 269.225 235.87849999999997 276.7325Q230.80199999999996 284.24 220.363 287.243L242.099 330.0H227.79899999999998L207.636 288.959H206.921H188.188V330.0ZM188.188 277.948H206.492Q217.932 277.948 223.29449999999997 272.7285Q228.65699999999998 267.509 228.65699999999998 259.358Q228.65699999999998 250.77800000000002 223.4375 245.77300000000002Q218.218 240.768 206.349 240.768H188.188Z M341.198 330.0V229.9H403.68899999999996V240.768H353.21V274.087H399.399V284.955H353.21V319.132H403.68899999999996V330.0Z M498.06899999999996 330.0 529.386 229.9H543.257L574.4309999999999 330.0H561.275L553.982 305.118H518.5179999999999L511.22499999999997 330.0ZM535.9639999999999 246.774 521.521 295.108H550.9789999999999L536.536 246.774Z M694.694 330.0V240.768H667.81V229.9H733.5899999999999V240.768H706.7059999999999V330.0Z M836.407 330.0V319.561H859.144V240.339H836.407V229.9H893.893V240.339H871.156V319.561H893.893V330.0Z M1029.6000000000001 331.716Q1017.445 331.716 1008.722 325.281Q999.999 318.846 995.3515 307.1915Q990.7040000000001 295.53700000000003 990.7040000000001 279.95Q990.7040000000001 264.363 995.3515 252.70850000000002Q999.999 241.054 1008.722 234.61900000000003Q1017.445 228.18400000000003 1029.6000000000001 228.18400000000003Q1041.755 228.18400000000003 1050.478 234.61900000000003Q1059.201 241.054 1063.8485 252.70850000000002Q1068.496 264.363 1068.496 279.95Q1068.496 295.53700000000003 1063.8485 307.1915Q1059.201 318.846 1050.478 325.281Q1041.755 331.716 1029.6000000000001 331.716ZM1029.6000000000001 320.419Q1041.469 320.419 1048.8335000000002 309.837Q1056.198 299.255 1056.198 279.95Q1056.198 260.645 1048.8335000000002 250.063Q1041.469 239.481 1029.6000000000001 239.481Q1017.5880000000001 239.481 1010.2950000000001 250.063Q1003.0020000000001 260.645 1003.0020000000001 279.95Q1003.0020000000001 299.255 1010.2950000000001 309.837Q1017.5880000000001 320.419 1029.6000000000001 320.419Z M1159.3010000000002 330.0V229.9H1171.5990000000002L1217.073 308.979V229.9H1228.942V330.0H1216.5010000000002L1171.027 250.921V330.0Z" fill="#8EA9D6"/></svg></div>
-    <h1><span data-lang="en">Little drops of <span class="serif">joy</span>, delivered to every guest.</span><span data-lang="ms">Titis-titis <span class="serif">bahagia</span>, sampai ke setiap tetamu.</span></h1>
+    <h1><span data-lang="en">Little drops of <span class="pena">joy</span>, delivered to every guest.</span><span data-lang="ms">Titis-titis <span class="pena">bahagia</span>, sampai ke setiap tetamu.</span></h1>
     <div class="hact">
       <a class="btn fill" href="#designs"><span data-lang="en">Explore designs</span><span data-lang="ms">Lihat reka bentuk</span> ↓</a>
     </div>
@@ -252,7 +254,7 @@ body.adatik{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
   <div class="shead">
     <div>
       <p class="mono kick" style="margin:0"><span data-lang="en">The collection</span><span data-lang="ms">Koleksi</span></p>
-      <h2><span data-lang="en">Pick your <span class="serif">invitation</span></span><span data-lang="ms">Pilih <span class="serif">kad jemputan</span> anda</span></h2>
+      <h2><span data-lang="en">Pick your <span class="pena">invitation</span></span><span data-lang="ms">Pilih <span class="pena">kad jemputan</span> anda</span></h2>
       <p><span data-lang="en">Tap any design to see it up close, then try the live demo exactly as your guests will.</span><span data-lang="ms">Tekan reka bentuk yang anda suka untuk tengok lebih dekat. Lepas itu, cuba demonya dan rasa sendiri apa yang tetamu anda bakal alami.</span></p>
     </div>
     <span class="promo"><i></i><span data-lang="en">Launch price · first 20 couples or until 31 Jan 2027</span><span data-lang="ms">Harga pelancaran · 20 pasangan pertama atau sehingga 31 Jan 2027</span></span>
@@ -263,7 +265,7 @@ body.adatik{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
 
 <section class="sec" id="how">
   <p class="mono kick" style="margin:0"><span data-lang="en">How it works</span><span data-lang="ms">Cara tempah</span></p>
-  <h2><span data-lang="en">Ready in an <span class="serif">evening</span></span><span data-lang="ms">Siap dalam <span class="serif">satu malam</span></span></h2>
+  <h2><span data-lang="en">Ready in an <span class="pena">evening</span></span><span data-lang="ms">Siap dalam <span class="pena">satu malam</span></span></h2>
   <ol class="steps">
     <li><span class="n">01</span><h3><span data-lang="en">Choose a design</span><span data-lang="ms">Pilih reka bentuk</span></h3><p><span data-lang="en">Browse the collection and try each live demo.</span><span data-lang="ms">Lihat koleksi dan cuba demo setiap reka bentuk.</span></p></li>
     <li><span class="n">02</span><h3><span data-lang="en">Add your details</span><span data-lang="ms">Isi butiran majlis</span></h3><p><span data-lang="en">Names, date, venue, schedule and music. Preview it as often as you like before you pay.</span><span data-lang="ms">Nama, tarikh, tempat, aturcara dan lagu. Pratonton seberapa kerap yang anda mahu sebelum bayar.</span></p></li>
@@ -273,13 +275,13 @@ body.adatik{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
 
 <section class="sec" style="padding-top:0">
   <p class="mono kick" style="margin:0"><span data-lang="en">Compare</span><span data-lang="ms">Perbandingan</span></p>
-  <h2><span data-lang="en">Classic or <span class="serif">interactive</span>?</span><span data-lang="ms">Klasik atau <span class="serif">interaktif</span>?</span></h2>
+  <h2><span data-lang="en">Classic or <span class="pena">interactive</span>?</span><span data-lang="ms">Klasik atau <span class="pena">interaktif</span>?</span></h2>
   <div class="cmp" id="cmp"></div>
 </section>
 
 <section class="sec addon" id="galeri" style="padding-top:0">
   <p class="mono kick" style="margin:0"><span data-lang="en">Add-on · +RM10</span><span data-lang="ms">Tambahan · +RM10</span></p>
-  <h2><span data-lang="en">Guest <span class="serif">photo gallery</span></span><span data-lang="ms">Galeri <span class="serif">gambar tetamu</span></span></h2>
+  <h2><span data-lang="en">Guest <span class="pena">photo gallery</span></span><span data-lang="ms">Galeri <span class="pena">gambar tetamu</span></span></h2>
   <p class="lead"><span data-lang="en">Every guest's photos in one place. Guests tap <b>Share your photos</b> in the card, or scan a QR poster at your event, and upload straight from their phone. No app, no sign-in.</span><span data-lang="ms">Semua gambar tetamu di satu tempat. Tetamu tekan <b>Kongsi gambar majlis</b> dalam kad, atau imbas poster QR di majlis, dan muat naik terus dari telefon. Tiada aplikasi, tiada log masuk.</span></p>
   <ol class="steps">
     <li><span class="n">1</span><span data-lang="en">Guests scan the QR or tap the button in the card</span><span data-lang="ms">Tetamu imbas QR atau tekan butang dalam kad</span></li>
@@ -292,7 +294,7 @@ body.adatik{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
 
 <section class="sec cust" id="custom" style="padding-top:0">
   <p class="mono kick" style="margin:0"><span data-lang="en">Custom design</span><span data-lang="ms">Design khas</span></p>
-  <h2><span data-lang="en">Want it <span class="serif">your way</span>?</span><span data-lang="ms">Nak ikut <span class="serif">citarasa</span> sendiri?</span></h2>
+  <h2><span data-lang="en">Want it <span class="pena">your way</span>?</span><span data-lang="ms">Nak ikut <span class="pena">citarasa</span> sendiri?</span></h2>
   <ol class="steps">
     <li><span class="n">+RM10</span><h3><span data-lang="en">Custom colour</span><span data-lang="ms">Warna khas</span></h3><p><span data-lang="en">Any design in a colour that matches your wedding theme, beyond the ready-made choices.</span><span data-lang="ms">Mana-mana reka bentuk dalam warna ikut tema majlis anda, selain pilihan sedia ada.</span></p></li>
     <li><span class="n">+RM30</span><h3><span data-lang="en">Tweaks</span><span data-lang="ms">Ubah suai</span></h3><p><span data-lang="en">Small changes to an existing design: swap a picture, a motif, the font or a section.</span><span data-lang="ms">Ubah sikit reka bentuk sedia ada: tukar gambar, motif, fon atau satu bahagian.</span></p></li>
@@ -304,7 +306,7 @@ body.adatik{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
 
 <section class="sec faq" id="faq" style="padding-top:0">
   <p class="mono kick" style="margin:0"><span data-lang="en">Questions</span><span data-lang="ms">Soalan lazim</span></p>
-  <h2><span data-lang="en">Good to <span class="serif">know</span></span><span data-lang="ms">Perlu <span class="serif">tahu</span></span></h2>
+  <h2><span data-lang="en">Good to <span class="pena">know</span></span><span data-lang="ms">Perlu <span class="pena">tahu</span></span></h2>
   <details><summary><span data-lang="en">How do guests receive the invitation?</span><span data-lang="ms">Macam mana tetamu dapat kad?</span></summary><p><span data-lang="en">You get your own link, like titikrintik.com/your-names. Share it on WhatsApp, Telegram or social media. Guests don't need to install anything.</span><span data-lang="ms">Anda dapat link sendiri, contohnya titikrintik.com/nama-anda. Kongsi di WhatsApp, Telegram atau media sosial. Tetamu tak perlu muat turun apa-apa.</span></p></details>
   <details><summary><span data-lang="en">Can I change details after paying?</span><span data-lang="ms">Boleh ubah butiran selepas bayar?</span></summary><p><span data-lang="en">Yes. Update the time, venue, map or music yourself in your account at any time; guests always see the latest version.</span><span data-lang="ms">Boleh. Kemas kini masa, tempat, peta atau lagu sendiri dalam Akaun bila-bila masa; tetamu sentiasa nampak versi terkini.</span></p></details>
   <details><summary><span data-lang="en">How long does the card stay online?</span><span data-lang="ms">Berapa lama kad boleh dibuka?</span></summary><p><span data-lang="en">Until 4 months after your wedding date, with unlimited guests, RSVPs and wishes.</span><span data-lang="ms">Sehingga 4 bulan selepas tarikh majlis, dengan tetamu, RSVP dan ucapan tanpa had.</span></p></details>
@@ -316,7 +318,7 @@ body.adatik{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
 </section>
 
 <section class="cta">
-  <h2><span data-lang="en">Ready to <span class="serif">invite</span>?</span><span data-lang="ms">Sedia untuk <span class="serif">menjemput</span>?</span></h2>
+  <h2><span data-lang="en">Ready to <span class="pena">invite</span>?</span><span data-lang="ms">Sedia untuk <span class="pena">menjemput</span>?</span></h2>
   <div class="row"><a class="btn fill" href="/akaun#baru"><span data-lang="en">Create your card</span><span data-lang="ms">Buat kad anda</span></a><a class="btn line" href="#designs"><span data-lang="en">See designs</span><span data-lang="ms">Lihat reka bentuk</span></a></div>
 </section>
 </main>
@@ -394,6 +396,9 @@ const badges=t=>[t.cat.includes('classic')?'classic':'interactive',...t.b].map(b
 
 // ---- header: solid once past the rain
 const hdr=$('top'),hero=$('hero');
+// headings: the dot of every "i" becomes a drop, as in the logo. Screen readers get the plain words.
+document.querySelectorAll('h1>[data-lang],h2>[data-lang]').forEach(e=>{const v=document.createElement('span'),b=document.createElement('span');b.className='sr';b.textContent=e.textContent;v.setAttribute('aria-hidden','true');v.append(...e.childNodes);
+  v.childNodes.forEach(n=>{if(n.nodeType===3&&n.data.includes('i')){const p=document.createElement('span');p.innerHTML=n.data.replace(/&/g,'&amp;').replace(/i/g,'<span class="ti">\u0131</span>');n.replaceWith(p)}});e.append(b,v)});
 const solid=()=>hdr.classList.toggle('solid',scrollY>hero.offsetHeight*.55);addEventListener('scroll',solid,{passive:true});solid();
 
 // ---- the shop
