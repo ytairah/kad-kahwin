@@ -134,7 +134,7 @@ const D={
   '+ Tambah hadiah':'+ Add gift','Nama barang':'Item name','Anggaran harga':'Approx. price','Link Shopee':'Shopee link',
   'Dapur':'Kitchen','Bilik tidur':'Bedroom','Pinggan mangkuk':'Tableware','Elektrik':'Electrical','Rumah':'Home',
   '+ Tambah orang':'+ Add person','Nama':'Name','Peranan':'Role','No. telefon (WhatsApp)':'Phone no. (WhatsApp)',
-  '+ Tambah soalan':'+ Add question','Soalan':'Question','Jawapan':'Answer','Doa pengantin':'Prayer for the couple','Muzik latar':'Background music','Tiada muzik':'No music',
+  '+ Tambah soalan':'+ Add question','Soalan':'Question','Jawapan':'Answer','Doa pengantin':'Prayer for the couple','Muzik latar':'Background music','Tiada muzik':'No music','Muzik game 8-bit (asal)':'8-bit game music (original)',
   'Tetamu':'Guests','Cincin':'Ring','Mahkota':'Crown','Kamera':'Camera','Hati':'Heart','Hidangan':'Meal','Doa':'Prayer','Muzik':'Music','Kereta':'Car',
   'Pratonton ↗':'Preview ↗','Simpan':'Save','Menyimpan…':'Saving…','Disimpan ✓':'Saved ✓','Ada perubahan belum disimpan':'You have unsaved changes',
   'Butiran kad telah disimpan. Tekan ':'Card details saved. Tap ','Pratonton':'Preview',' untuk melihat kad.':' to see the card.',

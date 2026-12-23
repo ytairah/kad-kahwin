@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kad Kahwin</title>
+<meta name="theme-color" content="#4fa8e0">
+<link rel="icon" href="/brand/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<style>
+html{font-size:min(calc(100vw/39),11.2px);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;margin:0;padding:0}b{font-weight:400}i,em{font-style:normal}img,svg{display:block}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--l1);color:var(--d);font:400 1.2rem/1.85 "Press Start 2P",ui-monospace,monospace;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:none}
+button,input,textarea{font:inherit;color:inherit;border-radius:0;-webkit-appearance:none;appearance:none}button{cursor:pointer}:focus-visible{outline:3px solid var(--g);outline-offset:3px}canvas{image-rendering:pixelated;display:block}h1,h2,h3{font-weight:400}
+:root{--tepi:1.2rem;--alas:1.4rem;--px:4px}
+#fon{position:fixed;inset:0;margin:auto;overflow:hidden;background:var(--l1);isolation:isolate}
+#belakang{position:fixed;inset:0;background:var(--g2);display:none}
+@media(min-width:520px){:root{--tepi:calc(50vw - 18.3rem);--alas:max(2.6rem,calc(50vh - 40.1rem))}#belakang{display:block}#fon{width:39rem;height:min(100vh - 2.4rem,83rem);box-shadow:0 0 0 .8rem #15131a,0 0 0 1.2rem var(--a),0 0 0 2rem #15131a}}
+@media(min-width:520px) and (max-height:784px){html{font-size:max(8px,calc(100vh/70))}}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}#hud{position:absolute;z-index:6;left:1.2rem;top:calc(1.5rem + env(safe-area-inset-top))}
+/* pixel frame: notched corners */
+#papan,.bt,#lompat,#terus,.fab>*,.seg,.lgk button,.md input,#wf input,#wf textarea,#kadB,.tkA,#pt,.qr{position:relative;border:0;box-shadow:var(--px) 0 var(--g),calc(-1*var(--px)) 0 var(--g),0 var(--px) var(--g),0 calc(-1*var(--px)) var(--g)}
+.pudar{opacity:0;transition:opacity 1.8s steps(9)}.pudar.on{opacity:1}
+@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}
+.tl{--p:0%;-webkit-mask-image:linear-gradient(90deg,#000 var(--p),transparent var(--p));mask-image:linear-gradient(90deg,#000 var(--p),transparent var(--p));transition:--p 1.3s .3s steps(14)}.on>.tl{--p:100%}
+/* title screen */
+#mula{position:absolute;z-index:10;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(6.6rem + env(safe-area-inset-top)) 1.6rem 0;cursor:pointer;color:var(--nm)}
+#mula p,#mula h1,.klip,#sedia,#menang,#dpt{text-shadow:-2px -2px 0 var(--bay),-2px 0px 0 var(--bay),-2px 2px 0 var(--bay),0px -2px 0 var(--bay),0px 2px 0 var(--bay),2px -2px 0 var(--bay),2px 0px 0 var(--bay),2px 2px 0 var(--bay),3px 4px 0 var(--bay)}
+#lg{font-size:1.4rem;letter-spacing:.3em;margin-right:-.3em}#nama{font-size:3.6rem;line-height:1.35;margin:2.6rem 0 1.6rem;width:100%;text-shadow:-3px -3px 0 var(--bay),-3px 0px 0 var(--bay),-3px 3px 0 var(--bay),0px -3px 0 var(--bay),0px 3px 0 var(--bay),3px -3px 0 var(--bay),3px 0px 0 var(--bay),3px 3px 0 var(--bay),5px 7px 0 var(--bay)}#nama span{display:block;white-space:nowrap}#nama i{display:block;font-size:2rem;line-height:1.7}#jP{font-size:1.25rem;line-height:1.9;max-width:30rem}
+#coin{border:0;background:none;margin-top:auto;margin-bottom:var(--kb);display:grid;justify-items:center;min-width:20rem;color:var(--nm);padding:.6rem}
+.ct0{width:6rem;height:6rem;margin-bottom:.7rem;animation:apung 1.1s steps(4) infinite alternate;position:relative;z-index:1}.ct0 canvas{width:100%;height:100%}@keyframes apung{to{transform:translateY(-.9rem)}}
+.slot{display:block;width:9.6rem;height:2.2rem;background:var(--g);padding:.75rem 1rem;position:relative}.slot i{display:block;height:.7rem;background:#000;box-shadow:0 .2rem 0 rgba(255,255,255,.3)}
+.klip{margin-top:1.5rem;font-size:1.45rem;animation:klip 1.1s steps(1) infinite}@keyframes klip{50%{opacity:.25}}
+.masuk .ct0{animation:msk .42s cubic-bezier(.5,0,1,.6) forwards}@keyframes msk{0%{transform:translateY(-1.4rem);clip-path:inset(0 0 0 0)}100%{transform:translateY(5.2rem);clip-path:inset(0 0 100% 0)}}.masuk .klip{visibility:hidden}
+#sedia{position:absolute;z-index:11;left:0;right:0;top:20%;text-align:center;color:var(--nm);display:grid;gap:2.2rem;justify-items:center}#sedia p{opacity:0;animation:nyl .01s .15s forwards;max-width:100%}#sedia p+p{animation-delay:.6s}#sedia small{display:block;font-size:1.2rem;color:var(--e2)}#sedia b{font-size:2.4rem;line-height:1.7;display:block;white-space:nowrap}#sedia em{font-size:3rem;margin-top:1rem;color:var(--e2);opacity:0;animation:nyl .01s 1.1s forwards,klip2 .3s 1.1s steps(1) 4}@keyframes nyl{to{opacity:1}}@keyframes klip2{50%{visibility:hidden}}
+#dpt{position:absolute;z-index:9;left:0;right:0;top:34%;display:grid;justify-items:center;gap:1.2rem;text-align:center;color:var(--nm);pointer-events:none;font-size:1.35rem}#dpt:empty{display:none}#dpt canvas{width:7.2rem;height:7.2rem}#dpt>div{display:grid;justify-items:center;gap:.8rem;animation:dpt .35s steps(5)}#dpt small{font-size:1.15rem;color:var(--e2)}@keyframes dpt{from{transform:translateY(7rem) scale(.4);opacity:0}}
+#menang{position:absolute;z-index:9;left:0;right:0;top:13%;text-align:center;color:var(--nm);font-size:3.7rem;line-height:1.6;text-shadow:-3px -3px 0 var(--bay),-3px 0px 0 var(--bay),-3px 3px 0 var(--bay),0px -3px 0 var(--bay),0px 3px 0 var(--bay),3px -3px 0 var(--bay),3px 0px 0 var(--bay),3px 3px 0 var(--bay),5px 7px 0 var(--bay);pointer-events:none}#menang span{display:block;opacity:0;animation:nyl2 1.3s .5s steps(8) forwards}#menang span+span{animation-delay:1.3s}@keyframes nyl2{to{opacity:1}}
+#tag{position:absolute;z-index:7;left:0;top:0;background:var(--g);color:var(--k);font-size:9px;line-height:1;padding:4px 4px 3px 5px;white-space:nowrap;pointer-events:none}
+/* the board */
+#papan{position:absolute;z-index:8;left:calc(1rem + var(--px));right:calc(1rem + var(--px));top:calc(6.2rem + env(safe-area-inset-top));bottom:var(--pb);background:var(--k);visibility:hidden;transform:scale(.2);opacity:0;transform-origin:50% 100%;transition:transform .3s steps(5),opacity .3s steps(3),visibility 0s .3s;outline:none}
+#papan.on{visibility:visible;transform:none;opacity:1;transition:transform .3s steps(5),opacity .2s steps(3)}#papan.pdk{bottom:auto;max-height:calc(100% - 6.2rem - env(safe-area-inset-top) - var(--pb))}
+#tatal{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 1.7rem}#tatal::-webkit-scrollbar{display:none}
+#lagi{position:absolute;left:0;right:0;bottom:0;height:2.7rem;background:var(--k);border-top:.3rem dotted var(--r);pointer-events:none;display:none}#lagi::before{content:"";position:absolute;left:calc(50% - .8rem);top:.8rem;width:.4rem;height:.4rem;color:var(--a);background:currentColor;box-shadow:.4rem 0,.8rem 0,1.2rem 0,1.6rem 0,.4rem .4rem,.8rem .4rem,1.2rem .4rem,.8rem .8rem;animation:klip 1s steps(1) infinite}.ada #lagi{display:block}
+.bhg{display:none;padding:2.2rem 0 2.6rem;text-align:center;overflow-wrap:break-word}.bhg.on{display:block}.ada #tatal{padding-bottom:2.4rem}.bhg.on~.bhg.on{border-top:.4rem dotted var(--r)}
+.lv{display:inline-block;background:var(--g);color:var(--k);font-size:1.05rem;line-height:1;padding:.7rem .8rem .6rem;margin-bottom:1.4rem}
+h2{font-size:1.9rem;line-height:1.5;color:var(--a);margin-bottom:1.5rem;text-transform:uppercase}h3{font-size:1.45rem;line-height:1.65}p+p,h3+p{margin-top:.9rem}.kecil{font-size:1.08rem;line-height:1.8}.dim{color:var(--n)}.jr{margin-top:1.6rem}.err{color:#d1202f;font-size:1.1rem;margin:0 0 1rem}.err:empty{display:none}.gelap .err{color:#ff8b8b}
+.bt{display:grid;place-items:center;width:100%;min-height:46px;padding:1rem .8rem .9rem;background:var(--k);color:var(--d);text-align:center;text-decoration:none;font-size:1.15rem;line-height:1.5}.bt.isi{background:var(--a);color:var(--at)}.bt:active,#lompat:active,#terus:active{transform:translateY(.3rem)}.dua{display:grid;grid-template-columns:1fr 1fr;gap:1.7rem}
+#bism{font-size:1.1rem;margin-bottom:1.3rem}#uN{font-size:2.5rem;line-height:1.5;margin-bottom:1.6rem}#uN span{display:block;white-space:nowrap}#uN i{display:block;font-size:1.4rem;color:var(--a)}#inv{margin:1.5rem 0}#cpl h3{font-size:1.3rem;line-height:1.75}#trhash{margin-top:1.6rem}#trhash small{font-size:1rem!important;opacity:.9!important}#trgal{display:none}
+.tkA{width:12rem;margin:0 auto 1.8rem;background:var(--r)}.tkA em{display:block;background:var(--a);color:var(--at);font-size:1.15rem;line-height:1;padding:.9rem .4rem .8rem}.tkA strong{display:block;font-weight:400;font-size:4.4rem;line-height:1;padding:1.6rem 0 1.3rem .4rem}.kira{display:grid;grid-template-columns:repeat(4,1fr);margin:1.7rem 0 1.9rem}.kira b{display:block;font-size:1.9rem;line-height:1.6;color:var(--a)}.kira span{font-size:1.02rem}
+#pt{display:block;margin:0 0 1.9rem;background:var(--r)}#pt canvas{width:100%}#lKaw{color:var(--a);margin-top:.5rem}
+.atur{list-style:none;text-align:left}.atur li{display:grid;grid-template-columns:7.9rem 1fr;gap:1rem;padding:1.2rem 0;border-top:.3rem dotted var(--r)}.atur li:first-child{border:0;padding-top:0}.atur time{color:var(--a);line-height:1.7}.atur b{display:block;line-height:1.7}.atur small{display:block;font-size:1.05rem;line-height:1.7;color:var(--n)}
+#cB{width:22.8rem;margin:0 auto 1.6rem;max-width:100%}.warna{display:flex;flex-wrap:wrap;gap:1.4rem .8rem;justify-content:center;margin-bottom:1.6rem}.warna button{border:0;background:none;width:6.8rem;font-size:1rem;line-height:1.5;color:inherit}.warna i{display:block;width:3.6rem;height:3.6rem;margin:.4rem auto 1rem;box-shadow:.3rem 0 var(--g),-.3rem 0 var(--g),0 .3rem var(--g),0 -.3rem var(--g)}.warna [aria-pressed=true]{color:var(--a)}.warna [aria-pressed=true] i{transform:scale(1.15)}
+#kadB{background:var(--a);color:var(--at);padding:1.8rem 1.2rem}#kadB strong{display:block;font-weight:400;font-size:1.6rem;margin:1.2rem 0;overflow-wrap:anywhere}.jr+#qrK{margin-top:2.4rem}.qr{width:17rem;aspect-ratio:1;margin:0 auto 1.6rem;background:#fff;padding:1rem}.qr img,.qr svg{width:100%;height:100%;object-fit:contain}
+#gifts{margin:1.6rem 0;text-align:left}.gift{padding:1.4rem 0;border-top:.3rem dotted var(--r);display:grid;grid-template-columns:4.6rem 1fr;gap:.4rem 1.3rem;align-items:center}.gift svg{width:4.6rem;padding:.8rem;background:var(--r);fill:none;stroke:var(--d);stroke-width:1.9}.gift img{width:4.6rem;height:4.6rem;object-fit:cover}.gift b{display:block;line-height:1.6}.gift small{font-size:1.08rem;color:var(--n)}.gift .act{grid-column:1/-1;display:flex;gap:1.7rem;align-items:center;margin-top:1.1rem;padding:0 .4rem}.gift .act>*{flex:1}.gift.taken>div>b{text-decoration:line-through}.tag2{font-size:1.05rem;color:var(--a)}
+.md{display:block;margin:0 .4rem 1.7rem;text-align:left}.md b{display:block;margin-bottom:.8rem;font-size:1.1rem}.md b i{display:block;color:var(--a);animation:klip 1.2s steps(1) infinite}.md input,#wf input,#wf textarea{display:block;width:100%;min-height:46px;padding:11px 10px;background:#fff;color:#1d1a26;font-size:16px;line-height:1.5;resize:none}#rBy{margin-bottom:1.8rem}.seg{display:grid;grid-template-columns:1fr 1fr;margin:.4rem .4rem 2rem;background:var(--k)}.seg input{position:absolute;opacity:0}.seg span{display:grid;place-items:center;min-height:46px;cursor:pointer;font-size:1.1rem;padding:.4rem}.seg :checked+span{background:var(--a);color:var(--at)}.seg :focus-visible+span{outline:3px solid var(--d);outline-offset:-6px}
+.lgk{display:flex;justify-content:space-between;align-items:center;margin:0 .4rem 2rem;text-align:left}.lgk>b{font-size:1.1rem;max-width:12rem}.lgk>div{display:flex;align-items:center;gap:1.1rem}.lgk button{width:40px;height:40px;background:var(--r);font-size:1.6rem;line-height:1}.lgk button:disabled{opacity:.4}.lgk output{min-width:3.4rem;text-align:center;font-size:1.7rem}.nanti{margin-top:1.8rem}#rok canvas{width:6.6rem;margin:0 auto 1.4rem}#rmsg{margin-bottom:1.8rem}#rf>.bt,#rok>.bt,#wf>.bt,.bhg>.bt,.dua{width:auto;margin-left:.4rem;margin-right:.4rem}#rf>.bt,#rok>.bt,#wf>.bt,.bhg>.bt{width:calc(100% - .8rem)}
+#wf{display:grid;gap:1.7rem;margin:0 0 2.8rem}#wf input,#wf textarea{width:calc(100% - .8rem);margin:0 .4rem}#wf .err{margin:0}.skT{color:var(--k);background:var(--g);padding:.9rem 0 .7rem;line-height:1;font-size:1.3rem;margin-bottom:1rem}.plastik #hud,.plastik #cSy{filter:sepia(1) saturate(3.2) hue-rotate(-14deg)}.plastik #cP{filter:sepia(1) saturate(2.4) hue-rotate(75deg)}#wh{list-style:none;text-align:left;margin-top:1rem}#wh li{display:grid;grid-template-columns:3.6rem 1fr;gap:.8rem;padding:1.3rem 0;border-top:.3rem dotted var(--r)}#wh li>b{color:var(--n);font-size:1.08rem;line-height:1.95}#wh strong{display:block;font-weight:400;color:var(--a);line-height:1.7}#wh p{white-space:pre-line;font-size:1.12rem;margin:.2rem 0 0}#wh .sy{background:var(--r);margin:0 -.8rem;padding:1.3rem .8rem}
+details{border-top:.3rem dotted var(--r);text-align:left}details:first-child{border:0}summary{display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:46px;padding:1rem 0;line-height:1.7;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--a);font-size:1.6rem}details[open] summary::after{content:"-"}details p{padding:0 0 1.5rem;color:var(--n)}
+.ct{padding:1.4rem 0;border-top:.3rem dotted var(--r)}.ct:first-child{border:0;padding-top:0}.ct b{display:block}.ct span{display:block;font-size:1.08rem;color:var(--n);margin-bottom:1.4rem}#doaT{white-space:pre-line;margin-bottom:1.4rem}#kaki{display:inline-block;color:inherit;text-decoration:none;font-size:1.02rem}#kaki img{margin:.8rem auto 0}.gelap #kaki img{background:#f4efe6;padding:6px 8px;box-sizing:content-box}#akhirN{margin-bottom:1.2rem}
+/* controls */
+#lompat{position:absolute;z-index:12;right:calc(1.2rem + var(--px));left:calc(1.2rem + 124px);bottom:calc(1.4rem + env(safe-area-inset-bottom));height:54px;background:var(--a);color:var(--at);display:flex;align-items:center;justify-content:center;gap:1.2rem;font-size:1.7rem;line-height:1}#lompat canvas{width:22px}#lompat.ajak{animation:ajak 1.2s .8s steps(3) infinite}@keyframes ajak{0%,60%,100%{transform:none}80%{transform:translateY(-.7rem)}}
+#lompat:disabled{opacity:.45;cursor:default}
+#terus{position:absolute;z-index:12;right:calc(1.2rem + var(--px));bottom:calc(1.4rem + env(safe-area-inset-bottom));height:44px;padding:0 1.3rem;background:var(--k);color:var(--d);font-size:1.15rem}
+.fab{position:absolute;z-index:30;right:1.4rem;top:calc(1.2rem + env(safe-area-inset-top));display:flex;gap:1.4rem}.fab>*{width:38px;height:38px;background:var(--k);color:var(--d);display:grid;place-items:center;text-decoration:none;font-size:1.1rem}.fab svg{width:24px;fill:currentColor}#bunyi.x path+path{display:none}
+#trdraft{pointer-events:none;top:auto!important;bottom:21rem!important}#draft{position:absolute;z-index:27;left:50%;translate:-50%;bottom:calc(8.6rem + env(safe-area-inset-bottom));white-space:nowrap;font-size:.9rem;line-height:1;padding:.7rem .8rem;background:#1d1a26;color:#fff;pointer-events:none}
+#load{position:fixed;inset:0;z-index:70;display:grid;place-content:center;padding:24px;text-align:center;background:#f7f4f0;color:#3b3a36;font:16px/1.5 system-ui,sans-serif;transition:opacity .5s,visibility .5s}#load.done{pointer-events:none;opacity:0;visibility:hidden}
+#gSheet{position:fixed;inset:0;z-index:120;display:grid;place-items:end center;background:rgba(0,0,0,.6);opacity:0;transition:opacity .25s steps(4)}#gSheet.show{opacity:1}#gSheet>div{position:relative;width:min(100%,460px);max-height:88vh;overflow:auto;padding:26px 22px calc(26px + env(safe-area-inset-bottom));background:var(--k);border-top:4px solid var(--g);font-size:12px}#gSheet h3{padding-right:44px;margin-bottom:12px;font-size:14px}#gSheet em{color:var(--a)}#gSheet ol{margin:14px 0 14px 26px}#gSheet .addr{white-space:pre-line;padding:14px 12px;background:var(--r);margin-bottom:18px}#gSheet .addr small{display:block;font-size:11px}#gSheet .pil{display:grid;gap:18px;padding:0 4px}#gSheet .medan b{display:block;margin-bottom:6px}#gSheet .medan input{width:100%;min-height:50px;padding:0 12px;margin-bottom:16px;border:4px solid var(--g);background:#fff;color:#1d1a26;font-size:16px}#gSheet .bt{font-size:12px}#gSheet .lk{display:block;margin:16px auto 0;min-height:44px;border:0;background:none;color:var(--a);text-decoration:underline;font-size:11px}#gsX{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:none;font-size:24px;line-height:1}#gSheet .kecil{font-size:11px}
+@media(max-height:640px){#mula{padding-top:calc(5.6rem + env(safe-area-inset-top))}#nama{font-size:3rem;margin:1.6rem 0 1rem}#papan{top:calc(5.6rem + env(safe-area-inset-top))}.ct0{width:4.8rem;height:4.8rem}.klip{margin-top:1rem}}
+@media(min-width:520px) and (max-height:480px){:root{--tepi:1.4rem;--alas:1.4rem}html{font-size:10px}#fon{width:min(76rem,100vw - 3rem);height:calc(100vh - 1.6rem)}#papan,#papan.pdk{left:38%;bottom:8.4rem;top:1.4rem;right:7rem;max-height:none}.fab{flex-direction:column}#mula{padding-top:1.8rem}#nama{font-size:2.8rem;margin:1rem 0 .6rem}#nama span,#nama i{display:inline-block;font-size:inherit}#nama i{margin:0 1rem}.ct0{width:4rem;height:4rem;margin-bottom:.3rem}.klip{margin-top:.8rem}#coin{padding:0}#lompat{left:38%;height:46px}#menang{font-size:2.8rem;top:6%}#menang span{display:inline-block;margin:0 .6rem}#sedia{top:8%;grid-template-columns:1fr 1fr;gap:1rem 2rem;padding:0 8rem}#sedia em{grid-column:1/-1}#dpt{top:12%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}.klip,.md b i{animation:none!important}}.pv .pudar{opacity:1;transition:none}.pv .tl{--p:100%;transition:none}.pv .fab{display:none}
+</style>
+</head>
+<body>
+<div id="load"><p id="loadT">Memuatkan jemputan…</p></div>
+<div id="belakang"></div>
+<div id="fon">
+<canvas id="cv" aria-hidden="true"></canvas>
+<canvas id="hud" aria-hidden="true"></canvas>
+<div id="mula"><p id="lg" aria-hidden="true">LOVE GAME</p><h1 id="nama" class="pudar"></h1><p id="jP" class="pudar"></p><button id="coin" type="button"><span class="ct0" aria-hidden="true"><canvas id="cSy" width="20" height="20"></canvas></span><span class="slot" aria-hidden="true"><i></i></span><span class="klip" data-t="coin"></span></button></div>
+<div id="sedia" hidden aria-hidden="true"><p><small>PLAYER 1</small><b id="s1"></b></p><p><small>PLAYER 2</small><b id="s2"></b></p><em>READY!</em></div>
+<b id="tag" hidden></b>
+<div id="dpt" role="status" aria-live="polite"></div>
+<div id="menang" hidden><span>FOREVER</span><span>UNLOCKED</span></div>
+<section id="papan" aria-live="polite" tabindex="-1" inert><div id="tatal"></div><i id="lagi" aria-hidden="true"></i></section>
+<button id="lompat" type="button" hidden><canvas id="cL" width="11" height="9" aria-hidden="true"></canvas><span data-t="lompat"></span></button>
+<button id="terus" type="button" data-t="biasa"></button>
+<div id="draft" hidden></div>
+<div class="fab"><a id="lang" hidden></a><button id="bunyi" type="button"><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5z"/><path d="M7 4h1v4H7zM9 2h1v1H9zM10 3h1v6h-1zM9 9h1v1H9z"/></svg></button></div>
+</div>
+<div id="gSheet" role="dialog" aria-modal="true" aria-labelledby="gsT" hidden><div><button id="gsX" type="button">×</button><div id="gsB"></div></div></div>
+<template id="kads">
+<div data-c="undangan"><p id="bism"></p><h2 class="tl" data-t="kick"></h2><p id="uN"></p><p id="ibp"></p><p id="inv"></p><div id="cpl"></div></div>
+<div data-c="tarikh"><h2 class="tl" data-t="tarikh"></h2><div class="tkA"><em id="kB"></em><strong id="kH"></strong></div><p id="tk2"></p><div class="kira"><div><b id="cdD">0</b><span data-t="hari"></span></div><div><b id="cdH">0</b><span data-t="jam"></span></div><div><b id="cdM">0</b><span data-t="minit"></span></div><div><b id="cdS">0</b><span data-t="saat"></span></div></div><a class="bt isi" id="gcal" target="_blank" rel="noopener" data-t="simpan"></a></div>
+<div data-c="lokasi"><h2 class="tl" data-t="tempat"></h2><a id="pt" target="_blank" rel="noopener"><canvas id="cP" width="104" height="44"></canvas></a><h3 id="lNama"></h3><p id="lKaw"></p><p id="lAddr"></p><div class="dua jr"><a class="bt isi" id="gmapb" target="_blank" rel="noopener">Google Maps</a><a class="bt" id="waze" target="_blank" rel="noopener">Waze</a></div></div>
+<div data-c="aturcara"><h2 class="tl" data-t="atur"></h2><ul class="atur" id="tl"></ul></div>
+<div data-c="pakaian"><h2 class="tl" data-t="pakaian"></h2><canvas id="cB" width="76" height="40" aria-hidden="true"></canvas><div class="warna" id="pkW"></div><h3 id="pkT"></h3><p id="pkK"></p></div>
+<div data-c="hadiah"><h2 class="tl" data-t="hadiah"></h2><p class="kecil" data-t="hdLead"></p><div id="gifts"></div><p class="kecil dim" id="hdNote"></p></div>
+<div data-c="salam"><h2 class="tl" data-t="salam"></h2><div id="kadB"><b id="bk1"></b><strong id="bk2"></strong><p id="bk3"></p></div><button class="bt jr" type="button" id="copyacc" data-t="salin"></button><div id="qrK"><div class="qr" id="qrBox"></div><p class="kecil" data-t="imbas"></p><p class="kecil dim" id="qrNote" data-t="contohQR" hidden></p></div></div>
+<div data-c="rsvp"><h2 class="tl" data-t="rsvp"></h2><form id="rf" autocomplete="off" novalidate><p id="rBy" class="kecil dim"></p><label class="md"><b><i>ENTER YOUR NAME</i><span data-t="namaPenuh"></span></b><input id="rn" maxlength="80" autocomplete="name"></label><label class="md"><b data-t="telefon"></b><input id="rp" type="tel" maxlength="20" autocomplete="tel"></label><div class="seg" role="radiogroup" id="attG"><label><input type="radio" name="att" value="hadir" checked><span data-t="hadir"></span></label><label><input type="radio" name="att" value="tidak"><span data-t="tidak"></span></label></div><div class="lgk" id="paxw"><b data-t="bilangan"></b><div><button type="button" id="px0" aria-label="−1">-</button><output id="rx" aria-live="polite">2</output><button type="button" id="px1" aria-label="+1">+</button></div></div><p class="err" id="rerr" role="alert"></p><button class="bt isi" data-t="hantar"></button><p class="kecil dim nanti" data-t="nanti"></p></form><div id="rok" hidden><canvas id="cT" width="22" height="32" aria-hidden="true"></canvas><p id="rmsg" role="status"></p><button class="bt" type="button" id="redit" data-t="ubah"></button></div></div>
+<div data-c="ucapan"><h2 class="tl" data-t="ucapan"></h2><form id="wf" autocomplete="off" novalidate><input id="wn" maxlength="60" autocomplete="name"><textarea id="wm" rows="3" maxlength="400"></textarea><p class="err" id="werr" role="alert"></p><button class="bt isi" id="wh1" data-t="hantarU"></button></form><p class="skT">HIGH SCORE</p><p class="kecil dim" id="wl"></p><ol id="wh"></ol><button class="bt" type="button" id="lama" hidden></button></div>
+<div data-c="jumpa"><h2 class="tl" id="jT">FOREVER UNLOCKED</h2><p id="akhirN"></p><h3 data-t="jumpa"></h3><button class="bt isi jr" type="button" id="semula" data-t="semula"></button></div>
+<div data-c="galeri"><h2 class="tl" data-t="gmbT"></h2><p data-t="gmbK"></p><a class="bt isi jr" id="gmbB" data-t="gmbB"></a></div>
+<div data-c="soalan"><h2 class="tl" data-t="soalan"></h2><div id="faq"></div></div>
+<div data-c="hubungi"><h2 class="tl" data-t="hubungi"></h2><div id="ct"></div></div>
+<div data-c="doa"><h2 class="tl" data-t="doa"></h2><p id="doaT"></p><p data-t="penutup"></p></div>
+<div data-c="kaki"><a id="kaki" href="/" target="_blank" rel="noopener"><span data-t="oleh"></span><img src="/brand/logo-utama.svg" alt="Titik Rintik Creation" width="108" height="35"></a></div>
+</template>
+
+<script type="module">
+import {firestore,authLib,DEMO,demoNama,songFor,laguSendiri,esc,toDate,waNum,pecahNama,bukanMuslim,UMUM_T} from '/js/lib.js';
+import {temaNo} from '/js/tema.js';
+import {hashtag,galeriBtn} from '/js/hashtag.js';
+import {drafMode} from '/js/draf.js';
+import {menuKad} from '/js/menu.js';
+import {PV,pvCard,pvReady} from '/js/pv.js';
+const $=s=>document.querySelector(s),I=id=>document.getElementById(id),tidur=ms=>new Promise(r=>setTimeout(r,ms));
+const tenang=PV||matchMedia('(prefers-reduced-motion:reduce)').matches;if(PV)document.documentElement.classList.add('pv');
+const qs=new URLSearchParams(location.search),seg=decodeURIComponent(location.pathname.split('/')[1]||'').replace(/\.html$/,'');
+const slug=(!seg||seg==='kad'||seg==='arcade')?'contoh':seg.toLowerCase(),demo=slug==='contoh'&&!PV;
+let F=null;
+
+/* ---------- perkataan ---------- */
+const HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],BULAN=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+const KATA={
+ ms:{kick:'Walimatulurus',bism:'Assalamualaikum warahmatullahi wabarakatuh',kepada:'Kepada',oleh:'Dihasilkan dengan kasih oleh',
+  inv:p=>`Dengan penuh kesyukuran, kami menjemput Dato' | Datin | Tuan | Puan | Encik | Cik seisi keluarga ke majlis perkahwinan ${p==='lelaki'?'putera':'puteri'} kami`,dengan:'dengan pasangannya',hingga:'hingga',
+  tarikh:'TARIKH & MASA',tempat:'TEMPAT',atur:'ATUR CARA',pakaian:'KOD PAKAIAN',rsvp:'SUDI HADIR?',ucapan:'UCAPAN',salam:'SALAM KAUT',hadiah:'SENARAI HADIAH',soalan:'SOALAN LAZIM',hubungi:'HUBUNGI',doa:'DOA',
+  penutup:'Kehadiran dan doa restu anda amat kami hargai.',jumpa:'Jumpa di sana!',
+  hari:'Hari',jam:'Jam',minit:'Minit',saat:'Saat',simpan:'Simpan tarikh',namaPenuh:'Nama penuh',telefon:'No. telefon',hadir:'Hadir',tidak:'Tidak hadir',bilangan:'Bilangan orang',hantar:'Hantar',ubah:'Ubah jawapan',nama:'Nama',ucapanL:'Ucapan',hantarU:'Hantar ucapan',salin:'Salin no. akaun',disalin:'Disalin',contohQR:'QR dan nombor akaun ini contoh sahaja',
+  rsvpBy:d=>`Sila maklumkan kehadiran sebelum ${d}`,rsvpAny:'Sila maklumkan kehadiran anda',okYes:(n,p)=>`${n}, kehadiran ${p} orang telah direkodkan. Jumpa di majlis!`,okNo:n=>`${n}, terima kasih kerana memaklumkan. Doa anda amat dihargai.`,
+  kosong:'Jadilah yang pertama menghantar ucapan.',jumlahU:n=>`${n} ucapan diterima`,gagalU:'Ucapan tidak dapat dimuatkan sekarang',errNama:'Sila isi nama penuh.',errU:'Sila isi nama dan ucapan.',errHantar:'Tidak dapat dihantar. Sila cuba lagi.',tutup:'Tutup',
+  tiada:'Kad jemputan ini tidak dijumpai atau belum diaktifkan.',draf:'Pratonton · kad ini belum diaktifkan',
+  hdLead:'Jika ingin memberi hadiah, ini antara barang yang kami perlukan. Beli terus di Shopee dan hantar ke alamat kami.',hdBeli:'Saya beli ini',hdShopee:'Buka di Shopee',hdTempah:'Tempah',hdOleh:n=>`Ditempah oleh ${n}`,hdSaya:'Tempahan anda',hdAlamat:'Lihat alamat',hdBatal:'Batal tempahan',hdQ:x=>`Anda mahu belikan <em>${x}</em>?`,hdQs:'Tulis nama anda supaya tetamu lain tahu barang ini sudah ada yang beli.',hdNamaE:'Sila isi nama anda.',hdAmbil:'Maaf, barang ini baru sahaja ditempah orang lain.',hdTq:n=>`Terima kasih, ${n}!`,hdLangkah:['Tekan <b>Buka di Shopee</b> dan masukkan ke troli.','Semasa checkout, tekan alamat dan pilih <b>Tambah alamat baharu</b>.','Tampal alamat di bawah, kemudian buat bayaran.'],hdPenerima:'Hantar kepada',hdSalinA:'Salin alamat',hdDisalin:'Alamat disalin',hdNota:'Tempahan hanya boleh dibatalkan dalam masa 15 minit. Selepas itu, hubungi keluarga pengantin.',hdDemo:'Contoh sahaja: tempahan dalam kad contoh disimpan dalam telefon anda sahaja.',hdSemua:'Semua hadiah sudah ditempah. Terima kasih!'},
+ en:{kick:'The Wedding of',bism:'',kepada:'To',oleh:'Made with love by',
+  inv:p=>`together with their families, request the honour of your presence at the wedding of their ${p==='lelaki'?'son':'daughter'}`,dengan:'and',hingga:'to',
+  tarikh:'DATE & TIME',tempat:'VENUE',atur:'PROGRAMME',pakaian:'DRESS CODE',rsvp:'WILL YOU COME?',ucapan:'WISHES',salam:'GIFTS',hadiah:'GIFT LIST',soalan:'QUESTIONS',hubungi:'CONTACT',doa:'A PRAYER',
+  penutup:'Your presence and blessings mean the world to us.',jumpa:'See you there!',
+  hari:'Days',jam:'Hours',minit:'Mins',saat:'Secs',simpan:'Save the date',namaPenuh:'Full name',telefon:'Phone number',hadir:'Attending',tidak:'Not attending',bilangan:'Number of guests',hantar:'Send',ubah:'Change reply',nama:'Name',ucapanL:'Your wishes',hantarU:'Send wishes',salin:'Copy account no.',disalin:'Copied',contohQR:'This QR code and account number are examples only',
+  rsvpBy:d=>`Kindly reply by ${d}`,rsvpAny:'Kindly let us know if you can attend',okYes:(n,p)=>`${n}, your reply for ${p} ${p>1?'guests':'guest'} has been received. See you there!`,okNo:n=>`${n}, thank you for letting us know. Your prayers mean a lot.`,
+  kosong:'Be the first to send your wishes.',jumlahU:n=>`${n} ${n>1?'wishes':'wish'} so far`,gagalU:'Wishes cannot be loaded right now',errNama:'Please enter your full name.',errU:'Please enter your name and wishes.',errHantar:'Could not send. Please try again.',tutup:'Close',
+  tiada:'This invitation was not found or is not active yet.',draf:'Preview · this card is not active yet',
+  hdLead:'If you would like to give a gift, these are things we need. Buy straight from Shopee and send it to our address.',hdBeli:'I will buy this',hdShopee:'Open in Shopee',hdTempah:'Reserve',hdOleh:n=>`Reserved by ${n}`,hdSaya:'Your reservation',hdAlamat:'See address',hdBatal:'Cancel reservation',hdQ:x=>`Would you like to buy <em>${x}</em>?`,hdQs:'Add your name so other guests know this one is taken.',hdNamaE:'Please enter your name.',hdAmbil:'Sorry, someone has just reserved this item.',hdTq:n=>`Thank you, ${n}!`,hdLangkah:['Tap <b>Open in Shopee</b> and add it to your cart.','At checkout, tap the address and choose <b>Add a new address</b>.','Paste the address below, then pay.'],hdPenerima:'Send to',hdSalinA:'Copy address',hdDisalin:'Address copied',hdNota:'A reservation can only be cancelled within 15 minutes. After that, please contact the family.',hdDemo:'Sample only: reservations on the sample card stay on your phone.',hdSemua:'Every gift has been reserved. Thank you!'}};
+Object.assign(KATA.ms,{sentuh:'Sentuh pagar untuk masuk',kejap:'Sekejap, taman sedang mekar…',biasa:'Baca terus',skrol:'Skrol untuk berjalan\nSentuh untuk tanam bunga',semula:'Masuk taman semula',bunyi:'Bunyi',tarikh:'Hari bahagia',tempat:'Tempat majlis',atur:'Atur cara',pakaian:'Kod pakaian',rsvp:'Sudi hadir?',ucapan:'Ucapan',salam:'Salam kaut',hadiah:'Senarai hadiah',soalan:'Soalan lazim',hubungi:'Hubungi',doa:'Doa'});
+Object.assign(KATA.en,{sentuh:'Touch the gate to enter',kejap:'One moment, the garden is blooming…',biasa:'Just read it',skrol:'Scroll to walk\nTouch to plant a rose',semula:'Walk the garden again',bunyi:'Sound',tarikh:'The happy day',tempat:'The venue',atur:'Programme',pakaian:'Dress code',rsvp:'Will you come?',ucapan:'Wishes',salam:'Gifts',hadiah:'Gift list',soalan:'Questions',hubungi:'Contact',doa:'A prayer'});
+let L='ms',T=KATA.ms;
+const dt=(ymd,hari)=>{const d=toDate(ymd);if(!d)return'';if(L==='ms')return (hari?HARI[d.getDay()]+', ':'')+`${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}`;
+  return d.toLocaleDateString('en-GB',{...(hari?{weekday:'long'}:{}),day:'numeric',month:'long',year:'numeric'})};
+const tm=hm=>{const [H,M]=String(hm||'').split(':').map(Number);if(!hm||isNaN(H))return'';const mm=String(M||0).padStart(2,'0'),h=H%12||12;
+  return L==='ms'?`${h}:${mm} ${H<12?'pagi':H<14?'tengah hari':H<19?'petang':'malam'}`:`${h}:${mm} ${H<12?'AM':'PM'}`};
+const hex=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v:'#ccc';
+const DEMO_EN={...DEMO,hijrah:'',
+  aturcara:[{masa:'11:00',acara:'Guests Arrive',ket:'Lunch is served'},{masa:'12:30',acara:'Arrival of the Couple',ket:'With the kompang procession'},{masa:'13:00',acara:'Bersanding Ceremony',ket:'Blessings and prayers'},{masa:'14:00',acara:'Photo Session',ket:'With family and friends'},{masa:'16:00',acara:'Farewell',ket:'Thank you for coming'}],
+  pakaian:{on:true,tajuk:'',ket:'We would love our guests to dress in this soft palette.',warna:DEMO.pakaian.warna.map((w,i)=>({hex:w.hex,nama:['Olive','Wine','Rose','Blush','Cream'][i]}))},
+  hubungi:[{nama:'Mr Hakim',peranan:'Father of the bride',tel:'012-345 6789'},{nama:'Mrs Salmah',peranan:'Mother of the bride',tel:'013-987 6543'}],
+  faq:[{s:'What time should I arrive?',j:'Lunch starts at 11:00 AM. The couple will arrive at about 12:30 PM.'},{s:'Is parking available?',j:'Yes, inside the hall grounds. Space is limited, so please share rides if you can.'},{s:'Can I bring my children?',j:'Of course. Please include them in your number of guests when you reply.'}],
+  doa:'May this union be blessed with love, patience and joy, and may the couple grow together in faith and kindness for all their days.',
+  hadiah:{...DEMO.hadiah,item:DEMO.hadiah.item.map((x,i)=>({...x,nama:['Rice cooker 1.8L','Bedsheet set, king','Dinner set, 24 pieces','Air fryer 5L','Cordless vacuum'][i]||x.nama}))}};
+
+
+Object.assign(KATA.ms,{sentuh:'Sentuh untuk buka',biasa:'Baca terus',semula:'Buka semula',jemput:'Satu jemputan untuk',anda:'Anda',mukaP:'Dengan penuh kesyukuran\nkami menjemput anda ke',tarikh:'Tarikh',tempat:'Tempat',kiraT:'Tinggal',kiraB:'lagi sebelum hari kami',dan:'dan'});
+Object.assign(KATA.en,{sentuh:'Touch to open',biasa:'Just read it',semula:'Open it again',jemput:'An invitation for',anda:'You',mukaP:'With joyful hearts\nwe invite you to',tarikh:'The date',tempat:'The venue',kiraT:'Only',kiraB:'until our day',dan:'and'});
+/* ================= arcade ================= */
+Object.assign(KATA.ms,{biasa:'Baca terus',coin:'MASUKKAN COIN',dij:n=>n?`${n} dijemput bermain`:'Anda dijemput bermain',lompat:'LOMPAT',dapat:'ITEM GET!',masukT:n=>`${n} SERTA!`,nanti:'Nak jawab kemudian? Tekan LOMPAT saja.',semula:'Main semula',tarikh:'Hari bahagia',tempat:'Tempat majlis',atur:'Atur cara',pakaian:'Kod pakaian',rsvp:'Sudi hadir?',ucapan:'Ucapan',salam:'Salam kaut',hadiah:'Kedai hadiah',soalan:'Soalan lazim',hubungi:'Hubungi',doa:'Doa',imbas:'Imbas QR ini dalam aplikasi bank anda',gmbT:'Kongsi gambar',gmbK:'Ambil gambar semasa majlis dan kongsi di sini.',gmbB:'Buka galeri',tulisU:'Tulis ucapan…',lama:n=>`Lihat ${n} lagi`,bunyi:'Bunyi',
+ br:{melayu:'Baju Melayu',kurung:'Baju kurung',samping:'Samping',songkok:'Songkok',veil:'Veil',bunga:'Bunga tangan',cincin:'Cincin',sut:'Sut',gaun:'Gaun',bow:'Bow tie',tiara:'Tiara'}});
+Object.assign(KATA.en,{biasa:'Just read it',coin:'INSERT COIN',dij:n=>n?`${n} is invited to play`:'You are invited to play',lompat:'JUMP',dapat:'ITEM GET!',masukT:n=>`${n} JOINED!`,nanti:'Want to reply later? Just press JUMP.',semula:'Play again',tarikh:'The happy day',tempat:'The venue',atur:'Programme',pakaian:'Dress code',rsvp:'Will you come?',ucapan:'Wishes',salam:'Money gift',hadiah:'Gift shop',soalan:'Questions',hubungi:'Contact',doa:'A prayer',imbas:'Scan this QR code with your banking app',gmbT:'Share photos',gmbK:'Take photos at the wedding and share them here.',gmbB:'Open the gallery',tulisU:'Write a wish…',lama:n=>`See ${n} more`,bunyi:'Sound',
+ br:{melayu:'Baju Melayu',kurung:'Baju kurung',samping:'Samping',songkok:'Songkok',veil:'Veil',bunga:'Bouquet',cincin:'Ring',sut:'Suit',gaun:'Gown',bow:'Bow tie',tiara:'Tiara'}});
+/* ---------- warna ----------
+   Each theme borrows a real screen of the arcade years. l langit (atas ke bawah) · aw awan · b1 b2 bukit jauh, dekat · rp rumput · th tanah + bata
+   g garis · k papan · d tulisan · n nota · a butang + tulisannya · r lembut · nm nama · mono: every colour is squeezed into these shades */
+const WARNA=[
+ {l:['#4fa8e0','#6bbbe9','#93d2f1','#c3e8f7'],aw:['#ffffff','#d8eefb'],b1:'#7fc6a0',b2:'#4f9f62',rp:['#5fb848','#3c8a35'],th:['#c8794a','#9a5230','#e09a68'],g:'#1d2b53',k:'#fff8e6',d:'#1d2b53',n:'#5b6585',a:'#d13b3b',at:'#ffffff',r:'#ffe7bf',nm:'#ffffff',e:'#f4b52e',baju:['#3c74d0','#f07fa4'],melayu:'#f7efdc',samping:'#b3282d',tudung:'#f3b8c6'},
+ {l:['#07070f','#07070f','#0b0b1c','#0b0b1c'],aw:['#2f49d6','#0b0b1c'],b1:'#16246e',b2:'#2238b0',rp:['#3a57ea','#2238b0'],th:['#0b0b1c','#2238b0','#16246e'],g:'#3a57ea',k:'#0d0d1e',d:'#fdf3c8',n:'#b9b7d6',a:'#f2cf3a',at:'#15131f',r:'#1d2458',nm:'#f2cf3a',e:'#f2a7c3',baju:['#39b9d8','#ef7a5a'],melayu:'#f2cf3a',samping:'#d8404a',tudung:'#f2a7c3',titik:1,gelap:1},
+ {l:['#060606','#060606','#060606','#060606'],aw:['#9a9a9a','#4a4a4a'],b1:'#2c2c2c',b2:'#555555',rp:['#f0f0f0','#8a8a8a'],th:['#060606','#3c3c3c','#1c1c1c'],g:'#55c46a',k:'#0a0f0a',d:'#c9f2cf',n:'#8fbf97',a:'#55c46a',at:'#07130a',r:'#17301c',nm:'#f2924a',e:'#f2924a',baju:['#8a8a8a','#c9c9c9'],melayu:'#f0f0f0',samping:'#8a8a8a',tudung:'#d9d9d9',mono:['#060606','#3c3c3c','#8a8a8a','#c4c4c4','#f4f4f4'],plastik:1,gelap:1},
+ {l:['#fde7d8','#fdeadd','#fff0e2','#fff4e6'],aw:['#ffffff','#fbd3df'],b1:'#fbc5d5',b2:'#f79bb8',rp:['#58c5cf','#3a9fae'],th:['#f7a987','#e07f62','#fbc4a6'],g:'#5a2342',k:'#fffaf2',d:'#5a2342',n:'#92657c',a:'#d9447a',at:'#ffffff',r:'#fde0e8',nm:'#d9447a',e:'#f2924a',baju:['#58c5cf','#f79bb8'],melayu:'#fff6e3',samping:'#d9447a',tudung:'#fbd3df'},
+ {l:['#9bbc0f','#9bbc0f','#9bbc0f','#9bbc0f'],aw:['#8bac0f','#8bac0f'],b1:'#93b40f',b2:'#8bac0f',rp:['#306230','#0f380f'],th:['#8bac0f','#306230','#9bbc0f'],g:'#0f380f',k:'#a9c62a',d:'#0f380f',n:'#24522a',a:'#0f380f',at:'#c3dc52',r:'#8bac0f',nm:'#0f380f',e:'#306230',baju:['#306230','#8bac0f'],melayu:'#c4c4c4',samping:'#306230',tudung:'#8bac0f',mono:['#0f380f','#306230','#8bac0f','#c8dc55'],asal:1},
+ {l:['#101010','#101010','#101010','#101010'],aw:['#3a3a3a','#101010'],b1:'#1e1e1e',b2:'#333333',rp:['#f2f2f2','#9a9a9a'],th:['#101010','#4a4a4a','#262626'],g:'#f2f2f2',k:'#141414',d:'#f2f2f2',n:'#b5b5b5',a:'#f2f2f2',at:'#101010',r:'#2e2e2e',nm:'#ffffff',e:'#c9c9c9',baju:['#8a8a8a','#bdbdbd'],melayu:'#f4f4f4',samping:'#7a7a7a',tudung:'#d9d9d9',mono:['#101010','#4a4a4a','#8c8c8c','#c6c6c6','#f6f6f6'],gelap:1}];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hexs=v=>'#'+v.map(x=>Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,'0')).join(''),campur=(h,k,ke=255)=>hexs(rgb(h).map(v=>v+(ke-v)*k)),terang=h=>{const[r,g,b]=rgb(h);return .3*r+.59*g+.11*b};
+let W=WARNA[0],UM=false,TW={};
+// the one place colours pass through: themes with few shades keep only those
+const cw=c=>{if(!W.mono||(W.asal&&[W.b1,W.b2,...W.aw,...W.rp,...W.th].includes(c)))return c;return TW[c]||=(()=>{const m=W.mono,i=Math.round((terang(c)/255)**(W.asal?.7:1)*(m.length-1));return m[i]})()};
+const kanvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+// draw once at game size, add a one-pixel outline, keep it
+const SIMPAN={};
+function sprit(kunci,w,h,lukis,garis=1){const id=kunci;if(SIMPAN[id])return SIMPAN[id];const a=kanvas(w+2,h+2),x=a.getContext('2d'),R=(c,X,Y,B=1,H=1)=>{x.fillStyle=cw(c);x.fillRect(X+1,Y+1,B,H)};R.padam=(X,Y,B=1,H=1)=>x.clearRect(X+1,Y+1,B,H);lukis(R);
+ if(garis){const d=x.getImageData(0,0,w+2,h+2),p=d.data,n=w+2,m=h+2,isi=(X,Y)=>X>=0&&Y>=0&&X<n&&Y<m&&p[(Y*n+X)*4+3]>0,t=[];for(let Y=0;Y<m;Y++)for(let X=0;X<n;X++)if(!isi(X,Y)&&(isi(X-1,Y)||isi(X+1,Y)||isi(X,Y-1)||isi(X,Y+1)))t.push([X,Y]);x.fillStyle=W.gelap?(W.garisS||'#05050c'):(W.mono?W.mono[0]:'#241a2b');t.forEach(([X,Y])=>x.fillRect(X,Y,1,1))}
+ return SIMPAN[id]=a}
+const KULIT='#f0bf94',KULIT2='#d99a6c',HITAM='#231c2b',PUTIH='#fbf7ef',EMAS='#e8b93c',MERAH='#d13b3b',COKLAT='#5a3520';
+// the couple: what they wear grows one item at a time. f 0 berdiri, 1-4 lari, 5 lompat
+function orang(j,p,f){const has=k=>p.includes(k),kunci=`${j}|${p.join()}|${f}|${UM}`;return sprit(kunci,24,34,R=>{
+ const g=f===2||f===4?-1:0,y=1+g,seluarJ='#3a5a94',kasut=HITAM;
+ const kaki=(c,c2)=>{ // depan, belakang
+  const K=[[9,8,13,8,0,0],[6,7,14,7,-1,1],[10,8,12,8,0,0],[13,7,7,7,1,-1],[9,8,13,8,0,0],[6,6,14,6,-1,1]][f],b=24+y;
+  R(c2,K[0],b,3,K[1]-(f===5?1:0));R(c,K[2],b,3,K[3]);R(kasut,K[0]+(K[4]<0?-1:0),b+K[1]-1-(f===5?1:0),4,2);R(kasut,K[2]+(K[5]>0?1:0),b+K[3]-1,4,2)};
+ const tangan=(c,kul)=>{const T=[[15,15,6],[17,15,4],[15,15,6],[12,16,5],[15,15,6],[17,11,5]][f];R(c,T[0],T[1]+y,3,T[2]);R(kul,T[0],T[1]+T[2]+y,3,2)};
+ if(j==='L'){
+  const mly=has('melayu'),sut=has('sut'),baju=mly?W.melayu:sut?'#2b2f48':W.baju[0],sl=mly?W.melayu:sut?'#23263b':seluarJ;
+  kaki(sl,campur(sl,.16,0));
+  R(baju,7,13+y,11,mly?12:11);R(campur(baju,.14,0),7,13+y,2,mly?12:11);
+  if(sut){R(PUTIH,12,13+y,4,5);R(PUTIH,13,18+y,2,2);R(campur(baju,.2),11,13+y,1,6);R(campur(baju,.2),16,13+y,1,5)}
+  if(has('bow')){R(MERAH,12,14+y,1,3);R(MERAH,15,14+y,1,3);R(MERAH,13,15+y,2,1)}
+  if(mly){R(EMAS,14,14+y,1,1);R(EMAS,14,16+y,1,1);R(EMAS,14,18+y,1,1);R(campur(baju,.18,0),11,13+y,6,1)}
+  if(!mly&&!sut)R(campur(baju,.35),12,16+y,4,3);
+  if(has('samping')){const s=W.samping;R(s,6,20+y,13,6);R(EMAS,6,20+y,13,1);for(let i=0;i<6;i++)R(EMAS,7+i*2,22+y+(i%2)*2,1,1)}
+  R(KULIT,10,11+y,5,3);R(KULIT,7,3+y,11,9);R(KULIT2,7,11+y,10,1);R(HITAM,6,1+y,12,3);R(HITAM,6,3+y,3,5);R(HITAM,9,3+y,5,1);R(KULIT2,8,7+y,1,2);
+  R(HITAM,12,6+y,1,2);R(HITAM,16,6+y,1,2);R('#f09a86',10,9+y,2,1);R(COKLAT,13,10+y,3,1);R(COKLAT,12,9+y);R(COKLAT,16,9+y);
+  if(has('songkok')){R('#17141d',6,-1+y,12,5);R('#3b3548',6,-1+y,12,1);R(EMAS,6,3+y,12,1)}
+  tangan(mly?campur(baju,.07,0):sut?campur(baju,.12):campur(baju,.12,0),KULIT);
+  if(has('cincin')){const T=[[17,23],[20,21],[17,23],[14,23],[17,23],[20,18]][f];R(EMAS,T[0],T[1]+y)}
+ }else{
+  const kr=has('kurung'),gn=has('gaun'),tg=UM?null:kr?campur(W.melayu,.35):W.tudung,baju=kr?W.melayu:gn?PUTIH:W.baju[1],ay=f===1||f===5?-1:f===3?1:0;
+  if(has('veil')){const v=W.mono||W.gelap?'#ffffff':'#fffdf8';R(v,4,3+y,4,20);R(v,3+ay,9+y,4,18);R(campur(v,.12,0),3+ay,12+y,1,14)}
+  if(kr||gn){R(kasut,[10,7,10,14,10,7][f],32+y+(f===5?-2:0),4,1);R(kasut,[14,15,14,8,14,15][f],32+y+(f===5?-1:0),4,1);const b=gn?PUTIH:campur(baju,.05,0);
+   R(b,7,21+y,11,4);R(b,6+Math.min(0,ay),25+y,13,4);R(b,5+ay,28+y,15,4);R(campur(b,.13,0),5+ay,28+y,2,4);R(campur(b,.13,0),11+ay,26+y,1,6);if(gn){for(let i=0;i<5;i++)R(campur(W.a,.55),6+ay+i*3,31+y,2,1)}else for(let i=0;i<5;i++)R(W.samping,6+ay+i*3,31+y,2,1)}
+  else kaki(seluarJ,campur(seluarJ,.18,0));
+  R(baju,8,13+y,9,kr?11:gn?8:11);R(campur(baju,.14,0),8,13+y,2,kr?11:gn?8:11);
+  if(kr){R(EMAS,8,23+y,9,1);R(W.samping,14,16+y);R(W.samping,11,19+y);R(W.samping,15,20+y)}
+  if(gn){R(W.a,8,20+y,9,1);R(KULIT,10,12+y,6,2)}if(!kr&&!gn)R(campur(baju,.4),12,17+y,3,2);
+  if(UM){R(COKLAT,5,1+y,13,4);R(COKLAT,5,4+y,4,13);R(COKLAT,8,14+y,2,2);R(KULIT,11,11+y,4,3);R(KULIT,8,4+y,10,8);R(COKLAT,8,3+y,6,2);R(COKLAT,8,5+y,2,2)}
+  else{R(tg,5,1+y,13,12);R(tg,4,4+y,2,8);R(tg,7,12+y,11,4);R(campur(tg,.12,0),5,10+y,2,5);R(campur(tg,.12,0),9,15+y,7,1);R(KULIT,9,4+y,9,7);R(KULIT,10,10+y,7,1)}
+  R(HITAM,12,6+y,1,2);R(HITAM,16,6+y,1,2);R(HITAM,11,6+y);R('#f09a86',10,9+y,2,1);R('#f09a86',17,9+y);R(MERAH,13,10+y,3,1);R(MERAH,12,9+y);R(MERAH,16,9+y);
+  if(has('veil')){R('#ffffff',5,0+y,12,2);R(EMAS,8,-1+y,8,1);R(EMAS,10,-2+y);R(EMAS,13,-2+y)}
+  if(has('tiara')){R(EMAS,8,0+y,9,1);R(EMAS,9,-1+y);R(EMAS,12,-2+y,2,2);R(EMAS,16,-1+y);R(W.a,12,0+y,2,1)}
+  tangan(campur(baju,.09,0),KULIT);
+  if(has('bunga')){const T=[[15,20],[17,18],[15,20],[13,20],[15,20],[17,14]][f];R('#4f9f62',T[0]+1,T[1]+4+y,3,4);R('#f79bb8',T[0]-1,T[1]+y,7,5);R(PUTIH,T[0],T[1]+1+y,2,2);R(MERAH,T[0]+3,T[1]+y,2,2);R(PUTIH,T[0]+3,T[1]+3+y,2,1);R(EMAS,T[0]+1,T[1]+3+y)}
+ }})}
+// a guest who said yes: party hat, so it can be anyone
+function tetamu(c,f){return sprit(`T|${c}|${f}`,18,28,R=>{const g=f===2||f===4?-1:0,y=1+g,K=[[5,9],[3,11],[6,8],[10,4],[5,9],[3,11]][f];R('#3b3a55',K[0],20+y,3,6);R('#3b3a55',K[1],20+y,3,6);R(HITAM,K[0],25+y,4,2);R(HITAM,K[1],25+y,4,2);
+ R(c,4,14+y,9,7);R(campur(c,.16,0),4,14+y,2,7);R(KULIT,4,6+y,10,8);R(KULIT2,5,13+y,8,1);R(HITAM,9,8+y,1,2);R(HITAM,12,8+y,1,2);R('#f09a86',7,11+y,2,1);R(COKLAT,10,12+y,2,1);R(COKLAT,9,11+y);R(COKLAT,12,11+y);R(EMAS,4,5+y,10,1);R(W.a,5,3+y,8,2);R(PUTIH,6,1+y,6,2);R(W.a,7,-1+y,4,2);R(EMAS,8,-2+y,2,1);
+ const T=[[11,15],[13,14],[11,15],[8,15],[11,15],[13,9]][f];R(campur(c,.18,0),T[0],T[1]+y,2,4);R(KULIT,T[0],T[1]+4+y,2,2)})}
+const BULU={oyen:['#f2953f','#c9641f','#fbe3c4'],kelabu:['#a3a8b5','#6d7282','#eceef2']};
+function kucing(j,f,tido){const[b,t,m]=BULU[j];return sprit(`K|${j}|${f}|${tido?1:0}`,22,17,R=>{
+ if(tido){R(b,3,9,16,7);R(b,5,8,12,1);R(t,8,8,1,3);R(t,11,8,1,3);R(t,5,9,1,2);R(b,13,6,7,8);R(b,13,4,2,2);R(b,18,4,2,2);R('#f7a9a9',14,5);R('#f7a9a9',18,5);R(m,15,11,4,3);R(HITAM,14,9,2,1);R(HITAM,17,9,2,1);R('#e2707a',16,11);R(b,1,13,14,3);R(t,3,13,1,3);R(t,6,13,1,3);R(m,1,13,1,3);return}
+ const y=f%2;R(b,1,3+y,2,6);R(t,1,3+y,2,1);R(b,2,8+y,3,2);R(b,4,7+y,10,6);R(t,6,7+y,1,3);R(t,9,7+y,1,3);R(m,6,12+y,7,1);const K=f===1?[3,6,11,14]:f===2?[5,6,11,12]:[4,6,11,13];K.forEach((x,i)=>{R(i%2?b:t,x,13+y,2,3-y);R(m,x,15,2,1)});
+ R(b,12,3+y,8,7);R(b,12,1+y,2,2);R(b,18,1+y,2,2);R('#f7a9a9',13,2+y);R('#f7a9a9',18,2+y);R(t,15,3+y,2,1);R(m,15,7+y,5,3);R(HITAM,15,5+y,1,2);R(HITAM,18,5+y,1,2);R('#e2707a',17,7+y)})}
+/* ---------- halangan: drawn standing on the ground, 34 wide ---------- */
+const HAL={
+ lopak:f=>sprit('h1'+f,34,8,R=>{R('#7cc4e8',5,4,25,3);R('#7cc4e8',8,3,18,1);R('#7cc4e8',9,7,16,1);R('#c9ecfa',10+f*2,4,6,1);R('#ffffff',20-f*2,5,4,1);R('#4a93c4',7,6,20,1)}),
+ ayam:f=>sprit('h2'+f,20,18,R=>{const y=f?4:0;R(PUTIH,3,7,12,7);R(PUTIH,1,4,4,5);R('#ddd2c0',5,10,7,2);R('#ddd2c0',1,4,1,3);R(PUTIH,12+(f?2:0),2+y,5,7);R(MERAH,13+(f?2:0),0+y,3,2);R(MERAH,15+(f?2:0),7+y,2,2);R('#f2a22e',17+(f?1:0),4+y+(f?2:0),2,2);R(HITAM,14+(f?2:0),4+y);R('#f2a22e',7,14,1,3);R('#f2a22e',11,14,1,3);R('#f2a22e',6,17,3,1);R('#f2a22e',10,17,3,1)}),
+ longkang:f=>sprit('h3'+f,34,14,R=>{R('#b9bcc4',3,0,28,14);R('#8d919d',3,0,3,14);R('#8d919d',28,0,3,14);R('#23262e',7,0,20,12);R('#4a93c4',7,8,20,4);R('#7cc4e8',9+f*4,9,5,1);R('#7cc4e8',19-f*3,10,4,1);R('#dfe1e6',3,0,4,2);R('#dfe1e6',27,0,4,2)}),
+ periuk:f=>sprit('h4'+f,32,26,R=>{R('#cfd3da',11+f,0,2,3);R('#cfd3da',12-f,3,2,2);R('#cfd3da',19-f,1,2,3);R('#cfd3da',18+f,4,2,2);R('#8a4a24',7,8,18,3);R('#b4622e',9,8,4,1);R('#c97b3c',16,8,5,2);R('#5a2d14',13,9,3,1);R('#6f7686',4,10,24,2);R('#4b5162',5,12,22,9);R('#6f7686',7,13,3,6);R('#4b5162',2,12,3,2);R('#4b5162',27,12,3,2);R('#3a3f4e',7,21,18,1);R('#f2742e',8,22,3,3-f);R('#f7c23c',12,23-f,3,2+f);R('#f2742e',16,22,3,3);R('#f7c23c',20,23,3,2);R(COKLAT,5,25,22,1)}),
+ bakul:f=>sprit('h5',30,22,R=>{R('#f07fa4',5,3,8,7);R('#f9b7cb',6,4,2,5);R('#58c5cf',11,1,8,8);R('#a5e3e8',13,2,2,6);R('#f7d774',18,4,7,6);R('#fbe9ab',19,5,2,4);R('#c98f4e',3,8,24,3);R('#e0b070',3,8,24,1);R('#b5793a',4,11,22,10);for(let y=0;y<3;y++)for(let x=0;x<7;x++)R((x+y)%2?'#8f5a28':'#d9a35e',5+x*3,12+y*3,2,2)}),
+ hadiah:f=>sprit('h6',30,26,R=>{R('#d13b3b',2,13,14,12);R(EMAS,8,13,2,12);R(EMAS,2,17,14,1);R('#3c74d0',15,15,13,10);R(PUTIH,20,15,2,10);R('#f07fa4',8,3,13,10);R(PUTIH,14,3,2,10);R(PUTIH,8,7,13,1);R(EMAS,11,1,3,2);R(EMAS,16,1,3,2);R(EMAS,14,2,2,1)}),
+ palang:f=>sprit('h7',34,24,R=>{R('#8d919d',3,8,4,16);R('#8d919d',27,8,4,16);R('#5f6472',3,8,1,16);R('#5f6472',27,8,1,16);R(PUTIH,1,9,32,6);for(let i=0;i<5;i++)R(MERAH,2+i*7,9,3,6);R(EMAS,3,4,4,4);R('#fbe08a',4,5,1,1);R(EMAS,27,4,4,4);R('#fbe08a',28,5,1,1);R(PUTIH,1,18,32,3);for(let i=0;i<5;i++)R(MERAH,2+i*7,18,3,3)}),
+ kucing:f=>kucing('kelabu',0,true),
+ kasut:f=>sprit('h9',34,18,R=>{const s=(x,y,c,t)=>{R(c,x,y+2,9,3);R(c,x,y,4,3);R(campur(c,.45),x+1,y,2,1);R(t||HITAM,x,y+5,10,1)};s(1,12,'#8a4a24');s(12,12,'#3c74d0',PUTIH);s(23,12,'#f07fa4');s(6,6,'#d13b3b',PUTIH);s(17,6,'#23262e',PUTIH);s(12,0,EMAS)})};
+/* ---------- barang yang dapat ---------- */
+const BARANG={melayu:R=>{R(W.melayu,4,2,8,12);R(W.melayu,1,3,3,7);R(W.melayu,12,3,3,7);R(EMAS,8,4);R(EMAS,8,6);R(EMAS,8,8);R(campur(W.melayu,.2,0),6,2,4,1)},kurung:R=>{R(W.melayu,5,1,6,7);R(W.melayu,2,2,3,6);R(W.melayu,11,2,3,6);R(W.melayu,4,8,8,3);R(campur(W.melayu,.1,0),3,11,10,4);R(W.samping,3,14,10,1);R(EMAS,4,10,8,1)},samping:R=>{R(W.samping,2,4,12,9);R(EMAS,2,4,12,1);for(let i=0;i<10;i++)R(EMAS,3+(i%5)*2+(i>4?1:0),7+(i>4?3:0))},songkok:R=>{R('#17141d',2,5,12,7);R('#3b3548',2,5,12,1);R(EMAS,2,11,12,1)},veil:R=>{R('#ffffff',4,2,8,3);R('#ffffff',3,5,10,6);R('#ffffff',2,11,12,3);R('#dfe3ee',5,6,1,7);R('#dfe3ee',9,6,1,7);R(EMAS,4,1,8,1)},bunga:R=>{R('#f79bb8',3,2,10,6);R(PUTIH,4,3,3,3);R(MERAH,8,2,3,3);R(PUTIH,9,6,2,1);R(EMAS,6,6);R('#4f9f62',6,8,4,6);R(W.a,5,10,6,1)},cincin:R=>{R('#9fe3f2',6,0,4,3);R('#ffffff',6,0,2,1);R(EMAS,4,4,8,2);R(EMAS,3,6,2,6);R(EMAS,11,6,2,6);R(EMAS,4,12,8,2)},sut:R=>{R('#2b2f48',3,2,10,12);R('#2b2f48',1,3,2,8);R('#2b2f48',13,3,2,8);R(PUTIH,6,2,4,6);R(MERAH,7,4,2,4)},gaun:R=>{R(PUTIH,6,1,4,5);R(W.a,5,6,6,1);R(PUTIH,4,7,8,3);R(PUTIH,2,10,12,5);R('#e3dfe8',5,9,1,6);R('#e3dfe8',10,9,1,6)},bow:R=>{R(MERAH,1,4,5,8);R(MERAH,10,4,5,8);R('#f09a86',2,5,2,1);R('#a3242a',6,6,4,4)},tiara:R=>{R(EMAS,2,9,12,3);R(EMAS,2,5,2,4);R(EMAS,7,3,2,6);R(EMAS,12,5,2,4);R(W.a,7,9,2,2);R('#9fe3f2',4,10);R('#9fe3f2',11,10)}};
+const barang=k=>sprit('B|'+k,16,16,BARANG[k]);
+const hati=(penuh,z=1)=>sprit(`H|${penuh}`,9,8,R=>{const c=penuh?'#e8404f':(W.gelap?'#3a3a52':'#ffffff');R(c,1,0,3,1);R(c,5,0,3,1);R(c,0,1,9,3);R(c,1,4,7,1);R(c,2,5,5,1);R(c,3,6,3,1);R(c,4,7,1,1);if(penuh)R('#ffffff',2,1,1,2)});
+const syiling=f=>sprit('S'+f,18,18,R=>{const b=[14,10,4,10][f],x=9-b/2,E=W.mono||!W.gelap?EMAS:EMAS;R(E,x+Math.min(3,b/4|0),1,b-2*Math.min(3,b/4|0),16);R(E,x+Math.min(1,b/8|0),3,b-2*Math.min(1,b/8|0),12);R(E,x,5,b,8);R('#fbe69a',x+1,5,1,7);if(b>8){R('#a87a14',9-(b>10?3:2),6,b>10?6:4,3);R('#a87a14',9-(b>10?2:1),9,b>10?4:2,1);R('#a87a14',8,10,2,1)}});
+/* ---------- dunia ---------- */
+function awan(R,x,y,b,[c,c2]){R(c,x+4,y,b-10,3);R(c,x+2,y+3,b-4,3);R(c,x,y+6,b,4);R(c2,x+1,y+9,b-2,2);R(c,x+b*.5|0,y-3,b*.25|0,3)}
+function jalur(kunci,b,h,lukis){return sprit(kunci,b,h,lukis,0)}
+const latarJauh=()=>jalur('L1',256,70,R=>{const c=W.b1;for(let x=0;x<256;x++){const y=26+Math.round((Math.sin(x/256*Math.PI*4)*9+Math.sin(x/256*Math.PI*10)*4)/2)*2;R(c,x,y,1,70-y)}});
+const pokok=(R,x,y,bt,dn)=>{R(bt,x,y+6,2,24);R(bt,x+1,y+16,2,14);[[-9,2,8,2],[-11,4,4,2],[-6,-1,7,3],[1,-3,2,5],[2,-1,8,3],[4,2,8,2],[10,4,4,2],[-4,4,4,4],[3,4,4,4]].forEach(a=>R(dn,x+a[0],y+a[1]+2,a[2],a[3]));R(EMAS,x-1,y+7,2,2);R(EMAS,x+2,y+7,2,2)};
+const rumah=(R,x,y,d,a,t)=>{R(t,x+3,y+18,2,13);R(t,x+15,y+18,2,13);R(t,x+27,y+18,2,13);R(d,x+1,y+9,30,10);R(campur(d,.16,0),x+1,y+17,30,2);for(let i=0;i<5;i++)R(a,x-2+i*3,y+8-i*2,36-i*6,2);R(campur(a,.25),x+13,y-2,6,2);R(t,x+13,y+11,6,8);R('#fbe69a',x+4,y+11,5,4);R('#fbe69a',x+23,y+11,5,4);R(t,x+6,y+11,1,4);R(t,x+25,y+11,1,4)};
+const latarDekat=()=>jalur('L2',320,60,R=>{const c=W.b2;for(let x=0;x<320;x++){const y=44+Math.round(Math.sin(x/320*Math.PI*6)*4/2)*2;R(c,x,y,1,60-y)}
+ if(W.titik){const o=W.b2;[[20,8,46,14],[90,20,30,22],[150,6,54,12],[236,14,38,18]].forEach(([x,y,b,h])=>{R(o,x,y,b,h+14);R(W.l[3],x+2,y+2,b-4,h+10);R(o,x+6,y+6,b-12,2)});return}
+ const d=W.gelap?campur(W.b2,.22):campur(W.b2,.62),a=W.gelap?campur(W.b2,.4):campur(W.a,.28),t=campur(W.b2,.35,0);rumah(R,24,18,d,a,t);pokok(R,80,12,campur(t,.1),campur(W.b2,.18,0));pokok(R,96,20,campur(t,.1),campur(W.b2,.12,0));rumah(R,176,20,d,a,t);pokok(R,150,14,campur(t,.1),campur(W.b2,.18,0));pokok(R,262,10,campur(t,.1),campur(W.b2,.12,0));pokok(R,282,20,campur(t,.1),campur(W.b2,.18,0))});
+const tanah=h=>jalur('G'+h,32,h,R=>{const[t,b,c]=W.th;R(t,0,0,32,h);for(let y=0;y*8<h;y++){R(b,0,y*8+7,32,1);const o=y%2?8:0;R(b,(o+7)%32,y*8,1,7);R(b,(o+23)%32,y*8,1,7);R(c,(o+8)%32,y*8,14,1);R(c,(o+24)%32,y*8,8,1);if(o)R(c,0,y*8,6,1)}R(W.rp[0],0,0,32,3);R(W.rp[1],0,3,32,1);for(let i=0;i<8;i++)R(W.rp[i%2],i*4+1,4,2,1)});
+// the dais behind its two doors; b 0 tertutup sampai 1 terbuka
+function pelamin(x,X,Y,b){const R=(c,a,d,w,h)=>{x.fillStyle=cw(c);x.fillRect(Math.round(X+a),Math.round(Y+d),w,h)},g=W.gelap?'#05050c':'#241a2b',em=EMAS,t=W.a;
+ R(g,-43,-73,86,73);R(campur(t,.5),-42,-72,84,72);R(campur(t,.35),-42,-72,84,4);
+ for(let i=0;i<9;i++)R(i%2?PUTIH:t,-42+i*9.4,-68,10,7);R(g,-31,-58,62,58);R('#fff3cf',-30,-57,60,57);
+ R(W.samping,-30,-57,60,6);for(let i=0;i<6;i++)R(W.samping,-30+i*10,-51,8,3);R(campur(W.samping,.2),-30,-51,6,34);R(campur(W.samping,.2),24,-51,6,34);
+ R(em,-15,-26,30,3);R(em,-15,-40,3,16);R(em,12,-40,3,16);R(campur(t,.65),-12,-38,24,12);R(em,-1,-40,2,16);R(em,-15,-42,4,2);R(em,11,-42,4,2);R(campur(t,.45),-15,-23,30,8);R('#f1dcae',-26,-15,52,5);R('#e2c88f',-29,-10,58,5);R('#d2b478',-30,-5,60,5);
+ const l=Math.round(30*(1-b));if(l>0){for(const s of[-1,1]){const x0=s<0?-30:30-l;R(COKLAT,x0,-57,l,57);R('#7a4a2c',x0+2,-54,Math.max(0,l-4),22);R('#7a4a2c',x0+2,-28,Math.max(0,l-4),25);if(l>8)R(em,s<0?x0+l-4:x0+2,-31,2,4)}}
+ R(em,-42,-61,11,2);R(em,31,-61,11,2);R(campur(t,.25),-42,-3,11,3);R(campur(t,.25),31,-3,11,3);
+ x.drawImage(hati(1),Math.round(X-5),Math.round(Y-84))}
+
+function warnai(i){W=WARNA[i];const S=document.documentElement.style,s=(k,v)=>S.setProperty('--'+k,v);for(const k of['g','k','d','n','a','at','r','nm'])s(k,W[k]);s('l1',W.l[0]);s('e2',W.gelap?W.e:W===WARNA[0]?'#ffe08a':W.a);s('bay',W.gelap?campur(W.rp[1],.35,0):W===WARNA[0]?'#1d2b53':campur(W.l[1],.35));s('g2',W.gelap?campur(W.l[0],.06):campur(W.l[1],.25,0));document.documentElement.classList.add(W.gelap?'gelap':'terang',W.plastik?'plastik':'biasa');document.querySelector('meta[name=theme-color]').content=W.l[0]}
+/* ---------- bunyi 8-bit: everything is played by the browser, no recordings ---------- */
+let ac=null,bus=null,bisu=false,lagu=null,cip8=true,terbuka=false,giliran=0,bunyiG=null;
+const bunyiAc=()=>{if(PV)return;try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();bus=ac.createGain();bus.connect(ac.destination);bus.gain.value=bisu?0:1;const b=ac.createBuffer(1,ac.sampleRate*.2|0,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;bunyiG=b}ac.resume()}catch(e){}};
+// while a tune is laid out every note is timed from the same instant
+let asas=null,hujung=0;
+const nota=(f,t,g,p=.1,j='square',ke,ke2=bus)=>{if(!ac)return;const o=ac.createOscillator(),v=ac.createGain(),s=(asas??ac.currentTime)+t;v.gain.value=0;o.type=j;o.frequency.setValueAtTime(f,s);if(ke)o.frequency.linearRampToValueAtTime(ke,s+p);v.gain.setValueAtTime(g,s);v.gain.setValueAtTime(g*.8,s+p*.6);v.gain.linearRampToValueAtTime(.0001,s+p);o.connect(v).connect(ke2);o.start(s);o.stop(s+p+.01)};
+const B={coin(){nota(988,0,.05,.08);nota(1319,.08,.05,.42)},lompat(){nota(280,0,.045,.2,'square',760)},dapat(){[523,659,784,1047].forEach((f,i)=>nota(f,i*.07,.04,.09))},papan(){nota(440,0,.03,.05);nota(660,.05,.03,.07)},tekan(){nota(700,0,.03,.05)},jalan(){nota(180,0,.02,.03)},serta(){[659,784,988,1319].forEach((f,i)=>nota(f,i*.09,.045,.12))},meow(){nota(560,0,.05,.14,'triangle',980);nota(980,.14,.05,.26,'triangle',520)},letup(){if(!ac)return;const s=ac.createBufferSource(),v=ac.createGain();s.buffer=bunyiG;s.playbackRate.value=.5;v.gain.setValueAtTime(.05,ac.currentTime);v.gain.linearRampToValueAtTime(0,ac.currentTime+.3);s.connect(v).connect(bus);s.start()}};
+const getar=p=>{try{!tenang&&navigator.userActivation&&navigator.userActivation.hasBeenActive&&navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+// [nota MIDI, ketuk]; 0 = senyap. The running tune is our own; the march is Mendelssohn's (1842)
+const LARI={bpm:150,m:[[76,1],[79,1],[84,1],[79,.5],[76,.5],[81,1],[84,.5],[83,.5],[81,1],[76,1],[77,.5],[81,.5],[84,1],[81,1],[77,1],[79,1],[83,1],[86,1.5],[0,.5],[88,1],[86,.5],[84,.5],[79,1],[76,1],[81,1],[84,.5],[83,.5],[81,1],[79,1],[77,.5],[79,.5],[81,1],[84,1],[81,1],[79,1.5],[83,.5],[79,1],[0,1],[81,.75],[81,.25],[84,1],[81,1],[77,1],[83,.75],[83,.25],[86,1],[83,1],[79,1],[79,.5],[83,.5],[88,1],[83,1],[79,1],[84,1.5],[83,.5],[81,2],[74,.5],[77,.5],[81,1],[77,1],[74,1],[79,.5],[83,.5],[86,1],[83,1],[79,1],[84,1],[88,1],[84,1],[79,1],[84,2],[0,2]],k:[48,45,41,43,48,45,41,43,41,43,40,45,38,43,48,48],minor:[1,5,10,11,12]};
+const T3=1/3,KAWIN={bpm:132,m:[[72,T3],[72,T3],[72,T3],[72,2],[72,T3],[72,T3],[72,T3],[76,1],[76,T3],[76,T3],[76,T3],[79,1],[79,T3],[79,T3],[79,T3],[79,2],
+ ...[0,1].flatMap(i=>[[84,2],[83,1.5],[83,.5],[81,1],[79,1],[77,1],[74,1],[72,2],[74,1],[67,.75],[74,.25],[76,1],[0,1.5],[72,.5],[76,.5],[79,.5],[84,2],[83,1.5],[83,.5],[81,1],[79,1],[77,1],[74,1],[72,2],[76,1],[74,.75],[76,.25],[74,2],[72,1],[0,1]])],
+ b:[[0,1],[48,2],[0,1],[48,1],[48,1],[52,1],[55,1],[55,2],...[0,1].flatMap(()=>[[45,2],[47,2],[47,1],[52,1],[50,1],[53,1],[55,2],[43,2],[48,2],[55,1],[48,1],[45,2],[47,2],[47,1],[52,1],[50,1],[53,1],[55,2],[43,2],[43,2],[48,2]])]};
+const hz=n=>440*2**((n-69)/12);let laguV=null,laguT=0;
+function henti8(){giliran++;clearTimeout(laguT);if(laguV){const v=laguV;laguV=null;try{v.gain.setTargetAtTime(0,ac.currentTime,.03)}catch(e){}setTimeout(()=>v.disconnect(),200)}}
+function main8(L0,lepas,kuat=1,sambung){if(!ac||!cip8)return;henti8();const g=giliran,q=60/L0.bpm,v=laguV=ac.createGain();v.gain.value=kuat;v.connect(bus);const mula=asas=ac.currentTime;let t=sambung?Math.max(.03,hujung-mula):.06,akhir=0;const n=(m,d,vol,j)=>nota(hz(m),t0,vol,d*q*.9,j,0,v);let t0;
+ t0=t;L0.m.forEach(([m,d])=>{if(m)n(m,d,.028,'square');t0+=d*q});akhir=t0;
+ if(L0.k){L0.k.forEach((r,i)=>{const kecil=L0.minor.includes(i)?3:4;for(let k=0;k<8;k++){t0=t+(i*4+k*.5)*q;n(k%2?r+7:r,.42,.075,'triangle');if(k%2)n([r+24,r+24+kecil,r+31,r+24+kecil][(k-1)/2],.3,.011,'square');if(k%2&&bunyiG){const s=ac.createBufferSource(),e=ac.createGain();s.buffer=bunyiG;e.gain.value=0;e.gain.setValueAtTime(.012,mula+t0);e.gain.linearRampToValueAtTime(0,mula+t0+.04);s.connect(e).connect(v);s.start(mula+t0,0,.05)}}})}
+ if(L0.b){t0=t;L0.b.forEach(([m,d])=>{if(m){n(m,d,.085,'triangle');n(m+12,d,.012,'square')}t0+=d*q})}
+ asas=null;hujung=mula+akhir;const semak=()=>{if(g!==giliran)return;if(ac.currentTime-mula>=akhir-.15)lepas();else laguT=setTimeout(semak,Math.max(60,(akhir-.15-(ac.currentTime-mula))*1000))};semak()}
+const ulang=(k=1,s)=>main8(LARI,()=>ulang(k,1),k,s);
+const muzik=()=>{if(!lagu)return;if(bisu||!terbuka||document.hidden)lagu.pause();else if(lagu.paused){lagu.volume=.5;lagu.play().catch(()=>{})}};
+I('bunyi').onclick=()=>{bunyiAc();bisu=!bisu;if(bus)bus.gain.value=bisu?0:1;I('bunyi').classList.toggle('x',bisu);I('bunyi').setAttribute('aria-pressed',!bisu);muzik()};
+document.addEventListener('visibilitychange',()=>{muzik();if(ac)(document.hidden?ac.suspend():ac.resume()).catch(()=>{})});
+/* ---------- enjin ----------
+   mod: tajuk → sedia → lari ⇄ henti ⇄ lompat → pintu → menang → tamat. px is the groom's place in the world; the rest follow behind */
+const CV=I('cv'),X=CV.getContext('2d'),PP=I('papan'),TT=I('tatal');
+let S=3,WX=130,HY=260,TY=220,HEN=[],di=0,mod='tajuk',px=0,masa=0,pakai=[],ikut=[],zarah=[],sauh=.56,laju=1,bukaP=0,rata=false,namaT='',jawab=null,baring=false,pintuX=0,tMod=0,gil=0;
+const xH=i=>120+i*150,JAUH=27,LEB=23;
+function ukur(){const b=I('fon').getBoundingClientRect(),h=b.height,w=b.width,dl=document.documentElement.style;baring=innerWidth>=520&&innerHeight<=480;if(mod==='tajuk')sauh=baring?.24:.56;S=h<660?2:3;WX=Math.ceil(w/S);HY=Math.ceil(h/S);const bawah=baring?74:h<660?104:122;TY=Math.round((h-bawah)/S);CV.width=WX;CV.height=HY;X.imageSmoothingEnabled=false;dl.setProperty('--pb',bawah+36*S+10+'px');dl.setProperty('--kb',bawah+38*S+(baring?-34:6)+'px');hud();lukis()}
+const lepasH=i=>i<di||(i===di&&mod==='lompat');
+const tinggiL=x=>{for(let i=0;i<HEN.length;i++){if(!lepasH(i))continue;const u=(x-xH(i)+LEB)/(2*LEB);if(u>0&&u<1)return 4*(HEN[i].t+13)*u*(1-u)}return 0};
+function hud(){const n=HEN.length,c=I('hud'),x=(c.width=n*10||1,c.height=9,c.getContext('2d')),z=Math.min(3,Math.floor(((I('fon').clientWidth||390)-(I('lang').hidden?80:134))/(n*10+1)*2)/2);c.style.width=c.width*z+'px';for(let i=0;i<n;i++)x.drawImage(hati(i<di?1:0),i*10,0);c.hidden=mod==='tajuk'}
+const zar=(x,y,c,n,v=40)=>{if(!tenang)for(let i=0;i<n;i++){const a=Math.random()*6.28,k=v*(.4+Math.random());zarah.push({x,y,vx:Math.cos(a)*k,vy:Math.sin(a)*k-20,c:c[i%c.length],h:.7+Math.random()*.6})}};
+function teks(s,x,y,c,b){X.font='8px "Press Start 2P"';X.textBaseline='top';const w=X.measureText(s).width;x=Math.round(x-w/2);if(b){X.fillStyle=b;X.fillRect(x-2,y-2,w+3,11)}X.fillStyle=c;X.fillText(s,x,y)}
+let langitC=null;
+function lukisLangit(){const c=kanvas(WX,HY),x=c.getContext('2d'),n=W.l.length;W.l.forEach((l,i)=>{const a=Math.round(TY*i/n),b=Math.round(TY*(i+1)/n);x.fillStyle=l;x.fillRect(0,a,WX,b-a+1);if(i&&l!==W.l[i-1]){x.fillStyle=W.l[i-1];for(let k=0;k<WX;k+=4)x.fillRect(k,a,2,1),x.fillRect(k+2,a+1,1,1)}});if(W.gelap){let s=11;const r=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<46;i++){x.fillStyle=i%5?W.n:W.nm;const k=r(),j=r();x.fillRect(k*WX|0,j*TY*.8|0,1,1)}}return c}
+function lukis(){const cam=Math.round(px-WX*sauh);if(!langitC||langitC.width!==WX||langitC.height!==HY)langitC=lukisLangit();X.drawImage(langitC,0,0);
+ const ulangi=(s,k,y)=>{const o=((Math.round(cam*k)%(s.width-2))+(s.width-2))%(s.width-2);for(let x=-o;x<WX;x+=s.width-2)X.drawImage(s,1,1,s.width-2,s.height-2,x,y,s.width-2,s.height-2)};
+ const A=jalur('A',210,TY>150?110:60,R=>{const h=TY>150?110:60;if(W.gelap){R(W.aw[0],150,14,12,12);R(W.aw[0],148,17,16,6);R(W.aw[0],153,12,6,16);R(W.l[0],147,12,9,10);return}awan(R,12,h*.2|0,30,W.aw);awan(R,92,h*.55|0,38,W.aw);awan(R,160,h*.1|0,26,W.aw)});ulangi(A,.12,baring?8:20);
+ ulangi(latarJauh(),.3,TY-66);ulangi(latarDekat(),.6,TY-56);
+ const gt=tanah(HY-TY+2);for(let x=-(((cam%32)+32)%32);x<WX;x+=32)X.drawImage(gt,1,1,32,HY-TY+2,x,TY,32,HY-TY+2);
+ if(W.titik){X.fillStyle=W.a;for(let w=Math.ceil(cam/12)*12;w<cam+WX;w+=12)if(w>px+9&&w<pintuX-46&&!HEN.some((h,i)=>Math.abs(w-xH(i))<22))X.fillRect(w-cam,TY-9,2,2)}
+ if(pintuX-cam<WX+90&&HEN.length)pelamin(X,pintuX-cam,TY,bukaP);
+ HEN.forEach((h,i)=>{const x=xH(i)-cam;if(x<-30||x>WX+30||(h.hal==='kucing'&&i<di))return;const s=HAL[h.hal](Math.floor(masa*(h.hal==='ayam'?2.4:3))%2);X.drawImage(s,Math.round(x-s.width/2),TY-s.height+(h.hal==='lopak'?5:h.hal==='longkang'?12:1));if(h.hal==='kucing')for(let k=0;k<3;k++){const u=(masa*.5+k/3)%1;X.fillStyle=W.gelap?W.nm:W.g;const zx=Math.round(x+10+u*9),zy=Math.round(TY-20-u*20);X.fillRect(zx,zy,3,1);X.fillRect(zx+1,zy+1,1,1);X.fillRect(zx,zy+2,3,1)}});
+ const gerak=mod==='lari'||mod==='lompat'||mod==='pintu',siap=mod==='menang'||mod==='tamat',fr=1+Math.floor(masa*10*laju)%4,lt=siap&&!tenang?Math.abs(Math.sin(masa*5))*5:0;
+ const letak=(s,x,y,balik)=>{x=Math.round(x-cam);y=Math.round(TY-y);if(balik){X.save();X.translate(x,0);X.scale(-1,1);X.drawImage(s,-s.width>>1,y-s.height+1);X.restore()}else X.drawImage(s,x-(s.width>>1),y-s.height+1)};
+ for(const f of[...ikut].reverse()){const x=f.x??px-f.o,y=tinggiL(x)+(f.y||0),jl=gerak&&f.x==null,b=y>1?5:jl?fr:0;if(f.j==='tetamu'){letak(tetamu(f.c,y>1?5:b),x,y+(siap?lt*.6:0));{const g=I('tag'),lx=Math.max(4,Math.round((x-cam)*S-g.offsetWidth/2)),ly=Math.round((TY-y-32-(siap?lt*.6:0))*S-g.offsetHeight);g.style.transform=`translate(${lx}px,${ly}px)`}}else letak(kucing(f.j,jl?1+fr%2:0,f.tido),x,y+(f.l||0))}
+ const jr=siap?19:15,yL=tinggiL(px),yP=tinggiL(px-jr),pL=pakai.filter(k=>LEL.includes(k)),pP=pakai.filter(k=>!LEL.includes(k)||k==='cincin');
+ letak(orang('P',pP,yP>1?5:gerak?1+(fr+1)%4:0),px-jr,yP+lt);letak(orang('L',pL,yL>1?5:gerak?fr:0),px,yL+(siap?5-lt:0)*(siap?1:0),siap);
+ for(const z of zarah){X.fillStyle=cw(z.c);X.fillRect(Math.round(z.x-cam),Math.round(z.y),2,2)}
+ if(W.plastik){X.globalCompositeOperation='multiply';X.fillStyle='#f2924a';X.fillRect(0,0,WX,TY-96>40?Math.round(TY*.42):0);X.fillStyle='#62d67a';X.fillRect(0,TY-96>40?Math.round(TY*.42):0,WX,HY);X.globalCompositeOperation='source-over'}}
+const LEL=['melayu','samping','songkok','cincin','sut','bow'];
+function dapat(i){const h=HEN[i];if(!h||h.dah)return;h.dah=1;pakai=[...pakai,...h.barang]}
+function umum1(isi,ms=1500){const e=document.createElement('div');isi(e);I('dpt').replaceChildren(e);clearTimeout(umum1.t);umum1.t=setTimeout(()=>e.remove(),ms)}
+const tunjukB=k=>umum1(e=>{const s=barang(k),c=kanvas(18,18);c.getContext('2d').drawImage(s,0,0);const m=document.createElement('small');m.textContent=T.dapat;const n=document.createElement('span');n.textContent=T.br[k].toUpperCase();e.append(m,c,n)},Math.max(1150,1500));
+function langkah(d){masa+=d;tMod+=d;const v=(mod==='lompat'?64:112*laju)*d;
+ if(mod==='lari'){px+=v;if(px>=xH(di)-JAUH){px=xH(di)-JAUH;setMod('henti');buka(di)}}
+ else if(mod==='lompat'){px+=v;const h=HEN[di];if(!h.dah&&px>xH(di)-2){dapat(di);if(h.barang.length){B.dapat();h.barang.forEach((k,j)=>setTimeout(()=>tunjukB(k),j*900));zar(px,TY-40,[EMAS,PUTIH,W.a],14)}}if(px>xH(di)+LEB){if(h.hal==='kucing')ikut.push({j:'kelabu',x:xH(di),tido:true});di++;hud();susun();setMod(di<HEN.length?'lari':'pintu')}}
+ else if(mod==='pintu'){px+=v;if(px>=pintuX+9){px=pintuX+9;menang()}}
+ if(mod==='menang'){bukaP=Math.min(1,bukaP+d*.75);if(!tenang&&Math.floor(masa*2.2)!==Math.floor((masa-d)*2.2)&&tMod>1){zar(px-9+(Math.random()-.5)*WX*.9,TY*(.15+Math.random()*.4),[EMAS,'#f07fa4','#58c5cf',PUTIH,'#e8404f'],20,55);if(tMod<7)B.letup()}}
+ for(const f of ikut){if(f.x!=null&&px-f.o>=f.x){f.x=null;f.tido=false;B.meow()}if(f.jt){f.jt=Math.max(0,f.jt-d);f.y=f.jt>0?(f.jt/.7)**2*120:0}if(f.lt){f.lt=Math.max(0,f.lt-d);f.l=Math.sin(f.lt/.4*Math.PI)*9}}
+ zarah=zarah.filter(z=>(z.h-=d)>0);for(const z of zarah){z.x+=z.vx*d;z.y+=z.vy*d;z.vy+=70*d}
+ const sT=mod==='tajuk'||mod==='sedia'?(baring?.24:.56):mod==='menang'||mod==='tamat'||mod==='pintu'?(baring&&mod==='tamat'?.22:.56):baring?.24:.47;sauh+=(sT-sauh)*Math.min(1,d*4)}
+const susun=()=>{let o=33;const u=['tetamu','oyen','kelabu'];for(const f of ikut.sort((a,b)=>u.indexOf(a.j)-u.indexOf(b.j))){f.o=o;o+=f.j==='tetamu'?19:22}};
+function setMod(m){mod=m;tMod=0;laju=1;const L=I('lompat');L.hidden=rata||['tajuk','sedia','menang','tamat'].includes(m);L.disabled=m!=='henti';L.classList.toggle('ajak',m==='henti');I('hud').hidden=m==='tajuk'}
+let akhirT=0;function gelung(t){const d=Math.min(.05,(t-akhirT)/1000||0);akhirT=t;if(!document.hidden){if(!rata)langkah(d);else masa+=tenang?0:d;lukis()}requestAnimationFrame(gelung)}
+/* ---------- papan ---------- */
+const ap=k=>TT.querySelector(`.bhg[data-k="${k}"]`),tutupKad=e=>'off'in e.dataset;
+const lagiS=()=>PP.classList.toggle('ada',TT.scrollHeight-TT.clientHeight-TT.scrollTop>14);TT.addEventListener('scroll',lagiS,{passive:true});
+const sesuai=()=>{PP.classList.remove('pdk');PP.style.height='';const h=[...TT.children].reduce((a,e)=>a+e.offsetHeight,0);if(!baring&&h<PP.clientHeight-4){PP.classList.add('pdk');PP.style.height=h+'px'}lagiS()};
+function pasang(els){TT.querySelectorAll('.bhg').forEach(e=>e.classList.toggle('on',els.includes(e)&&!tutupKad(e)));TT.scrollTop=0;PP.classList.add('on');PP.inert=false;
+ // short boards shrink to fit
+ sesuai();setTimeout(lagiS,350);for(const id of['uN'])if(els.some(e=>e.contains(I(id))))muat(I(id))}
+const penyemak=new ResizeObserver(()=>{if(PP.classList.contains('on')&&!rata)sesuai()});
+function buka(i){B.papan();pasang(i<HEN.length?HEN[i].el:AKHIR);if(!tenang)PP.focus({preventScroll:true})}
+const tutup=()=>{PP.classList.remove('on','ada');PP.inert=true;if(PP.contains(document.activeElement))document.activeElement.blur()};
+let AKHIR=[];
+function lompat(){if(mod==='lari'||mod==='pintu'){laju=2;return}if(mod!=='henti')return;bunyiAc();I('dpt').replaceChildren();B.lompat();getar(15);tutup();setMod('lompat')}
+I('lompat').onclick=lompat;
+CV.onclick=e=>{const b=CV.getBoundingClientRect(),x=(e.clientX-b.left)/S+Math.round(px-WX*sauh),y=(e.clientY-b.top)/S;for(const f of ikut)if(f.j!=='tetamu'&&!f.tido&&Math.abs(x-(f.x??px-f.o))<13&&y>TY-24&&y<TY+6){bunyiAc();B.meow();f.lt=.4;zar(f.x??px-f.o,TY-22,['#e8404f','#f79bb8'],7,24);return}if(mod==='menang'&&tMod>1.6)tamat();else lompat()};
+addEventListener('keydown',e=>{if((e.key===' '||e.key==='ArrowUp')&&!e.target.closest('button,a,input,textarea,summary,label,[role=dialog]')){e.preventDefault();mod==='tajuk'?masukC():lompat()}});
+function menang(){setMod('menang');I('menang').hidden=false;zar(px-9,TY-60,[EMAS,PUTIH,W.a,'#f07fa4'],30,60);const g=gil;if(cip8&&ac)main8(KAWIN,()=>ulang(.7,1));setTimeout(()=>{if(g===gil&&mod==='menang')tamat()},tenang?600:6200)}
+function tamat(){if(mod==='tamat')return;bukaP=1;I('menang').hidden=true;setMod('tamat');buka(HEN.length)}
+/* ---------- mula ---------- */
+function bukaKad(){if(terbuka)return;terbuka=true;bunyiAc();startData();muzik();I('mula').hidden=true;I('terus').hidden=true}
+async function masukC(){if(mod!=='tajuk')return;bunyiAc();setMod('sedia');I('terus').hidden=true;hud();const g=gil;I('mula').classList.add('masuk');await tidur(tenang?0:380);if(g!==gil)return;B.coin();getar(25);await tidur(tenang?0:380);if(g!==gil)return;bukaKad();
+ I('sedia').hidden=false;for(const id of['s1','s2'])muat1(I(id));if(!tenang){nota(523,.15,.04,.12);nota(659,.6,.04,.12);[784,784,1047].forEach((f,i)=>nota(f,1.1+i*.16,.04,.13))}await tidur(tenang?500:2100);if(g!==gil)return;I('sedia').hidden=true;setMod('lari');if(cip8)ulang()}
+I('mula').onclick=e=>{if(!e.target.closest('a'))masukC()};
+I('terus').onclick=()=>{bukaKad();ratakan()};
+// "just read": every board in one list, the couple already dressed on the dais
+function ratakan(){gil++;rata=true;HEN.forEach((h,i)=>dapat(i));di=HEN.length;px=pintuX+9;bukaP=1;sauh=baring?.22:.56;if(!ikut.some(f=>f.j==='kelabu'))ikut.push({j:'kelabu'});ikut.forEach(f=>{f.x=null;f.tido=false;f.y=0});susun();setMod('tamat');I('sedia').hidden=I('menang').hidden=true;hud();pasang([...HEN.filter(h=>!h.pintu).flatMap(h=>h.el),...AKHIR]);if(cip8&&ac)ulang(.7)}
+// menu: jump straight to a board
+function ke(k){const e=ap(k);if(!e||tutupKad(e))return;if(!rata){gil++;bukaKad();I('sedia').hidden=I('menang').hidden=true;I('dpt').replaceChildren();if(cip8&&ac&&!laguV)ulang();let i=HEN.findIndex(h=>h.el.includes(e));if(i<0)i=HEN.length;for(let n=0;n<i;n++)dapat(n);if(i>di&&HEN.slice(di,i).some(h=>h.hal==='kucing')&&!ikut.some(f=>f.j==='kelabu'))ikut.push({j:'kelabu'});di=i;susun();
+  if(i===HEN.length){px=pintuX+9;bukaP=1;setMod('tamat')}else{px=xH(i)-JAUH;bukaP=0;setMod('henti')}if(i<=HEN.findIndex(h=>h.hal==='kucing'))ikut=ikut.filter(f=>f.j!=='kelabu');ikut.forEach(f=>{f.x=null;f.tido=false});susun();hud();buka(i)}
+ TT.scrollTo({top:Math.max(0,e.offsetTop-(e===TT.querySelector('.bhg.on')?20:0)),behavior:rata&&!tenang?'smooth':'auto'})}
+function semulaA(){gil++;henti8();tutup();terbuka=false;muzik();rata=false;di=0;px=0;pakai=[];bukaP=0;zarah=[];HEN.forEach(h=>h.dah=0);ikut=[{j:'oyen'}];if(jawab)serta(jawab,true);susun();setMod('tajuk');sauh=.56;I('menang').hidden=true;I('mula').hidden=false;I('mula').classList.remove('masuk');I('terus').hidden=false;pembuka()}
+async function pembuka(){const l=['nama','jP'];l.forEach(i=>I(i).classList.remove('on'));I('mula').offsetWidth;await tidur(tenang?0:300);for(const i of l){I(i).classList.add('on');await tidur(tenang?0:1100)}}
+// a guest who says yes runs along to the end
+const WT=['#58c5cf','#e8b93c','#8a6bd1','#4f9f62','#e07f62'];
+function serta(r,senyap){ikut=ikut.filter(f=>f.j!=='tetamu');if(r&&r.att==='hadir'){const n=[...String(r.name).split(/ (?:bin|binti|bt|a\/l|a\/p) /i)[0].toUpperCase().trim()].slice(0,10).join('').trim();I('tag').textContent=n;const c=WT[[...r.name].reduce((a,x)=>a+x.codePointAt(0),0)%5];ikut.push({j:'tetamu',n,c,jt:senyap||tenang?0:.7});I('cT').getContext('2d').clearRect(0,0,22,32);I('cT').getContext('2d').drawImage(tetamu(c,5),1,1);if(!senyap){B.serta();setTimeout(()=>zar(px-34,TY-34,[EMAS,c,PUTIH],16),500)}}I('cT').hidden=I('tag').hidden=!(r&&r.att==='hadir');susun()}
+function muat(e){e.style.fontSize='';const z=parseFloat(getComputedStyle(e).fontSize),m=e.clientWidth-6;if(m<1)return;const w=Math.max(...[...e.querySelectorAll('span')].map(x=>{x.style.display='inline-block';const v=x.offsetWidth;x.style.display='';return v}));if(w>m)e.style.fontSize=z*m/w*.98+'px'}
+const muat1=e=>{e.style.fontSize='';const m=I('fon').clientWidth-30;e.style.display='inline-block';const w=e.offsetWidth;e.style.display='';if(w>m)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*m/w+'px'};
+function petaK(){const x=I('cP').getContext('2d'),R=(c,a,b,w,h)=>{x.fillStyle=cw(c);x.fillRect(a,b,w,h)},j=W.gelap?W.r:'#ffffff';R(W.gelap?W.l[3]:campur(W.rp[0],.45),0,0,104,44);R(j,0,14,104,5);R(j,30,0,5,44);R(j,74,0,5,44);R(j,35,32,39,4);[[4,4],[12,7],[20,3],[88,6],[96,4],[6,28],[16,34],[24,26],[86,28],[94,36],[40,38],[64,37]].forEach(([a,b])=>{R(W.rp[1],a,b,4,3);R(W.rp[0],a+1,b-1,2,1)});R(W.gelap?W.b2:'#7cc4e8',79,24,25,5);R(W.a,42,22,8,7);R(campur(W.a,.4,0),42,20,8,2);R(EMAS,60,23,9,6);R(campur(W.a,.4,0),60,21,9,2);for(let i=0;i<9;i++)R(W.a,3+i*6,16,3,1);const p=[[47,1,10,2],[45,3,14,6],[47,9,10,2],[49,11,6,2],[51,13,2,2]];p.forEach(([a,b,w,h])=>R(W.gelap?W.nm:'#241a2b',a-1,b-1,w+2,h+2));p.forEach(([a,b,w,h])=>R('#e8404f',a,b,w,h));R('#ffffff',50,4,4,3)}
+/* ================= kad: data, RSVP, ucapan, hadiah (sistem yang sama dengan reka bentuk lain) ================= */
+const local=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const msOf=t=>t&&t.toMillis?t.toMillis():(typeof t==='number'?t:Date.now());
+async function loadCard(){
+ if(PV)return pvCard();
+ if(demo){L=qs.get('lang')==='en'?'en':'ms';const B=L==='en'?DEMO_EN:DEMO;return {d:{...B,...demoNama('arcade',B,L==='en'),tpl:'arcade',tema:qs.get('tema'),bahasa:L},media:{},status:'aktif',galeri:true}}
+ F=await firestore();
+ const ref=F.doc(F.db,'weddings',slug),get=async()=>{const s=await F.getDoc(ref);return s.exists()?s.data():null};
+ let w=null,denied=false;try{w=await get()}catch(e){denied=true}
+ if(denied){const A=await authLib();const user=await new Promise(r=>{const u=A.onAuthStateChanged(A.auth,x=>{u();r(x)})});if(user){try{w=await get()}catch(e){}}if(!w)return {blocked:true}}
+ if(!w)return null;
+ let media={};try{const m=await F.getDoc(F.doc(F.db,'weddings',slug,'media','main'));if(m.exists())media=m.data()}catch(e){}
+ return {d:w.d,media,status:w.status,galeri:!!w.galeri}}
+const adaHadiah=D=>!!(D.hadiah&&D.hadiah.on&&(D.hadiah.item||[]).some(x=>x.nama));
+// two guests wearing the colour picked, whatever shades the theme itself allows
+function bajuW(x,h){const W0=W;W={...W0,mono:null,melayu:h,samping:campur(h,.35,terang(h)>140?0:255),tudung:campur(h,.6),baju:[h,h],a:campur(h,.4)};const k='#'+h,g=j=>sprit(j+k,24,34,R=>{R(HITAM,10,32,4,1);R(HITAM,14,32,4,1);R(h,8,13,9,8);R(h,7,21,11,4);R(h,6,25,13,4);R(h,5,28,15,4);R(campur(h,.16,0),5,28,2,4);R(campur(h,.16,0),11,24,1,8);R(campur(h,.45),8,20,9,1);R(KULIT,10,12,6,2);R(COKLAT,5,1,13,4);R(COKLAT,5,4,4,13);R(KULIT,11,11,4,3);R(KULIT,8,4,10,8);R(COKLAT,8,3,6,2);R(HITAM,12,6,1,2);R(HITAM,16,6,1,2);R(MERAH,13,10,3,1);R(MERAH,12,9);R(MERAH,16,9);R(KULIT,15,15,3,8)});
+ const p=a=>{const id=`${a}|${a==='L'?(UM?'':'melayu,samping'):'kurung'}|0|${UM}`;delete SIMPAN[id];const s=orang(a,a==='L'?(UM?[]:['melayu','samping']):['kurung'],0);delete SIMPAN[id];return s};x.drawImage(p('L'),12,3);x.drawImage(UM?g('GN'):p('P'),40,3);W=W0}
+// one obstacle per part of the card; parts the couple left empty have none
+function bina(D){const P=D.tempat||{},K=c=>[...I('kads').content.children].find(x=>x.dataset.c===c).innerHTML,buat=(k,lv)=>{const e=document.createElement('div');e.className='bhg';e.dataset.k=k;e.innerHTML=(lv?`<p><span class="lv">${lv}</span></p>`:'')+K(k);TT.append(e);return e};
+ const l=[['lopak',['undangan'],9],['ayam',D.tarikh&&['tarikh'],18],['longkang',(P.nama||P.alamat)&&['lokasi'],4],['periuk',(D.aturcara||[]).some(a=>a.acara)&&['aturcara'],24],['bakul',D.pakaian&&D.pakaian.on&&['pakaian'],22],['hadiah',[adaHadiah(D)&&'hadiah',D.salam&&D.salam.on&&'salam'].filter(Boolean),26],['palang',['rsvp'],22],['kucing',['ucapan'],14],['kasut',[],16]].filter((x,i)=>x[1]&&(x[1].length||x[0]==='kasut'));
+ HEN=l.map(([hal,ks,t],i)=>({hal,t,barang:[],el:ks.map((k,j)=>buat(k,j?'':'LEVEL '+(i+1)))}));
+ // the last jump is over the shoes at the door: nothing left to read there but the invitation to jump
+ const br=UM?['sut','gaun','bow','veil','tiara','bunga','cincin']:['melayu','kurung','samping','veil','songkok','bunga','cincin'],n=HEN.length;br.forEach((b,i)=>HEN[Math.min(n-1,Math.floor(i*n/br.length))].barang.push(b));
+ const a=HEN.at(-1);if(a.hal==='kasut'&&!a.el.length){const e=document.createElement('div');e.className='bhg';e.dataset.k='pintu';e.innerHTML=`<p><span class="lv">FINAL LEVEL</span></p><h2 class="tl">${esc(L==='ms'?'Buka kasut dulu!':'Shoes off, please!')}</h2><p>${esc(L==='ms'?'Satu lompatan lagi untuk buka pintu pelamin.':'One more jump to open the door.')}</p>`;TT.append(e);a.el.push(e);a.pintu=1}
+ pintuX=xH(HEN.length-1)+118;AKHIR=['jumpa',(1)&&'galeri',(D.faq||[]).some(f=>f.s)&&'soalan',(D.hubungi||[]).some(c=>c.nama)&&'hubungi',D.doa&&'doa','kaki'].filter(Boolean).map(k=>buat(k));if(I('kaki')&&I('rf'))for(const e of TT.children)penyemak.observe(e)}
+function render(D,media,c){
+ L=D.bahasa==='en'?'en':'ms';T=KATA[L];document.documentElement.lang=L;
+ if(UM){const U=UMUM_T[L];T={...T,...(U.kick?{kick:U.kick}:{}),bism:U.bism,doa:U.doa,penutup:U.penutup,okNo:U.okNo}}
+ const P=D.tempat||{},A=D.lelaki||{},Bp=D.perempuan||{},tuan=D.pihak==='lelaki'?A:Bp,lain=D.pihak==='lelaki'?Bp:A,n1=tuan.panggilan||'…',n2=lain.panggilan||'…',names=`${n1} & ${n2}`;document.title=`${T.kick} ${names}`;
+ let hk='';try{hk=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ').trim()}catch(e){}if(hk.length>=50||PV)hk='';namaT=hk;bina(D);
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(typeof v==='string')e.textContent=v});
+ const isi=(id,v)=>{const e=I(id);if(!e)return;e.textContent=v||'';e.hidden=!v};
+ I('bunyi').setAttribute('aria-label',T.bunyi);I('attG').setAttribute('aria-label',T.rsvp);I('gsX').setAttribute('aria-label',T.tutup);I('wn').placeholder=T.nama;I('wm').placeholder=T.tulisU;I('wn').setAttribute('aria-label',T.nama);I('wm').setAttribute('aria-label',T.ucapanL);
+ const dn=`<span>${esc(n1.toUpperCase())}</span><i>&amp;</i><span>${esc(n2.toUpperCase())}</span>`;I('nama').innerHTML=dn;I('uN').innerHTML=dn;I('akhirN').textContent=names;I('s1').textContent=n1.toUpperCase();I('s2').textContent=n2.toUpperCase();I('jP').textContent=T.dij(hk);isi('bism',T.bism);
+ I('ibp').innerHTML=[D.bapa,D.ibu].filter(Boolean).map(esc).join('<br>&amp; ');I('ibp').hidden=!(D.bapa||D.ibu);isi('inv',T.inv(D.pihak).replace(/ \| /g,'\u00a0| '));
+ const penuhN=p=>{p=pecahNama(p);return `<h3>${esc(p.penuh||p.panggilan||'')}${p.bin?`<br>${esc(p.bin)}`:''}</h3>`};I('cpl').innerHTML=penuhN(tuan)+`<p style="margin:.5rem 0">${esc(T.dengan)}</p>`+penuhN(lain);
+ const s0=toDate(D.tarikh,D.mula),e0=toDate(D.tarikh,D.tamat||D.mula),DT=toDate(D.tarikh),place=[P.nama,...String(P.alamat||'').split('\n')].filter(Boolean).join(', '),q=encodeURIComponent(place);
+ if(DT){I('kB').textContent=L==='ms'?BULAN[DT.getMonth()]:DT.toLocaleDateString('en-GB',{month:'long'});I('kH').textContent=DT.getDate();I('tk2').innerHTML=[dt(D.tarikh,1),UM?'':D.hijrah,[tm(D.mula),tm(D.tamat)].filter(Boolean).join(` ${T.hingga} `)].filter(Boolean).map(esc).join('<br>');
+  const z=n=>String(n).padStart(2,'0'),f=d=>d?`${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}T${z(d.getHours())}${z(d.getMinutes())}00`:'';
+  I('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(T.kick+' '+names)+'&dates='+f(s0)+'/'+f(e0)+'&ctz='+encodeURIComponent(D.zon||'Asia/Kuala_Lumpur')+'&location='+q;
+  const tik=()=>{const n=new Date(),m=Math.max(0,(s0||n)-n);I('cdD').textContent=Math.floor(m/864e5);I('cdH').textContent=Math.floor(m/36e5)%24;I('cdM').textContent=Math.floor(m/6e4)%60;I('cdS').textContent=Math.floor(m/1e3)%60};tik();setInterval(tik,1000)}
+ if(I('pt')){isi('lNama',P.nama);isi('lKaw',P.kawasan);I('lAddr').innerHTML=esc(P.alamat).replace(/\n/g,'<br>');I('waze').href='https://waze.com/ul?q='+q+'&navigate=yes';I('gmapb').href=I('pt').href=/^https:\/\//.test(P.peta||'')?P.peta:'https://www.google.com/maps/search/?api=1&query='+q;petaK();I('pt').setAttribute('aria-label','Google Maps')}
+ if(I('tl'))I('tl').innerHTML=[...(D.aturcara||[])].filter(a=>a.acara).sort((a,b)=>String(a.masa).localeCompare(String(b.masa))).map(a=>`<li><time>${esc(tm(a.masa)).replace(' ','<br>')}</time><div><b>${esc(a.acara)}</b>${a.ket?`<small>${esc(a.ket)}</small>`:''}</div></li>`).join('');
+ if(I('cB')){isi('pkT',D.pakaian.tajuk);isi('pkK',D.pakaian.ket);const w=(D.pakaian.warna||[]).slice(0,10);let ke=0,dah=false;const pakaiB=i=>{ke=i;const x=I('cB').getContext('2d');x.clearRect(0,0,76,40);bajuW(x,hex((w[i]||{}).hex));I('pkW').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+  I('pkW').innerHTML=w.map((x,i)=>`<button type="button" data-i="${i}"><i style="background:${hex(x.hex)}"></i>${esc(x.nama)}</button>`).join('');I('pkW').onclick=e=>{const b=e.target.closest('button');if(b){dah=true;bunyiAc();B.tekan();pakaiB(+b.dataset.i)}};I('cB').hidden=!w.length;if(w.length){pakaiB(0);if(w.length>1&&!tenang)setInterval(()=>{if(!dah&&ap('pakaian').classList.contains('on'))pakaiB((ke+1)%w.length)},1500)}}
+ isi('rBy',D.rsvp&&D.rsvp.akhir?T.rsvpBy(dt(D.rsvp.akhir)):T.rsvpAny);const mx=Math.min(10,Math.max(1,+(D.rsvp&&D.rsvp.maks)||5)),set=n=>{I('rx').textContent=Math.min(mx,Math.max(1,n));I('px0').disabled=pax()<=1;I('px1').disabled=pax()>=mx};set(2);I('px0').onclick=()=>set(pax()-1);I('px1').onclick=()=>set(pax()+1);
+ if(I('kadB')){isi('bk1',D.salam.bank);isi('bk2',D.salam.akaun);isi('bk3',D.salam.nama);I('kadB').hidden=!(D.salam.bank||D.salam.akaun||D.salam.nama);
+  if(media.qr){const im=new Image();im.alt='QR';im.src=media.qr;I('qrBox').replaceChildren(im)}else if(demo)qrContoh();else I('qrK').hidden=true;
+  I('qrNote').hidden=!demo;const acc=String(D.salam.akaun||'').replace(/\s/g,'');I('copyacc').hidden=!acc;
+  I('copyacc').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(acc);b.textContent=T.disalin+' ✓';B.tekan()}catch(err){b.textContent=acc}setTimeout(()=>b.textContent=T.salin,2500)}}
+ if(I('faq'))I('faq').innerHTML=(D.faq||[]).filter(f=>f.s).map(f=>`<details><summary><span>${esc(f.s)}</span></summary><p>${esc(f.j)}</p></details>`).join('');
+ if(I('ct'))I('ct').innerHTML=(D.hubungi||[]).filter(c=>c.nama).map(c=>{const t=waNum(c.tel);return `<div class="ct"><div><b>${esc(c.nama)}</b><span>${[c.peranan,c.tel].filter(Boolean).map(esc).join('<br>')}</span></div>${t?`<div class="dua"><a class="bt isi" href="tel:+${t}">${esc(L==='ms'?'Telefon':'Call')}</a><a class="bt" href="https://wa.me/${t}" target="_blank" rel="noopener">WhatsApp</a></div>`:''}</div>`}).join('');
+ if(I('doaT'))I('doaT').textContent=D.doa;I('semula').onclick=semulaA;
+ GD=adaHadiah(D)?D.hadiah:null;if(GD){I('hdNote').textContent=demo?T.hdDemo:T.hdNota;if(demo)claims={[GD.item[1].id]:{name:L==='en'?'Aunt Long':'Mak Long',at:Date.now()-864e5}};drawGifts();
+  I('gifts').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const x=GD.item.find(i=>i.id===b.dataset.id);if(!x)return;b.dataset.g==='buy'?askGift(x):doneGift(x,mine()[x.id].name)})}}
+const pax=()=>+I('rx').textContent;
+function qrContoh(){let r='',seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280,fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;
+ for(let y=0;y<29;y++)for(let x=0;x<29;x++)if(!((x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20))&&rnd()<.48)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`;
+ I('qrBox').innerHTML=`<svg viewBox="0 0 29 29" fill="#222" shape-rendering="crispEdges" aria-hidden="true">${r+fin(0,0)+fin(22,0)+fin(0,22)}</svg>`}
+
+const col=name=>demo?F.collection(F.db,name):F.collection(F.db,'weddings',slug,name);
+let ready=null;const HNT=new Set();
+let semuaW=false;
+function renderW(l){const n=l.length,tn=semuaW?l:l.slice(0,8);I('wh').innerHTML=tn.map((w,i)=>`<li${HNT.has(w.name+'\n'+w.msg)?' class="sy"':''}><b>${n-i}.</b><div><strong>${esc(w.name)}</strong><p>${esc(w.msg)}</p></div></li>`).join('');I('wl').textContent=n?T.jumlahU(n):T.kosong;I('lama').hidden=tn.length===n;I('lama').textContent=T.lama(n-tn.length);I('lama').onclick=()=>{semuaW=true;renderW(l)}}
+function startData(){if(PV||ready)return;ready=(async()=>{if(!F)F=await firestore();watchGifts();
+ F.onSnapshot(F.query(col('wishes'),F.orderBy('at','desc'),F.limit(200)),s=>renderW(s.docs.map(d=>d.data({serverTimestamps:'estimate'}))),()=>{I('wl').textContent=T.gagalU})})();ready.catch(()=>{ready=null;I('wl').textContent=T.gagalU})}
+let busyW=false,busyR=false;const RK='kr:'+slug;
+const statik=on=>{I('rf').hidden=on;I('rok').hidden=!on};
+function showOk(r,baru){I('rmsg').textContent=r.att==='hadir'?T.okYes(r.name,r.pax):T.okNo(r.name);I('rn').value=r.name||'';I('rp').value=r.phone||'';jawab=r;statik(true);serta(r,!baru);if(!baru)return;getar([40,40,40]);TT.scrollTop=rata?TT.scrollTop:0;if(r.att==='hadir')umumT(r.name);else B.dapat()}
+const umumT=n=>{I('lompat').classList.add('ajak')};
+function pasangBorang(){
+I('wf').addEventListener('submit',async e=>{e.preventDefault();if(busyW)return;const name=I('wn').value.trim(),msg=I('wm').value.trim();I('werr').textContent='';if(!name||!msg){I('werr').textContent=T.errU;return}
+ busyW=true;HNT.add(name.slice(0,60)+'\n'+msg.slice(0,400));try{startData();await ready;await F.addDoc(col('wishes'),{name:name.slice(0,60),msg:msg.slice(0,400),at:F.serverTimestamp()});I('wm').value='';document.activeElement.blur();B.dapat();getar(30);zar(px-9,TY-40,['#e8404f','#f79bb8',EMAS],18)}catch(err){I('werr').textContent=T.errHantar}busyW=false});
+const attIn=()=>$('input[name=att]:checked').value;
+document.querySelectorAll('input[name=att]').forEach(r=>r.addEventListener('change',()=>{I('paxw').hidden=attIn()!=='hadir'}));
+I('redit').onclick=()=>statik(false);
+I('wm').addEventListener('focus',()=>{const r=local(RK);if(!I('wn').value)I('wn').value=(r&&r.name||namaT||'').slice(0,60)});
+I('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;I('rerr').textContent='';const name=I('rn').value.trim();if(!name){I('rerr').textContent=T.errNama;I('rn').focus({preventScroll:true});return}
+ const r={name:name.slice(0,80),phone:I('rp').value.trim().slice(0,20),att:attIn(),pax:attIn()==='hadir'?pax():0};
+ busyR=true;try{startData();await ready;await F.addDoc(col('rsvp'),{...r,at:F.serverTimestamp()});local(RK,r);document.activeElement.blur();if(!I('wn').value)I('wn').value=r.name.slice(0,60);showOk(r,true);}catch(err){I('rerr').textContent=T.errHantar}busyR=false});
+}
+/* ---------- senarai hadiah ---------- */
+const GI={dapur:'<path d="M5 10h14v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M3 10h18M9 6.5c0-1 1.3-2 3-2s3 1 3 2V10H9z"/>',tidur:'<path d="M3 18V8M21 18v-5a3 3 0 0 0-3-3H10v8M3 14h18"/><circle cx="6.5" cy="11" r="1.7"/>',pinggan:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/>',elektrik:'<rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M10 6.5h4"/>',rumah:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',hadiah:'<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7C10 3 6 3 6.5 5.5 7 7 12 7 12 7zM12 7c2-4 6-4 5.5-1.5C17 7 12 7 12 7z"/>'};
+let GD=null,claims={},gUnsub=null,fokusL=null;const GK='kh:'+slug,mine=()=>local(GK)||{};
+const okLink=u=>/^https:\/\/([a-z0-9-]+\.)*(shopee\.com\.my|shp\.ee|shopee\.sg|shopee\.co\.id)\//i.test(String(u||''));
+function drawGifts(){if(!GD)return;const my=mine(),its=GD.item.filter(x=>x.nama),all={...claims};Object.keys(my).forEach(k=>{if(!all[k]||demo)all[k]=my[k]});
+ I('gifts').innerHTML=its.map(x=>{const c=all[x.id],me=!!my[x.id]&&(!claims[x.id]||demo||claims[x.id].name===my[x.id].name);
+  const pic=/^https:\/\//.test(x.gambar||'')?`<img src="${esc(x.gambar)}" alt="" loading="lazy">`:`<svg viewBox="0 0 24 24" aria-hidden="true">${GI[x.ikon]||GI.hadiah}</svg>`;
+  const act=me?`<span class="tag2">✓ ${esc(T.hdSaya)}</span><button class="bt" type="button" data-g="see" data-id="${esc(x.id)}">${esc(T.hdAlamat)}</button>`:c?`<span class="tag2">✓ ${esc(T.hdOleh(c.name))}</span>`
+   :`<button class="bt isi" type="button" data-g="buy" data-id="${esc(x.id)}">${esc(T.hdBeli)}</button>${okLink(x.link)?`<a class="bt" href="${esc(x.link)}" target="_blank" rel="noopener">Shopee</a>`:''}`;
+  return `<div class="gift${c?' taken':''}">${pic}<div><b>${esc(x.nama)}</b>${x.harga?`<small>${esc(x.harga)}</small>`:''}</div><div class="act">${act}</div></div>`}).join('');
+ I('hdNote').textContent=its.every(x=>all[x.id])&&!its.some(x=>my[x.id])?T.hdSemua:demo?T.hdDemo:T.hdNota}
+function openSheet(h){if(I('gSheet').hidden)fokusL=document.activeElement;I('gsB').innerHTML=h;const g=I('gSheet');g.hidden=false;requestAnimationFrame(()=>g.classList.add('show'));I('gsX').focus({preventScroll:true})}
+function closeSheet(){const g=I('gSheet');g.classList.remove('show');setTimeout(()=>{g.hidden=true;I('gsB').innerHTML='';if(fokusL&&fokusL.isConnected)fokusL.focus({preventScroll:true})},260)}
+I('gsX').onclick=closeSheet;I('gSheet').onclick=e=>{if(e.target.id==='gSheet')closeSheet()};addEventListener('keydown',e=>{if(e.key==='Escape'&&!I('gSheet').hidden)closeSheet()});
+function askGift(x){const r=local(RK);openSheet(`<h3 id="gsT">${T.hdQ(esc(x.nama))}</h3><p class="kecil" style="margin-bottom:14px">${esc(T.hdQs)}</p><form id="gf" novalidate><label class="medan"><b>${esc(T.nama)}</b><input id="gn" maxlength="60" autocomplete="name" value="${esc((r&&r.name||'').slice(0,60))}"></label><p class="err" id="gerr" role="alert"></p><button class="bt isi">${esc(T.hdTempah)}</button></form>`);
+ setTimeout(()=>I('gn')&&I('gn').focus(),320);
+ I('gf').addEventListener('submit',async e=>{e.preventDefault();const n=I('gn').value.trim().slice(0,60),btn=e.target.querySelector('button');if(!n){I('gerr').textContent=T.hdNamaE;return}btn.disabled=true;
+  if(!demo){const ref=()=>F.doc(F.db,'weddings',slug,'hadiah',x.id);try{startData();await ready;await F.setDoc(ref(),{name:n,at:F.serverTimestamp()})}
+   catch(err){let ada=!!claims[x.id];if(!ada)try{ada=(await F.getDoc(ref())).exists()}catch(e2){}I('gerr').textContent=ada?T.hdAmbil:T.errHantar;btn.disabled=false;return}}
+  const my=mine();my[x.id]={name:n,at:Date.now()};local(GK,my);drawGifts();doneGift(x,n)})}
+function doneGift(x,n){const addr=[GD.penerima,GD.tel,GD.alamat].filter(Boolean).join('\n'),batal=demo||Date.now()-((mine()[x.id]||{}).at||0)<15*6e4;
+ openSheet(`<h3 id="gsT">${esc(T.hdTq(n))}</h3><p class="kecil">${esc(x.nama)}${x.harga?' · '+esc(x.harga):''}</p><ol>${T.hdLangkah.map(t=>`<li>${t}</li>`).join('')}</ol><div class="addr"><small>${esc(T.hdPenerima)}</small>${esc(addr)}</div><div class="pil"><button class="bt" type="button" id="gCopy">${esc(T.hdSalinA)}</button>${okLink(x.link)?`<a class="bt isi" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(T.hdShopee)}</a>`:''}</div>${batal?`<button class="lk" type="button" id="gCancel">${esc(T.hdBatal)}</button>`:''}`);
+ I('gCopy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(addr);b.textContent=T.hdDisalin+' ✓'}catch(err){b.textContent='…'}setTimeout(()=>b.textContent=T.hdSalinA,2500)};
+ if(batal)I('gCancel').onclick=async e=>{const b=e.currentTarget;b.disabled=true;if(!demo){try{startData();await ready;await F.deleteDoc(F.doc(F.db,'weddings',slug,'hadiah',x.id))}catch(err){b.textContent=T.errHantar;b.disabled=false;return}}
+  const my=mine();delete my[x.id];local(GK,my);drawGifts();closeSheet()}}
+function watchGifts(){if(demo||!GD||gUnsub)return;gUnsub=F.onSnapshot(F.collection(F.db,'weddings',slug,'hadiah'),s=>{claims={};s.docs.forEach(d=>{const v=d.data({serverTimestamps:'estimate'});claims[d.id]={name:v.name,at:msOf(v.at)}});drawGifts()},()=>{})}
+
+
+
+
+
+/* ---------- mula ---------- */
+(async()=>{
+ let c=null;try{c=await loadCard()}catch(e){}
+ if(!c||c.blocked){I('load').innerHTML=`<p>${KATA.ms.tiada}<br><small>${KATA.en.tiada}</small></p>`;return}
+ const D=c.d,media=c.media||{};UM=bukanMuslim(D);warnai(temaNo('arcade',D.tema)-1);render(D,media,c);pasangBorang();hashtag(D,L==='en');galeriBtn(c,slug,L==='en');
+ const ga=document.querySelector('#trgal a');if(ga){I('gmbB').href=ga.href;I('gmbB').target=ga.target}else ap('galeri').dataset.off='';
+ if(c.status!=='aktif'&&!PV){I('draft').textContent=T.draf;I('draft').hidden=false}
+ if(demo){const l=I('lang'),q=new URLSearchParams(location.search);q.set('lang',L==='en'?'ms':'en');l.hidden=false;l.textContent=L==='en'?'BM':'EN';l.href='?'+q+location.hash;l.setAttribute('aria-label',L==='en'?'Bahasa Melayu':'English')}
+ // the 8-bit tune is this design's own song; a couple who picked another keeps theirs
+ const tr=PV?['','']:laguSendiri(D,demo)||(demo||!D.lagu||D.lagu==='its-you'?null:songFor(D.lagu,'its-you',demo));if(tr){cip8=false;if(tr[1]){lagu=new Audio(tr[1]);lagu.loop=true;lagu.preload='none'}}
+ ikut=[{j:'oyen'}];const saved=PV?null:local(RK);if(saved)showOk(saved);susun();
+ await Promise.race([Promise.all([document.fonts.load('16px "Press Start 2P"'),document.fonts.load('8px "Press Start 2P"')]),tidur(5000)]);
+ const x=I('cL').getContext('2d');x.fillStyle=W.at;[[5,0,1],[4,1,3],[3,2,5],[2,3,7],[1,4,9],[4,5,3],[4,6,3],[4,7,3]].forEach(([a,b,w])=>x.fillRect(a,b,w,1));
+ ukur();muat(I('nama'));let lb=innerWidth,ti=innerHeight;addEventListener('resize',()=>{const taip=/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'');if(innerWidth===lb&&taip)return;lb=innerWidth;ukur();muat(I('nama'));if(PP.classList.contains('on'))muat(I('uN'))});
+ const sy=I('cSy').getContext('2d');let sf=0;const pusing=()=>{sy.clearRect(0,0,20,20);sy.drawImage(syiling(sf%4),0,0);sf++};pusing();if(!tenang)setInterval(()=>{if(mod==='tajuk')pusing()},190);
+ if(c.status!=='aktif'&&!PV)drafMode(L==='en');I('load').classList.add('done');setMod('tajuk');requestAnimationFrame(gelung);
+ if(PV){['nama','jP'].forEach(i=>I(i).classList.add('on'));return pvReady(k=>{const m=k==='muka';if(m){tutup();rata=false;di=0;px=0;pakai=[];HEN.forEach(h=>h.dah=0);ikut=[{j:'oyen'}];susun();bukaP=0;sauh=.56;setMod('tajuk');I('mula').hidden=false;I('terus').hidden=false;return}if(!rata){I('mula').hidden=true;I('terus').hidden=true;ratakan()}const e=ap(k);if(e&&!tutupKad(e))TT.scrollTop=Math.max(0,e.offsetTop)})}
+ pembuka();
+ menuKad(D,{en:L==='en',z:40,kiri:'var(--tepi)',bawah:'var(--alas)',ada:k=>!!ap(k)&&!tutupKad(ap(k)),warna:{b:'var(--k)',t:'var(--d)',k:'var(--k)',d:'var(--d)'},css:'#trm{font-family:"Press Start 2P",monospace;font-size:12px}#trmB{border-radius:0;font-size:11.5px;padding:0 12px;box-shadow:4px 0 var(--g),-4px 0 var(--g),0 4px var(--g),0 -4px var(--g);margin-left:4px}#trmB svg{shape-rendering:crispEdges}#trmP>div{border-radius:0;border-top:4px solid var(--g)}#trm .trm-th{font-size:15px}#trm li button,#trm .trm-tb a,#trm small{font-size:11.5px;line-height:1.6}#trm .trm-tdua button{border-radius:0;font-size:11.5px;background:var(--a);color:var(--at)}#trm .trm-tb a{border-radius:0;border-color:var(--g)}#trm .trm-tb a.trm-ti{background:var(--a);color:var(--at)}#trm .trm-tn{font-size:13px;line-height:1.7}',ke:(el,k)=>ke(k)});
+})();
+</script>
+</body>
+</html>

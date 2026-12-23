@@ -275,7 +275,7 @@ async function editForm(slug,D,setT,st){
       PIRING_DEF.map((d0,i)=>{const c=P[i]&&P[i].pid?P[i]:null;return slotHTML(c,'p'+i,`Piring ${['I','II','III'][i]}`,d0.t)+(c?`<label>Tajuk lagu<input data-pt="${i}" data-k="t" maxlength="40" value="${esc(c.t||'')}"></label><label>Keterangan ringkas<input data-pt="${i}" data-k="s" maxlength="30" placeholder="cth. Lagu kami" value="${esc(c.s||'')}"></label>`:'')}).join('')}
     const c=D.laguSendiri&&D.laguSendiri.pid?D.laguSendiri:null;
     return `<div class="full"><span class="hint">${laguHint}</span></div>`+slotHTML(c,'s','Lagu anda sendiri','')+
-      fieldHTML(F_('lagu',c?'Muzik latar (tidak digunakan selagi ada lagu sendiri)':'Muzik latar (jika tiada lagu sendiri)','select',{opts:Object.entries(MUSIC).map(([k,v])=>[k,v[0]])}),get(D,'lagu'),'data-p="lagu"')};
+      fieldHTML(F_('lagu',c?'Muzik latar (tidak digunakan selagi ada lagu sendiri)':'Muzik latar (jika tiada lagu sendiri)','select',{opts:Object.entries(MUSIC).map(([k,v])=>[k,k==='its-you'&&window.__tplNow==='arcade'?'Muzik game 8-bit (asal)':v[0]])}),get(D,'lagu'),'data-p="lagu"')};
   const buangNanti=[];
   const naikLagu=async(key,file,st)=>{
     if(file.size>10*1024*1024)throw new Error('Fail terlalu besar. Maksimum 10MB.');
