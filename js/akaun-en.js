@@ -106,7 +106,7 @@ const D={
   // form sections
   'Pengantin':'Couple','Tuan rumah':'Hosts','Tarikh dan masa':'Date and time','Tempat':'Venue','Aturcara':'Programme','Kod pakaian':'Dress code','Gambar':'Photo',
   'Salam kaut':'Money gift','Senarai hadiah (Shopee)':'Gift list (Shopee)','Hubungi':'Contacts','Soalan lazim':'FAQ','Doa dan muzik':'Prayer and music',
-  'Warna tema':'Theme colour','Warna dikunci selepas kad aktif.':'The colour is locked once the card is active.',
+  'Warna tema':'Theme colour','Bahasa kad':'Card language','Bahasa yang tetamu nampak dalam kad. Ayat yang anda tulis sendiri tidak berubah.':'The language your guests see on the card. Anything you wrote yourself stays as it is.','Warna dikunci selepas kad aktif.':'The colour is locked once the card is active.',
   'Pilih satu warna. Boleh ditukar selagi kad masih draf; selepas bayar dan aktif, warna tidak boleh ditukar.':"Pick one colour. You can change it while the card is a draft; after payment and activation it can't be changed.",
   'Link kad tidak berubah. Tekan Simpan, kemudian Pratonton untuk melihat.':"The card link stays the same. Tap Save, then Preview to see it.",
   'Majlis ini di pihak':'This reception is hosted by the','Pengantin perempuan ("puteri kami")':"Bride's family (\"our daughter\")",'Pengantin lelaki ("putera kami")':"Groom's family (\"our son\")",

@@ -43,7 +43,7 @@ export const BRAND='Titik Rintik Creation';
  if(['','index','kad','contoh','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','group','arcade','jodoh','emboss'].includes(seg))
   try{['kr','kr:contoh','kh:contoh'].forEach(k=>localStorage.removeItem(k))}catch(e){}}
 export const RESERVED=['akaun','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','group','arcade','jodoh','emboss','terma','soalan-lazim','hubungi','info','refund','privasi','galeri','g'];
-export const MUSIC={'its-you':["It's You (piano)",'/muzik/its-you.mp3'],'magical-mystery':['Magical Mystery','/muzik/magical-mystery.mp3'],'senja-sudut-kota':['Senja Sudut Kota (Samuel Cipta)','/muzik/senja-sudut-kota.mp3'],'selamat-pengantin-baru':['Selamat Pengantin Baru (Saloma)','/muzik/selamat-pengantin-baru.mp3'],'cinta-luar-biasa':['Cinta Luar Biasa (cover piano)','/muzik/cinta-luar-biasa.mp3'],'tiada':['Tiada muzik','']};
+export const MUSIC={'nak-dara-rindu':['Nak Dara Rindu (instrumental)','/muzik/nak-dara-rindu.mp3'],'its-you':["It's You (piano)",'/muzik/its-you.mp3'],'magical-mystery':['Magical Mystery','/muzik/magical-mystery.mp3'],'senja-sudut-kota':['Senja Sudut Kota (Samuel Cipta)','/muzik/senja-sudut-kota.mp3'],'selamat-pengantin-baru':['Selamat Pengantin Baru (Saloma)','/muzik/selamat-pengantin-baru.mp3'],'cinta-luar-biasa':['Cinta Luar Biasa (cover piano)','/muzik/cinta-luar-biasa.mp3'],'tiada':['Tiada muzik','']};
 // a template's own song: the demo always plays it; a card keeps the song its owner chose, unless that is still the form's default
 // A song the couple uploaded (Cloudinary only), as [name, url]; null when there is none
 export const awanUrl=u=>/^https:\/\/res\.cloudinary\.com\//.test(String(u||''));
@@ -101,7 +101,7 @@ export const DEMO={
   tempat:{nama:'Dewan Taman Rimba',kawasan:'Hulu Langat',alamat:'Lot 12, Jalan Hutan Lipur,\n43100 Hulu Langat, Selangor',peta:''},
   aturcara:[{masa:'11:00',acara:'Ketibaan Tetamu',ket:'Jamuan makan bermula',ikon:'people'},{masa:'12:30',acara:'Ketibaan Pengantin',ket:'Diiringi paluan kompang',ikon:'ring'},{masa:'13:00',acara:'Majlis Bersanding',ket:'Merenjis & doa selamat',ikon:'crown'},{masa:'14:00',acara:'Sesi Bergambar',ket:'Bersama keluarga & sahabat',ikon:'cam'},{masa:'16:00',acara:'Majlis Bersurai',ket:'Terima kasih atas kehadiran',ikon:'heart'}],
   rsvp:{akhir:'2027-03-01',maks:5},
-  pakaian:{on:true,tajuk:'',ket:'Kami amat menghargai jika tetamu dapat memadankan busana dengan palet lembut ini.',warna:[{hex:'#56622c',nama:'Zaitun'},{hex:'#6a1729',nama:'Anggur'},{hex:'#a4505f',nama:'Mawar'},{hex:'#dcb8ad',nama:'Blush'},{hex:'#ece0c8',nama:'Krim'}]},
+  pakaian:{on:true,tajuk:'',ket:'Kami amat menghargai jika tetamu dapat memadankan busana dengan palet lembut ini.',warna:[{hex:'#56622c',nama:'Zaitun'},{hex:'#a4505f',nama:'Mawar'},{hex:'#ece0c8',nama:'Krim'}]},
   hubungi:[{nama:'Encik Hakim',peranan:'Bapa pengantin perempuan',tel:'012-345 6789'},{nama:'Puan Salmah',peranan:'Ibu pengantin perempuan',tel:'013-987 6543'},{nama:'Aiman',peranan:'Abang pengantin',tel:'017-123 4567'}],
   salam:{on:true,bank:'Maybank',akaun:'1234 5678 9012',nama:'Nadia binti Hakim'},
   hadiah:{on:true,penerima:'Nadia Hakim',tel:'012-345 6789',alamat:'No. 8, Jalan Melur 3,\nTaman Seri Melur,\n43000 Kajang, Selangor',item:[{id:'h1',nama:'Periuk nasi 1.8L',harga:'± RM 229',ikon:'dapur',link:'https://shopee.com.my/search?keyword=periuk%20nasi%201.8L',gambar:''},{id:'h2',nama:'Set cadar king',harga:'± RM 159',ikon:'tidur',link:'https://shopee.com.my/search?keyword=set%20cadar%20king',gambar:''},{id:'h3',nama:'Set pinggan mangkuk 24 keping',harga:'± RM 189',ikon:'pinggan',link:'https://shopee.com.my/search?keyword=set%20pinggan%20mangkuk',gambar:''},{id:'h4',nama:'Air fryer 5L',harga:'± RM 259',ikon:'elektrik',link:'https://shopee.com.my/search?keyword=air%20fryer%205L',gambar:''},{id:'h5',nama:'Vakum tanpa wayar',harga:'± RM 299',ikon:'rumah',link:'https://shopee.com.my/search?keyword=vacuum%20cordless',gambar:''}]},
@@ -131,6 +131,22 @@ export const BLANK=()=>{const d=JSON.parse(JSON.stringify(DEMO));
   d.lelaki={panggilan:'',penuh:'',bin:''};d.perempuan={panggilan:'',penuh:'',bin:''};d.bapa='';d.ibu='';d.tarikh='';d.hijrah='';
   d.tempat={nama:'',kawasan:'',alamat:'',peta:''};d.hubungi=[{nama:'',peranan:'',tel:''}];d.salam={on:false,bank:'',akaun:'',nama:''};d.hadiah={on:false,penerima:'',tel:'',alamat:'',item:[]};d.rsvp={akhir:'',maks:5};
   d.faq=d.faq.slice(1,3);return d};
+
+// The sample wording in both languages. Switching the card's language swaps only the lines the couple has not changed.
+export const DOA_UMUM_EN='May this union be filled with love, patience and happiness, and may the couple always complete each other, all their lives.';
+const CONTOH=()=>[
+ ['Ketibaan Tetamu','Guests Arrive'],['Jamuan makan bermula','Lunch is served'],['Ketibaan Pengantin','Arrival of the Couple'],['Diiringi paluan kompang','With the kompang procession'],
+ ['Majlis Bersanding','Bersanding Ceremony'],['Merenjis & doa selamat','Blessings and prayers'],['Bersanding & ucapan restu','Blessings and good wishes'],['Sesi Bergambar','Photo Session'],['Bersama keluarga & sahabat','With family and friends'],
+ ['Majlis Bersurai','Farewell'],['Terima kasih atas kehadiran','Thank you for coming'],
+ [DEMO.pakaian.ket,'We would love our guests to dress in this soft palette.'],['Zaitun','Olive'],['Anggur','Wine'],['Mawar','Rose'],['Krim','Cream'],
+ ['Pukul berapa sebaiknya saya tiba?','What time should I arrive?'],[DEMO.faq[0].j,'Lunch starts at 11:00 AM. The couple will arrive at about 12:30 PM.'],
+ [DEMO.faq[1].s,'Is parking available?'],[DEMO.faq[1].j,'Yes, inside the hall grounds. Space is limited, so please share rides if you can.'],
+ [DEMO.faq[2].s,'Can I bring my children?'],[DEMO.faq[2].j,'Of course. Please include them in your number of guests when you reply.'],
+ [DEMO.doa,'May this union be blessed with love, patience and joy, and may the couple grow together in faith and kindness for all their days.'],[DOA_UMUM,DOA_UMUM_EN]];
+export const tukarBahasa=(d,en)=>{const m=new Map(CONTOH().map(([a,b])=>en?[a,b]:[b,a])),g=(o,k)=>{if(o&&m.has(o[k]))o[k]=m.get(o[k])};
+  (d.aturcara||[]).forEach(a=>{g(a,'acara');g(a,'ket')});g(d.pakaian,'ket');((d.pakaian||{}).warna||[]).forEach(w=>g(w,'nama'));(d.faq||[]).forEach(q=>{g(q,'s');g(q,'j')});g(d,'doa');
+  if(Array.isArray(d.geng))[false,true].forEach(b=>{if(JSON.stringify(d.geng)===JSON.stringify(gengAsal(!en,b)))d.geng=gengAsal(en,b)});
+  d.bahasa=en?'en':'ms';return d};
 
 // One full-name field ("Irfan bin Zulkifli"). Designs that print a small "BIN …" line split it here.
 // Old cards that saved the bin part separately are left as they are.

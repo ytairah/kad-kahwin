@@ -203,6 +203,23 @@ footer small{display:block;margin-top:14px;color:var(--mute);font-size:12px}
 .incl li::before{content:"";display:inline-block;width:6px;height:9px;margin-right:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--blue2);transform:translateY(-1px)}
 .sact{display:flex;gap:10px;flex-wrap:wrap}
 .sact .btn{flex:1 1 auto;justify-content:center}
+.promo i,.tikh i{animation:kelip 1.1s ease-in-out infinite}
+@keyframes kelip{50%{opacity:.15}}
+.tik{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:stretch;height:calc(46px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--maroon);color:#fff;text-decoration:none;font-size:15px;overflow:hidden;box-shadow:0 -6px 20px -8px rgba(40,10,18,.45)}
+.tik[hidden]{display:none}
+.tikh{flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;background:#f6d77c;color:#4a0f1c;font-weight:600;position:relative;z-index:1}
+.tikh i{width:9px;height:9px;border-radius:50%;background:#c4162f}
+.tikw{flex:1;overflow:hidden;display:flex;align-items:center}
+.tikt{display:flex;white-space:nowrap;will-change:transform;animation:tikjalan 26s linear infinite}
+.tikt>span{display:flex;flex:none}
+.tikt em{font-style:normal;padding:0 18px;position:relative}
+.tikt em::after{content:"";position:absolute;right:-2px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#f6d77c}
+.tikt s{opacity:.7;margin-left:4px}
+@keyframes tikjalan{to{transform:translateX(-50%)}}
+.tik:hover .tikt{animation-play-state:paused}
+body.adatik{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
+.habis .promo,.habis .tik,.habis .pn .pl{display:none}.habis .price b{display:none}.habis .price s{text-decoration:none;color:inherit;opacity:1;font-weight:600}
+@media (prefers-reduced-motion:reduce){.tikt{animation:none!important}.tikw{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -236,7 +253,7 @@ footer small{display:block;margin-top:14px;color:var(--mute);font-size:12px}
     <div>
       <p class="mono kick" style="margin:0"><span data-lang="en">The collection</span><span data-lang="ms">Koleksi</span></p>
       <h2><span data-lang="en">Pick your <span class="serif">invitation</span></span><span data-lang="ms">Pilih <span class="serif">kad jemputan</span> anda</span></h2>
-      <p><span data-lang="en">Tap any design to see it up close, then try the live demo exactly as your guests will.</span><span data-lang="ms">Tekan mana-mana reka bentuk untuk lihat dengan dekat, kemudian cuba demonya sama seperti tetamu anda.</span></p>
+      <p><span data-lang="en">Tap any design to see it up close, then try the live demo exactly as your guests will.</span><span data-lang="ms">Tekan reka bentuk yang anda suka untuk tengok lebih dekat. Lepas itu, cuba demonya dan rasa sendiri apa yang tetamu anda bakal alami.</span></p>
     </div>
     <span class="promo"><i></i><span data-lang="en">Launch price · first 20 couples or until 31 Jan 2027</span><span data-lang="ms">Harga pelancaran · 20 pasangan pertama atau sehingga 31 Jan 2027</span></span>
   </div>
@@ -310,6 +327,9 @@ footer small{display:block;margin-top:14px;color:var(--mute);font-size:12px}
   <small>© 2026 Titik Rintik Creation (KT0603774-U)</small>
 </footer>
 
+<!-- the running launch-price line; it hides itself when the promo is over -->
+<a class="tik" id="tik" href="#designs" hidden><b class="tikh"><i></i><span data-lang="en">Launch price</span><span data-lang="ms">Harga pelancaran</span></b><span class="tikw"><span class="tikt" id="tikt"></span></span></a>
+
 <div id="ov" hidden>
   <div class="bg" id="ovBg"></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sN">
@@ -321,43 +341,43 @@ footer small{display:block;margin-top:14px;color:var(--mute);font-size:12px}
 
 <script>
 const T=[
- {k:'klasik',n:'Klasik',c:'#8C2A3B',cat:['classic'],b:[],p:[49,59],
+ {k:'klasik',n:'Klasik',c:'#8C2A3B',cat:['classic'],b:[],p:[29,49],
   en:'A wax-sealed envelope and a lace card. Traditional, calm and elegant.',ms:'Sampul berlilin dan kad berenda. Tradisional, tenang dan elegan.',
   tags:{en:['Wax seal','Lace','Elegant'],ms:['Cop lilin','Renda','Elegan']}},
- {k:'melur',n:'Melur',c:'#4A6DA4',cat:['classic'],b:['new'],p:[49,59],
+ {k:'melur',n:'Melur',c:'#4A6DA4',cat:['classic'],b:['new'],p:[29,49],
   en:'A flower-lined envelope with a wax seal. The names are written slowly, as if by an unseen pen.',ms:'Sampul berlapik bunga dengan cop lilin. Nama pengantin ditulis perlahan, macam ada pen yang tak nampak.',
   tags:{en:['Handwritten names','Wax seal','Fresh flowers'],ms:['Tulisan tangan','Cop lilin','Bunga segar']}},
- {k:'kereta',n:'Kereta Pengantin',c:'#B7C2A5',cat:['classic'],b:['new'],p:[49,59],
+ {k:'kereta',n:'Kereta Pengantin',c:'#B7C2A5',cat:['classic'],b:['new'],p:[29,49],
   en:'A vintage wedding car drives across the card, trailing a ribbon from page to page. Your own photos go in the polaroids.',ms:'Kereta pengantin klasik lalu atas kad, menarik reben dari helaian ke helaian. Gambar anda dalam polaroid.',
   tags:{en:['Wedding car','Polaroid photos','Satin ribbon'],ms:['Kereta pengantin','Gambar polaroid','Reben satin']}},
- {k:'batik',n:'Batik',c:'#015258',cat:['classic'],b:['new'],p:[49,59],
+ {k:'batik',n:'Batik',c:'#015258',cat:['classic'],b:['new'],p:[29,49],
   en:'Batik flowers part from the middle, then your names appear slowly in Jawi script, with Rumi underneath.',ms:'Bunga batik terbuka dari tengah, kemudian nama pengantin keluar perlahan dalam tulisan Jawi, dengan Rumi di bawahnya.',
-  tags:{en:['Batik sarong','Names in Jawi','9 colours'],ms:['Batik sarung','Nama Jawi','9 warna']}},
- {k:'piring',n:'Piring Hitam',c:'#E4AA30',cat:['interactive','music'],b:['music'],p:[69,89],
+  tags:{en:['Batik sarong','Names in Jawi','8 colours'],ms:['Batik sarung','Nama Jawi','8 warna']}},
+ {k:'piring',n:'Piring Hitam',c:'#E4AA30',cat:['interactive','music'],b:['music'],p:[59,79],
   en:'Your invitation as a vinyl record. Every track is one part of the day.',ms:'Jemputan dalam bentuk piring hitam. Setiap trek satu bahagian majlis.',
   tags:{en:['Vinyl','Tracks','Moody'],ms:['Muzik','Trek','Gelap']}},
- {k:'jalan',n:'Jalan',c:'#8FAA86',cat:['interactive'],b:[],p:[69,89],
+ {k:'jalan',n:'Jalan',c:'#8FAA86',cat:['interactive'],b:[],p:[59,79],
   en:'Guests help the groom knock on the door, then follow the car to the venue.',ms:'Tetamu bantu pengantin ketuk pintu, kemudian ikut kereta ke majlis.',
   tags:{en:['Door knock','Road trip','Gift list'],ms:['Ketuk pintu','Perjalanan','Hadiah Shopee']}},
- {k:'surat',sorok:1,n:'Surat',c:'#3D6CB4',cat:['interactive'],b:['new'],p:[69,89],
+ {k:'surat',sorok:1,n:'Surat',c:'#3D6CB4',cat:['interactive'],b:['new'],p:[59,79],
   en:'A postman arrives at the gate with your invitation in a letter.',ms:'Posmen datang ke depan rumah membawa sepucuk surat jemputan.',
   tags:{en:['Postman','Pull ribbon','Page turn'],ms:['Posmen','Tarik pita','Selak halaman']}},
- {k:'bonceng',n:'Bonceng',c:'#EE93B6',cat:['interactive'],b:['new'],p:[69,89],
+ {k:'bonceng',n:'Bonceng',c:'#EE93B6',cat:['interactive'],b:['new'],p:[59,79],
   en:'The couple rides a decorated kapcai, and the road moves as guests scroll.',ms:'Pengantin naik kapcai berhias. Jalan bergerak mengikut tatal skrin.',
   tags:{en:['Kapcai','Scroll','Playful'],ms:['Kapcai','Tatal','Ceria']}},
- {k:'taip',n:'Typewriter',c:'#A7BEE3',cat:['interactive'],b:['new'],p:[69,89],
+ {k:'taip',n:'Typewriter',c:'#A7BEE3',cat:['interactive'],b:['new'],p:[59,79],
   en:'Guests tap to help the couple type their letter. Map, RSVP and gifts are right on the paper.',ms:'Tetamu tekan skrin untuk tolong pengantin taip surat. Peta, RSVP dan hadiah terus atas kertas.',
   tags:{en:['Typewriter','Tap to type','Letter'],ms:['Mesin taip','Tekan & taip','Surat']}},
- {k:'taman',n:'Secret Garden',c:'#E3A3A8',cat:['interactive'],b:['new'],p:[69,89],
+ {k:'taman',n:'Secret Garden',c:'#E3A3A8',cat:['interactive'],b:['new'],p:[59,79],
   en:'Guests open the gate and walk through a painted rose garden to the wedding dais. Every touch grows a flower.',ms:'Tetamu buka pagar dan berjalan dalam taman mawar sampai ke pelamin. Setiap sentuhan menumbuhkan bunga.',
   tags:{en:['Rose garden','Walk to the dais','Touch to bloom'],ms:['Taman mawar','Jalan ke pelamin','Sentuh & kembang']}},
- {k:'telefon',n:'Telefon Pengantin',c:'#8B729C',cat:['interactive','music'],b:['new'],p:[69,89],
+ {k:'telefon',n:'Telefon Pengantin',c:'#8B729C',cat:['interactive','music'],b:['new'],p:[59,79],
   en:"A guest's screen turns into the couple's own phone. They swipe to unlock, and every app is one part of the day.",ms:'Skrin tetamu bertukar jadi telefon pengantin. Leret untuk buka, dan setiap app satu bahagian majlis.',
   tags:{en:['Lock screen','Apps','8 colours'],ms:['Lock screen','App','8 warna']}},
- {k:'group',n:'Group Chat',c:'#2f5d3a',cat:['interactive','music'],b:['new'],p:[69,89],
+ {k:'group',n:'Group Chat',c:'#2f5d3a',cat:['interactive','music'],b:['new'],p:[59,79],
   en:'Guests are added to the family group chat. They tap to ask, and the couple reply with the date, the map and the dress code.',ms:'Tetamu ditambah ke dalam group chat keluarga. Tekan untuk tanya, pengantin balas dengan tarikh, peta dan kod pakaian.',
   tags:{en:['Family chat','Cat stickers','Your own gang'],ms:['Chat keluarga','Sticker kucing','Geng sendiri']}},
- {k:'arcade',n:'Arcade Love Game',c:'#4fa8e0',cat:['interactive','music'],b:['new'],p:[69,89],
+ {k:'arcade',n:'Arcade Love Game',c:'#4fa8e0',cat:['interactive','music'],b:['new'],p:[59,79],
   en:'Insert a coin and help the couple jump all the way to the wedding dais. Guests who say yes run along with them.',ms:'Masukkan coin, bantu pengantin melompat sampai ke pelamin. Tetamu yang sudi hadir ikut berlari sekali.',
   tags:{en:['Retro pixel','Jump to the dais','8-bit music'],ms:['Pixel retro','Lompat ke pelamin','Muzik 8-bit']}}
 ].filter(t=>!t.sorok);
@@ -391,10 +411,22 @@ if(!reduce){const live=new Set();
   document.querySelectorAll('#grid .scr').forEach(s=>io.observe(s));
   let tick=0;setInterval(()=>{tick++;[...live].forEach((s,i)=>{if((tick+i)%2)return;const im=[...s.children],c=im.findIndex(x=>x.classList.contains('on'));im[c].classList.remove('on');im[(c+1)%im.length].classList.add('on')})},1500)}
 
+// ---- the running line: real prices, real days left, and how many launch slots remain once the shop knows
+(()=>{const akhir=Date.parse('2027-02-01T00:00:00+08:00'),H=document.documentElement;
+  const isi=baki=>{const h=Math.ceil((akhir-Date.now())/864e5),e=(en,ms)=>`<em>${L(en,ms)}</em>`;
+    const x=e('Classic cards <b>RM29</b><s>RM49</s>','Kad Klasik <b>RM29</b><s>RM49</s>')+e('Interactive cards <b>RM59</b><s>RM79</s>','Kad Interaktif <b>RM59</b><s>RM79</s>')+
+      (baki<20?e(`Only <b>${baki}</b> launch slots left`,`Tinggal <b>${baki}</b> slot harga pelancaran`):e('For the first <b>20 couples</b> only','Untuk <b>20 pasangan pertama</b> sahaja'))+
+      e(h>1?`<b>${h} days</b> left, ends 31 Jan 2027`:'<b>Last day</b> today',h>1?`Tinggal <b>${h} hari</b> lagi, tamat 31 Jan 2027`:'<b>Hari terakhir</b> hari ini')+e('Get yours before the price goes up','Tempah sebelum harga naik');
+    $('tikt').innerHTML=`<span>${x}</span><span aria-hidden="true">${x}</span>`};
+  const habis=()=>{H.classList.add('habis');$('tik').hidden=true;document.body.classList.remove('adatik')};
+  if(Date.now()>=akhir)return habis();
+  isi(20);$('tik').hidden=false;document.body.classList.add('adatik');
+  fetch('/api/harga').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.klasik)return;if(!j.klasik.promo)return habis();if(j.bakiPromo<20)isi(j.bakiPromo)}).catch(()=>{})})();
+
 // ---- compare
 $('cmp').innerHTML=(()=>{const y='<span class="yes">●</span>',n='<span class="no">—</span>';
   const rows=[[L('Wax-seal envelope opening','Pembukaan sampul cop lilin'),y,n],[L('Guests take part in the story','Tetamu terlibat dalam cerita'),n,y],[L('RSVP & guest list','RSVP & senarai tetamu'),y,y],[L('Live wishes','Ucapan secara langsung'),y,y],[L('Maps, music & countdown','Peta, muzik & kiraan detik'),y,y],[L('Online until 4 months after','Aktif hingga 4 bulan selepas majlis'),y,y]];
-  return `<div class="h"></div><div class="h c"><b>${L('Classic','Klasik')}</b><span class="price"><b>RM49</b><s>RM59</s></span></div><div class="h c alt"><b>${L('Interactive','Interaktif')}</b><span class="price"><b>RM69</b><s>RM89</s></span></div>`+
+  return `<div class="h"></div><div class="h c"><b>${L('Classic','Klasik')}</b><span class="price"><b>RM29</b><s>RM49</s></span></div><div class="h c alt"><b>${L('Interactive','Interaktif')}</b><span class="price"><b>RM59</b><s>RM79</s></span></div>`+
   rows.map(([a,b,c])=>`<div>${a}</div><div class="c">${b}</div><div class="c alt">${c}</div>`).join('')})();
 
 // ---- product sheet
@@ -403,7 +435,7 @@ function openT(k,push=true){const t=T.find(x=>x.k===k);if(!t)return;opener=docum
   $('sBody').style.setProperty('--c',t.c);
   $('sBody').innerHTML=`<div class="gal" style="--c:${t.c}"><div class="track" id="trk">${[1,2,3,4].map(i=>`<div class="slide"><div class="phone"><div class="scr"><img src="/img/tpl/${k}-${i}.webp" alt="" width="390" height="780"></div></div></div>`).join('')}</div><div class="gdots" id="gd">${[0,1,2,3].map(i=>`<button type="button" aria-label="${i+1}" class="${i?'':'on'}"></button>`).join('')}</div></div>
    <div class="sinfo" style="--c:${t.c}"><div class="badges" style="position:static">${badges(t)}</div><h2 id="sN">${t.n}</h2><p class="lead">${L(t.en,t.ms)}</p>
-   ${price(t)}<span class="pn">${L('Launch price · one payment, no hidden fees','Harga pelancaran · bayar sekali, tiada caj tersembunyi')}</span>
+   ${price(t)}<span class="pn">${L('<span class="pl">Launch price · </span>one payment, no hidden fees','<span class="pl">Harga pelancaran · </span>bayar sekali, tiada caj tersembunyi')}</span>
    <p class="mono" style="color:var(--mute);margin:14px 0 8px"><span id="swcL"></span></p><div class="swc" id="swc"></div>
    <div class="tags">${t.tags.en.map((x,i)=>`<i>${L(x,t.tags.ms[i])}</i>`).join('')}</div>
    <p class="mono" style="color:var(--mute);margin:0 0 10px">${L('Included in every card','Ada dalam setiap kad')}</p>
@@ -411,12 +443,12 @@ function openT(k,push=true){const t=T.find(x=>x.k===k);if(!t)return;opener=docum
    <div class="sact"><a class="btn line" id="sDemo" href="${demo(k)}" target="_blank" rel="noopener">${L('Try the demo','Cuba demo')} ↗</a><a class="btn fill" id="sPick" href="/akaun?tpl=${k}#baru">${L('Choose this design','Pilih reka bentuk ini')}</a></div></div>`;
   const trk=$('trk'),dots=[...$('gd').children];
   // colour themes: swap the phone screens and point the buttons at that colour
-  import('/js/tema.js').then(({TEMA})=>{const th=TEMA[k]||[];
+  import('/js/tema.js').then(({TEMA})=>{const th=TEMA[k]||[],nampak=th.filter(x=>!x.x).length;
     const pick=n=>{[...trk.querySelectorAll('img')].forEach((im,i)=>im.src=`/img/tpl/${k}${n>1?'-t'+n:''}-${i+1}.webp`);
       const q=n>1?'tema='+n:'';$('sDemo').href=demo(k)+(q?(demo(k).includes('?')?'&':'?')+q:'');$('sPick').href=`/akaun?tpl=${k}${q?'&'+q:''}#baru`;
       [...$('swc').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',i+1===n));$('swcN').innerHTML=L(th[n-1].e,th[n-1].n)};
-    $('swcL').innerHTML=L(`${th.length} colours · pick one`,`${th.length} warna · pilih satu`);
-    $('swc').innerHTML=th.map((x,i)=>`<button type="button" style="--s:${x.c}" aria-label="${x.e} / ${x.n}" aria-pressed="${!i}"></button>`).join('')+`<span id="swcN">${th[0]?L(th[0].e,th[0].n):''}</span>`;
+    $('swcL').innerHTML=L(`${nampak} colours · pick one`,`${nampak} warna · pilih satu`);
+    $('swc').innerHTML=th.map((x,i)=>`<button type="button"${x.x?' hidden':''} style="--s:${x.c}" aria-label="${x.e} / ${x.n}" aria-pressed="${!i}"></button>`).join('')+`<span id="swcN">${th[0]?L(th[0].e,th[0].n):''}</span>`;
     $('swc').onclick=e=>{const b=e.target.closest('button');if(b)pick([...$('swc').querySelectorAll('button')].indexOf(b)+1)}}).catch(()=>{});
   trk.addEventListener('scroll',()=>{const i=Math.round(trk.scrollLeft/trk.children[0].offsetWidth);dots.forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true});
   dots.forEach((d,i)=>d.onclick=()=>trk.scrollTo({left:trk.children[i].offsetLeft-(trk.clientWidth-trk.children[i].offsetWidth)/2,behavior:'smooth'}));

@@ -98,6 +98,7 @@ th{font-weight:500;color:var(--mute);font-size:12.5px;letter-spacing:.06em;text-
 .pvbar{display:flex;align-items:center;gap:8px;font:500 11px/1 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .pvbar span{flex:1}
 .pvbar button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 10px;font:500 12px/1 Jost,sans-serif;color:var(--wine);cursor:pointer;letter-spacing:0;text-transform:none}
+.pvbar button{min-height:44px}.pvbar #pvBig{width:52px;padding:0;display:grid;place-items:center;border-radius:14px;background:var(--wine);border-color:var(--wine);color:#fff}
 .pvph{height:40vh;min-height:250px;display:flex;justify-content:center;align-items:flex-start;margin-top:8px}
 .pvfr{position:relative;overflow:hidden;border-radius:22px;box-shadow:0 0 0 5px #1d1716,0 10px 30px rgba(0,0,0,.22);background:#fff}
 .pvsc{position:absolute;left:0;top:0;width:390px;height:800px;transform-origin:0 0}

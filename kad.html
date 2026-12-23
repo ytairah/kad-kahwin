@@ -72,7 +72,6 @@ p{margin:0 0 10px}
 #gate.s4 .base,#gate.s4 .inside,#gate.s4 .pocket{transform:translateY(115%)}
 #gate.s4 .gbg{opacity:1}
 #gate.s5{opacity:0;transition:opacity .6s ease}
-#gfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 #gate.gone{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.seal::after,.below .hint{animation:none}.stage,.flap,.seal{transition:none}.gcard,.base,.inside,.pocket,.gbg{transition:none}}
 
@@ -304,7 +303,6 @@ form .btn{width:100%}
     <button class="seal" id="seal" aria-label="Tekan cop untuk buka jemputan"><span id="sealT"></span></button>
     <div class="below"><div class="hint">TEKAN COP UNTUK BUKA</div><div class="to">Kepada<b id="guest">Tetamu yang dihormati</b></div></div>
   </div>
-  <canvas id="gfx" aria-hidden="true"></canvas>
 </div>
 
 <header class="hero" id="home">
@@ -507,7 +505,7 @@ const mEN=hm=>{const [H,M]=String(hm||'').split(':').map(Number);if(isNaN(H))ret
 const masaL=hm=>LG==='en'?mEN(hm):masa(hm),masaP=hm=>LG==='en'?mEN(hm):masaPendek(hm);
 const DEMO_EN={...DEMO,bapa:'Mr Hakim Rahman',ibu:'Mrs Salmah Yusof',hijrah:'',
   aturcara:[{masa:'11:00',acara:'Guests Arrive',ket:'Lunch is served',ikon:'people'},{masa:'12:30',acara:'Arrival of the Couple',ket:'With the kompang procession',ikon:'ring'},{masa:'13:00',acara:'Bersanding Ceremony',ket:'Blessings and prayers',ikon:'crown'},{masa:'14:00',acara:'Photo Session',ket:'With family and friends',ikon:'cam'},{masa:'16:00',acara:'Farewell',ket:'Thank you for coming',ikon:'heart'}],
-  pakaian:{on:true,tajuk:'',ket:'We would love our guests to dress in this soft palette.',warna:DEMO.pakaian.warna.map((w,i)=>({hex:w.hex,nama:['Olive','Wine','Rose','Blush','Cream'][i]||w.nama}))},
+  pakaian:{on:true,tajuk:'',ket:'We would love our guests to dress in this soft palette.',warna:DEMO.pakaian.warna.map((w,i)=>({hex:w.hex,nama:['Olive','Rose','Cream'][i]||w.nama}))},
   hubungi:[{nama:'Mr Hakim',peranan:'Father of the bride',tel:'012-345 6789'},{nama:'Mrs Salmah',peranan:'Mother of the bride',tel:'013-987 6543'},{nama:'Aiman',peranan:'Brother of the bride',tel:'017-123 4567'}],
   faq:[{s:'What time should I arrive?',j:'Lunch starts at 11:00 AM. The couple will arrive at about 12:30 PM.'},{s:'Is parking available?',j:'Yes, inside the hall grounds. Space is limited, so please share rides if you can.'},{s:'Can I bring my children?',j:'Of course. Please include them in your number of guests when you reply.'}],
   doa:'May this union be blessed with love, patience and joy, and may the couple grow together in faith and kindness for all their days.'};
@@ -627,7 +625,7 @@ const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 const hbg=$('hbg');let ticking=false;
 addEventListener('scroll',()=>{if(reduce||ticking)return;ticking=true;requestAnimationFrame(()=>{const y=scrollY;if(y<innerHeight*1.2)hbg.style.transform=`translateY(${y*.35}px)`;ticking=false})},{passive:true});
 
-// ---- fireflies drifting through the whole page
+// ---- fireflies drifting through the page; they fade in once the guest starts scrolling
 const cv=$('fx'),cx=cv.getContext('2d');let W=0,H=0,DPR=1;
 const size=()=>{DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)};
 size();addEventListener('resize',size);
@@ -637,16 +635,16 @@ const n=W<600?16:26;
 const flies=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,z:.5+Math.random()*.7,
   fx:.0004+Math.random()*.0006,fy:.0003+Math.random()*.0005,ph:Math.random()*1e4,sp:.15+Math.random()*.25,
   blink:2600+Math.random()*3400,off:Math.random()*6000}));
-let fliesOn=false,lastY=scrollY;
+let fliesOn=false,lastY=scrollY,nyala=0;
 const draw=t=>{cx.clearRect(0,0,W,H);
-  const dy=(scrollY-lastY)*.18;lastY=scrollY;
+  const dy=(scrollY-lastY)*.18;lastY=scrollY;if(scrollY>40&&nyala<1)nyala=Math.min(1,nyala+.012);if(!nyala)return requestAnimationFrame(draw);
   for(const f of flies){
     f.x+=Math.cos((t+f.ph)*f.fx*6.28)*f.sp;f.y+=Math.sin((t+f.ph)*f.fy*6.28)*f.sp-.05-dy*f.z;
     if(f.x<-30)f.x=W+30;if(f.x>W+30)f.x=-30;if(f.y<-30)f.y=H+30;if(f.y>H+30)f.y=-30;
     const k=((t+f.off)%f.blink)/f.blink,flash=Math.max(0,Math.sin(Math.min(1,k/.35)*Math.PI)),o=.18+.82*flash;
     const R=(12+16*flash)*f.z;
-    cx.globalAlpha=o*.9;cx.drawImage(glow,f.x-R,f.y-R,R*2,R*2);
-    cx.globalAlpha=Math.min(1,o+.25);cx.fillStyle='#fffbe6';cx.shadowColor='rgba(214,150,40,.9)';cx.shadowBlur=4;cx.beginPath();cx.arc(f.x,f.y,1.6*f.z,0,6.283);cx.fill();cx.shadowBlur=0}
+    cx.globalAlpha=o*.9*nyala;cx.drawImage(glow,f.x-R,f.y-R,R*2,R*2);
+    cx.globalAlpha=Math.min(1,o+.25)*nyala;cx.fillStyle='#fffbe6';cx.shadowColor='rgba(214,150,40,.9)';cx.shadowBlur=4;cx.beginPath();cx.arc(f.x,f.y,1.6*f.z,0,6.283);cx.fill();cx.shadowBlur=0}
   cx.globalAlpha=1;
   requestAnimationFrame(draw)};
 
@@ -658,33 +656,19 @@ const stopMusic=()=>{playing=false;fadeTo(0,500,()=>song.pause());$('mus').class
 document.addEventListener('visibilitychange',()=>{if(!song)return;if(document.hidden&&playing){song.pause()}else if(!document.hidden&&playing){song.play().catch(()=>{})}});
 $('mus').addEventListener('click',()=>playing?stopMusic():startMusic());
 
-// ---- envelope: tap the seal → flap opens → card and fireflies come out → card becomes the hero card
-const gfx=$('gfx'),gx=gfx.getContext('2d');let burst=[],bOn=false;
-const bsize=()=>{gfx.width=innerWidth*DPR;gfx.height=innerHeight*DPR;gx.setTransform(DPR,0,0,DPR,0,0)};
-const spawn=t=>{const s=document.querySelector('.stage').getBoundingClientRect(),cxv=s.left+s.width/2,vy=s.top+s.height*.597;
-  const off=(Math.random()-.5)*Math.min(innerWidth*.9,520),y=vy-Math.abs(off)/(s.width/2)*s.height*.151-8;
-  burst.push({x:cxv+off,y,vx:Math.sign(off||1)*(.3+Math.random()*.9),vy:-(.7+Math.random()*1.4),z:.5+Math.random()*.7,ph:Math.random()*1e4,blink:2200+Math.random()*2600,off:Math.random()*800,t0:t})};
-const bdraw=t=>{if(!bOn)return;gx.clearRect(0,0,innerWidth,innerHeight);
-  for(const p of burst){p.vy=p.vy*.986-.004;p.vx*=.99;if(p.vy>-.25)p.vy=-.25;p.x+=p.vx+Math.cos((t+p.ph)*.0012)*.35;p.y+=p.vy;
-    const age=t-p.t0,k=((age+p.off)%p.blink)/p.blink,flash=age<700?1:Math.max(0,Math.sin(Math.min(1,k/.35)*Math.PI)),o=Math.min(1,age/250)*(.2+.8*flash),R=(12+16*flash)*p.z;
-    gx.globalAlpha=o*.9;gx.drawImage(glow,p.x-R,p.y-R,R*2,R*2);gx.globalAlpha=Math.min(1,o+.25);gx.fillStyle='#fffbe6';gx.beginPath();gx.arc(p.x,p.y,1.6*p.z,0,6.283);gx.fill()}
-  gx.globalAlpha=1;requestAnimationFrame(bdraw)};
-const startBurst=()=>{bsize();bOn=true;let c=0;const iv=setInterval(()=>{spawn(performance.now());if(++c>=26)clearInterval(iv)},55);requestAnimationFrame(bdraw)};
-// the escaped fireflies become the page's fireflies, so none pop in or vanish
-const handOff=()=>{burst.forEach((p,i)=>{if(flies[i]){flies[i].x=p.x;flies[i].y=p.y}})};
+// ---- envelope: tap the seal → flap opens → card comes out → card becomes the hero card
 const gate=$('gate');let opened=false;
 const open=()=>{if(opened)return;opened=true;startMusic();
   const gc=$('gcard'),r0=gc.getBoundingClientRect();
   const T=reduce?[0,0,0,0,200,400,900]:[0,450,1600,2500,4000,4000,4700];
   setTimeout(()=>gate.classList.add('s1'),T[0]);
   setTimeout(()=>gate.classList.add('s2'),T[1]);
-  if(!reduce)setTimeout(startBurst,T[1]+650);
   setTimeout(()=>{gate.classList.add('s3');if(!reduce)gc.style.transform=`translateY(${-r0.height*.16}px)`},T[2]);
   setTimeout(()=>{gate.classList.add('s4');const h=$('hcard').getBoundingClientRect();gc.classList.add('glide');
     gc.style.transform=`translate(${(h.left+h.width/2)-(r0.left+r0.width/2)}px,${(h.top+h.height/2)-(r0.top+r0.height/2)}px) scale(${h.width/r0.width})`},T[3]);
   setTimeout(()=>gate.classList.add('s5'),T[4]);
-  setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('opened');document.querySelectorAll('.rv').forEach(el=>io.observe(el));document.querySelectorAll('.wr').forEach(el=>io2.observe(el));if(!reduce&&!fliesOn){handOff();fliesOn=true;requestAnimationFrame(draw)}},T[4]);
-  setTimeout(()=>{gate.classList.add('gone');bOn=false},T[6])};
+  setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('opened');document.querySelectorAll('.rv').forEach(el=>io.observe(el));document.querySelectorAll('.wr').forEach(el=>io2.observe(el));if(!reduce&&!fliesOn){fliesOn=true;requestAnimationFrame(draw)}},T[4]);
+  setTimeout(()=>{gate.classList.add('gone')},T[6])};
 $('seal').addEventListener('click',open);
 
 // ---- wishes and RSVP (Firestore, realtime)

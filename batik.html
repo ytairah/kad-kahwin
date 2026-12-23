@@ -176,7 +176,7 @@ const tm=hm=>{const [H,M]=String(hm||'').split(':').map(Number);if(!hm||isNaN(H)
 const hex=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v:'#ccc';
 const DEMO_EN={...DEMO,hijrah:'',
   aturcara:[{masa:'11:00',acara:'Guests Arrive',ket:'Lunch is served'},{masa:'12:30',acara:'Arrival of the Couple',ket:'With the kompang procession'},{masa:'13:00',acara:'Bersanding Ceremony',ket:'Blessings and prayers'},{masa:'14:00',acara:'Photo Session',ket:'With family and friends'},{masa:'16:00',acara:'Farewell',ket:'Thank you for coming'}],
-  pakaian:{on:true,tajuk:'',ket:'We would love our guests to dress in this soft palette.',warna:DEMO.pakaian.warna.map((w,i)=>({hex:w.hex,nama:['Olive','Wine','Rose','Blush','Cream'][i]}))},
+  pakaian:{on:true,tajuk:'',ket:'We would love our guests to dress in this soft palette.',warna:DEMO.pakaian.warna.map((w,i)=>({hex:w.hex,nama:['Olive','Rose','Cream'][i]}))},
   hubungi:[{nama:'Mr Hakim',peranan:'Father of the bride',tel:'012-345 6789'},{nama:'Mrs Salmah',peranan:'Mother of the bride',tel:'013-987 6543'}],
   faq:[{s:'What time should I arrive?',j:'Lunch starts at 11:00 AM. The couple will arrive at about 12:30 PM.'},{s:'Is parking available?',j:'Yes, inside the hall grounds. Space is limited, so please share rides if you can.'},{s:'Can I bring my children?',j:'Of course. Please include them in your number of guests when you reply.'}],
   doa:'May this union be blessed with love, patience and joy, and may the couple grow together in faith and kindness for all their days.',
@@ -357,7 +357,7 @@ const fail=u=>{const i=new Image();i.src=u;return i.decode().catch(()=>{})};
  const D=c.d;warnai(temaNo('batik',D.tema)-1);render(D,c.media||{},c);hashtag(D,L==='en');galeriBtn(c,slug,L==='en');
  if(c.status!=='aktif'&&!PV){I('draft').textContent=T.draf;I('draft').hidden=false}
  if(demo){const l=I('lang'),q=new URLSearchParams(location.search);q.set('lang',L==='en'?'ms':'en');l.hidden=false;l.textContent=L==='en'?'BM':'EN';l.href='?'+q+location.hash;l.setAttribute('aria-label',L==='en'?'Bahasa Melayu':'English')}
- const tr=PV?null:laguSendiri(D,demo)||songFor(D.lagu,'its-you',demo);if(tr&&tr[1]){lagu=new Audio(tr[1]);lagu.loop=true;lagu.preload='none'}
+ const tr=PV?null:laguSendiri(D,demo)||songFor(D.lagu,'nak-dara-rindu',demo);if(tr&&tr[1]){lagu=new Audio(tr[1]);lagu.loop=true;lagu.preload='none'}
  await Promise.race([Promise.all([document.fonts.load('60px jawi','صوفيا'),document.fonts.load('500 18px "Cormorant Garamond"'),document.fonts.load('italic 500 40px "Cormorant Garamond"'),...['kabur','besar','bunga','bintang','daun','dahan','ranting','pucuk'].map(n=>fail(GB(n)))]),tidur(6000)]);
  ukurRem();const RO=new ResizeObserver(l=>{l.forEach(x=>kertas(x.target));clearTimeout(RO.t);RO.t=setTimeout(ukurP,200)});document.querySelectorAll('.k').forEach(e=>RO.observe(e));if(c.status!=='aktif'&&!PV)drafMode(L==='en');muatNama();susunH();tutupSampul();
  const saved=PV?null:local(RK);if(saved)showOk(saved);

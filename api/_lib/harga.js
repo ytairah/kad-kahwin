@@ -1,8 +1,8 @@
 // Prices in sen. Launch prices hold for the first 20 paid cards or until 31 Jan 2027 (Malaysia time), whichever comes first.
 export const PROMO_HAD = 20;
 export const PROMO_TAMAT = Date.parse('2027-02-01T00:00:00+08:00');
-const BIASA = { klasik: 5900, interaktif: 8900 };
-const PROMO = { klasik: 4900, interaktif: 6900 };
+const BIASA = { klasik: 4900, interaktif: 7900 };
+const PROMO = { klasik: 2900, interaktif: 5900 };
 // The guest photo gallery, bought with the card or added later
 export const GALERI_SEN = 1000;
 export const NAMA = { klasik: 'Klasik', piring: 'Piring Hitam', jalan: 'Jalan', surat: 'Surat', bonceng: 'Bonceng', taip: 'Typewriter', taman: 'Secret Garden', melur: 'Melur', kereta: 'Kereta Pengantin', batik: 'Batik', telefon: 'Telefon Pengantin', group: 'Group Chat', arcade: 'Arcade Love Game' };
