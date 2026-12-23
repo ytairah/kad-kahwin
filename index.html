@@ -341,7 +341,7 @@ body.adatik{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
 
 <script>
 const T=[
- {k:'klasik',n:'Klasik',c:'#0f4f3f',cat:['classic'],b:[],p:[29,49],
+ {k:'klasik',n:'Klasik',c:'#4a6da4',cat:['classic'],b:[],p:[29,49],
   en:'A wax-sealed envelope and a lace card. Traditional, calm and elegant.',ms:'Sampul berlilin dan kad berenda. Tradisional, tenang dan elegan.',
   tags:{en:['Wax seal','Lace','Elegant'],ms:['Cop lilin','Renda','Elegan']}},
  {k:'melur',n:'Melur',c:'#4A6DA4',cat:['classic'],b:['new'],p:[29,49],
@@ -389,7 +389,7 @@ const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const demo=k=>k==='klasik'?'/contoh':'/contoh?tpl='+k;
 const price=t=>`<span class="price"><b>RM${t.p[0]}</b><s>RM${t.p[1]}</s></span>`;
-const phone=(k,lazy)=>`<div class="phone"><div class="scr">${[1,2,3,4].map(i=>`<img src="/img/tpl/${k}-${i}.webp?v=2" alt="" width="390" height="780" ${i===1?'class="on"':''} ${lazy||i>1?'loading="lazy"':''}>`).join('')}</div></div>`;
+const phone=(k,lazy)=>`<div class="phone"><div class="scr">${[1,2,3,4].map(i=>`<img src="/img/tpl/${k}-${i}.webp?v=3" alt="" width="390" height="780" ${i===1?'class="on"':''} ${lazy||i>1?'loading="lazy"':''}>`).join('')}</div></div>`;
 const badges=t=>[t.cat.includes('classic')?'classic':'interactive',...t.b].map(b=>`<i class="${b==='new'?'new':''}">${BADGE[b]}</i>`).join('');
 
 // ---- header: solid once past the rain
@@ -433,7 +433,7 @@ $('cmp').innerHTML=(()=>{const y='<span class="yes">●</span>',n='<span class="
 const ov=$('ov');let opener=null;
 function openT(k,push=true){const t=T.find(x=>x.k===k);if(!t)return;opener=document.activeElement;
   $('sBody').style.setProperty('--c',t.c);
-  $('sBody').innerHTML=`<div class="gal" style="--c:${t.c}"><div class="track" id="trk">${[1,2,3,4].map(i=>`<div class="slide"><div class="phone"><div class="scr"><img src="/img/tpl/${k}-${i}.webp?v=2" alt="" width="390" height="780"></div></div></div>`).join('')}</div><div class="gdots" id="gd">${[0,1,2,3].map(i=>`<button type="button" aria-label="${i+1}" class="${i?'':'on'}"></button>`).join('')}</div></div>
+  $('sBody').innerHTML=`<div class="gal" style="--c:${t.c}"><div class="track" id="trk">${[1,2,3,4].map(i=>`<div class="slide"><div class="phone"><div class="scr"><img src="/img/tpl/${k}-${i}.webp?v=3" alt="" width="390" height="780"></div></div></div>`).join('')}</div><div class="gdots" id="gd">${[0,1,2,3].map(i=>`<button type="button" aria-label="${i+1}" class="${i?'':'on'}"></button>`).join('')}</div></div>
    <div class="sinfo" style="--c:${t.c}"><div class="badges" style="position:static">${badges(t)}</div><h2 id="sN">${t.n}</h2><p class="lead">${L(t.en,t.ms)}</p>
    ${price(t)}<span class="pn">${L('<span class="pl">Launch price · </span>one payment, no hidden fees','<span class="pl">Harga pelancaran · </span>bayar sekali, tiada caj tersembunyi')}</span>
    <p class="mono" style="color:var(--mute);margin:14px 0 8px"><span id="swcL"></span></p><div class="swc" id="swc"></div>
@@ -444,7 +444,7 @@ function openT(k,push=true){const t=T.find(x=>x.k===k);if(!t)return;opener=docum
   const trk=$('trk'),dots=[...$('gd').children];
   // colour themes: swap the phone screens and point the buttons at that colour
   import('/js/tema.js').then(({TEMA})=>{const th=TEMA[k]||[],nampak=th.filter(x=>!x.x).length;
-    const pick=n=>{[...trk.querySelectorAll('img')].forEach((im,i)=>im.src=`/img/tpl/${k}${n>1?'-t'+n:''}-${i+1}.webp?v=2`);
+    const pick=n=>{[...trk.querySelectorAll('img')].forEach((im,i)=>im.src=`/img/tpl/${k}${n>1?'-t'+n:''}-${i+1}.webp?v=3`);
       const q=n>1?'tema='+n:'';$('sDemo').href=demo(k)+(q?(demo(k).includes('?')?'&':'?')+q:'');$('sPick').href=`/akaun?tpl=${k}${q?'&'+q:''}#baru`;
       [...$('swc').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',i+1===n));$('swcN').innerHTML=L(th[n-1].e,th[n-1].n)};
     $('swcL').innerHTML=L(`${nampak} colours · pick one`,`${nampak} warna · pilih satu`);
