@@ -12,7 +12,7 @@ export async function POST(request) {
   try { b = await request.json(); } catch {}
   const slug = String(b.slug || ''), tambah = b.tambah === 'galeri';
   if (!/^[a-z0-9][a-z0-9-]{2,39}$/.test(slug)) return json({ error: 'Kad tidak sah.' }, 400);
-  if (!process.env.CHIP_SECRET_KEY || !process.env.CHIP_BRAND_ID) return json({ error: 'Pembayaran belum dibuka. Sila cuba sebentar lagi.' }, 503);
+  if (!process.env.CHIP_SECRET_KEY || !process.env.CHIP_BRAND_ID) return json({ error: 'Pembayaran belum dibuka. Sila cuba sebentar lagi.', kod: 'manual' }, 503); // the page then offers payment on WhatsApp
 
   const { db, FieldValue } = admin();
   const w = await db.collection('weddings').doc(slug).get();

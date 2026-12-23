@@ -17,7 +17,7 @@
 <header class="top"><a class="brand" href="/">Titik Rintik Creation · Admin</a><div class="who" id="who"></div></header>
 <main class="wrap" id="app"><p class="muted">Memuatkan…</p></main>
 <script type="module">
-import {firestore,esc,tarikhPanjang,tplName} from '/js/lib.js';
+import {firestore,esc,tarikhPanjang,tplName,jenisTpl} from '/js/lib.js';
 import {withAuth} from '/js/auth.js';
 const app=document.getElementById('app'),who=document.getElementById('who');
 const F=await firestore();let A=null,stop=null;
@@ -27,6 +27,32 @@ A=await withAuth(app,async u=>{if(stop){stop();stop=null}
   let ok=false;try{ok=(await F.getDoc(F.doc(F.db,'admins',u.uid))).exists()}catch(e){}
   if(!ok){app.innerHTML=`<div class="box"><h1 style="font-size:32px">Bukan akaun admin</h1><p>Untuk jadikan akaun ini admin, buka Firebase console → Firestore Database → buat collection <b>admins</b> dan dokumen dengan ID di bawah (tiada field diperlukan, atau tambah field <code>nama</code>).</p><div class="row"><input value="${esc(u.uid)}" readonly style="flex:1 1 260px"></div><p class="small muted">Selepas itu, muat semula halaman ini.</p></div>`;return}
   list()},{title:'Admin',lead:'Log masuk dengan akaun admin Titik Rintik Creation.'});
+
+// a customer paid by hand: confirm the amount, then the server activates the card, records the sale and counts it
+async function jual(r){
+  const D=r.d||{},h=await fetch('/api/harga').then(x=>x.ok?x.json():null).catch(()=>null);
+  const biasa=r.hargaKhas>=100?r.hargaKhas:h?h[jenisTpl(D.tpl)].sen:jenisTpl(D.tpl)==='klasik'?2900:5900,GAL=(h&&h.galeri)||1000;
+  const d=document.createElement('div');d.className='modal';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  d.innerHTML=`<div class="mbox"><button type="button" class="mx" aria-label="Tutup">✕</button><h2 style="font-size:28px">Dah bayar?</h2>
+    <p class="small" style="margin:8px 0"><b>/${esc(r.id)}</b> · ${esc(tplName(D.tpl))} · ${esc(r.email||'')}</p>
+    ${r.galeri?'':`<label class="small" style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:12px 0"><input type="checkbox" id="jG" style="width:auto;margin-top:3px" ${D.mahuGaleri?'checked':''}><span>Dia bayar untuk galeri sekali (+RM${GAL/100})</span></label>`}
+    <label>Jumlah diterima (RM)<input id="jR" inputmode="decimal"></label>
+    <label class="small" style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:14px 0"><input type="checkbox" id="jS" style="width:auto;margin-top:3px"><span>Aku dah nampak duit masuk dalam app bank (bukan resit screenshot je)</span></label>
+    <div class="row"><button class="btn fill" id="jB">Sahkan &amp; aktifkan</button></div><div id="jM"></div></div>`;
+  const I=i=>d.querySelector('#'+i),say=(t,c='bad')=>I('jM').innerHTML=t?`<div class="msg ${c}">${t}</div>`:'',G=()=>!!(I('jG')&&I('jG').checked),isi=()=>I('jR').value=String((biasa+(G()?GAL:0))/100);
+  isi();if(I('jG'))I('jG').onchange=isi;
+  const tutup=()=>{d.remove();removeEventListener('keydown',k)},k=e=>{if(e.key==='Escape')tutup()};
+  d.onclick=e=>{if(e.target===d||e.target.closest('.mx'))tutup()};addEventListener('keydown',k);document.body.append(d);
+  I('jB').onclick=async()=>{const sen=Math.round(parseFloat(I('jR').value.replace(/[^0-9.]/g,''))*100);
+    if(!(sen>=100))return say('Jumlah tidak sah.');if(!I('jS').checked)return say('Semak app bank dulu, kemudian tandakan kotak.');
+    I('jB').disabled=true;say('Mengaktifkan…','info');
+    try{const t=await A.auth.currentUser.getIdToken(),x=await fetch('/api/jual',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+t},body:JSON.stringify({slug:r.id,sen,galeri:G()})}),j=await x.json().catch(()=>({}));
+      if(!x.ok&&j.kod==='pelayan'){ // the server has no Firebase key yet: activate from here; the sale is not counted
+        await F.updateDoc(F.doc(F.db,'weddings',r.id),{status:'aktif',updatedAt:F.serverTimestamp(),...(G()?{galeri:true}:{})});
+        r.status='aktif';I('jB').hidden=true;return say('Kad dah aktif, tapi jualan ini <b>tidak direkod</b> sebab FIREBASE_SERVICE_ACCOUNT belum ada dalam Vercel. Catat sendiri dulu.','info')}
+      if(!x.ok)throw new Error(j.error||'Ralat '+x.status);
+      I('jB').hidden=true;say(`<b>Siap, kad dah aktif.</b> Hantar link ni kepada dia: ${esc(location.host)}/${esc(r.id)}`,'ok')}
+    catch(e){I('jB').disabled=false;say(esc(e.message||e.code))}}}
 
 function list(){
   app.innerHTML=`<div class="row" style="justify-content:space-between"><h1 style="font-size:38px">Semua kad</h1><div class="row"><select id="fl" style="width:auto"><option value="">Semua status</option><option value="draf">Draf</option><option value="aktif">Aktif</option><option value="tamat">Tamat</option></select><input id="q" placeholder="Cari nama, link atau e-mel" style="width:220px"></div></div>
@@ -39,7 +65,8 @@ function list(){
     document.getElementById('st').innerHTML=`<div><b>${c('draf')}</b><span>Draf (menunggu bayaran)</span></div><div><b>${c('aktif')}</b><span>Aktif</span></div><div><b>${rows.length}</b><span>Jumlah kad</span></div>`;
     const vis=rows.filter(r=>(!fl||r.status===fl)&&(!q||[r.id,r.email,r.d&&r.d.lelaki&&r.d.lelaki.panggilan,r.d&&r.d.perempuan&&r.d.perempuan.panggilan].join(' ').toLowerCase().includes(q)));
     document.getElementById('ls').innerHTML=vis.length?vis.map(r=>{const D=r.d||{},up=r.updatedAt&&r.updatedAt.toDate?r.updatedAt.toDate().toLocaleDateString('ms-MY'):'';return `<div class="cardi"><div><span class="badge ${r.status}">${esc(r.status)}</span><h3 style="margin-top:6px">${esc((D.lelaki||{}).panggilan||'?')} &amp; ${esc((D.perempuan||{}).panggilan||'?')}</h3><div class="small muted">/${esc(r.id)} · ${esc(tplName(D.tpl))} · ${esc(r.email||'')} · majlis ${esc(tarikhPanjang(D.tarikh)||'–')} · dikemas kini ${esc(up)}</div></div>
-      <div class="row"><a class="btn sm ghost" href="/${esc(r.id)}" target="_blank" rel="noopener">Lihat</a><select data-s="${esc(r.id)}" style="width:auto">${['draf','aktif','tamat'].map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select><button class="btn sm" data-h="${esc(r.id)}" data-v="${r.hargaKhas?r.hargaKhas/100:''}">${r.hargaKhas?'Harga khas RM'+(r.hargaKhas/100):'Harga khas'}</button><button class="btn sm" data-g="${esc(r.id)}" data-on="${r.galeri?1:0}">${r.galeri?'📷 Galeri: ada':'📷 Galeri: tiada'}</button><button class="btn sm danger" data-del="${esc(r.id)}">Padam</button></div></div>`}).join(''):'<div class="box muted">Tiada kad.</div>';
+      <div class="row"><a class="btn sm ghost" href="/${esc(r.id)}" target="_blank" rel="noopener">Lihat</a><select data-s="${esc(r.id)}" style="width:auto">${['draf','aktif','tamat'].map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select>${r.status==='draf'&&!r.id.startsWith('draf-')?`<button class="btn sm fill" data-j="${esc(r.id)}">💵 Dah bayar</button>`:''}<button class="btn sm" data-h="${esc(r.id)}" data-v="${r.hargaKhas?r.hargaKhas/100:''}">${r.hargaKhas?'Harga khas RM'+(r.hargaKhas/100):'Harga khas'}</button><button class="btn sm" data-g="${esc(r.id)}" data-on="${r.galeri?1:0}">${r.galeri?'📷 Galeri: ada':'📷 Galeri: tiada'}</button><button class="btn sm danger" data-del="${esc(r.id)}">Padam</button></div></div>`}).join(''):'<div class="box muted">Tiada kad.</div>';
+    document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>jual(rows.find(x=>x.id===b.dataset.j)));
     document.querySelectorAll('[data-g]').forEach(b=>b.onclick=async()=>{const on=b.dataset.on!=='1';if(!confirm(on?'Hidupkan galeri tetamu untuk kad ini (tanpa bayaran)?':'Matikan galeri tetamu untuk kad ini?'))return;
       try{await F.updateDoc(F.doc(F.db,'weddings',b.dataset.g),{galeri:on,updatedAt:F.serverTimestamp()});b.dataset.on=on?'1':'0';b.textContent=on?'📷 Galeri: ada':'📷 Galeri: tiada'}catch(e){alert('Tidak dapat dikemas kini: '+e.code)}});
     document.querySelectorAll('[data-s]').forEach(s=>s.onchange=async()=>{if(s.value==='aktif'&&s.dataset.s.startsWith('draf-')&&!confirm('Kad ini belum pilih link (masih link sementara). Aktifkan juga?')){s.value='draf';return}try{await F.updateDoc(F.doc(F.db,'weddings',s.dataset.s),{status:s.value,updatedAt:F.serverTimestamp()})}catch(e){alert('Tidak dapat dikemas kini: '+e.code)}});
