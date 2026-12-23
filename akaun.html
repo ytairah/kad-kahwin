@@ -275,7 +275,7 @@ async function editForm(slug,D,setT,st){
     <div class="row lrow"><label class="btn sm" style="margin:0${D.sahLagu?'':';opacity:.45'}">${cur?'Tukar lagu':'Muat naik lagu'}<input type="file" accept="audio/*,.mp3,.m4a" data-lagu="${key}" ${D.sahLagu?'':'disabled '}hidden></label><span class="small muted" data-lst="${key}"></span></div></div>`;
   const laguHTML=()=>{
     if((window.__tplNow||'klasik')==='piring'){const P=Array.isArray(D.piring)?D.piring:[];
-      return `<div class="full"><span class="hint">Piring ada 3 piring hitam. Muat naik lagu anda untuk setiap piring; piring yang kosong cuma ada bunyi piring berputar. ${laguHint}</span></div>`+sahHTML()+
+      return `<div class="full"><span class="hint">Piring ada 3 piring hitam. Muat naik lagu anda untuk setiap piring; piring yang kosong guna lagu asal. ${laguHint}</span></div>`+sahHTML()+
       PIRING_DEF.map((d0,i)=>{const c=P[i]&&P[i].pid?P[i]:null;return slotHTML(c,'p'+i,`Piring ${['I','II','III'][i]}`,d0.src?d0.t:'')+(c?`<label>Tajuk lagu<input data-pt="${i}" data-k="t" maxlength="40" value="${esc(c.t||'')}"></label><label>Keterangan ringkas<input data-pt="${i}" data-k="s" maxlength="30" placeholder="cth. Lagu kami" value="${esc(c.s||'')}"></label>`:'')}).join('')}
     const c=D.laguSendiri&&D.laguSendiri.pid?D.laguSendiri:null;
     const T0=window.__tplNow||'klasik',asal=LAGU_TPL[T0]||(T0==='arcade'?'':'tiada');// 'its-you' in a card means: this design's own music

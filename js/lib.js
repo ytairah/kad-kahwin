@@ -60,9 +60,11 @@ export const LAGU_TPL={klasik:'wedding',melur:'wedding',kereta:'wedding',taip:'w
 export const awanUrl=u=>/^https:\/\/res\.cloudinary\.com\//.test(String(u||''));
 export const laguSendiri=(d,demo)=>!demo&&d&&d.laguSendiri&&awanUrl(d.laguSendiri.url)?[d.laguSendiri.nama||'',d.laguSendiri.url]:null;
 // Piring's three records when the couple has not uploaded their own
-// (no songs of ours for now: an empty record turns with only the crackle of the needle)
+// Songs under the Pixabay Content License (keep the proof). A record with no file turns with only the crackle of the needle.
+//   I: "With You (Romantic Emotional Piano)" by HarumachiMusic, 23 Dec 2026
+//      https://pixabay.com/music/modern-classical-with-you-romantic-emotional-piano-203994/
 export const PIRING_DEF=[
- {t:'Lagu Pertama',te:'First Song',s:{ms:'Lagu kami',en:'Our song'},src:''},
+ {t:'With You',te:'With You',s:{ms:'Piano',en:'Piano'},src:'/muzik/with-you.mp3'},
  {t:'Lagu Kedua',te:'Second Song',s:{ms:'Lagu kami',en:'Our song'},src:''},
  {t:'Lagu Ketiga',te:'Third Song',s:{ms:'Lagu kami',en:'Our song'},src:''}];
 export const songFor=(lagu,tpl,demo)=>MUSIC[demo||!lagu||lagu==='its-you'?LAGU_TPL[tpl]:lagu]||MUSIC[LAGU_TPL[tpl]]||['',''];
