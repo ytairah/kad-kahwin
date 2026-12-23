@@ -511,7 +511,7 @@ function muatNama(){for(const h of document.querySelectorAll('h1')){const g=h.st
  if(c.status!=='aktif'&&!PV){I('draft').textContent=T.draf;I('draft').hidden=false;drafMode(L==='en')}
  if(demo){const l=I('lang'),q=new URLSearchParams(location.search);q.set('lang',L==='en'?'ms':'en');l.hidden=false;l.textContent=L==='en'?'BM':'EN';l.href='?'+q+location.hash;l.setAttribute('aria-label',L==='en'?'Bahasa Melayu':'English')}
  const saved=PV?null:local(RK);if(saved){showOk(saved);rsvpDah=true}
- const tr=PV?null:laguSendiri(D,demo)||songFor(D.lagu,'asal',demo);if(tr&&tr[1]){lagu=new Audio(tr[1]);lagu.loop=true;lagu.preload='none'}
+ const tr=PV?null:laguSendiri(D,demo)||songFor(D.lagu,'taman',demo);if(tr&&tr[1]){lagu=new Audio(tr[1]);lagu.loop=true;lagu.preload='none'}
  await Promise.all([Promise.race([Promise.all([document.fonts.load('40px "Pinyon Script"'),document.fonts.load('500 18px "EB Garamond"')]),new Promise(r=>setTimeout(r,3500))]),sediaGL().catch(()=>{siap=false})]);
  muatNama();ukur();pasangMata();let lebar=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lebar||Math.abs(cv.getBoundingClientRect().height-VH)>2){lebar=innerWidth;muatNama();ukur()}});
  requestAnimationFrame(gelung);I('load').classList.add('done');

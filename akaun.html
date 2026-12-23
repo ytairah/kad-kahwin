@@ -19,7 +19,7 @@
 <script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('tr-lang');document.documentElement.lang=l==='ms'?'ms':'en';document.querySelector('#app p').textContent=l==='ms'?'Memuatkan…':'Loading…'}catch(e){}</script>
 
 <script type="module">
-import {firestore,DEMO,BLANK,MUSIC,PIRING_DEF,ICONS,TEMPLATES,SOROK,tplName,jenisTpl,esc,slugify,validSlug,tarikhPanjang,masa,DOA_UMUM,DOA_UMUM_EN,tukarBahasa,gengAsal} from '/js/lib.js';
+import {firestore,DEMO,BLANK,MUSIC,LAGU_TPL,PIRING_DEF,ICONS,TEMPLATES,SOROK,tplName,jenisTpl,esc,slugify,validSlug,tarikhPanjang,masa,DOA_UMUM,DOA_UMUM_EN,tukarBahasa,gengAsal} from '/js/lib.js';
 import {withAuth,LG} from '/js/auth.js';
 import {TEMA,temaNo} from '/js/tema.js';
 import {cleanTag} from '/js/hashtag.js';
@@ -278,9 +278,10 @@ async function editForm(slug,D,setT,st){
       return `<div class="full"><span class="hint">Piring ada 3 piring hitam. Muat naik lagu anda untuk setiap piring; piring yang kosong cuma ada bunyi piring berputar. ${laguHint}</span></div>`+sahHTML()+
       PIRING_DEF.map((d0,i)=>{const c=P[i]&&P[i].pid?P[i]:null;return slotHTML(c,'p'+i,`Piring ${['I','II','III'][i]}`,d0.src?d0.t:'')+(c?`<label>Tajuk lagu<input data-pt="${i}" data-k="t" maxlength="40" value="${esc(c.t||'')}"></label><label>Keterangan ringkas<input data-pt="${i}" data-k="s" maxlength="30" placeholder="cth. Lagu kami" value="${esc(c.s||'')}"></label>`:'')}).join('')}
     const c=D.laguSendiri&&D.laguSendiri.pid?D.laguSendiri:null;
-    const pilihan=[...(window.__tplNow==='arcade'?[['its-you','Muzik game 8-bit (asal)']]:[]),...Object.entries(MUSIC).map(([k,v])=>[k,v[0]])];
-    return `<div class="full"><span class="hint">${laguHint}</span></div>`+sahHTML()+slotHTML(c,'s','Lagu anda sendiri','')+(pilihan.length<2?'':
-      fieldHTML(F_('lagu',c?'Muzik latar (tidak digunakan selagi ada lagu sendiri)':'Muzik latar (jika tiada lagu sendiri)','select',{opts:pilihan}),get(D,'lagu'),'data-p="lagu"'))};
+    const T0=window.__tplNow||'klasik',asal=LAGU_TPL[T0]||(T0==='arcade'?'':'tiada');// 'its-you' in a card means: this design's own music
+    const pilihan=[['its-you',asal?MUSIC[asal][0]:'Muzik game 8-bit (asal)'],...Object.entries(MUSIC).filter(([k])=>k!==asal).map(([k,v])=>[k,v[0]])];
+    return `<div class="full"><span class="hint">${laguHint}</span></div>`+sahHTML()+slotHTML(c,'s','Lagu anda sendiri','')+
+      fieldHTML(F_('lagu',c?'Muzik latar (tidak digunakan selagi ada lagu sendiri)':'Muzik latar (jika tiada lagu sendiri)','select',{opts:pilihan}),get(D,'lagu'),'data-p="lagu"')};
   const buangNanti=[];
   const naikLagu=async(key,file,st)=>{
     if(file.size>10*1024*1024)throw new Error('Fail terlalu besar. Maksimum 10MB.');

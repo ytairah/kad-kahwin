@@ -667,7 +667,7 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$
   if(!c||c.blocked){$('loadT').innerHTML=`${W.ms.tiada}<br><small>${W.en.tiada}</small>`;return}
   render(c.d,c.media||{});$('loadT').textContent=T.memuat;
   const saved=local(RK);if(saved)showOk(saved);
-  const tr=songFor(c.d.lagu,'asal');if(tr&&tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto';$('mus').hidden=false;$('mus').setAttribute('aria-label',T.muzik)}
+  const tr=songFor(c.d.lagu,'songket');if(tr&&tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto';$('mus').hidden=false;$('mus').setAttribute('aria-label',T.muzik)}
   if(c.status!=='aktif'){$('draft').textContent=T.draf;$('draft').hidden=false}
   if(demo){const pk=$('pick');pk.hidden=false;let cur=c.d.tema;
     const draw=()=>{pk.innerHTML=Object.entries(TEMA).map(([k,t])=>`<button type="button" data-k="${k}" title="${t.nama}" aria-label="${t.nama}" aria-pressed="${k===cur}" style="background:linear-gradient(135deg,${t.pri} 50%,${t.sec} 50%)"></button>`).join('')+`<a href="?lang=${L==='en'?'ms':'en'}&tema=${cur}">${L==='en'?'BM':'EN'}</a>`};

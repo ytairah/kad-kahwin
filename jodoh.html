@@ -821,7 +821,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
  if(!c||c.blocked){$('load').innerHTML=`${W.ms.tiada}<br><small>${W.en.tiada}</small>`;return}
  render(c.d,c.media||{});
  const saved=local(RK);if(saved)showOk(saved);
- const ml=c.media&&c.media.lagu,tr=/^https:\/\//.test(ml||'')?['',ml]:songFor(c.d.lagu,'asal',demo);
+ const ml=c.media&&c.media.lagu,tr=/^https:\/\//.test(ml||'')?['',ml]:songFor(c.d.lagu,'jodoh',demo);
  if(tr&&tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto';$('mus').hidden=false;$('mus').setAttribute('aria-label',T.muzik);$('mus').classList.add('muted')}
  if(c.status!=='aktif'){$('draft').textContent=T.draf;$('draft').hidden=false}
  if(demo){const l=$('lang');l.hidden=false;l.textContent=L==='en'?'BM':'EN';l.href='?lang='+(L==='en'?'ms':'en')+location.hash}

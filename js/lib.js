@@ -43,9 +43,12 @@ export const BRAND='Titik Rintik Creation';
  if(['','index','kad','contoh','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','group','arcade','jodoh','emboss'].includes(seg))
   try{['kr','kr:contoh','kh:contoh'].forEach(k=>localStorage.removeItem(k))}catch(e){}}
 export const RESERVED=['akaun','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','group','arcade','jodoh','emboss','terma','soalan-lazim','hubungi','info','refund','privasi','galeri','g'];
-// Background music offered in the form: key → [name, file]. Add a song here only with a licence that covers this business
-// (keep the proof), then name it as a design's own in that design's songFor(). Until then a design without a song is silent.
-export const MUSIC={'tiada':['Tiada muzik','']};
+// Background music offered in the form: key → [name, file]. Add a song only with a licence that covers this business and keep the proof.
+//   wedding: "Wedding - Wedding Trailer Music" by HitsLab, Pixabay Content License, 23 Dec 2026
+//            https://pixabay.com/music/wedding-wedding-wedding-trailer-music-269139/
+export const MUSIC={'wedding':['Wedding (HitsLab)','/muzik/wedding.mp3'],'tiada':['Tiada muzik','']};
+// the song a design plays when the couple has not picked one; a design not listed here is silent
+export const LAGU_TPL={klasik:'wedding',melur:'wedding',kereta:'wedding',taip:'wedding',group:'wedding',telefon:'wedding'};
 // a template's own song: the demo always plays it; a card keeps the song its owner chose, unless that is still the form's default
 // A song the couple uploaded (Cloudinary only), as [name, url]; null when there is none
 export const awanUrl=u=>/^https:\/\/res\.cloudinary\.com\//.test(String(u||''));
@@ -56,7 +59,7 @@ export const PIRING_DEF=[
  {t:'Lagu Pertama',te:'First Song',s:{ms:'Lagu kami',en:'Our song'},src:''},
  {t:'Lagu Kedua',te:'Second Song',s:{ms:'Lagu kami',en:'Our song'},src:''},
  {t:'Lagu Ketiga',te:'Third Song',s:{ms:'Lagu kami',en:'Our song'},src:''}];
-export const songFor=(lagu,tpl,demo)=>MUSIC[(demo||!lagu||lagu==='its-you')?tpl:lagu]||MUSIC[tpl]||['',''];
+export const songFor=(lagu,tpl,demo)=>MUSIC[demo||!lagu||lagu==='its-you'?LAGU_TPL[tpl]:lagu]||MUSIC[LAGU_TPL[tpl]]||['',''];
 // the designs a customer can choose; a card with no tpl is Klasik
 // designs not offered to new customers for now; cards already made with them keep working
 export const SOROK=['surat'];

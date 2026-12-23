@@ -524,7 +524,7 @@ const keBhg=k=>{const b=brs.find(b=>b.k===(k==='gambar'?'undangan':k)&&b.lx)||(k
  if(c.status!=='aktif'&&!PV){I('draft').textContent=T.draf;I('draft').hidden=false;drafMode(L==='en')}
  if(demo){const l=I('lang'),q=new URLSearchParams(location.search);q.set('lang',L==='en'?'ms':'en');l.hidden=false;l.textContent=L==='en'?'BM':'EN';l.href='?'+q+location.hash;l.setAttribute('aria-label',L==='en'?'Bahasa Melayu':'English')}
  const saved=PV?null:local(RK);if(saved){showOk(saved);rsvpSiap=true}
- const tr=PV?null:laguSendiri(D,demo)||songFor(D.lagu,'asal',demo);if(tr&&tr[1]){lagu=new Audio(tr[1]);lagu.loop=true;lagu.preload='none'}
+ const tr=PV?null:laguSendiri(D,demo)||songFor(D.lagu,'taip',demo);if(tr&&tr[1]){lagu=new Audio(tr[1]);lagu.loop=true;lagu.preload='none'}
  await Promise.race([document.fonts.load('20px "Special Elite"'),new Promise(r=>setTimeout(r,3500))]);
  ukur(true);addEventListener('resize',()=>ukur());brs.filter(b=>!b.lx).forEach(b=>RO.observe(b.el));requestAnimationFrame(lukis);I('load').classList.add('done');
  if(!PV)menuKad(D,{en:L==='en',z:45,kiri:'calc(50% - var(--W)/2 + 10px)',bawah:'10px',warna:{b:'var(--ros)',t:'#fff2d8',k:'var(--kertas)',d:'var(--dakwat)'},ada:k=>brs.some(b=>b.k===k),ke:async(el,k)=>{if(!terus)bacaTerus();await new Promise(r=>setTimeout(r,120));keBhg(k)}});

@@ -372,7 +372,7 @@ const fail=u=>{const i=new Image();i.src=u;return i.decode().catch(()=>{})};
  const D=c.d;warnai(temaNo('melur',D.tema)-1);render(D,c.media||{},c);hashtag(D,L==='en');galeriBtn(c,slug,L==='en');
  if(c.status!=='aktif'&&!PV){I('draft').textContent=T.draf;I('draft').hidden=false}
  if(demo){const l=I('lang'),q=new URLSearchParams(location.search);q.set('lang',L==='en'?'ms':'en');l.hidden=false;l.textContent=L==='en'?'BM':'EN';l.href='?'+q+location.hash;l.setAttribute('aria-label',L==='en'?'Bahasa Melayu':'English')}
- const tr=PV?null:laguSendiri(D,demo)||songFor(D.lagu,'asal',demo);if(tr&&tr[1]){lagu=new Audio(tr[1]);lagu.loop=true;lagu.preload='none'}
+ const tr=PV?null:laguSendiri(D,demo)||songFor(D.lagu,'melur',demo);if(tr&&tr[1]){lagu=new Audio(tr[1]);lagu.loop=true;lagu.preload='none'}
  await Promise.race([Promise.all([document.fonts.load('60px pena','Ab&'+AW.a+AW.b+AW.tamu+[...document.querySelectorAll('h2[data-t]')].map(h=>h.textContent).join('')),document.fonts.load('18px Bellefair'),...[LAPIK,'/img/melur/cop.webp','/img/melur/jambak.webp','/img/melur/butir.webp'].map(fail)]),tidur(6000)]);
  ukurRem();susunKertas();sediaTajuk();if(c.status!=='aktif'&&!PV)drafMode(L==='en');sediaNama();sediaR();tutupSampul();
  const saved=PV?null:local(RK);if(saved)showOk(saved);
