@@ -105,7 +105,7 @@ let pt={};for(const k in NADA)pt[k]=NADA[k];
 function tepi(x,j){const a=Math.abs(mod(x-mx,10)-5);if(j===0)return 'em';if(j===1)return 0;const k=j-2;if(k<=5&&a<=5-k)return a===5-k||k===0?'da':(a===0&&k===2?'em':'mi');return 0}
 // ---------- scenes: every square knows where it goes
 const BAB=['kain','hati','pelamin','tarikh','rumah','baju','tamat'];let N=0,Z=[],kini=0,atas=0;
-function ukur(){D=Math.min(devicePixelRatio||1,2.5);W=innerWidth;H=innerHeight;K.width=W*D;K.height=H*D;C=Math.max(4*D,Math.round(Math.min(Math.min(W,480)/54,(H-205)/76)*D))/D;NC=Math.ceil(W/C)+2;NR=Math.ceil(H/C)+2;mx=NC>>1;ox=W/2-(mx+.5)*C;oy=(H-NR*C)/2}
+function ukur(){D=Math.min(devicePixelRatio||1,2.5);W=innerWidth;H=innerHeight;K.width=W*D;K.height=H*D;C=Math.max(4*D,Math.floor(Math.min(Math.min(W,480)/54,(H-205)/76)*D))/D;NC=Math.ceil(W/C)+2;NR=Math.ceil(H/C)+2;mx=NC>>1;ox=W/2-(mx+.5)*C;oy=(H-NR*C)/2}
 function sasaran(k){const L=[],bab=BAB[k],gelap=k<2||k===6,S=new Set(),key=(x,y)=>y*NC+x;const beri=(x,y,c)=>{const q=key(x,y);if(S.has(q)||x<0||y<0||x>=NC||y>=NR)return;S.add(q);L.push([x,y,c])};
  const cy=NR>>1;let teks=null;
  if(k===0||k===6){const pw=k?Math.max(17,Math.ceil(134/C)):Math.max(16,Math.ceil(112/C)),ph=k?Math.max(8,Math.ceil(56/C)):Math.max(11,Math.ceil(84/C));for(let y=0;y<NR;y++)for(let x=0;x<NC;x++){const a=Math.abs(x-mx),b=Math.abs(y-cy);if(a<=pw&&b<=ph){if(a===pw||b===ph)beri(x,y,'li');else S.add(key(x,y));continue}if(a<=pw+1&&b<=ph+1)continue;const c=kain(x-mx,y-cy);if(c)beri(x,y,c===2?'em':'li')}
