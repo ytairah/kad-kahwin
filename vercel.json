@@ -37,6 +37,11 @@
   ],
   "redirects": [
     {
+      "source": "/game",
+      "destination": "/?lang=ms#arcade",
+      "permanent": false
+    },
+    {
       "source": "/contoh-taip",
       "destination": "/contoh?tpl=taip",
       "permanent": false

@@ -42,7 +42,7 @@ export const BRAND='Titik Rintik Creation';
 {const seg=decodeURIComponent(location.pathname.split('/')[1]||'').replace(/\.html$/,'').toLowerCase();
  if(['','index','kad','contoh','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','group','arcade','jodoh','emboss'].includes(seg))
   try{['kr','kr:contoh','kh:contoh'].forEach(k=>localStorage.removeItem(k))}catch(e){}}
-export const RESERVED=['akaun','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','group','arcade','jodoh','emboss','terma','soalan-lazim','hubungi','info','refund','privasi','galeri','g'];
+export const RESERVED=['akaun','game','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','group','arcade','jodoh','emboss','terma','soalan-lazim','hubungi','info','refund','privasi','galeri','g'];
 // Background music offered in the form: key → [name, file]. Add a song only with a licence that covers this business and keep the proof.
 //   wedding: "Wedding - Wedding Trailer Music" by HitsLab, Pixabay Content License, 23 Dec 2026
 //            https://pixabay.com/music/wedding-wedding-wedding-trailer-music-269139/
