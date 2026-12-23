@@ -353,7 +353,10 @@ const T=[
   tags:{en:['Rose garden','Walk to the dais','Touch to bloom'],ms:['Taman mawar','Jalan ke pelamin','Sentuh & kembang']}},
  {k:'telefon',n:'Telefon Pengantin',c:'#8B729C',cat:['interactive','music'],b:['new'],p:[69,89],
   en:"A guest's screen turns into the couple's own phone. They swipe to unlock, and every app is one part of the day.",ms:'Skrin tetamu bertukar jadi telefon pengantin. Leret untuk buka, dan setiap app satu bahagian majlis.',
-  tags:{en:['Lock screen','Apps','8 colours'],ms:['Lock screen','App','8 warna']}}
+  tags:{en:['Lock screen','Apps','8 colours'],ms:['Lock screen','App','8 warna']}},
+ {k:'arcade',n:'Arcade Love Game',c:'#4fa8e0',cat:['interactive','music'],b:['new'],p:[69,89],
+  en:'Insert a coin and help the couple jump all the way to the wedding dais. Guests who say yes run along with them.',ms:'Masukkan coin, bantu pengantin melompat sampai ke pelamin. Tetamu yang sudi hadir ikut berlari sekali.',
+  tags:{en:['Retro pixel','Jump to the dais','8-bit music'],ms:['Pixel retro','Lompat ke pelamin','Muzik 8-bit']}}
 ].filter(t=>!t.sorok);
 const L=(en,ms)=>`<span data-lang="en">${en}</span><span data-lang="ms">${ms}</span>`;
 const BADGE={interactive:L('Interactive','Interaktif'),classic:L('Classic','Klasik'),music:L('Music','Muzik'),new:L('New','Baru')};
