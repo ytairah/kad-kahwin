@@ -150,6 +150,7 @@ const D={
   'Bunga batik terbuka dari tengah, kemudian nama pengantin keluar perlahan dalam tulisan Jawi.':'Batik flowers part from the middle, then your names appear slowly in Jawi script.',
   'Sampul berlapik bunga dengan cop lilin. Nama pengantin ditulis perlahan di depan mata tetamu.':'A flower-lined envelope with a wax seal. The couple\'s names are written slowly before your guests\' eyes.',
   'Skrin tetamu bertukar jadi telefon pengantin. Setiap app satu bahagian majlis.':"The guest's screen turns into the couple's phone. Every app is one part of the day.",
+  'Tetamu ditambah ke dalam group chat keluarga. Tekan untuk tanya, pengantin balas dengan tarikh, peta dan kod pakaian.':'Guests are added to the family group chat. They tap to ask, and the couple reply with the date, the map and the dress code.',
   'Masukkan coin, bantu pengantin melompat sampai ke pelamin. Tetamu yang sudi hadir ikut berlari sekali.':'Insert a coin and help the couple jump all the way to the dais. Guests who say yes run along with them.',
   'Tetamu buka pagar dan berjalan dalam taman mawar sampai ke pelamin. Setiap sentuhan menumbuhkan bunga.':'Guests open the gate and walk through a rose garden to the dais. Every touch grows a flower.',
   'Tetamu tolong pengantin taip surat jemputan. Peta, RSVP dan hadiah terus atas kertas.':'Guests help the couple type the invitation. Map, RSVP and gifts are right on the paper.',

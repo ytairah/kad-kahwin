@@ -66,6 +66,7 @@ export const TEMPLATES=[
   ['taip','Typewriter','Tetamu tolong pengantin taip surat jemputan. Peta, RSVP dan hadiah terus atas kertas.'],
   ['taman','Secret Garden','Tetamu buka pagar dan berjalan dalam taman mawar sampai ke pelamin. Setiap sentuhan menumbuhkan bunga.'],
   ['telefon','Telefon Pengantin','Skrin tetamu bertukar jadi telefon pengantin. Setiap app satu bahagian majlis.'],
+  ['group','Group Chat','Tetamu ditambah ke dalam group chat keluarga. Tekan untuk tanya, pengantin balas dengan tarikh, peta dan kod pakaian.'],
   ['arcade','Arcade Love Game','Masukkan coin, bantu pengantin melompat sampai ke pelamin. Tetamu yang sudi hadir ikut berlari sekali.'],
   ['melur','Melur','Sampul berlapik bunga dengan cop lilin. Nama pengantin ditulis perlahan di depan mata tetamu.'],
   ['kereta','Kereta Pengantin','Kereta pengantin lalu atas kad, reben mengikut skrol tetamu. Boleh letak gambar anda dalam polaroid.'],
