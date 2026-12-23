@@ -50,9 +50,11 @@ export const RESERVED=['akaun','admin','kad','contoh','index','api','assets','js
 //            https://pixabay.com/music/fantasy-dreamy-childrens-fantasy-worlds-crystal-caverns-569995/
 //   flute: "Flute Meadow Breeze Melody" by Alex Morgan, Pixabay Content License, 23 Dec 2026
 //            https://pixabay.com/music/scotland-flute-meadow-breeze-melody-578506/
-export const MUSIC={'wedding':['Wedding (HitsLab)','/muzik/wedding.mp3'],'crystal':['Crystal Caverns (Vadim)','/muzik/crystal.mp3'],'flute':['Meadow Breeze (Alex Morgan)','/muzik/flute.mp3'],'tiada':['Tiada muzik','']};
+//   ukulele: "Ukulele Summer Music" by Tunetank, Pixabay Content License, 23 Dec 2026
+//            https://pixabay.com/music/indie-pop-ukulele-summer-music-348484/
+export const MUSIC={'wedding':['Wedding (HitsLab)','/muzik/wedding.mp3'],'crystal':['Crystal Caverns (Vadim)','/muzik/crystal.mp3'],'flute':['Meadow Breeze (Alex Morgan)','/muzik/flute.mp3'],'ukulele':['Ukulele Summer (Tunetank)','/muzik/ukulele.mp3'],'tiada':['Tiada muzik','']};
 // the song a design plays when the couple has not picked one; a design not listed here is silent
-export const LAGU_TPL={klasik:'wedding',melur:'wedding',kereta:'wedding',taip:'wedding',group:'wedding',telefon:'wedding',taman:'crystal',batik:'flute'};
+export const LAGU_TPL={klasik:'wedding',melur:'wedding',kereta:'wedding',taip:'wedding',group:'wedding',telefon:'wedding',taman:'crystal',batik:'flute',jalan:'ukulele',bonceng:'ukulele'};
 // a template's own song: the demo always plays it; a card keeps the song its owner chose, unless that is still the form's default
 // A song the couple uploaded (Cloudinary only), as [name, url]; null when there is none
 export const awanUrl=u=>/^https:\/\/res\.cloudinary\.com\//.test(String(u||''));
