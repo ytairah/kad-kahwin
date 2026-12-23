@@ -551,7 +551,7 @@ function render(D,media){
   CD=D;names=`${host.panggilan} & ${other.panggilan}`;document.title=`${T.kick} ${names}`;
   const td=toDate(D.tarikh);dd=td?`${String(td.getDate()).padStart(2,'0')} · ${String(td.getMonth()+1).padStart(2,'0')} · ${td.getFullYear()}`:'';
   // the couple's own records where uploaded; any empty sleeve keeps its default record
-  RECS=DEF_RECS.map((d0,i)=>{const r=!demo&&Array.isArray(D.piring)&&D.piring[i]&&awanUrl(D.piring[i].src)?D.piring[i]:d0;return {t:r.t||d0.t,src:r.src,sub:typeof r.s==='object'?(r.s[L]||r.s.ms):(r.s||'')}});
+  RECS=DEF_RECS.map((d0,i)=>{const r=!demo&&Array.isArray(D.piring)&&D.piring[i]&&awanUrl(D.piring[i].src)?D.piring[i]:d0;return {t:r===d0?(L==='en'?d0.te:d0.t):r.t||d0.t,src:r.src,sub:typeof r.s==='object'?(r.s[L]||r.s.ms):(r.s||'')}});
   // the pick screen
   $('kick').textContent=T.kick;$('ttl').innerHTML=T.pilih;$('sub').textContent=T.sub;$('hint').textContent=matchMedia('(pointer:fine)').matches?T.klik:T.sentuh;
   $('crate').innerHTML=RECS.map((r,i)=>`<button class="rec" data-i="${i}" aria-label="${T.main}: ${esc(r.t)}"><span class="disc">${label(i)}</span><span class="slv">${SLV[i](r)}</span><span class="meta"><small>${NUM[i]} · ${esc(r.sub)}</small><b>${esc(r.t)}</b></span></button>`).join('');
@@ -624,12 +624,16 @@ const au=$('au'),arm=$('arm'),rail=$('rail'),deck=$('deck');let cur=-1,idx=0,sta
 const setArm=a=>arm.style.transform=`rotate(${a}deg)`;setArm(2);
 const armPlay=()=>setArm(20+14*(tracks.length>1?idx/(tracks.length-1):0));
 function setRec(i){cur=i;const r=RECS[i];$('pdisc').innerHTML=label(i);$('mdisc').innerHTML=label(i);
-  $$('.nT').forEach(e=>e.textContent=r.t);$$('.nS').forEach(e=>e.textContent=r.sub);au.src=r.src;au.load()}
+  $$('.nT').forEach(e=>e.textContent=r.t);$$('.nS').forEach(e=>e.textContent=r.sub);if(r.src){au.src=r.src;au.load()}else{au.pause();au.removeAttribute('src')}}
+// a record with no song still turns: only the crackle of the needle is heard
+const tanpaLagu=()=>!(RECS[cur]&&RECS[cur].src),berputar=()=>tanpaLagu()?document.body.classList.contains('playing'):!au.paused;
+const playUI=()=>{document.body.classList.remove('paused');document.body.classList.add('playing');armPlay();$$('.bPlay').forEach(b=>b.setAttribute('aria-label',T.jeda))};
 function fade(a,b,ms){const t0=performance.now();const k=t=>{const p=Math.max(0,Math.min(1,(t-t0)/ms));au.volume=a+(b-a)*p;if(p<1)requestAnimationFrame(k)};requestAnimationFrame(k)}
-function play(){au.volume=0;au.play().then(()=>{document.body.classList.remove('paused');document.body.classList.add('playing');armPlay();fade(0,.9,1800);$$('.bPlay').forEach(b=>b.setAttribute('aria-label',T.jeda))}).catch(()=>pausedUI())}
+function play(){if(tanpaLagu())return playUI();au.volume=0;au.play().then(()=>{playUI();fade(0,.9,1800)}).catch(()=>pausedUI())}
 function pausedUI(){document.body.classList.remove('playing');document.body.classList.add('paused');setArm(4);$$('.bPlay').forEach(b=>b.setAttribute('aria-label',T.main))}
 function choose(i,terus){if(started)return;started=true;setRec(i);
-  au.volume=0;au.play().then(()=>au.pause()).catch(()=>{});  // the tap unlocks sound on phones
+  if(tanpaLagu()){const a=RECS.find(r=>r.src);if(a)au.src=a.src}
+  if(au.src){au.volume=0;au.play().then(()=>au.pause()).catch(()=>{})}  // the tap unlocks sound on phones
   const k=reduce||terus?0:1,btn=$$('.rec')[i];
   $$('.rec').forEach(b=>b.classList.toggle('on',b===btn));deck.classList.add('going');crackle(true);$('lang').hidden=true;
   setTimeout(()=>{// lift the record out of its sleeve and carry it to the platter
@@ -646,13 +650,13 @@ function choose(i,terus){if(started)return;started=true;setRec(i);
   setTimeout(()=>$('swipe').classList.add('on'),4800*k);
   startData()}
 $('crate').addEventListener('click',e=>{const b=e.target.closest('.rec');if(b)choose(+b.dataset.i)});
-function toggle(){if(au.paused){play();crackle(true)}else{au.pause();pausedUI();crackle(false)}}
+function toggle(){if(!berputar()){play();crackle(true)}else{au.pause();pausedUI();crackle(false)}}
 let swapping=false;
 function next(){if(swapping)return;swapping=true;const n=(cur+1)%RECS.length;au.pause();setArm(4);deck.classList.add('swap');
   setTimeout(()=>{setRec(n);deck.classList.remove('swap','landed');void deck.offsetWidth;deck.classList.add('landed');setTimeout(()=>{play();swapping=false},900)},600)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;b.dataset.a==='toggle'?toggle():next()});
 au.addEventListener('ended',next);
-document.addEventListener('visibilitychange',()=>{if(!started)return;if(document.hidden){if(!au.paused){au.pause();au.dataset.res='1'}crackle(false)}else if(au.dataset.res){au.dataset.res='';play();crackle(true)}});
+document.addEventListener('visibilitychange',()=>{if(!started)return;if(document.hidden){if(berputar()){au.pause();if(tanpaLagu())pausedUI();au.dataset.res='1'}crackle(false)}else if(au.dataset.res){au.dataset.res='';play();crackle(true)}});
 
 /* ---------- reading down the page ---------- */
 const wide=()=>innerWidth>=900;

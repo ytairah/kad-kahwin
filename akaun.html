@@ -226,7 +226,7 @@ const SECTIONS=[
   ['RSVP',[F_('rsvp.akhir','Tarikh akhir RSVP','date'),F_('rsvp.maks','Bilangan maksimum orang bagi setiap RSVP','number',{min:1,max:10})]],
   ['Kod pakaian',[F_('pakaian.on','Paparkan bahagian kod pakaian','check',{full:1}),F_('pakaian.tajuk','Tajuk','text',{ph:'cth. Pastel Lembut'}),F_('pakaian.ket','Keterangan','textarea',{full:1}),
     {rep:'pakaian.warna',add:'+ Tambah warna',max:6,blank:{hex:'#6a1729',nama:''},fields:[F_('hex','Warna','color'),F_('nama','Nama warna','text')]}]],
-  ['Gambar',[{media:'photo',label:'Gambar dalam bingkai oval',hint:'Gambar pasangan atau pelamin. Jika tiada, gambar pelamin asal digunakan.',max:900,q:.82}]],
+  ['Gambar',[{media:'photo',label:'Gambar dalam bingkai oval',hint:'Gambar pasangan atau pelamin, milik anda atau yang jurugambar benarkan. Jika tiada, gambar pelamin asal digunakan.',max:900,q:.82}]],
   ['Salam kaut',[F_('salam.on','Paparkan bahagian salam kaut','check',{full:1}),F_('salam.bank','Bank','text',{ph:'Maybank'}),F_('salam.akaun','No. akaun','text',{ph:'1234 5678 9012'}),F_('salam.nama','Nama pemegang akaun','text',{full:1}),
     {media:'qr',label:'Kod QR (DuitNow atau bank)',hint:'Muat naik tangkapan skrin kod QR. Ia dikecilkan secara automatik.',max:600,q:.92}]],
   ['Senarai hadiah (Shopee)',[F_('hadiah.on','Paparkan senarai hadiah','check',{full:1}),
@@ -268,16 +268,19 @@ async function editForm(slug,D,setT,st){
   const mediaHTML=m=>`<div class="full"><label>${esc(m.label)}<span class="hint">${esc(m.hint)}</span></label><div class="row" style="margin-top:8px">${media[m.media]?`<img class="thumb" src="${media[m.media]}" alt="">`:'<div class="thumb" style="display:grid;place-items:center;color:var(--mute);font-size:12px">Tiada</div>'}<div style="display:grid;gap:8px"><input type="file" accept="image/*" data-media="${m.media}" data-max="${m.max}" data-q="${m.q}">${media[m.media]?`<button type="button" class="btn sm danger" data-mdel="${m.media}">Buang gambar</button>`:''}</div></div></div>`;
   // songs: one of the couple's own (any design) or three records (Piring); the built-in list stays as a fallback
   const laguHint='MP3 atau M4A, maksimum 10MB. Gunakan lagu yang anda ada hak atau kebenaran untuk guna.';
+  // the couple confirms their right to the song before any upload; the date is kept with the card
+  const sahHTML=()=>`<label class="check full"><input type="checkbox" data-sah ${D.sahLagu?'checked':''}><span><span>Saya ada hak atau kebenaran untuk guna lagu yang saya muat naik.</span> <a href="/terma#muatnaik" target="_blank" rel="noopener">Baca terma</a></span></label>`;
   const slotHTML=(cur,key,label,asal)=>`<div class="full lagu"><label>${esc(label)}</label>
     ${cur?`<div class="row lrow"><audio controls preload="none" src="${esc(cur.url||cur.src)}"></audio><button type="button" class="btn sm danger" data-lbuang="${key}">Buang</button></div><div class="small muted">${esc(cur.nama||cur.t||'')}</div>`:asal?`<div class="small muted">Lagu asal: ${esc(asal)}</div>`:''}
-    <div class="row lrow"><label class="btn sm" style="margin:0">${cur?'Tukar lagu':'Muat naik lagu'}<input type="file" accept="audio/*,.mp3,.m4a" data-lagu="${key}" hidden></label><span class="small muted" data-lst="${key}"></span></div></div>`;
+    <div class="row lrow"><label class="btn sm" style="margin:0${D.sahLagu?'':';opacity:.45'}">${cur?'Tukar lagu':'Muat naik lagu'}<input type="file" accept="audio/*,.mp3,.m4a" data-lagu="${key}" ${D.sahLagu?'':'disabled '}hidden></label><span class="small muted" data-lst="${key}"></span></div></div>`;
   const laguHTML=()=>{
     if((window.__tplNow||'klasik')==='piring'){const P=Array.isArray(D.piring)?D.piring:[];
-      return `<div class="full"><span class="hint">Piring ada 3 piring hitam. Muat naik lagu anda untuk setiap piring; piring yang kosong guna lagu asal. ${laguHint}</span></div>`+
-      PIRING_DEF.map((d0,i)=>{const c=P[i]&&P[i].pid?P[i]:null;return slotHTML(c,'p'+i,`Piring ${['I','II','III'][i]}`,d0.t)+(c?`<label>Tajuk lagu<input data-pt="${i}" data-k="t" maxlength="40" value="${esc(c.t||'')}"></label><label>Keterangan ringkas<input data-pt="${i}" data-k="s" maxlength="30" placeholder="cth. Lagu kami" value="${esc(c.s||'')}"></label>`:'')}).join('')}
+      return `<div class="full"><span class="hint">Piring ada 3 piring hitam. Muat naik lagu anda untuk setiap piring; piring yang kosong cuma ada bunyi piring berputar. ${laguHint}</span></div>`+sahHTML()+
+      PIRING_DEF.map((d0,i)=>{const c=P[i]&&P[i].pid?P[i]:null;return slotHTML(c,'p'+i,`Piring ${['I','II','III'][i]}`,d0.src?d0.t:'')+(c?`<label>Tajuk lagu<input data-pt="${i}" data-k="t" maxlength="40" value="${esc(c.t||'')}"></label><label>Keterangan ringkas<input data-pt="${i}" data-k="s" maxlength="30" placeholder="cth. Lagu kami" value="${esc(c.s||'')}"></label>`:'')}).join('')}
     const c=D.laguSendiri&&D.laguSendiri.pid?D.laguSendiri:null;
-    return `<div class="full"><span class="hint">${laguHint}</span></div>`+slotHTML(c,'s','Lagu anda sendiri','')+
-      fieldHTML(F_('lagu',c?'Muzik latar (tidak digunakan selagi ada lagu sendiri)':'Muzik latar (jika tiada lagu sendiri)','select',{opts:Object.entries(MUSIC).filter(([k])=>!(k==='nak-dara-rindu'&&window.__tplNow==='batik')).map(([k,v])=>[k,k==='its-you'&&window.__tplNow==='arcade'?'Muzik game 8-bit (asal)':k==='its-you'&&window.__tplNow==='batik'?'Nak Dara Rindu (instrumental)':v[0]])}),get(D,'lagu'),'data-p="lagu"')};
+    const pilihan=[...(window.__tplNow==='arcade'?[['its-you','Muzik game 8-bit (asal)']]:[]),...Object.entries(MUSIC).map(([k,v])=>[k,v[0]])];
+    return `<div class="full"><span class="hint">${laguHint}</span></div>`+sahHTML()+slotHTML(c,'s','Lagu anda sendiri','')+(pilihan.length<2?'':
+      fieldHTML(F_('lagu',c?'Muzik latar (tidak digunakan selagi ada lagu sendiri)':'Muzik latar (jika tiada lagu sendiri)','select',{opts:pilihan}),get(D,'lagu'),'data-p="lagu"'))};
   const buangNanti=[];
   const naikLagu=async(key,file,st)=>{
     if(file.size>10*1024*1024)throw new Error('Fail terlalu besar. Maksimum 10MB.');
@@ -322,6 +325,8 @@ async function editForm(slug,D,setT,st){
     pane.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{get(D,b.dataset.del).splice(+b.dataset.i,1);mark();redraw()});
     pane.querySelectorAll('[data-media]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(!f)return;try{media[inp.dataset.media]=await shrink(f,+inp.dataset.max,+inp.dataset.q);mediaDirty=true;mark();redraw()}catch(e){alert('Gambar tidak dapat dibaca. Cuba fail lain (JPG atau PNG).')}});
     pane.querySelectorAll('[data-mdel]').forEach(b=>b.onclick=()=>{media[b.dataset.mdel]='';mediaDirty=true;mark();redraw()});
+    const sah=pane.querySelector('[data-sah]');if(sah){sah.onchange=()=>{D.sahLagu=sah.checked?new Date().toISOString():'';mark();pane.querySelectorAll('[data-lagu]').forEach(x=>{x.disabled=!sah.checked;x.closest('label').style.opacity=sah.checked?'':.45});pane.querySelectorAll('[data-lst]').forEach(x=>x.textContent='')};
+      pane.querySelectorAll('[data-lagu]').forEach(x=>x.closest('label').addEventListener('click',()=>{if(!sah.checked){const n=pane.querySelector(`[data-lst="${x.dataset.lagu}"]`);if(n)n.textContent='Tandakan kotak pengesahan lagu dahulu.'}}))}
     pane.querySelectorAll('[data-lagu]').forEach(inp=>inp.onchange=async()=>{const file=inp.files[0];if(!file)return;const key=inp.dataset.lagu,st=pane.querySelector(`[data-lst="${key}"]`);
       pane.querySelectorAll('[data-lagu]').forEach(x=>x.disabled=true);st.textContent='Memuat naik…';
       try{await naikLagu(key,file,st);mark();redraw()}catch(e){st.textContent='';alert(e.message);pane.querySelectorAll('[data-lagu]').forEach(x=>x.disabled=false)}});

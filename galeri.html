@@ -113,12 +113,12 @@ let L='ms',F=null,card=null,owner=false,photos=[];
 
 const W={
  ms:{k:'Galeri majlis',tiada:'Galeri ini tidak dijumpai.',kongsi:'📷 Kongsi gambar',belum:t=>`Galeri dibuka pada hari majlis, ${t}. Datang semula nanti untuk berkongsi gambar.`,tutup:'Galeri sudah ditutup untuk gambar baru. Terima kasih kerana berkongsi!',
-  kosong:'Belum ada gambar. Jadilah yang pertama berkongsi!',nama:'Nama anda (pilihan)',namaPh:'cth. Aina, sepupu pengantin',pilih:'Pilih gambar',batal:'Batal',naik:(a,b)=>`Memuat naik ${a} daripada ${b}…`,siap:n=>`${n} gambar dikongsi. Terima kasih!`,
+  kosong:'Belum ada gambar. Jadilah yang pertama berkongsi!',nama:'Nama anda (pilihan)',izin:'Kongsi gambar yang anda ambil sendiri sahaja. Sesiapa yang ada link galeri boleh melihatnya.',namaPh:'cth. Aina, sepupu pengantin',pilih:'Pilih gambar',batal:'Batal',naik:(a,b)=>`Memuat naik ${a} daripada ${b}…`,siap:n=>`${n} gambar dikongsi. Terima kasih!`,
   gagal:'Gambar tidak dapat dimuat naik. Cuba lagi.',tayang:'▶ Tayangan slaid',poster:'🖨 Poster QR',zip:'⬇ Muat turun semua (ZIP)',zipJ:(a,b)=>`Menyediakan ZIP… ${a}/${b}`,padam:'Buang gambar ini?',
   bukaPada:t=>`📷 Dibuka pada ${t}`,oleh:'oleh',tutupB:'Tutup',imbas:'Imbas untuk kongsi gambar',posterH:'Kongsi gambar majlis kami',posterS:'Imbas kod QR dengan kamera telefon,<br>kemudian tekan <b>Kongsi gambar</b>.<br>Gambar anda terus keluar dalam galeri.',cetak:'Cetak poster',
   demo:'Ini galeri contoh. Dalam galeri sebenar, tetamu boleh memuat naik gambar dan melihatnya serta-merta.',gambar:'Gambar tetamu',bil:n=>`${n} gambar`,milik:'Anda pemilik kad ini: anda boleh membuang gambar dan memuat turun semuanya.'},
  en:{k:'Wedding gallery',tiada:'This gallery could not be found.',kongsi:'📷 Share photos',belum:t=>`The gallery opens on the wedding day, ${t}. Come back then to share your photos.`,tutup:'The gallery is closed for new photos. Thank you for sharing!',
-  kosong:'No photos yet. Be the first to share one!',nama:'Your name (optional)',namaPh:"e.g. Aina, the bride's cousin",pilih:'Choose photos',batal:'Cancel',naik:(a,b)=>`Uploading ${a} of ${b}…`,siap:n=>`${n} photo${n==1?'':'s'} shared. Thank you!`,
+  kosong:'No photos yet. Be the first to share one!',nama:'Your name (optional)',izin:'Share only photos you took yourself. Anyone with the gallery link can see them.',namaPh:"e.g. Aina, the bride's cousin",pilih:'Choose photos',batal:'Cancel',naik:(a,b)=>`Uploading ${a} of ${b}…`,siap:n=>`${n} photo${n==1?'':'s'} shared. Thank you!`,
   gagal:"The photo couldn't be uploaded. Please try again.",tayang:'▶ Slideshow',poster:'🖨 QR poster',zip:'⬇ Download all (ZIP)',zipJ:(a,b)=>`Preparing ZIP… ${a}/${b}`,padam:'Remove this photo?',
   bukaPada:t=>`📷 Opens on ${t}`,oleh:'by',tutupB:'Close',imbas:'Scan to share your photos',posterH:'Share your photos with us',posterS:'Scan the QR code with your phone camera,<br>then tap <b>Share photos</b>.<br>Your photos appear in the gallery right away.',cetak:'Print poster',
   demo:'This is a sample gallery. In a real one, guests upload photos and see them straight away.',gambar:'Guest photo',bil:n=>`${n} photo${n==1?'':'s'}`,milik:'You own this card: you can remove photos and download them all.'}};
@@ -246,7 +246,7 @@ async function naik(blob,onp){const f=await borang();const fd=new FormData();Obj
 $('file').onchange=()=>{const files=[...$('file').files].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic)$/i.test(f.name)).slice(0,20);$('file').value='';if(!files.length)return;
   const d=document.createElement('div');d.className='up';
   d.innerHTML=`<div class="in"><h2>${esc(T.kongsi.replace(/^\S+\s/,''))}</h2><div class="note" style="margin:0;text-align:left">${T.bil(files.length)}</div>
-  <label>${esc(T.nama)}<input type="text" id="unama" maxlength="40" placeholder="${esc(T.namaPh)}" value="${esc(localStorage.getItem('tr-gnama')||'')}"></label>
+  <label>${esc(T.nama)}<input type="text" id="unama" maxlength="40" placeholder="${esc(T.namaPh)}" value="${esc(localStorage.getItem('tr-gnama')||'')}"></label><p class="note" style="margin:0 0 12px;font-size:13px;text-align:left">${T.izin}</p>
   <div class="prog" hidden id="uprog"><i></i></div><div class="note" id="ust" style="margin:0"></div>
   <div class="bar" style="margin:0"><button class="btn" id="ubat">${esc(T.batal)}</button><button class="btn fill" id="ugo">${esc(T.kongsi)}</button></div></div>`;
   document.body.append(d);

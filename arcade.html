@@ -114,7 +114,7 @@ details{border-top:.3rem dotted var(--r);text-align:left}details:first-child{bor
 </template>
 
 <script type="module">
-import {firestore,authLib,DEMO,demoNama,songFor,laguSendiri,esc,toDate,waNum,pecahNama,bukanMuslim,UMUM_T} from '/js/lib.js';
+import {firestore,authLib,DEMO,demoNama,MUSIC,laguSendiri,esc,toDate,waNum,pecahNama,bukanMuslim,UMUM_T} from '/js/lib.js';
 import {temaNo} from '/js/tema.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
 import {drafMode} from '/js/draf.js';
@@ -506,7 +506,7 @@ function watchGifts(){if(demo||!GD||gUnsub)return;gUnsub=F.onSnapshot(F.collecti
  if(c.status!=='aktif'&&!PV){I('draft').textContent=T.draf;I('draft').hidden=false}
  if(demo){const l=I('lang'),q=new URLSearchParams(location.search);q.set('lang',L==='en'?'ms':'en');l.hidden=false;l.textContent=L==='en'?'BM':'EN';l.href='?'+q+location.hash;l.setAttribute('aria-label',L==='en'?'Bahasa Melayu':'English')}
  // the 8-bit tune is this design's own song; a couple who picked another keeps theirs
- const tr=PV?['','']:laguSendiri(D,demo)||(demo||!D.lagu||D.lagu==='its-you'?null:songFor(D.lagu,'its-you',demo));if(tr){cip8=false;if(tr[1]){lagu=new Audio(tr[1]);lagu.loop=true;lagu.preload='none'}}
+ const tr=PV?['','']:laguSendiri(D,demo)||(!demo&&MUSIC[D.lagu]||null);if(tr){cip8=false;if(tr[1]){lagu=new Audio(tr[1]);lagu.loop=true;lagu.preload='none'}}
  ikut=[{j:'oyen'}];const saved=PV?null:local(RK);if(saved)showOk(saved);susun();
  await Promise.race([Promise.all([document.fonts.load('16px "Press Start 2P"'),document.fonts.load('500 18px TitikPiksel')]),tidur(5000)]);
  const x=I('cL').getContext('2d');x.fillStyle=W.at;[[5,0,1],[4,1,3],[3,2,5],[2,3,7],[1,4,9],[4,5,3],[4,6,3],[4,7,3]].forEach(([a,b,w])=>x.fillRect(a,b,w,1));

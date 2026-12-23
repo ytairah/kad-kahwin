@@ -249,6 +249,7 @@ form .btn{width:100%}
 
 /* floating menu */
 #mus{position:fixed;right:14px;top:max(14px,env(safe-area-inset-top));z-index:101;width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,230,204,.7);background:rgba(106,23,41,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fbefe0;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(58,10,20,.25)}
+#mus[hidden]{display:none}
 #mus svg{width:18px;height:18px}
 #mus.on svg{animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -470,7 +471,7 @@ form .btn{width:100%}
 
 <script type="module">
 import {warnakan,temaNo,TEMA} from '/js/tema.js';
-import {firestore,authLib,DEMO,demoNama,MUSIC,laguSendiri,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum,pecahNama,bukanMuslim} from '/js/lib.js';
+import {firestore,authLib,DEMO,demoNama,songFor,laguSendiri,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum,pecahNama,bukanMuslim} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
 import {drafMode} from '/js/draf.js';
@@ -711,7 +712,7 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$
   if(c.d.bahasa==='en'){LG='en';toEnglish()}
   render(c.d,c.media||{});hashtag(c.d,LG==='en');galeriBtn(c,slug,LG==='en');
   {const saved=local(RK)||(demo?local('kr'):null);if(saved)showOk(saved)}
-  const tr=laguSendiri(c.d,demo)||MUSIC[c.d.lagu]||MUSIC['its-you'];
+  const tr=laguSendiri(c.d,demo)||songFor(c.d.lagu,'asal',demo);
   if(tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto';song.volume=0}else $('mus').hidden=true;
   if(c.status!=='aktif'){$('draft').hidden=false;drafMode(LG==='en')}
   startData();

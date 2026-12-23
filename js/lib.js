@@ -43,17 +43,20 @@ export const BRAND='Titik Rintik Creation';
  if(['','index','kad','contoh','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','group','arcade','jodoh','emboss'].includes(seg))
   try{['kr','kr:contoh','kh:contoh'].forEach(k=>localStorage.removeItem(k))}catch(e){}}
 export const RESERVED=['akaun','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','group','arcade','jodoh','emboss','terma','soalan-lazim','hubungi','info','refund','privasi','galeri','g'];
-export const MUSIC={'nak-dara-rindu':['Nak Dara Rindu (instrumental)','/muzik/nak-dara-rindu.mp3'],'its-you':["It's You (piano)",'/muzik/its-you.mp3'],'magical-mystery':['Magical Mystery','/muzik/magical-mystery.mp3'],'senja-sudut-kota':['Senja Sudut Kota (Samuel Cipta)','/muzik/senja-sudut-kota.mp3'],'selamat-pengantin-baru':['Selamat Pengantin Baru (Saloma)','/muzik/selamat-pengantin-baru.mp3'],'cinta-luar-biasa':['Cinta Luar Biasa (cover piano)','/muzik/cinta-luar-biasa.mp3'],'tiada':['Tiada muzik','']};
+// Background music offered in the form: key → [name, file]. Add a song here only with a licence that covers this business
+// (keep the proof), then name it as a design's own in that design's songFor(). Until then a design without a song is silent.
+export const MUSIC={'tiada':['Tiada muzik','']};
 // a template's own song: the demo always plays it; a card keeps the song its owner chose, unless that is still the form's default
 // A song the couple uploaded (Cloudinary only), as [name, url]; null when there is none
 export const awanUrl=u=>/^https:\/\/res\.cloudinary\.com\//.test(String(u||''));
 export const laguSendiri=(d,demo)=>!demo&&d&&d.laguSendiri&&awanUrl(d.laguSendiri.url)?[d.laguSendiri.nama||'',d.laguSendiri.url]:null;
 // Piring's three records when the couple has not uploaded their own
+// (no songs of ours for now: an empty record turns with only the crackle of the needle)
 export const PIRING_DEF=[
- {t:'Beautiful in White',s:{ms:'Versi Orkestra',en:'Orchestral'},src:'/muzik/beautiful-in-white.mp3'},
- {t:'A Thousand Years',s:{ms:'Piano & Selo',en:'Piano & Cello'},src:'/muzik/a-thousand-years.mp3'},
- {t:'Anugerah Terindah',s:{ms:'Saksofon',en:'Saxophone'},src:'/muzik/anugerah-terindah.mp3'}];
-export const songFor=(lagu,tpl,demo)=>MUSIC[(demo||!lagu||lagu==='its-you')?tpl:lagu]||MUSIC[tpl];
+ {t:'Lagu Pertama',te:'First Song',s:{ms:'Lagu kami',en:'Our song'},src:''},
+ {t:'Lagu Kedua',te:'Second Song',s:{ms:'Lagu kami',en:'Our song'},src:''},
+ {t:'Lagu Ketiga',te:'Third Song',s:{ms:'Lagu kami',en:'Our song'},src:''}];
+export const songFor=(lagu,tpl,demo)=>MUSIC[(demo||!lagu||lagu==='its-you')?tpl:lagu]||MUSIC[tpl]||['',''];
 // the designs a customer can choose; a card with no tpl is Klasik
 // designs not offered to new customers for now; cards already made with them keep working
 export const SOROK=['surat'];

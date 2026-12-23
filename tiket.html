@@ -594,7 +594,7 @@ function render(D,media){
   // the end
   $('eNames').textContent=names;$('eDate').textContent=dd;$('eYr').textContent=`© ${td?td.getFullYear():new Date().getFullYear()} · TITIK RINTIK CREATION`;
   // the music
-  const tr=(media.lagu&&/^https:\/\//.test(media.lagu))?[null,media.lagu]:songFor(D.lagu,'selamat-pengantin-baru',demo);
+  const tr=(media.lagu&&/^https:\/\//.test(media.lagu))?[null,media.lagu]:songFor(D.lagu,'asal',demo);
   if(tr&&tr[1]){song=new Audio(tr[1]);song.loop=true;song.preload='auto'}else $('mus').hidden=true;
 }
 function setPax(n){pax=n;$$('#seats .seat').forEach(b=>{const on=+b.dataset.n<=n;b.classList.toggle('on',on);b.style.transitionDelay=on?((+b.dataset.n-1)*60)+'ms':'0ms';b.setAttribute('aria-checked',+b.dataset.n===n)});$('seatsN').textContent=T.kerusiN(n)}

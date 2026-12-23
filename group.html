@@ -413,7 +413,7 @@ function watchGifts(){if(demo||!GD||gUnsub)return;gUnsub=F.onSnapshot(F.collecti
  const ga=document.querySelector('#trgal a');for(const e of[gmbM,gmbK])e.toggleAttribute('data-off',!ga);if(ga){I('gmbB').href=ga.href;I('gmbB').target=ga.target}
  if(c.status!=='aktif'&&!PV){I('draft').textContent=T.draf;I('draft').hidden=false}
  if(demo){const l=I('lang'),q=new URLSearchParams(location.search);q.set('lang',L==='en'?'ms':'en');l.hidden=false;I('fon').classList.add('dl');l.textContent=L==='en'?'BM':'EN';l.href='?'+q+location.hash;l.setAttribute('aria-label',L==='en'?'Bahasa Melayu':'English')}
- const tr=PV?null:laguSendiri(D,demo)||songFor(D.lagu,'its-you',demo);if(tr&&tr[1]){lagu=new Audio(tr[1]);lagu.loop=true;lagu.preload='none'}I('lgM').toggleAttribute('data-off',!PV&&!lagu);I('lgN').textContent=tr&&tr[0]||T.lagu;
+ const tr=laguSendiri(D,demo)||songFor(D.lagu,'asal',demo);if(!PV&&tr[1]){lagu=new Audio(tr[1]);lagu.loop=true;lagu.preload='none'}I('lgM').toggleAttribute('data-off',!tr[1]);I('lgN').textContent=tr&&tr[0]||T.lagu;
  const saved=PV?null:local(RK);if(saved)showOk(saved);sediaR();
  await Promise.race([Promise.all([document.fonts.load('40px Caprasimo'),document.fonts.load('500 16px "Plus Jakarta Sans"'),document.fonts.load('700 16px "Plus Jakarta Sans"')]),tidur(5000)]);
  const saiz=()=>{muat(I('nama'));muat(I('uN'))};saiz();let lebar=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lebar){lebar=innerWidth;saiz()}});S.find(s=>s.e===ap('undangan')).on=()=>muat(I('uN'));if(c.status!=='aktif'&&!PV)drafMode(L==='en');
