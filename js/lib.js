@@ -111,7 +111,7 @@ export const DEMO={
   lelaki:{panggilan:'Irfan',penuh:'Irfan Zulkifli',bin:'bin Zulkifli'},
   perempuan:{panggilan:'Nadia',penuh:'Nadia Hakim',bin:'binti Hakim'},
   bapa:'Encik Hakim bin Rahman',ibu:'Puan Salmah binti Yusof',
-  tarikh:'2027-03-20',mula:'11:00',tamat:'16:00',hijrah:'11 Ramadan 1448H',
+  tarikh:'2027-03-20',mula:'11:00',tamat:'16:00',hijrah:'11 Syawal 1448H',
   tempat:{nama:'Dewan Taman Rimba',kawasan:'Hulu Langat',alamat:'Lot 12, Jalan Hutan Lipur,\n43100 Hulu Langat, Selangor',peta:''},
   aturcara:[{masa:'11:00',acara:'Ketibaan Tetamu',ket:'Jamuan makan bermula',ikon:'people'},{masa:'12:30',acara:'Ketibaan Pengantin',ket:'Diiringi paluan kompang',ikon:'ring'},{masa:'13:00',acara:'Majlis Bersanding',ket:'Merenjis & doa selamat',ikon:'crown'},{masa:'14:00',acara:'Sesi Bergambar',ket:'Bersama keluarga & sahabat',ikon:'cam'},{masa:'16:00',acara:'Majlis Bersurai',ket:'Terima kasih atas kehadiran',ikon:'heart'}],
   rsvp:{akhir:'2027-03-01',maks:5},
