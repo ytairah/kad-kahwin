@@ -15,7 +15,7 @@
     // a demo swaps in its own design (document.write) a moment after loading, so wait for that; try again if it was cut off
     var mula=function(){if(window.vai||!document.head)return;var s=document.createElement('script');s.src='/_vercel/insights/script.js';document.head.appendChild(s)};
     if(demo){setTimeout(mula,2500);setTimeout(mula,9000)}else mula();
-    if(P==='/akaun'){var ada={},cek=function(){var h=location.hash,l=/^#baru/.test(h)?'isi':/^#bayar/.test(h)?'bayar':'';
+    if(P==='/akaun'){var ada={},cek=function(){if(!window.vai)return;var h=location.hash,l=/^#baru/.test(h)?'isi':/^#bayar/.test(h)?'bayar':'';
       if(l&&!ada[l]){ada[l]=1;window.va('pageview',{path:'/akaun/'+l,route:'/akaun/'+l})}};setInterval(cek,1500);cek()}
   }catch(e){}
 })();
