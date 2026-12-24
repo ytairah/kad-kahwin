@@ -134,15 +134,19 @@ img{display:block;max-width:100%}
 .steps .n{display:inline-flex;width:34px;height:48px;align-items:center;justify-content:center;padding-top:16px;background:var(--titis) center/contain no-repeat;color:#2c3f66;font:500 15px/1 Jost,sans-serif}
 .steps h3{font:400 20px/1.25 Jost,sans-serif;margin:14px 0 6px}
 .steps p{margin:0;color:var(--mute)}
-.cmp{display:grid;grid-template-columns:1.3fr 1fr 1fr;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--paper)}
-.cmp>div{padding:13px 16px;border-top:1px solid var(--line);font-size:15px}
-.cmp>.h{border-top:0;padding-top:20px;padding-bottom:18px}
-.cmp>.h b{display:block;font:400 22px/1.1 Jost,sans-serif}
-.cmp>.h .price{display:block;margin-top:6px}
-.cmp>.c{text-align:center}
-.cmp>.alt{background:color-mix(in srgb,var(--blue) 16%,var(--paper))}
-.yes{color:var(--maroon);font-weight:500}.no{color:#bdb3aa}
-@media (max-width:520px){.cmp>div{padding:11px 10px;font-size:13.5px}.cmp>.h b{font-size:17px}}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.jn{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;padding:18px 18px 20px;background:var(--paper)}
+.jn.interactive{background:color-mix(in srgb,var(--blue) 18%,var(--paper))}
+.jg{position:relative;height:220px;margin-bottom:16px}
+.jg img{position:absolute;top:0;left:50%;width:104px;height:208px;object-fit:cover;border-radius:14px;border:3px solid #1b1416;background:#1b1416;box-shadow:0 12px 22px -10px rgba(43,30,30,.45)}
+.jg img:first-child{transform:translate(-8%,5px) rotate(6deg)}.jg img:last-child{transform:translate(-78%,0) rotate(-4deg)}
+.jn h3{font:400 24px/1.1 Jost,sans-serif;margin:0 0 6px}
+.jn p{margin:10px 0 12px;font-size:16px;line-height:1.4}
+.jn ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:7px;font-size:14.5px;line-height:1.35;color:var(--mute)}
+.jn li{padding-left:16px;position:relative}.jn li::before{content:"";position:absolute;left:0;top:.4em;width:6px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--blue2)}
+.jn .btn{margin-top:auto;justify-content:center;text-align:center;font-size:15px;padding:11px 16px}
+.jd{grid-column:1/-1;border:1px solid var(--line);border-radius:20px;padding:16px 18px;font-size:14.5px;line-height:1.55;color:var(--mute)}.jd b{display:block;font-weight:500;color:var(--ink)}
+@media (max-width:520px){.jn{padding:14px 12px 14px;border-radius:16px}.jg{height:150px}.jg img{width:70px;height:140px;border-radius:10px;border-width:2px}.jn h3{font-size:20px}.jn p{font-size:15px}.jn ul{font-size:13.5px}.jn .btn{font-size:14px;padding:10px 8px}}
 .faq details{border-bottom:1px solid var(--line)}
 .faq details:first-of-type{border-top:1px solid var(--line)}
 .faq summary{list-style:none;cursor:pointer;padding:18px 36px 18px 0;position:relative;font-size:17px}
@@ -457,10 +461,15 @@ if(!reduce){const live=new Set();
   fetch('/api/harga').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.klasik)return;if(!j.klasik.promo)return habis();if(j.bakiPromo<20)isi(j.bakiPromo)}).catch(()=>{})})();
 
 // ---- compare
-$('cmp').innerHTML=(()=>{const y='<span class="yes">●</span>',n='<span class="no">—</span>';
-  const rows=[[L('Wax-seal envelope opening','Pembukaan sampul cop lilin'),y,n],[L('Guests take part in the story','Tetamu terlibat dalam cerita'),n,y],[L('RSVP & guest list','RSVP & senarai tetamu'),y,y],[L('Live wishes','Ucapan secara langsung'),y,y],[L('Maps, music & countdown','Peta, muzik & kiraan detik'),y,y],[L('Online until 4 months after','Aktif hingga 4 bulan selepas majlis'),y,y]];
-  return `<div class="h"></div><div class="h c"><b>${L('Classic','Klasik')}</b><span class="price"><b>RM29</b><s>RM49</s></span></div><div class="h c alt"><b>${L('Interactive','Interaktif')}</b><span class="price"><b>RM59</b><s>RM79</s></span></div>`+
-  rows.map(([a,b,c])=>`<div>${a}</div><div class="c">${b}</div><div class="c alt">${c}</div>`).join('')})();
+$('cmp').innerHTML=(()=>{const J=[
+  ['classic','songket','melur',29,49,L('Classic','Klasik'),L('A beautiful card that opens like a real one.','Kad cantik yang terbuka macam kad betul.'),
+   [L('Guests open it, then scroll and read','Tetamu buka, skrol dan baca'),L('Elegant and traditional','Elegan dan tradisional'),L('Easy for every age','Senang untuk semua umur')],L('See 5 Classic designs','Tengok 5 kad Klasik')],
+  ['interactive','taman','group',59,79,L('Interactive','Interaktif'),L('A little story your guests play a part in.','Cerita kecil, dan tetamu jadi sebahagian darinya.'),
+   [L('Guests tap, play and join in','Tetamu tekan, main dan ikut serta'),L('Walk a garden, join a group chat, play a game','Jalan dalam taman, masuk group chat, main game'),L('Fun, and a little different','Seronok, dan lain dari yang lain')],L('See 8 Interactive designs','Tengok 8 kad Interaktif')]];
+  const f=k=>`<img src="/img/tpl/${k}-1.webp?v=7" alt="" width="390" height="780" loading="lazy">`;
+  return J.map(([c,a,b,p,q,n,d,li,t])=>`<div class="jn ${c}"><div class="jg" aria-hidden="true">${f(b)}${f(a)}</div><h3>${n}</h3><span class="price"><b>RM${p}</b><s>RM${q}</s></span><p>${d}</p><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn line" href="#designs" data-c="${c}">${t}</a></div>`).join('')+
+  `<div class="jd"><b>${L('Both come with','Dua-dua dapat')}</b><span>${L('RSVP & guest list · live wishes · Waze & Google Maps · music · countdown · money gift QR · Malay & English · online until 4 months after','RSVP & senarai tetamu · ucapan tetamu · Waze & Google Maps · muzik · kiraan detik · QR duit hadiah · BM & English · aktif hingga 4 bulan selepas majlis')}</span></div>`})();
+$('cmp').addEventListener('click',e=>{const a=e.target.closest('a[data-c]');if(a)$('chips').querySelector(`[data-c="${a.dataset.c}"]`).click()});
 
 // ---- product sheet
 const ov=$('ov');let opener=null;
