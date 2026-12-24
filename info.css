@@ -55,3 +55,7 @@ footer p a{color:var(--mute)}
 .top .logo{flex-shrink:0}
 .top nav a{white-space:nowrap}
 @media (max-width:560px){.top{flex-wrap:wrap;row-gap:10px}.top nav{width:100%;gap:16px}.top nav .lang{margin-left:auto}.top .logo{width:132px}}
+.cara{display:flex;flex-wrap:wrap;gap:10px}
+.mail.wa{background:#1f7a4d;color:#fff}
+.mail.wa:hover{background:#17603c}
+@media (max-width:360px){.mail{font-size:14.5px;padding:13px 18px}}

@@ -50,7 +50,7 @@ A=await withAuth(app,u=>{USER=u;clean();
   const en=LG==='en',biasa=en?{title:'My Account',lead:'Sign in to create and manage your wedding invitations.'}:{title:'Akaun Saya',lead:'Log masuk untuk membina dan mengurus kad jemputan anda.'};
   if(location.hash!=='#baru')return biasa;
   const q=new URLSearchParams(location.search),k=pickedTpl(),n=temaNo(k,q.get('tema')),w=(TEMA[k]||[])[n-1],ada=q.has('tpl'),W=en?['Your design','Try it free','Fill in your details and see your own card first.','Pay only when you are happy with it.']:['Kad pilihan anda','Cuba dulu, percuma','Isi maklumat dan tengok kad anda sendiri dulu.','Bayar bila dah puas hati.'];
-  return {title:en?'Create your card':'Buat kad anda',atas:`<div class="pilih">${ada?`<img src="/img/tpl/${k}${n>1?'-t'+n:''}-1.webp?v=6" alt="" width="64" height="128">`:''}<div>${ada?`<span class="small muted">${W[0]}</span><b>${esc(tplName(k))}</b><span class="small">${w?esc(en?w.e:w.n):''}</span><span class="pilihh" id="pilihH"></span>`:''}<p><strong>${W[1]}.</strong> ${W[2]} ${W[3]}</p></div></div>`}})());
+  return {title:en?'Create your card':'Buat kad anda',atas:`<div class="pilih">${ada?`<img src="/img/tpl/${k}${n>1?'-t'+n:''}-1.webp?v=7" alt="" width="64" height="128">`:''}<div>${ada?`<span class="small muted">${W[0]}</span><b>${esc(tplName(k))}</b><span class="small">${w?esc(en?w.e:w.n):''}</span><span class="pilihh" id="pilihH"></span>`:''}<p><strong>${W[1]}.</strong> ${W[2]} ${W[3]}</p></div></div>`}})());
 {const e=document.getElementById('pilihH');if(e)fetch('/api/harga').then(r=>r.ok?r.json():null).then(j=>{const h=j&&j[jenisTpl(pickedTpl())];if(h)e.innerHTML=`RM${h.sen/100}${h.promo?` <s>RM${h.biasa/100}</s>`:''}`}).catch(()=>{})}
 addEventListener('hashchange',()=>USER&&route());
 
@@ -365,7 +365,7 @@ async function editForm(slug,D,setT,st){
       // swap the sample wording only if the customer has not written their own
       const en=D.bahasa==='en';if(en)tukarBahasa(D,false);
       if(b&&D.doa===DEMO.doa)D.doa=DOA_UMUM;else if(!b&&D.doa===DOA_UMUM)D.doa=DEMO.doa;
-      (D.aturcara||[]).forEach(a=>{if(b&&a.ket==='Merenjis & doa selamat')a.ket='Bersanding & ucapan restu';else if(!b&&a.ket==='Bersanding & ucapan restu')a.ket='Merenjis & doa selamat'});if(en)tukarBahasa(D,true);
+      (D.aturcara||[]).forEach(a=>{if(b&&(a.ket==='Bacaan doa selamat'||a.ket==='Merenjis & doa selamat'))a.ket='Bersanding & ucapan restu';else if(!b&&a.ket==='Bersanding & ucapan restu')a.ket='Bacaan doa selamat'});if(en)tukarBahasa(D,true);
       redraw()});
     pane.querySelectorAll('[data-ginfo]').forEach(b=>b.onclick=galeriInfo);
     pane.querySelectorAll('[data-gtab]').forEach(b=>b.onclick=()=>{const t=document.querySelector('.tabs [data-t=galeri]');if(t){t.click();scrollTo({top:0,behavior:'smooth'})}});
