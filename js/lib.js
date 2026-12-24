@@ -54,7 +54,7 @@ export const RESERVED=['akaun','game','admin','kad','contoh','index','api','asse
 //            https://pixabay.com/music/indie-pop-ukulele-summer-music-348484/
 export const MUSIC={'wedding':['Wedding (HitsLab)','/muzik/wedding.mp3'],'crystal':['Crystal Caverns (Vadim)','/muzik/crystal.mp3'],'flute':['Meadow Breeze (Alex Morgan)','/muzik/flute.mp3'],'ukulele':['Ukulele Summer (Tunetank)','/muzik/ukulele.mp3'],'tiada':['Tiada muzik','']};
 // the song a design plays when the couple has not picked one; a design not listed here is silent
-export const LAGU_TPL={klasik:'wedding',melur:'wedding',kereta:'wedding',taip:'wedding',group:'wedding',telefon:'wedding',taman:'crystal',batik:'flute',songket:'wedding',jalan:'ukulele',bonceng:'ukulele'};
+export const LAGU_TPL={klasik:'wedding',melur:'wedding',kereta:'wedding',taip:'wedding',group:'wedding',telefon:'wedding',taman:'crystal',batik:'flute',songket:'flute',jalan:'ukulele',bonceng:'ukulele'};
 // a template's own song: the demo always plays it; a card keeps the song its owner chose, unless that is still the form's default
 // A song the couple uploaded (Cloudinary only), as [name, url]; null when there is none
 export const awanUrl=u=>/^https:\/\/res\.cloudinary\.com\//.test(String(u||''));
