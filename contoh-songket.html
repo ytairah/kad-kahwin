@@ -122,7 +122,7 @@ body.kunci{overflow:hidden;height:100svh}
 <script>
 const B=document.body,I=document.getElementById('ikat');let y0=null;
 scrollTo(0,0);if('scrollRestoration' in history)history.scrollRestoration='manual';
-function buka(){if(B.classList.contains('lerai'))return;B.classList.add('lerai');setTimeout(()=>B.classList.add('buka'),650);setTimeout(()=>B.classList.add('fokus'),1500);setTimeout(()=>{B.classList.add('siap');tenun()},2150);setTimeout(()=>B.classList.add('selesai'),3400);setTimeout(()=>B.classList.remove('kunci'),3000)}
+function buka(){if(B.classList.contains('lerai'))return;B.classList.add('lerai');setTimeout(()=>B.classList.add('buka'),650);setTimeout(()=>B.classList.add('fokus'),1500);setTimeout(()=>{B.classList.add('siap');tenun().catch(()=>B.classList.add('nampak'))},2150);setTimeout(()=>B.classList.add('selesai'),3400);setTimeout(()=>B.classList.remove('kunci'),3000)}
 // the tassel can be pulled as well as tapped
 I.addEventListener('pointerdown',e=>{y0=e.clientY});addEventListener('pointermove',e=>{if(y0===null||B.classList.contains('lerai'))return;const d=Math.max(0,Math.min(70,e.clientY-y0));document.getElementById('tarik').style.transform=`translateY(${d}px)`;if(d>46){y0=null;document.getElementById('tarik').style.transform='';buka()}});
 addEventListener('pointerup',()=>{y0=null;if(!B.classList.contains('lerai'))document.getElementById('tarik').style.transform=''});I.style.touchAction='none';I.addEventListener('click',buka);
@@ -131,14 +131,16 @@ const AL=[...document.querySelectorAll('#alas b,#alas u')],TB=64*1.6,BG=[...docu
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',()=>{rf||=requestAnimationFrame(()=>{rf=0;const y=Math.max(0,scrollY);AL.forEach(e=>e.style.transform=`translateY(${-(y*.3)%TB}px)`);if(y<1000)BG.forEach((e,i)=>e.style.transform=`translateY(${(i?1:-1)*-y*.16}px)`)})},{passive:true});
 // ---- the loom: any two names → a grid of threads → gold floats, laid pass by pass as the shuttle crosses
 const NAMA=['صوفيا','دان','ادم'],GW=224,GH=272,BT=4,CV=document.getElementById('tn'),emas=new Image();emas.src='/img/songket/emas.webp?v=2';
-const sedia=Promise.all([document.fonts.load('100px tenun','صوفيا'),emas.decode()]).then(()=>{
+// a picture or font that fails or is slow must never cost the couple their names: weave with plain gold instead
+const cuba=p=>Promise.race([p.catch(()=>{}),new Promise(ok=>setTimeout(ok,6000))]);
+const sedia=Promise.all([cuba(document.fonts.load('100px tenun','صوفيا')),cuba(emas.decode())]).then(()=>{
   const g=document.createElement('canvas');g.width=GW;g.height=GH;const c=g.getContext('2d',{willReadFrequently:true});c.direction='rtl';c.textAlign='center';
   const ukur=z=>NAMA.map((t,i)=>{const s=i===1?z*.37:z;c.font=`${s}px tenun`;const m=c.measureText(t);return{t,s,l:m.actualBoundingBoxLeft,r:m.actualBoundingBoxRight,a:m.actualBoundingBoxAscent,b:m.actualBoundingBoxDescent}});
   let z=118,k,H;do{z-=2;k=ukur(z);H=k.reduce((n,x)=>n+x.a+x.b,0)+2}while(z>30&&(H>GH-2||Math.max(...k.map(x=>x.l+x.r))>GW-12));
   let y=(GH-H)/2;k.forEach(x=>{c.font=`${x.s}px tenun`;c.fillText(x.t,GW/2+(x.l-x.r)/2,y+x.a);y+=x.a+x.b+1});
   // a cell is either gold or not: that stepped edge is what makes it cloth
   const d=c.getImageData(0,0,GW,GH);let y1=GH,y2=0;for(let i=0;i<d.data.length;i+=4){const on=d.data[i+3]>112;d.data[i+3]=on?255:0;if(on){const Y=i/4/GW|0;if(Y<y1)y1=Y;if(Y>y2)y2=Y}}c.putImageData(d,0,0);
-  const buat=()=>{const e=document.createElement('canvas');e.width=GW*BT;e.height=GH*BT;return e},m=buat(),q=m.getContext('2d');q.imageSmoothingEnabled=false;q.drawImage(g,0,0,GW*BT,GH*BT);q.globalCompositeOperation='source-in';q.fillStyle=q.createPattern(emas,'repeat');q.fillRect(0,0,GW*BT,GH*BT);
+  const buat=()=>{const e=document.createElement('canvas');e.width=GW*BT;e.height=GH*BT;return e},m=buat(),q=m.getContext('2d');q.imageSmoothingEnabled=false;q.drawImage(g,0,0,GW*BT,GH*BT);q.globalCompositeOperation='source-in';q.fillStyle=emas.naturalWidth?q.createPattern(emas,'repeat'):'#dcb05c';q.fillRect(0,0,GW*BT,GH*BT);
   const f=buat(),w=f.getContext('2d');w.shadowColor='rgba(24,0,6,.8)';w.shadowBlur=9;w.shadowOffsetX=4;w.shadowOffsetY=7;w.drawImage(m,0,0);
   CV.width=GW*BT;CV.height=GH*BT;return{f,m,y1:Math.max(0,y1-2),y2:Math.min(GH,y2+5)}});
 async function tenun(){
