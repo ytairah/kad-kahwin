@@ -55,8 +55,13 @@ async function jual(r){
     catch(e){I('jB').disabled=false;say(esc(e.message||e.code))}}}
 
 function list(){
-  app.innerHTML=`<div class="row" style="justify-content:space-between"><h1 style="font-size:38px">Semua kad</h1><div class="row"><select id="fl" style="width:auto"><option value="">Semua status</option><option value="draf">Draf</option><option value="aktif">Aktif</option><option value="tamat">Tamat</option></select><input id="q" placeholder="Cari nama, link atau e-mel" style="width:220px"></div></div>
+  app.innerHTML=`<div class="row" style="justify-content:space-between"><h1 style="font-size:38px">Semua kad</h1><div class="row"><select id="fl" style="width:auto"><option value="">Semua status</option><option value="draf">Draf</option><option value="aktif">Aktif</option><option value="tamat">Tamat</option></select><input id="q" placeholder="Cari nama, link atau e-mel" style="width:220px"><button class="btn sm" id="uN" type="button">🔔 Uji noti</button></div></div><div id="uM"></div>
   <div class="stats" id="st" style="margin-top:16px"></div><div class="cards" id="ls"><p class="muted">Memuatkan…</p></div>`;
+  document.getElementById('uN').onclick=async e=>{const b=e.currentTarget,m=document.getElementById('uM');b.disabled=true;
+    const S={'tiada-token':'TELEGRAM_BOT_TOKEN belum ada dalam Vercel.','tiada-id':'TELEGRAM_CHAT_ID belum ada dalam Vercel.','token-salah':'Token bot tak betul. Salin semula dari @BotFather.','id-salah':'Telegram tak jumpa chat. Semak nombor Id, dan tekan Start dalam bot kau.','belum-start':'Buka bot kau dalam Telegram dan tekan Start dulu.','talian':'Telegram tak menjawab. Cuba lagi.'};
+    try{const t=await A.auth.currentUser.getIdToken(),x=await fetch('/api/jual',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+t},body:'{"uji":true}'}),j=await x.json().catch(()=>({}));
+      m.innerHTML=j.ok?'<div class="msg ok">Dah hantar. Tengok Telegram kau.</div>':`<div class="msg bad">${esc(j.error||S[j.sebab]||'Ralat: '+(j.sebab||x.status))}</div>`}
+    catch(err){m.innerHTML=`<div class="msg bad">${esc(err.message)}</div>`}b.disabled=false};
   let rows=[];
   stop=F.onSnapshot(F.query(F.collection(F.db,'weddings'),F.orderBy('updatedAt','desc')),s=>{rows=s.docs.map(d=>({id:d.id,...d.data()}));draw()},e=>document.getElementById('ls').innerHTML=`<div class="msg bad">Tidak dapat dimuatkan (${esc(e.code)}).</div>`);
   document.getElementById('fl').onchange=draw;document.getElementById('q').oninput=draw;

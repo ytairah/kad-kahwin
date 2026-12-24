@@ -76,13 +76,16 @@ export async function sahTandatangan(raw, sig) {
 
 export async function telegram(text) {
   const t = process.env.TELEGRAM_BOT_TOKEN, c = process.env.TELEGRAM_CHAT_ID;
-  if (!t || !c) return;
+  if (!t || !c) return !t ? 'tiada-token' : 'tiada-id';
   try {
-    await fetch(`https://api.telegram.org/bot${t}/sendMessage`, {
+    const r = await fetch(`https://api.telegram.org/bot${t}/sendMessage`, {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ chat_id: c, text, disable_web_page_preview: true }),
     });
-  } catch {}
+    if (r.ok) return '';
+    const j = await r.json().catch(() => ({})); console.error('telegram', r.status, j.description);
+    return r.status === 401 || r.status === 404 ? 'token-salah' : /chat not found/i.test(j.description || '') ? 'id-salah' : /blocked|initiate/i.test(j.description || '') ? 'belum-start' : 'ralat-' + r.status;
+  } catch { return 'talian'; }
 }
 
 const rm = sen => 'RM' + (sen / 100).toFixed(sen % 100 ? 2 : 0);
