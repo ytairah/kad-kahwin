@@ -38,7 +38,8 @@ export async function POST(request) {
   const balik = `${origin}/akaun?bayar=${encodeURIComponent(slug)}${tambah ? '&galeri=1' : ''}#kad/${slug}`;
   const batal = tambah ? `#kad/${slug}` : `#bayar/${slug}`;
 
-  const namaAkaun = String(u.name || '').replace(/[^\p{L}\p{M}\p{N} .,'@/()-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 120); // from the Google account
+  const dw = w.data().d || {}, pasangan = [dw.perempuan, dw.lelaki].map(x => x && x.panggilan).filter(Boolean).join(' dan ');
+  const namaAkaun = String(u.name || pasangan || (u.email || '').split('@')[0]).replace(/[^\p{L}\p{M}\p{N} .,'@/()-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 120); // the Google account's name; an email login has none, so the couple's
   let p;
   try {
     p = await chip('/purchases/', {
