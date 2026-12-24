@@ -38,13 +38,14 @@ export async function POST(request) {
   const balik = `${origin}/akaun?bayar=${encodeURIComponent(slug)}${tambah ? '&galeri=1' : ''}#kad/${slug}`;
   const batal = tambah ? `#kad/${slug}` : `#bayar/${slug}`;
 
+  const namaAkaun = String(u.name || '').replace(/[^\p{L}\p{M}\p{N} .,'@/()-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 120); // from the Google account
   let p;
   try {
     p = await chip('/purchases/', {
       method: 'POST',
       body: {
         brand_id: process.env.CHIP_BRAND_ID,
-        client: { email: u.email || w.data().email },
+        client: { email: u.email || w.data().email, ...(namaAkaun ? { full_name: namaAkaun } : {}) }, // with a name CHIP skips its "Full Name" page
         purchase: { currency: 'MYR', products },
         reference: slug,
         send_receipt: true,
