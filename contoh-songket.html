@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Contoh: Songket · Titik Rintik</title>
+<meta name="theme-color" content="#5f1020">
+<link rel="icon" href="/brand/favicon.ico">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/font/jawi/naskh.woff2">
+<link rel="preload" as="image" href="/img/songket/kepala.webp"><link rel="preload" as="image" href="/img/songket/badan.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap">
+<style>
+/* IDEA: the songket kept in a mother's cupboard, brought out for the great day. It lies folded with its two rows of
+   bamboo shoots facing each other, tied with a gold cord. Untie it, the cloth opens, and the names are on the paper inside.
+   The cloth is woven thread by thread by our own script. TYPE: Scheherazade New for Jawi (SIL OFL), Marcellus for Rumi. */
+@font-face{font-family:jawi;src:url(/font/jawi/naskh.woff2)}
+:root{--kain:#74142a;--gelap:#4c0c1a;--krem:#f8f0e0;--dakwat:#4a1a1c;--emas1:#6f430f;--emas2:#b07f2e;--b:1.6px;--tp:min(142px,18svh);--gerak:2.4s cubic-bezier(.55,.02,.18,1)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:var(--gelap)}
+body{margin:0;color:var(--dakwat);font:17px/1.6 Marcellus,Georgia,serif;-webkit-tap-highlight-color:transparent}
+body.kunci{overflow:hidden;height:100svh}
+#kad{position:relative;max-width:480px;margin:0 auto;overflow:hidden;background:var(--krem)}
+@media (min-width:520px){body{background:var(--gelap)}#kad{box-shadow:0 0 60px rgba(0,0,0,.45)}}
+/* cloth: dye, ground threads, gold */
+.kain{position:absolute;left:0;right:0;background:url(/img/songket/tanah.webp) 50% 0/calc(48*var(--b)) var(--kain)}
+.kain::before{content:"";position:absolute;inset:0;background:url(/img/songket/badan.webp) 50% 0/calc(64*var(--b)) repeat}
+.kain i{position:absolute;left:0;right:0;height:calc(128*var(--b));background:url(/img/songket/kepala.webp) 50% 0/calc(200*var(--b)) repeat-x,url(/img/songket/tanah.webp) 50% 0/calc(48*var(--b)) var(--kain)}
+.kain::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;background:linear-gradient(105deg,transparent 40%,rgba(255,214,140,.34) 50%,transparent 60%) no-repeat;background-size:260% 100%;background-position:120% 0;animation:kilau 7s 1.2s ease-in-out infinite}
+@keyframes kilau{0%{background-position:120% 0}45%,100%{background-position:-40% 0}}
+/* first page */
+#muka{position:relative;container-type:size;height:100svh;min-height:560px;overflow:hidden;background:var(--krem)}
+#atas{bottom:50%;height:60vh;height:60svh;min-height:340px;transition:transform var(--gerak);z-index:3}
+#bawah{top:50%;height:60vh;height:60svh;min-height:340px;transition:transform var(--gerak);z-index:3}
+#atas i{bottom:0;transform:scaleY(-1)}#bawah i{top:0}
+#atas .by,#bawah .by{position:absolute;left:0;right:0;height:34px;pointer-events:none}
+#atas .by{top:100%;background:linear-gradient(rgba(50,12,10,.42),rgba(50,12,10,.12) 38%,transparent)}#bawah .by{bottom:100%;height:16px;background:linear-gradient(transparent,rgba(50,12,10,.24))}
+.lipat{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.24),transparent 16%,rgba(255,235,200,.07) 34%,transparent 50%,rgba(0,0,0,.12) 74%,rgba(255,235,200,.05) 86%,rgba(0,0,0,.26))}
+.buka #atas{transform:translateY(calc(-50cqh + var(--tp)))}.buka #bawah{transform:translateY(calc(50cqh - var(--tp)))}
+/* gold cord, paper tag and tassel */
+#ikat{position:absolute;z-index:5;left:0;right:0;top:50%;height:0;width:100%;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;display:block}
+#ikat .t{position:absolute;top:-7px;height:14px;width:51%;background:url(/img/songket/tali.webp) 0 0/22px 14px repeat-x;filter:drop-shadow(0 4px 3px rgba(30,4,6,.5));transition:transform 1.1s cubic-bezier(.6,0,.8,.3)}
+#ikat .t.l{left:0}#ikat .t.r{right:0}
+#tag{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:228px;padding:20px 16px 18px;text-align:center;background:var(--krem);box-shadow:0 10px 22px rgba(30,4,6,.42),0 1px 0 #fffaf0 inset;outline:1px solid rgba(176,127,46,.65);outline-offset:-7px;transition:transform .9s cubic-bezier(.6,0,.9,.5),opacity .7s .2s;line-height:1.25}
+#tag small{font-size:15px;display:block}#tag b{font-weight:400;font-size:31px;display:block;margin-top:3px;color:var(--kain)}
+#jb{position:absolute;left:50%;top:calc(50% + 60px);margin-left:-24px;width:48px;height:115px;background:url(/img/songket/jumbai.webp) 0 0/48px 115px no-repeat;transform-origin:50% 6px;filter:drop-shadow(0 6px 5px rgba(30,4,6,.5));animation:buai 3.4s ease-in-out infinite;transition:opacity .6s .2s}
+@keyframes buai{0%,100%{rotate:-4deg}50%{rotate:4deg}}
+#arah{position:absolute;left:50%;top:184px;transform:translateX(-50%);white-space:nowrap;background:var(--gelap);color:#f3ddb0;padding:6px 15px;font-size:16px;transition:opacity .4s}
+.lerai #ikat .t.l{transform:translateX(-106%)}.lerai #ikat .t.r{transform:translateX(106%)}.lerai #tag{transform:translate(-50%,46svh) rotate(5deg);opacity:0}.lerai #arah{opacity:0}.lerai #ikat{pointer-events:none}
+#tarik{transition:transform .5s cubic-bezier(.5,0,.8,.4)}.lerai #tarik{transform:translateY(60svh)}
+/* the names */
+#nama{position:absolute;inset:calc(var(--tp) + 6px) 18px 4px;bottom:calc(var(--tp) + 4px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:1}
+.t1{opacity:0;transition:opacity 1.4s ease}.siap .t1{opacity:1}.siap .d1{transition-delay:.2s}.siap .d3{transition-delay:3.9s}.siap .d4{transition-delay:4.5s}
+.jw{display:block;font:400 clamp(58px,min(21vw,11svh),92px)/1.5 jawi;direction:rtl;white-space:nowrap;padding:0 .24em;margin:-.13em 0 -.2em;color:transparent;background:linear-gradient(100deg,var(--emas1),var(--emas2) 34%,#d9ae5c 48%,var(--emas2) 60%,var(--emas1));-webkit-background-clip:text;background-clip:text;
+ -webkit-mask:linear-gradient(270deg,#000 46%,transparent 54%) 0 0/230% 100% no-repeat;mask:linear-gradient(270deg,#000 46%,transparent 54%) 0 0/230% 100% no-repeat}
+.jw.dn{font-size:31px;line-height:1.5;margin:0}
+.siap .jw{animation:tulis 2.2s var(--d,.8s) cubic-bezier(.45,.1,.4,1) both}
+@keyframes tulis{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+.rumi{font-size:26px;line-height:1.2;margin:clamp(12px,3svh,26px) 0 0}.kecil{margin:8px 0 0;font-size:16px}
+/* woven bands between sections */
+.jalur{position:relative;height:calc(40*var(--b));background:url(/img/songket/tanah.webp) 50% 0/calc(48*var(--b)) var(--kain);box-shadow:0 5px 12px rgba(50,12,10,.28)}
+.jalur::before{content:"";position:absolute;inset:0;background:url(/img/songket/jalur.webp) 50% 0/calc(200*var(--b)) repeat-x;clip-path:inset(0 100% 0 0)}
+.jalur.on::before{animation:tenun 3s steps(64) forwards}@keyframes tenun{to{clip-path:inset(0)}}
+.jalur::after{content:"";position:absolute;top:50%;left:0;width:76px;height:18px;margin:-9px 0 0 -76px;clip-path:polygon(0 50%,17% 6%,83% 6%,100% 50%,83% 94%,17% 94%);background:linear-gradient(90deg,transparent 32%,#3c1d0c 32% 68%,transparent 68%) 0 50%/100% 36% no-repeat,linear-gradient(#c98f55,#7a4520);opacity:0}.jalur.on::after{animation:torak 3s linear}
+@keyframes torak{0%{left:0;opacity:1}96%{opacity:1}100%{left:calc(100% + 76px);opacity:0}}
+.s{padding:58px 26px 64px;text-align:center}.s h2{font:400 32px/1.15 Marcellus,serif;margin:0 0 4px;color:var(--kain)}.s .hj{font:400 32px/1.5 jawi;direction:rtl;margin:0;color:#8a5a1c}.s p{margin:4px 0}
+.s .hari{font-size:104px;line-height:1;color:var(--kain);margin:10px 0 2px}
+#akhir{position:relative;height:74svh;min-height:420px}#akhir .kain{inset:0}#akhir .kain i{top:0}#akhir div.p{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:270px;padding:24px 14px;text-align:center;background:var(--krem);outline:1px solid rgba(176,127,46,.65);outline-offset:-7px;box-shadow:0 10px 22px rgba(30,4,6,.42)}#akhir p{margin:0}#akhir .b{font-size:30px;line-height:1.2;color:var(--kain)}
+:focus-visible{outline:2px solid #b07f2e;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body class="kunci">
+<main id="kad">
+ <section id="muka">
+  <div id="nama" aria-label="Walimatulurus Sofea dan Adam">
+   <p class="t1 d1" style="margin:0">Walimatulurus</p>
+   <span class="jw" lang="ms-Arab" aria-hidden="true">صوفيا</span>
+   <span class="jw dn" lang="ms-Arab" aria-hidden="true" style="--d:2s">دان</span>
+   <span class="jw" lang="ms-Arab" aria-hidden="true" style="--d:2.4s">ادم</span>
+   <p class="rumi t1 d3">Sofea &amp; Adam</p>
+   <p class="kecil t1 d4">Sabtu, 20 Mac 2027</p>
+  </div>
+  <div class="kain" id="atas"><i></i><span class="lipat"></span><span class="by"></span></div>
+  <div class="kain" id="bawah"><i></i><span class="lipat"></span><span class="by"></span></div>
+  <button id="ikat" type="button" aria-label="Satu jemputan untuk Mak Long. Tarik jumbai untuk buka"><span class="t l"></span><span class="t r"></span><span id="tarik" style="position:absolute;left:0;right:0;top:0;display:block"><span id="jb"></span></span><span id="tag"><small>Satu jemputan untuk</small><b>Mak Long</b></span><span id="arah">Tarik jumbai</span></button>
+ </section>
+ <div class="jalur"></div>
+ <section class="s"><p class="hj" lang="ms-Arab">هاري بهاݢيا</p><h2>Hari bahagia</h2><p class="hari">20</p><p>Sabtu, Mac 2027</p><p>11 Syawal 1448H</p><p>11:00 pagi hingga 4:00 petang</p></section>
+ <div class="jalur"></div>
+ <section class="s"><p class="hj" lang="ms-Arab">تمڤت مجليس</p><h2>Tempat majlis</h2><p>Dewan Taman Rimba<br>Lot 12, Jalan Hutan Lipur,<br>43100 Hulu Langat, Selangor</p></section>
+ <section id="akhir"><div class="kain"><i></i><span class="lipat"></span></div><div class="p"><p class="b">Jumpa di sana!</p><p>Sofea &amp; Adam</p></div></section>
+</main>
+<script>
+const B=document.body,I=document.getElementById('ikat');let y0=null;
+scrollTo(0,0);if('scrollRestoration' in history)history.scrollRestoration='manual';
+function buka(){if(B.classList.contains('lerai'))return;B.classList.add('lerai');setTimeout(()=>B.classList.add('buka'),650);setTimeout(()=>B.classList.add('siap'),2100);setTimeout(()=>B.classList.remove('kunci'),3000)}
+// the tassel can be pulled as well as tapped
+I.addEventListener('pointerdown',e=>{y0=e.clientY});addEventListener('pointermove',e=>{if(y0===null||B.classList.contains('lerai'))return;const d=Math.max(0,Math.min(70,e.clientY-y0));document.getElementById('tarik').style.transform=`translateY(${d}px)`;if(d>46){y0=null;document.getElementById('tarik').style.transform='';buka()}});
+addEventListener('pointerup',()=>{y0=null;if(!B.classList.contains('lerai'))document.getElementById('tarik').style.transform=''});I.style.touchAction='none';I.addEventListener('click',buka);
+const O=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');O.unobserve(e.target)}}),{threshold:.6});document.querySelectorAll('.jalur').forEach(e=>O.observe(e));
+</script>
+</body>
+</html>
