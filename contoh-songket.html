@@ -38,7 +38,7 @@ body.kunci{overflow:hidden;height:100svh}
 #alas b{background:url(/img/songket/badan.webp) 50% 0/calc(64*var(--b)) repeat,url(/img/songket/tanah.webp) 50% 0/calc(48*var(--b))}
 #alas u{background:url(/img/songket/badan-k.webp) 50% 0/calc(64*var(--b)) repeat,var(--kain);opacity:0;transition:opacity 1.5s ease}
 .fokus #alas u{opacity:1}
-#alas::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 38% 34%,rgba(255,214,170,.13),transparent 60%),radial-gradient(ellipse 95% 80% at 45% 42%,transparent 35%,rgba(28,3,9,.62)),url(/img/songket/kedut.webp?v=2) 0 0/100% 100%}
+#alas::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 38% 34%,rgba(255,214,170,.13),transparent 60%),radial-gradient(ellipse 95% 80% at 45% 42%,transparent 35%,rgba(28,3,9,.62))}
 .kertas{background:url(/img/songket/kertas.webp) 0 0/160px,linear-gradient(152deg,#fffaf0,var(--krem) 42%,#ecdfc8);
  box-shadow:0 0 0 .5px rgba(120,80,40,.35),0 1px 0 #fffdf8 inset,0 -1px 0 rgba(120,80,40,.28) inset,1px 1px .5px #dccbaa,2px 2.5px .6px #c9b48c,2px 5px 5px rgba(24,2,8,.5),8px 18px 26px rgba(24,2,8,.5),16px 44px 64px rgba(24,2,8,.5)}
 /* a pressed line around the edge: dark above, light below */
@@ -72,8 +72,8 @@ body.kunci{overflow:hidden;height:100svh}
 .pk{position:absolute;left:0;right:0;height:calc(96*var(--t));background:url(/img/songket/pucuk.webp) 50% 0/calc(300*var(--t)) 100% repeat-x,url(/img/songket/tanah.webp) 50% 0/calc(48*var(--t)) var(--kain)}.pk.b{bottom:0}.pk.a{top:0;transform:scaleY(-1)}
 .md{position:absolute;left:50%;top:50%;width:calc(300*var(--t));height:calc(420*var(--t));margin:calc(-210*var(--t)) 0 0 calc(-150*var(--t))}
 #dasar{position:absolute;inset:0;background:url(/img/songket/medan.webp?v=2) 0 0/100% 100%,url(/img/songket/tanah.webp) 50% 0/calc(48*var(--t)) var(--kain);-webkit-mask:url(/img/songket/medan-topeng.webp) 0 0/100% 100%;mask:url(/img/songket/medan-topeng.webp) 0 0/100% 100%}
-#cahaya{position:absolute;inset:0;background:radial-gradient(ellipse 82% 64% at 47% 45%,transparent 40%,rgba(22,0,8,.62)),url(/img/songket/kedut.webp?v=2) 0 0/100% 100%}
-#cahaya::before{content:"";position:absolute;inset:-6%;background:url(/img/songket/cahaya.webp?v=2) 50% 50%/100% 100%;animation:teduh 9s ease-in-out infinite alternate}@keyframes teduh{from{transform:translateX(-7px) rotate(-.6deg)}to{transform:translateX(9px) rotate(.8deg)}}
+/* the cloth stays clean, as at the opening: only a quiet shade towards the edges */
+#cahaya{position:absolute;inset:0;background:radial-gradient(ellipse 100% 80% at 50% 47%,transparent 52%,rgba(22,0,8,.4))}
 #tn{position:absolute;left:calc(38*var(--t));top:calc(60*var(--t));width:calc(224*var(--t));height:calc(272*var(--t))}
 .ft{position:absolute;left:0;right:0;margin:0;text-align:center;line-height:1.2;color:#f3d694;text-shadow:0 1px 2px rgba(24,0,6,.85);opacity:0;transition:opacity 1.3s ease}.wl{top:calc(38*var(--t));font-size:max(15px,12.5*var(--t))}.rumi{top:calc(335*var(--t));font-size:calc(19.5*var(--t))}.kecil{top:calc(359*var(--t));font-size:max(14px,11.5*var(--t))}
 .siap .wl,.nampak .rumi,.nampak .kecil{opacity:1}.nampak .kecil{transition-delay:.5s}
