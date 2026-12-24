@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1b1513">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mrs+Saint+Delafield&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Open+Sans:ital,wght@0,400;1,400&family=Jost:wght@400;500&display=swap">
 <style>
 :root{--bg:#1b1513;--card:#261e1b;--cream:#f3e6cc;--mute:#b5a48f;--gold:#c9a45c;--line:rgba(243,230,204,.16);--wine:#8a2639}
 *{box-sizing:border-box;min-width:0}
@@ -77,18 +77,17 @@ button{font:inherit;cursor:pointer}
 .sheet.a6{width:210mm;height:297mm;grid-template:1fr 1fr/1fr 1fr}
 .sheet.a5 .pc+.pc,.sheet.a6 .pc:nth-child(even){border-left:.2mm dashed #bbb}
 .sheet.a6 .pc:nth-child(n+3){border-top:.2mm dashed #bbb}
-.pc{--k:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#1f1d1b;font-family:"Cormorant Garamond",serif;padding:calc(var(--k)*24mm) calc(var(--k)*16mm) calc(var(--k)*30mm);overflow:hidden;background:#fff}
+/* the poster is laid out on the owner's own drawing, 1419 by 2000 units on an A4 page: --u is one unit */
+.pc{--k:1;--u:calc(var(--k)*.148mm);position:relative;text-align:center;color:#353535;font-family:"Open Sans",sans-serif;overflow:hidden;background:#fff}
 .sheet.a5 .pc{--k:.705}.sheet.a6 .pc{--k:.5}
-.pc .sw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.pc .t1{font-weight:500;font-size:calc(var(--k)*12.5mm);letter-spacing:.14em;text-transform:uppercase;line-height:1;margin-right:-.14em}
-.pc .t2{position:relative;display:inline-block;font:400 calc(var(--k)*44mm)/1 "Mrs Saint Delafield",cursive;margin:calc(var(--k)*-4mm) 0 calc(var(--k)*12mm);padding:0 .08em}
-.pc .ins{font-weight:500;font-size:calc(var(--k)*4.6mm);letter-spacing:.16em;text-transform:uppercase;line-height:1.6;margin:0 0 calc(var(--k)*7mm)}
-.pc .qr{width:calc(var(--k)*68mm);margin:0 auto}
-.pc .qr svg{width:100%;height:auto;display:block}
-.pc .nm{font-weight:500;font-size:calc(var(--k)*6mm);letter-spacing:.14em;margin-top:calc(var(--k)*12mm)}
-.pc .dt{font-weight:500;font-size:calc(var(--k)*5.4mm);letter-spacing:.16em;margin-top:calc(var(--k)*1.5mm)}
-.pc .lg{position:absolute;left:0;right:0;bottom:calc(var(--k)*11mm);display:flex;justify-content:center;align-items:center;gap:calc(var(--k)*2mm);font-family:Jost,sans-serif;font-size:calc(var(--k)*2.5mm);letter-spacing:.14em;color:#a39a92}
-.pc .lg img{height:calc(var(--k)*3.4mm);width:auto;opacity:.6}
+.pc>*{position:absolute;left:0;right:0;line-height:1;white-space:nowrap}
+.pc .t1,.pc .ins{text-transform:uppercase}
+.pc .kata{right:auto;display:block}
+.pc .bx{left:calc(var(--u)*498);right:auto;width:calc(var(--u)*423);height:calc(var(--u)*418);border:calc(var(--u)*7) solid #3a3a3a;border-radius:calc(var(--u)*36);display:flex;align-items:center;justify-content:center}
+.pc .bx svg{width:calc(var(--u)*384);height:auto;display:block}
+.pc .nm{color:#1f1d1b}
+.pc .lg{bottom:calc(var(--u)*92);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*16);font-size:calc(var(--u)*23);letter-spacing:.14em;color:#77706a}
+.pc .lg img{height:calc(var(--u)*46);width:auto}
 @media print{
   body{background:#fff!important}.noprint{display:none!important}.wrap{padding:0;max-width:none}
   .sheetw{overflow:visible;width:auto!important;height:auto!important}.sheet{box-shadow:none;transform:none!important}
@@ -148,29 +147,28 @@ const title=()=>{const D=card.d,tag=cleanTag(D.hashtag);return {tag,names:`${D.l
 
 function poster(){
   const {tag,names}=title(),D=card.d;
-  const P=L==='en'?{t1:'Share the',t2:'love',ins:'Scan here to share your<br>photos with us',
+  // [class, place from the top, letter size, letter spacing, words]: same places as in the owner's two drawings
+  const P=L==='en'?{w:['love',300,255,1030],bx:1076,nm:1580,
+      b:[['t1',189,53,.18,'Capture the'],['ins',771,48,.178,'and share your photos with us'],['it',917,45,.216,'Scan the code and upload your'],['it',974,45,.216,'photos to share with everyone']],
       tip:'Print on thick paper (250 gsm or more). A5 and A6 sheets have dashed lines to cut along.',sz:['A4 poster','A5 · 2 per sheet','A6 · 4 per sheet']}
-    :{t1:'Kongsi',t2:'kenangan',ins:'Imbas di sini untuk kongsi<br>gambar anda bersama kami',
+    :{w:['kenangan',140,283,1140],bx:908,nm:1450,
+      b:[['t1',220,66,.397,'Kongsi'],['ins',689,45,.259,'Imbas di sini untuk kongsi'],['ins',756,45,.259,'gambar anda bersama kami']],
       tip:'Cetak atas kertas tebal (250 gsm ke atas). Untuk A5 dan A6, gunting ikut garis putus-putus.',sz:['Poster A4','A5 · 2 sekeping','A6 · 4 sekeping']};
-  const ini=`${(D.lelaki.panggilan||'?')[0]} & ${(D.perempuan.panggilan||'?')[0]}`.toUpperCase();
   const tm=(()=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(D.tarikh||'');return m?`${+m[3]}.${+m[2]}.${m[1]}`:''})();
-  const one=`<div class="pc"><svg class="sw" aria-hidden="true"></svg><div class="t1">${esc(P.t1)}</div><div class="t2">${esc(P.t2)}</div>
-    <div class="ins">${P.ins}</div><div class="qr">${qrSvg(pageUrl())}</div>
-    <div class="nm">${esc(ini)}</div>${tm?`<div class="dt">${esc(tm)}</div>`:''}
+  const u=n=>`calc(var(--u)*${n})`,baris=(k,y,f,ls,t)=>`<div class="${k}" style="top:${u(y)};font-size:${u(f)};letter-spacing:${ls}em;padding-left:${ls}em${k==='it'?';font-style:italic':''}">${esc(t)}</div>`;
+  // long names get smaller letters so they always stay on one line
+  const nf=Math.min(62,Math.floor(1180/(names.length*.72)));
+  const one=`<div class="pc">${P.b.map(b=>baris(...b)).join('')}<img class="kata" src="/img/poster/${P.w[0]}.svg" alt="${P.w[0]}" style="left:${u(P.w[1])};top:${u(P.w[2])};width:${u(P.w[3])}">
+    <div class="bx" style="top:${u(P.bx)}">${qrSvg(pageUrl())}</div>
+    ${baris('nm',P.nm+(62-nf)/2,nf,.08,names)}${tm?baris('dt',P.nm+92,40,.2,tm):''}
     <div class="lg"><img src="/brand/logo-utama-tanpa-creation.svg" alt="Titik Rintik">titikrintik.com</div></div>`;
-  // the thin flourish that runs across the card into and out of the script word
-  const swash=()=>document.querySelectorAll('.pc').forEach(pc=>{const w=pc.offsetWidth,h=pc.offsetHeight,t=pc.querySelector('.t2'),sv=pc.querySelector('.sw');
-    const x0=t.offsetLeft+t.offsetWidth*.04,x1=t.offsetLeft+t.offsetWidth*.97,y=t.offsetTop+t.offsetHeight*.72,yo=t.offsetTop+t.offsetHeight*.42,sw=Math.max(.6,w/520);
-    sv.setAttribute('viewBox',`0 0 ${w} ${h}`);
-    sv.innerHTML=`<path d="M0 ${y+h*.004} C ${x0*.45} ${y+h*.012}, ${x0*.8} ${y+h*.006}, ${x0} ${y-h*.004}" fill="none" stroke="#1f1d1b" stroke-width="${sw}" stroke-linecap="round"/>
-      <path d="M${x1} ${yo} C ${x1+(w-x1)*.35} ${yo+h*.012}, ${x1+(w-x1)*.7} ${yo-h*.012}, ${w} ${yo-h*.035}" fill="none" stroke="#1f1d1b" stroke-width="${sw}" stroke-linecap="round"/>`});
   document.body.style.background='#3a302b';
   app.innerHTML=`<div class="noprint"><div class="pbar"><div class="sz" role="group">${['a4','a5','a6'].map((k,i)=>`<button data-sz="${k}">${esc(P.sz[i])}</button>`).join('')}</div>
     <button class="btn fill sm" id="pr">${esc(T.cetak)}</button><a class="btn sm" href="/g/${esc(slug)}">← ${esc(T.k)}</a></div><p class="ptip">${esc(P.tip)}</p></div>
     <div class="sheetw" id="sw"><div class="sheet" id="sheet"></div></div><style id="pg"></style>`;
   const set=sz=>{const n={a4:1,a5:2,a6:4}[sz],sh=$('sheet');sh.className='sheet '+sz;sh.innerHTML=one.repeat(n);
     $('pg').textContent=`@page{size:A4 ${sz==='a5'?'landscape':'portrait'};margin:0}`;
-    document.querySelectorAll('[data-sz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sz===sz));fit();swash();document.fonts.ready.then(swash)};
+    document.querySelectorAll('[data-sz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sz===sz));fit()};
   // on screen the sheet is scaled to fit; printing uses its real size
   const fit=()=>{const sh=$('sheet'),w=sh.offsetWidth,h=sh.offsetHeight,k=Math.min(1,(app.clientWidth-8)/w);sh.style.transform=`scale(${k})`;$('sw').style.width=w*k+'px';$('sw').style.height=h*k+'px'};
   document.querySelectorAll('[data-sz]').forEach(b=>b.onclick=()=>set(b.dataset.sz));addEventListener('resize',fit);
