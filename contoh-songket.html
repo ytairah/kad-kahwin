@@ -101,6 +101,7 @@ body.kunci{overflow:hidden;height:100svh}
 .kiraan{position:relative;background:url(/img/songket/tanah.webp) 0 0/62px var(--kain);box-shadow:0 2px 3px rgba(20,2,6,.5),0 14px 24px rgba(20,2,6,.5),0 -5px 14px rgba(20,2,6,.35)}.kiraan .jalur{box-shadow:none;background:none}.kiraan .jalur:first-child{transform:scaleY(-1)}
 .nb{display:flex;justify-content:center;gap:10px;padding:10px 12px 14px;color:#f3d694;text-align:center;line-height:1.2}.nb div{width:31%;max-width:130px}.nb canvas{display:block;width:100%;aspect-ratio:88/52}
 body.jauh #muka *{animation-play-state:paused}
+.gugur{position:absolute;z-index:30;pointer-events:none;height:auto;opacity:0;filter:drop-shadow(2px 6px 4px rgba(18,0,5,.5))}
 /* a little light in the gold where a finger passes */
 .sinar{position:absolute;left:0;top:0;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;pointer-events:none;mix-blend-mode:color-dodge;background:radial-gradient(circle,rgba(255,214,150,.2),rgba(255,206,140,.09) 40%,transparent 68%);opacity:0;transition:opacity .7s ease}.sinar.k{opacity:1;transition-duration:.25s}
 /* flowers for the couple: every tap lets a handful of flowers fall on the cloth */
@@ -203,6 +204,14 @@ document.querySelectorAll('.sinar').forEach(e=>{const P=e.closest('section');let
   ke=(a,b)=>{const q=P.getBoundingClientRect();x=a-q.left;y=b-q.top;if(!B.classList.contains('selesai'))return;if(!k){X=x;Y=y}k=1;e.classList.add('k');clearTimeout(e.T);e.T=setTimeout(off,1400);h||=requestAnimationFrame(ikut)},off=()=>{k=0;e.classList.remove('k')};
   if(tenang)return;P.addEventListener('touchstart',v=>ke(v.touches[0].clientX,v.touches[0].clientY),{passive:true});P.addEventListener('touchmove',v=>ke(v.touches[0].clientX,v.touches[0].clientY),{passive:true});P.addEventListener('touchend',off);P.addEventListener('touchcancel',off);
   P.addEventListener('pointermove',v=>v.pointerType==='mouse'&&ke(v.clientX,v.clientY));P.addEventListener('pointerleave',off)});
+// ---- a touch anywhere lets a few small flowers fall from the finger; they fade so nothing stays over the words
+{const K=$('kad'),F=['kuntum-1','kelopak-1','kuntum-2','kelopak-3','kuntum-3','kelopak-2','kelopak-4'],R=(a,b)=>a+Math.random()*(b-a);let d=null,f=0,ada=0;
+ F.forEach(n=>new Image().src=`/img/songket/${n}.webp`);
+ addEventListener('pointerdown',e=>{d=B.classList.contains('selesai')&&!e.target.closest('#bunga,a,button,input,select,textarea')?{x:e.clientX,y:e.clientY,t:e.timeStamp}:null});addEventListener('pointercancel',()=>d=null);
+ addEventListener('pointerup',e=>{const o=d;d=null;if(!o||tenang||ada>20||Math.hypot(e.clientX-o.x,e.clientY-o.y)>10||e.timeStamp-o.t>600)return;
+  const q=K.getBoundingClientRect(),x=e.clientX-q.left,y=e.clientY-q.top;if(x<0||x>q.width)return;
+  for(let i=0;i<4;i++){const n=F[f++%F.length],w=n[1]==='u'?R(24,34):R(17,24),m=document.createElement('img'),h=i%2?1:-1,dx=h*R(12,62),dy=R(70,165),r=R(0,360),p=h*R(60,190);m.src=`/img/songket/${n}.webp`;m.alt='';m.className='gugur';m.style.cssText=`left:${x}px;top:${y}px;width:${w}px;margin:${-w/2}px`;K.append(m);ada++;
+   m.animate([{opacity:0,transform:`rotate(${r}deg) scale(.3)`,easing:'ease-out'},{opacity:1,transform:`translate(${dx*.55}px,${-R(16,38)}px) rotate(${r+p*.3}deg) scale(1.25)`,offset:.2,easing:'cubic-bezier(.4,0,.6,1)'},{opacity:1,transform:`translate(${dx*1.15}px,${dy*.55}px) rotate(${r+p*.7}deg) scale(1.08)`,offset:.6,easing:'ease-out'},{opacity:1,transform:`translate(${dx}px,${dy}px) rotate(${r+p}deg) scale(1)`,offset:.8},{opacity:0,transform:`translate(${dx}px,${dy}px) rotate(${r+p}deg) scale(1)`}],{duration:R(2300,3000),delay:i*60,fill:'both'}).onfinish=()=>{m.remove();ada--}}})}
 // ---- woven numbers
 const saat=(e,f,t=.4)=>new IntersectionObserver((a,o)=>{if(a.some(x=>x.isIntersecting)){o.disconnect();sedia0.then(f)}},{threshold:t}).observe(e);
 document.querySelectorAll('[data-tenun]').forEach(e=>saat(e,()=>selit(e,helai([e.dataset.tenun],[1],'Marcellus',126,96,2.4),1500,9),.6));
