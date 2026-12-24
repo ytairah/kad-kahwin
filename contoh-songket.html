@@ -7,14 +7,16 @@
 <title>Contoh: Songket · Titik Rintik</title>
 <meta name="theme-color" content="#5f1020">
 <link rel="icon" href="/brand/favicon.ico">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/font/jawi/naskh.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/font/jawi/tenun.woff2">
 <link rel="preload" as="image" href="/img/songket/kepala.webp"><link rel="preload" as="image" href="/img/songket/badan.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap">
 <style>
 /* IDEA: the songket kept in a mother's cupboard, brought out for the great day. It lies folded with its two rows of
    bamboo shoots facing each other, tied with a gold cord. Untie it, the cloth opens, and the names are on the paper inside.
-   The cloth is woven thread by thread by our own script. TYPE: Scheherazade New for Jawi (SIL OFL), Marcellus for Rumi. */
+   Inside, a shuttle crosses the cloth and weaves the couple's names into it in gold thread, with fresh jasmine laid on top.
+   TYPE: Amiri Bold on the loom, Scheherazade New for small Jawi (both SIL OFL), Marcellus for Rumi. */
+@font-face{font-family:tenun;src:url(/font/jawi/tenun.woff2)}
 @font-face{font-family:jawi;src:url(/font/jawi/naskh.woff2)}
 :root{--kain:#74142a;--gelap:#4c0c1a;--krem:#f8f0e0;--dakwat:#4a1a1c;--emas1:#6f430f;--emas2:#b07f2e;--b:1.6px;--tp:min(96px,12.5svh);--gerak:2.4s cubic-bezier(.55,.02,.18,1)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:var(--gelap)}
@@ -36,7 +38,7 @@ body.kunci{overflow:hidden;height:100svh}
 #alas b{background:url(/img/songket/badan.webp) 50% 0/calc(64*var(--b)) repeat,url(/img/songket/tanah.webp) 50% 0/calc(48*var(--b))}
 #alas u{background:url(/img/songket/badan-k.webp) 50% 0/calc(64*var(--b)) repeat,var(--kain);opacity:0;transition:opacity 1.5s ease}
 .fokus #alas u{opacity:1}
-#alas::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 38% 34%,rgba(255,214,170,.13),transparent 60%),radial-gradient(ellipse 95% 80% at 45% 42%,transparent 35%,rgba(28,3,9,.62)),url(/img/songket/kedut.webp) 0 0/100% 100%}
+#alas::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 38% 34%,rgba(255,214,170,.13),transparent 60%),radial-gradient(ellipse 95% 80% at 45% 42%,transparent 35%,rgba(28,3,9,.62)),url(/img/songket/kedut.webp?v=2) 0 0/100% 100%}
 .kertas{background:url(/img/songket/kertas.webp) 0 0/160px,linear-gradient(152deg,#fffaf0,var(--krem) 42%,#ecdfc8);
  box-shadow:0 0 0 .5px rgba(120,80,40,.35),0 1px 0 #fffdf8 inset,0 -1px 0 rgba(120,80,40,.28) inset,1px 1px .5px #dccbaa,2px 2.5px .6px #c9b48c,2px 5px 5px rgba(24,2,8,.5),8px 18px 26px rgba(24,2,8,.5),16px 44px 64px rgba(24,2,8,.5)}
 /* a pressed line around the edge: dark above, light below */
@@ -49,7 +51,7 @@ body.kunci{overflow:hidden;height:100svh}
 #atas .by,#bawah .by{position:absolute;left:0;right:0;height:34px;pointer-events:none}
 #atas .by{top:100%;height:60px;background:linear-gradient(rgba(20,2,6,.6),rgba(20,2,6,.2) 40%,transparent)}#bawah .by{bottom:100%;height:30px;background:linear-gradient(transparent,rgba(20,2,6,.42))}
 .lipat{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.24),transparent 16%,rgba(255,235,200,.07) 34%,transparent 50%,rgba(0,0,0,.12) 74%,rgba(255,235,200,.05) 86%,rgba(0,0,0,.26))}
-.buka #atas{transform:translateY(calc(-50cqh + var(--tp))) scale(1.3)}.buka #bawah{transform:translateY(calc(50cqh - var(--tp))) scale(1.3)}
+.buka #atas{transform:translateY(calc(-50cqh - 90px)) scale(1.3)}.buka #bawah{transform:translateY(calc(50cqh + 60px)) scale(1.3)}.selesai #atas,.selesai #bawah,.selesai #ikat{visibility:hidden}
 #atas{transform-origin:50% 100%}#bawah{transform-origin:50% 0}
 .kb{position:absolute;inset:0;opacity:0;background:url(/img/songket/badan-k.webp) 50% 0/calc(64*var(--b)) repeat,var(--kain);transition:opacity 1.5s ease}
 .kb s{position:absolute;left:0;right:0;height:calc(128*var(--b));background:url(/img/songket/kepala-k.webp) 50% 0/calc(200*var(--b)) 100% repeat-x,var(--kain)}#atas .kb s{bottom:0;transform:scaleY(-1)}#bawah .kb s{top:0}
@@ -65,27 +67,32 @@ body.kunci{overflow:hidden;height:100svh}
 #arah{position:absolute;left:50%;top:184px;transform:translateX(-50%);white-space:nowrap;background:var(--gelap);color:#f3ddb0;padding:6px 15px;font-size:16px;transition:opacity .4s}
 .lerai #ikat .t.l{transform:translateX(-106%)}.lerai #ikat .t.r{transform:translateX(106%)}.lerai #tag{transform:translate(-50%,46svh) rotate(5deg);opacity:0}.lerai #arah{opacity:0}.lerai #ikat{pointer-events:none}
 #tarik{transition:transform .5s cubic-bezier(.5,0,.8,.4)}.lerai #tarik{transform:translateY(60svh)}
-/* the names */
-#nama{position:absolute;left:34px;right:34px;top:calc(var(--tp) + 26px);bottom:calc(var(--tp) + 30px);padding:18px 10px;filter:blur(7px);transform:scale(.93) rotate(-1.4deg);transition:filter 1.3s .1s ease,transform 1.9s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:1}
-.fokus #nama{filter:none;transform:rotate(-1.4deg)}
-.t1{opacity:0;transition:opacity 1.4s ease}.siap .t1{opacity:1}.siap .d1{transition-delay:.2s}.siap .d3{transition-delay:3.9s}.siap .d4{transition-delay:4.5s}
-.jw{display:block;font:400 clamp(54px,min(20vw,10svh),86px)/1.5 jawi;direction:rtl;white-space:nowrap;padding:0 .24em;margin:-.13em 0 -.2em;color:transparent;background:linear-gradient(100deg,var(--emas1),var(--emas2) 34%,#d9ae5c 48%,var(--emas2) 60%,var(--emas1));-webkit-background-clip:text;background-clip:text;
- -webkit-mask:linear-gradient(270deg,#000 46%,transparent 54%) 0 0/230% 100% no-repeat;mask:linear-gradient(270deg,#000 46%,transparent 54%) 0 0/230% 100% no-repeat}
-.jw.dn{font-size:31px;line-height:1.5;margin:0}
-.siap .jw{animation:tulis 2.2s var(--d,.8s) cubic-bezier(.45,.1,.4,1) both}
-@keyframes tulis{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
-.em{display:block;filter:drop-shadow(0 1px 0 rgba(255,255,255,.95)) drop-shadow(0 1.5px 1.2px rgba(90,48,8,.42))}
-#dpn{position:absolute;z-index:4;right:-13px;top:-14px;width:96px;height:186px;background:url(/img/songket/jumbai-k.webp) 0 0/100% 100% no-repeat;opacity:0;translate:14px -150px;transition:opacity 1.2s .5s,translate 2.2s .3s cubic-bezier(.2,.7,.2,1);pointer-events:none;will-change:transform}
-.fokus #dpn{opacity:1;translate:0 0}
-#dpn::before{content:"";position:absolute;left:50%;bottom:calc(100% - 22px);width:9px;height:60px;margin-left:-5px;background:linear-gradient(90deg,transparent,#c99a4a 35%,#e0b768 55%,transparent);filter:blur(2px)}
-.rumi{font-size:26px;line-height:1.2;margin:clamp(12px,3svh,26px) 0 0}.kecil{margin:8px 0 0;font-size:16px}
+/* THE LOOM. One gold thread = --t. The medallion is 300 x 420 threads and always fits the screen. */
+#nama{position:absolute;inset:0;--t:min(100cqw/300,100cqh/452);background:url(/img/songket/badan.webp) 50% 50%/calc(64*var(--t)),url(/img/songket/tanah.webp) 50% 0/calc(48*var(--t)) var(--kain)}
+.pk{position:absolute;left:0;right:0;height:calc(96*var(--t));background:url(/img/songket/pucuk.webp) 50% 0/calc(300*var(--t)) 100% repeat-x,url(/img/songket/tanah.webp) 50% 0/calc(48*var(--t)) var(--kain)}.pk.b{bottom:0}.pk.a{top:0;transform:scaleY(-1)}
+.md{position:absolute;left:50%;top:50%;width:calc(300*var(--t));height:calc(420*var(--t));margin:calc(-210*var(--t)) 0 0 calc(-150*var(--t))}
+#dasar{position:absolute;inset:0;background:url(/img/songket/medan.webp?v=2) 0 0/100% 100%,url(/img/songket/tanah.webp) 50% 0/calc(48*var(--t)) var(--kain);-webkit-mask:url(/img/songket/medan-topeng.webp) 0 0/100% 100%;mask:url(/img/songket/medan-topeng.webp) 0 0/100% 100%}
+#cahaya{position:absolute;inset:0;background:radial-gradient(ellipse 82% 64% at 47% 45%,transparent 40%,rgba(22,0,8,.62)),url(/img/songket/kedut.webp?v=2) 0 0/100% 100%}
+#cahaya::before{content:"";position:absolute;inset:-6%;background:url(/img/songket/cahaya.webp?v=2) 50% 50%/100% 100%;animation:teduh 9s ease-in-out infinite alternate}@keyframes teduh{from{transform:translateX(-7px) rotate(-.6deg)}to{transform:translateX(9px) rotate(.8deg)}}
+#tn{position:absolute;left:calc(38*var(--t));top:calc(60*var(--t));width:calc(224*var(--t));height:calc(272*var(--t))}
+.ft{position:absolute;left:0;right:0;margin:0;text-align:center;line-height:1.2;color:#f3d694;text-shadow:0 1px 2px rgba(24,0,6,.85);opacity:0;transition:opacity 1.3s ease}.wl{top:calc(38*var(--t));font-size:max(15px,12.5*var(--t))}.rumi{top:calc(335*var(--t));font-size:calc(19.5*var(--t))}.kecil{top:calc(359*var(--t));font-size:max(14px,11.5*var(--t))}
+.siap .wl,.nampak .rumi,.nampak .kecil{opacity:1}.nampak .kecil{transition-delay:.5s}
+#torak,#bng{position:absolute;left:0;top:0;opacity:0;will-change:transform}
+#torak{width:92px;height:21px;margin:-10px 0 0 -46px;filter:drop-shadow(0 7px 5px rgba(20,0,5,.6))}#torak::before,.jalur::after{clip-path:polygon(0 50%,17% 6%,83% 6%,100% 50%,83% 94%,17% 94%);background:linear-gradient(90deg,transparent 30%,#e9c778 32%,#a8752b 50%,#e9c778 68%,transparent 70%) 0 50%/100% 34% no-repeat,linear-gradient(#d9a56b,#8f5a2c 60%,#6a3d1b)}#torak::before{content:"";position:absolute;inset:0}
+#bng{width:100px;height:2px;margin-top:-1px;transform-origin:0 50%;background:linear-gradient(#ffe9ae,#b07f2e);box-shadow:0 3px 3px rgba(20,0,5,.5)}
+/* fresh flowers lying on the cloth */
+.bg{position:absolute;pointer-events:none;filter:drop-shadow(4px 11px 8px rgba(18,0,5,.6));will-change:transform}
+.bg img{display:block;width:100%;animation:sepoi 6s ease-in-out infinite alternate}@keyframes sepoi{from{transform:rotate(-1deg)}to{transform:rotate(1.4deg)}}
+#b1{width:calc(186*var(--t));left:calc(-64*var(--t));top:calc(-52*var(--t));rotate:38deg;scale:-1 1}#b2{width:calc(200*var(--t));right:calc(-78*var(--t));bottom:calc(-80*var(--t));rotate:196deg}#b2 img{animation-duration:7.5s}
+.kt{position:absolute;width:calc(34*var(--t));opacity:0;pointer-events:none;filter:drop-shadow(2px 5px 4px rgba(18,0,5,.6))}
+.nampak .kt{animation:luruh 2.6s var(--d) cubic-bezier(.35,.1,.45,1) both}@keyframes luruh{0%{opacity:0;transform:translate(70px,-62cqh) rotate(-210deg) scale(1.7)}12%{opacity:1}45%{transform:translate(-26px,-30cqh) rotate(-90deg) scale(1.4)}75%{transform:translate(22px,-9cqh) rotate(-20deg) scale(1.18)}100%{opacity:1;transform:rotate(var(--r)) scale(1)}}
 /* woven bands between sections */
 .jalur{position:relative;height:calc(40*var(--b));background:url(/img/songket/tanah.webp) 50% 0/calc(48*var(--b)) var(--kain);box-shadow:0 2px 3px rgba(20,2,6,.5),0 14px 24px rgba(20,2,6,.5),0 -5px 14px rgba(20,2,6,.35)}
 .jalur::before{content:"";position:absolute;inset:0;background:url(/img/songket/jalur.webp) 50% 0/calc(200*var(--b)) repeat-x;clip-path:inset(0 100% 0 0)}
 .jalur.on::before{animation:tenun 3s steps(64) forwards}@keyframes tenun{to{clip-path:inset(0)}}
 .jalur::after{content:"";position:absolute;top:50%;left:0;width:76px;height:18px;margin:-9px 0 0 -76px;clip-path:polygon(0 50%,17% 6%,83% 6%,100% 50%,83% 94%,17% 94%);background:linear-gradient(90deg,transparent 32%,#3c1d0c 32% 68%,transparent 68%) 0 50%/100% 36% no-repeat,linear-gradient(#c98f55,#7a4520);opacity:0}.jalur.on::after{animation:torak 3s linear}
 @keyframes torak{0%{left:0;opacity:1}96%{opacity:1}100%{left:calc(100% + 76px);opacity:0}}
-.s{position:relative;margin:52px 30px 60px;padding:44px 24px 46px;text-align:center;filter:blur(5px);transform:translateY(26px) rotate(var(--p,.9deg)) scale(.97);transition:filter .8s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}.s.on{filter:none;transform:rotate(var(--p,.9deg))}.s h2{font:400 32px/1.15 Marcellus,serif;margin:0 0 4px;color:var(--kain)}.s .hj{font:400 32px/1.5 jawi;direction:rtl;margin:0;color:#8a5a1c}.s p{margin:4px 0}
+.s{position:relative;margin:52px 30px 60px;padding:44px 24px 46px;text-align:center;filter:blur(5px);transform:translateY(26px) rotate(var(--p,.9deg)) scale(.97);transition:filter .8s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}.s.on{filter:none;transform:rotate(var(--p,.9deg))}.s .bs{position:absolute;pointer-events:none;filter:drop-shadow(3px 8px 6px rgba(18,0,5,.5))}.s h2{font:400 32px/1.15 Marcellus,serif;margin:0 0 4px;color:var(--kain)}.s .hj{font:400 32px/1.5 jawi;direction:rtl;margin:0;color:#8a5a1c}.s p{margin:4px 0}
 .s .hari{font-size:104px;line-height:1;color:var(--kain);margin:10px 0 2px}
 #akhir{position:relative;height:74svh;min-height:420px}#akhir .kain{inset:0}#akhir .kain i{top:0}#akhir div.p{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%) rotate(-1deg);width:270px;padding:32px 14px;text-align:center}#akhir p{margin:0}#akhir .b{font-size:30px;line-height:1.2;color:var(--kain)}
 :focus-visible{outline:2px solid #b07f2e;outline-offset:4px}
@@ -95,36 +102,59 @@ body.kunci{overflow:hidden;height:100svh}
 <body class="kunci">
 <div id="alas" aria-hidden="true"><b></b><u></u></div>
 <main id="kad">
- <span id="dpn" aria-hidden="true"></span>
  <section id="muka">
-  <div id="nama" class="kertas" aria-label="Walimatulurus Sofea dan Adam">
-   <p class="t1 d1" style="margin:0">Walimatulurus</p>
-   <span class="em"><span class="jw" lang="ms-Arab" aria-hidden="true">صوفيا</span></span>
-   <span class="em"><span class="jw dn" lang="ms-Arab" aria-hidden="true" style="--d:2s">دان</span></span>
-   <span class="em"><span class="jw" lang="ms-Arab" aria-hidden="true" style="--d:2.4s">ادم</span></span>
-   <p class="rumi t1 d3">Sofea &amp; Adam</p>
-   <p class="kecil t1 d4">Sabtu, 20 Mac 2027</p>
+  <div id="nama" role="img" aria-label="Walimatulurus. Sofea dan Adam. Sabtu, 20 Mac 2027">
+   <i class="pk a"></i><i class="pk b"></i><div class="md"><div id="dasar"></div></div><div id="cahaya"></div>
+   <div class="md" id="alat"><canvas id="tn"></canvas><p class="ft wl">Walimatulurus</p><p class="ft rumi">Sofea &amp; Adam</p><p class="ft kecil">Sabtu, 20 Mac 2027</p><span id="bng"></span><span id="torak"></span></div>
+   <span class="bg" id="b1"><img src="/img/songket/bunga-jambak.webp" alt=""></span><span class="bg" id="b2"><img src="/img/songket/bunga-jambak.webp" alt=""></span>
+   <img class="kt" src="/img/songket/kuntum-1.webp" alt="" style="left:5%;bottom:9.5%;--d:.1s;--r:14deg"><img class="kt" src="/img/songket/kuntum-2.webp" alt="" style="left:15%;bottom:4%;--d:.75s;--r:-22deg"><img class="kt" src="/img/songket/kuntum-3.webp" alt="" style="left:23%;bottom:10%;--d:1.3s;--r:40deg">
   </div>
   <div class="kain" id="atas"><i></i><span class="kb"><s></s></span><span class="lipat"></span><span class="by"></span></div>
   <div class="kain" id="bawah"><i></i><span class="kb"><s></s></span><span class="lipat"></span><span class="by"></span></div>
   <button id="ikat" type="button" aria-label="Satu jemputan untuk Mak Long. Tarik jumbai untuk buka"><span class="t l"></span><span class="t r"></span><span id="tarik" style="position:absolute;left:0;right:0;top:0;display:block"><span id="jb"></span></span><span id="tag"><small>Satu jemputan untuk</small><b>Mak Long</b></span><span id="arah">Tarik jumbai</span></button>
  </section>
  <div class="jalur"></div>
- <section class="s kertas"><p class="hj" lang="ms-Arab">هاري بهاݢيا</p><h2>Hari bahagia</h2><p class="hari">20</p><p>Sabtu, Mac 2027</p><p>11 Syawal 1448H</p><p>11:00 pagi hingga 4:00 petang</p></section>
+ <section class="s kertas"><img class="bs" src="/img/songket/bunga-melur.webp" alt="" style="width:118px;right:-34px;top:-44px;rotate:24deg"><p class="hj" lang="ms-Arab">هاري بهاݢيا</p><h2>Hari bahagia</h2><p class="hari">20</p><p>Sabtu, Mac 2027</p><p>11 Syawal 1448H</p><p>11:00 pagi hingga 4:00 petang</p></section>
  <div class="jalur"></div>
- <section class="s kertas" style="--p:-.8deg"><p class="hj" lang="ms-Arab">تمڤت مجليس</p><h2>Tempat majlis</h2><p>Dewan Taman Rimba<br>Lot 12, Jalan Hutan Lipur,<br>43100 Hulu Langat, Selangor</p></section>
- <section id="akhir" class="t"><div class="kain"><i></i><span class="lipat"></span></div><div class="p kertas"><p class="b">Jumpa di sana!</p><p>Sofea &amp; Adam</p></div></section>
+ <section class="s kertas" style="--p:-.8deg"><img class="bs" src="/img/songket/bunga-juntai.webp" alt="" style="width:82px;left:-30px;top:-34px;rotate:-14deg"><p class="hj" lang="ms-Arab">تمڤت مجليس</p><h2>Tempat majlis</h2><p>Dewan Taman Rimba<br>Lot 12, Jalan Hutan Lipur,<br>43100 Hulu Langat, Selangor</p></section>
+ <section id="akhir" class="t"><div class="kain"><i></i><span class="lipat"></span></div><div class="p kertas"><img src="/img/songket/bunga-jambak.webp" alt="" style="position:absolute;width:150px;left:-62px;bottom:-92px;rotate:-62deg;filter:drop-shadow(3px 8px 6px rgba(18,0,5,.55))"><p class="b">Jumpa di sana!</p><p>Sofea &amp; Adam</p></div></section>
 </main>
 <script>
 const B=document.body,I=document.getElementById('ikat');let y0=null;
 scrollTo(0,0);if('scrollRestoration' in history)history.scrollRestoration='manual';
-function buka(){if(B.classList.contains('lerai'))return;B.classList.add('lerai');setTimeout(()=>B.classList.add('buka'),650);setTimeout(()=>B.classList.add('fokus'),1500);setTimeout(()=>B.classList.add('siap'),2300);setTimeout(()=>B.classList.remove('kunci'),3000)}
+function buka(){if(B.classList.contains('lerai'))return;B.classList.add('lerai');setTimeout(()=>B.classList.add('buka'),650);setTimeout(()=>B.classList.add('fokus'),1500);setTimeout(()=>{B.classList.add('siap');tenun()},2150);setTimeout(()=>B.classList.add('selesai'),3400);setTimeout(()=>B.classList.remove('kunci'),3000)}
 // the tassel can be pulled as well as tapped
 I.addEventListener('pointerdown',e=>{y0=e.clientY});addEventListener('pointermove',e=>{if(y0===null||B.classList.contains('lerai'))return;const d=Math.max(0,Math.min(70,e.clientY-y0));document.getElementById('tarik').style.transform=`translateY(${d}px)`;if(d>46){y0=null;document.getElementById('tarik').style.transform='';buka()}});
 addEventListener('pointerup',()=>{y0=null;if(!B.classList.contains('lerai'))document.getElementById('tarik').style.transform=''});I.style.touchAction='none';I.addEventListener('click',buka);
 // planes slide at their own speed: the cloth underneath slowest, the tassel nearest fastest
-const AL=[...document.querySelectorAll('#alas b,#alas u')],DP=document.getElementById('dpn'),TB=64*1.6;let rf=0;
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',()=>{rf||=requestAnimationFrame(()=>{rf=0;const y=Math.max(0,scrollY);AL.forEach(e=>e.style.transform=`translateY(${-(y*.3)%TB}px)`);if(y<900)DP.style.transform=`translateY(${-y*.45}px) rotate(${Math.sin(y/60)*2.5}deg)`})},{passive:true});
+const AL=[...document.querySelectorAll('#alas b,#alas u')],TB=64*1.6,BG=[...document.querySelectorAll('#muka .bg')];let rf=0;
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',()=>{rf||=requestAnimationFrame(()=>{rf=0;const y=Math.max(0,scrollY);AL.forEach(e=>e.style.transform=`translateY(${-(y*.3)%TB}px)`);if(y<1000)BG.forEach((e,i)=>e.style.transform=`translateY(${(i?1:-1)*-y*.16}px)`)})},{passive:true});
+// ---- the loom: any two names → a grid of threads → gold floats, laid pass by pass as the shuttle crosses
+const NAMA=['صوفيا','دان','ادم'],GW=224,GH=272,BT=4,CV=document.getElementById('tn'),emas=new Image();emas.src='/img/songket/emas.webp?v=2';
+const sedia=Promise.all([document.fonts.load('100px tenun','صوفيا'),emas.decode()]).then(()=>{
+  const g=document.createElement('canvas');g.width=GW;g.height=GH;const c=g.getContext('2d',{willReadFrequently:true});c.direction='rtl';c.textAlign='center';
+  const ukur=z=>NAMA.map((t,i)=>{const s=i===1?z*.37:z;c.font=`${s}px tenun`;const m=c.measureText(t);return{t,s,l:m.actualBoundingBoxLeft,r:m.actualBoundingBoxRight,a:m.actualBoundingBoxAscent,b:m.actualBoundingBoxDescent}});
+  let z=118,k,H;do{z-=2;k=ukur(z);H=k.reduce((n,x)=>n+x.a+x.b,0)+2}while(z>30&&(H>GH-2||Math.max(...k.map(x=>x.l+x.r))>GW-12));
+  let y=(GH-H)/2;k.forEach(x=>{c.font=`${x.s}px tenun`;c.fillText(x.t,GW/2+(x.l-x.r)/2,y+x.a);y+=x.a+x.b+1});
+  // a cell is either gold or not: that stepped edge is what makes it cloth
+  const d=c.getImageData(0,0,GW,GH);let y1=GH,y2=0;for(let i=0;i<d.data.length;i+=4){const on=d.data[i+3]>112;d.data[i+3]=on?255:0;if(on){const Y=i/4/GW|0;if(Y<y1)y1=Y;if(Y>y2)y2=Y}}c.putImageData(d,0,0);
+  const buat=()=>{const e=document.createElement('canvas');e.width=GW*BT;e.height=GH*BT;return e},m=buat(),q=m.getContext('2d');q.imageSmoothingEnabled=false;q.drawImage(g,0,0,GW*BT,GH*BT);q.globalCompositeOperation='source-in';q.fillStyle=q.createPattern(emas,'repeat');q.fillRect(0,0,GW*BT,GH*BT);
+  const f=buat(),w=f.getContext('2d');w.shadowColor='rgba(24,0,6,.8)';w.shadowBlur=9;w.shadowOffsetX=4;w.shadowOffsetY=7;w.drawImage(m,0,0);
+  CV.width=GW*BT;CV.height=GH*BT;return{f,m,y1:Math.max(0,y1-2),y2:Math.min(GH,y2+5)}});
+async function tenun(){
+  const{f,m,y1,y2}=await sedia,c=CV.getContext('2d'),W=CV.width,TR=document.getElementById('torak'),BN=document.getElementById('bng'),md=document.getElementById('alat');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){c.drawImage(f,0,0);B.classList.add('nampak');return}
+  const N=12,masa=i=>i===0?760:i===1?560:340,t=md.clientWidth/300,lb=md.parentElement.clientWidth,tepi=(lb-md.clientWidth)/2+60;TR.style.opacity=BN.style.opacity=1;
+  for(let i=0;i<N;i++)await new Promise(ok=>{const a=y1+(y2-y1)*i/N|0,b=y1+(y2-y1)*(i+1)/N|0,kiri=i%2===0,A=kiri?md.clientWidth+tepi:-tepi,Z=kiri?-tepi:md.clientWidth+tepi,Y=(60+(a+b)/2)*t;let s=0;
+    if(i===8)B.classList.add('nampak');
+    requestAnimationFrame(function L(n){s||=n;const u=Math.min(1,(n-s)/masa(i)),e=u<.5?2*u*u:1-2*(1-u)*(1-u),x=A+(Z-A)*e,X=Math.max(0,Math.min(W,(x/t-38)*BT|0));
+      TR.style.transform=`translate(${x}px,${Y}px)`;BN.style.transform=`translate(${Math.min(A,x)}px,${Y}px) scaleX(${Math.abs(x-A)/100})`;
+      const x0=kiri?X:0,w=kiri?W-X:X,h=(b-a)*BT;if(w>0){c.clearRect(x0,a*BT,w,h);c.drawImage(f,x0,a*BT,w,h,x0,a*BT,w,h)}
+      u<1?requestAnimationFrame(L):ok()})});
+  TR.style.opacity=BN.style.opacity=0;
+  // one slow gleam along the finished names
+  let s=0;requestAnimationFrame(function L(n){s||=n;const u=Math.min(1,(n-s)/1500),x=-.3*W+1.6*W*u;c.globalCompositeOperation='source-over';c.clearRect(0,0,W,CV.height);c.drawImage(f,0,0);
+    if(u<1){const o=tenun.o||=Object.assign(document.createElement('canvas'),{width:W,height:CV.height}),k=o.getContext('2d');k.globalCompositeOperation='copy';k.drawImage(m,0,0);k.globalCompositeOperation='source-in';const g=k.createLinearGradient(x-190,0,x+190,140);g.addColorStop(0,'rgba(255,250,225,0)');g.addColorStop(.5,'rgba(255,250,225,.75)');g.addColorStop(1,'rgba(255,250,225,0)');k.fillStyle=g;k.fillRect(0,0,W,CV.height);c.drawImage(o,0,0);requestAnimationFrame(L)}})}
 const O=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');O.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.jalur,.s').forEach(e=>O.observe(e));
 </script>
 </body>
