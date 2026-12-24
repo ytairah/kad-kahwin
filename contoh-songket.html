@@ -103,14 +103,13 @@ body.kunci{overflow:hidden;height:100svh}
 body.jauh #muka *{animation-play-state:paused}
 /* a little light in the gold where a finger passes */
 .sinar{position:absolute;left:0;top:0;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;pointer-events:none;mix-blend-mode:color-dodge;background:radial-gradient(circle,rgba(255,214,150,.2),rgba(255,206,140,.09) 40%,transparent 68%);opacity:0;transition:opacity .7s ease}.sinar.k{opacity:1;transition-duration:.25s}
-/* merenjis: guests sprinkle rose water and petals over the couple's names */
-#renjis{position:relative;container-type:size;height:100svh;min-height:580px;overflow:hidden;--t:min(100cqw/300,100cqh/452);background:url(/img/songket/tanah.webp) 50% 0/calc(48*var(--t)) var(--kain);color:#f3d694;text-align:center}
-#renjis h2{position:absolute;left:0;right:0;top:calc(124*var(--t));margin:0;font:400 calc(25*var(--t))/1.15 Marcellus,serif;text-shadow:0 1px 2px rgba(24,0,6,.85)}#rA{position:absolute;left:34px;right:34px;top:calc(157*var(--t));text-wrap:balance;margin:0;font-size:max(16px,13*var(--t));line-height:1.4;transition:opacity .4s}
+/* flowers for the couple: every tap lets a handful of flowers fall on the cloth */
+#bunga{position:relative;container-type:size;height:100svh;min-height:580px;overflow:hidden;--t:min(100cqw/300,100cqh/452);background:url(/img/songket/tanah.webp) 50% 0/calc(48*var(--t)) var(--kain);color:#f3d694;text-align:center}
+#bunga h2{position:absolute;left:0;right:0;top:calc(124*var(--t));margin:0;font:400 calc(25*var(--t))/1.15 Marcellus,serif;text-shadow:0 1px 2px rgba(24,0,6,.85)}#rA{position:absolute;left:34px;right:34px;top:calc(157*var(--t));text-wrap:balance;margin:0;font-size:max(16px,13*var(--t));line-height:1.4;transition:opacity .4s}
 #rN{position:absolute;left:calc(50% - 134*var(--t));top:calc(234*var(--t));width:calc(268*var(--t));height:calc(84*var(--t))}
-#rT{position:absolute;left:0;right:0;top:calc(202*var(--t));display:flex;gap:12px;justify-content:center}#rT i{width:15px;height:21px;background:currentColor;opacity:.3;clip-path:path("M7.5 0C9 5 15 9 15 14A7.5 7 0 0 1 0 14C0 9 6 5 7.5 0Z");transition:opacity .5s,background .5s}#rT i.k{opacity:1;background:#bcd3f2}
-#renjis canvas.z{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#rT{position:absolute;left:0;right:0;top:calc(202*var(--t));display:flex;gap:12px;justify-content:center}#rT i{width:24px;height:24px;background:url(/img/songket/kuntum-1.webp) 50%/contain no-repeat;opacity:.28;filter:grayscale(1);transition:opacity .5s,filter .5s,scale .5s cubic-bezier(.3,1.8,.5,1)}#rT i.k{opacity:1;filter:none;scale:1.18}
+#bunga canvas.z{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #rB{z-index:4;position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation}
-#dn{z-index:3;position:absolute;left:0;top:0;width:150px;pointer-events:none;opacity:0;transform-origin:78% 100%;filter:drop-shadow(14px 26px 14px rgba(18,0,5,.5))}
 #jumpa{z-index:2;position:absolute;left:50%;bottom:calc(100*var(--t));transform:translate(-50%,46px) rotate(-1deg);opacity:0;width:264px;padding:26px 14px 24px;color:var(--dakwat);line-height:1.3;pointer-events:none;transition:opacity 1s,transform 1.3s cubic-bezier(.2,.7,.2,1)}#jumpa.k{opacity:1;transform:translate(-50%,0) rotate(-1deg)}#jumpa p{margin:0}#jumpa .b{font-size:30px;line-height:1.2;color:var(--kain)}
 :focus-visible{outline:2px solid #b07f2e;outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}}
@@ -134,8 +133,8 @@ body.jauh #muka *{animation-play-state:paused}
  <section class="s kertas"><img class="bs" src="/img/songket/bunga-melur.webp" alt="" style="width:118px;right:-34px;top:-44px;rotate:24deg"><p class="hj" lang="ms-Arab">هاري بهاݢيا</p><h2>Hari bahagia</h2><div class="tampal" role="img" aria-label="20"><canvas data-tenun="20"></canvas></div><p>Sabtu, Mac 2027</p><p>11 Syawal 1448H</p><p>11:00 pagi hingga 4:00 petang</p></section>
  <div class="kiraan" role="timer"><div class="jalur"></div><div class="nb"><div><canvas id="kH"></canvas>hari</div><div><canvas id="kJ"></canvas>jam</div><div><canvas id="kM"></canvas>minit</div></div><div class="jalur"></div></div>
  <section class="s kertas" style="--p:-.8deg"><img class="bs" src="/img/songket/bunga-juntai.webp" alt="" style="width:82px;left:-30px;top:-34px;rotate:-14deg"><p class="hj" lang="ms-Arab">تمڤت مجليس</p><h2>Tempat majlis</h2><p>Dewan Taman Rimba<br>Lot 12, Jalan Hutan Lipur,<br>43100 Hulu Langat, Selangor</p></section>
- <section id="renjis"><i class="pk a"></i><i class="pk b"></i><h2>Renjis restu</h2><p id="rA" aria-live="polite">Tekan kain tiga kali untuk merenjis pengantin</p><div id="rT" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="rN" role="img" aria-label="Sofea dan Adam"></canvas><span class="sinar"></span><canvas class="z" id="rL"></canvas>
-  <div class="kertas" id="jumpa"><p class="b">Jumpa di sana!</p><p>Sofea &amp; Adam</p></div><canvas class="z" id="rZ"></canvas><img id="dn" src="/img/songket/daun.webp" alt=""><button id="rB" type="button" aria-label="Renjis pengantin"></button></section>
+ <section id="bunga"><i class="pk a"></i><i class="pk b"></i><h2>Bunga untuk pengantin</h2><p id="rA" aria-live="polite">Tekan kain tiga kali untuk beri bunga</p><div id="rT" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="rN" role="img" aria-label="Sofea dan Adam"></canvas><span class="sinar"></span><canvas class="z" id="rL"></canvas>
+  <div class="kertas" id="jumpa"><p class="b">Jumpa di sana!</p><p>Sofea &amp; Adam</p></div><canvas class="z" id="rZ"></canvas><button id="rB" type="button" aria-label="Beri bunga kepada pengantin"></button></section>
 </main>
 <script>
 const B=document.body,I=document.getElementById('ikat');let y0=null;
@@ -209,8 +208,8 @@ const saat=(e,f,t=.4)=>new IntersectionObserver((a,o)=>{if(a.some(x=>x.isInterse
 document.querySelectorAll('[data-tenun]').forEach(e=>saat(e,()=>selit(e,helai([e.dataset.tenun],[1],'Marcellus',126,96,2.4),1500,9),.6));
 {const T=new Date('2027-03-20T11:00:00+08:00'),ada={},kira=()=>{const d=Math.max(0,T-Date.now())/6e4,v={kH:d/1440|0,kJ:d/60%24|0,kM:d%60|0};let i=0;for(const k in v)if(ada[k]!==v[k]){const mula=!(k in ada);ada[k]=v[k];const h=helai([String(v[k])],[1],'Marcellus',88,52,1.8,'285');setTimeout(()=>selit($(k),h,mula?1200:700),mula?i++*220:0)}};
  saat(document.querySelector('.nb'),()=>{kira();setInterval(kira,1000)})}
-// ---- merenjis
-{const R=$('renjis'),Z=$('rZ'),L=$('rL'),z=Z.getContext('2d'),l=L.getContext('2d'),D=$('dn'),im=n=>{const i=new Image();i.src=`/img/songket/${n}.webp`;return i},ros=[1,2,3,4].map(i=>im('kelopak-'+i)),mel=[1,2,3].map(i=>im('kuntum-'+i));
+// ---- flowers for the couple
+{const R=$('bunga'),Z=$('rZ'),L=$('rL'),z=Z.getContext('2d'),l=L.getContext('2d'),im=n=>{const i=new Image();i.src=`/img/songket/${n}.webp`;return i},ros=[1,2,3,4].map(i=>im('kelopak-'+i)),mel=[1,2,3].map(i=>im('kuntum-'+i));
  let dpr=1,W=0,H=0,g=[],raf=0,n=0,nama=null,sentuh=0;
  const saiz=()=>{const w=R.clientWidth,h=R.clientHeight;if(w===W&&h===H)return;W=w;H=h;dpr=Math.min(1.75,devicePixelRatio||1);for(const c of[Z,L]){c.width=W*dpr;c.height=H*dpr;c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)}};
  const rw=(a,b)=>a+Math.random()*(b-a);
@@ -220,27 +219,23 @@ document.querySelectorAll('[data-tenun]').forEach(e=>saat(e,()=>selit(e,helai([e
  gb=new Map(),bentuk=p=>{const k=p.im||p.w;if(gb.has(k))return gb.get(k);if(p.im&&!p.im.naturalWidth)return null;
    const v=siapkan(c=>{const s=SP*1.6;if(p.im){const h=s*p.im.naturalHeight/p.im.naturalWidth;c.drawImage(p.im,-s/2,-h/2,s,h)}else{c.fillStyle=p.w;c.beginPath();c.moveTo(-s/2,0);c.quadraticCurveTo(0,-s*.13,s/2,-s*.04);c.quadraticCurveTo(0,s*.05,-s/2,0);c.fill()}});gb.set(k,v);return v},
  tanda=(x,y)=>{kt=kt?[Math.min(kt[0],x),Math.min(kt[1],y),Math.max(kt[2],x),Math.max(kt[3],y)]:[x,y,x,y]},
- lukis=(c,p,t)=>{const v=bentuk(p);if(!v)return;tanda(p.x,p.y);const s=p.s*(1+t*.9)/.8,cs=Math.cos(p.r),sn=Math.sin(p.r),k=s/2/SP*dpr,g=1+t*.16;
-   c.globalAlpha=1-t*.35;c.setTransform(cs*k*g,sn*k*g,-sn*k*g,cs*k*g,(p.x+1.5+t*16)*dpr,(p.y+2.5+t*30)*dpr);c.drawImage(v.b,-SP,-SP);
-   c.globalAlpha=1;c.setTransform(cs*k,sn*k,-sn*k,cs*k,p.x*dpr,p.y*dpr);c.drawImage(v.a,-SP,-SP);c.setTransform(dpr,0,0,dpr,0,0)};
- const TK=kanvas(48,48);{const c=TK.getContext('2d'),q=16;c.translate(22,20);c.fillStyle='rgba(30,0,8,.5)';c.beginPath();c.ellipse(q*.25,q*.45,q,q*.92,0,0,7);c.fill();const G=c.createRadialGradient(q*.3,q*.4,q*.1,0,0,q);G.addColorStop(0,'rgba(226,236,255,.62)');G.addColorStop(.7,'rgba(188,211,242,.26)');G.addColorStop(1,'rgba(226,236,255,.5)');c.fillStyle=G;c.beginPath();c.arc(0,0,q,0,7);c.fill();c.fillStyle='rgba(255,255,255,.95)';c.beginPath();c.arc(-q*.35,-q*.38,q*.24,0,7);c.fill()}
- const titik=(c,x,y,q,a)=>{tanda(x,y);c.globalAlpha=a;const k=q/16;c.drawImage(TK,x-22*k,y-20*k,48*k,48*k);c.globalAlpha=1};
- let kt=null;const jalan=t=>{raf=0;if(kt)z.clearRect(kt[0]-70,kt[1]-70,kt[2]-kt[0]+140,kt[3]-kt[1]+140);kt=null;g=g.filter(p=>{const u=(t-p.t0)/p.ms;if(u<0){return true}
-     if(p.air){if(u<1){const e=1-(1-u)**2;titik(z,p.a+(p.x-p.a)*e,p.b+(p.y-p.b)*e-Math.sin(u*Math.PI)*46,p.s*(1+.8*Math.sin(u*Math.PI)),1);return true}const v=(t-p.t0-p.ms)/5200;if(v>=1)return false;titik(z,p.x,p.y,p.s*(1+.12*Math.min(1,v*9)),v<.55?1:1-(v-.55)/.45);return true}
+ lukis=(c,p,t)=>{const v=bentuk(p);if(!v)return;tanda(p.x,p.y);const s=p.s*(1+t*1.5)/.8,cs=Math.cos(p.r),sn=Math.sin(p.r),k=s/2/SP*dpr,g=1+t*.16;
+   c.globalAlpha=(1-t*.45)*Math.min(1,(1-t)*9);c.setTransform(cs*k*g,sn*k*g,-sn*k*g,cs*k*g,(p.x+1.5+t*16)*dpr,(p.y+2.5+t*30)*dpr);c.drawImage(v.b,-SP,-SP);
+   c.globalAlpha=Math.min(1,(1-t)*9);c.setTransform(cs*k,sn*k,-sn*k,cs*k,p.x*dpr,p.y*dpr);c.drawImage(v.a,-SP,-SP);c.globalAlpha=1;c.setTransform(dpr,0,0,dpr,0,0)};
+ let kt=null;const jalan=t=>{raf=0;if(kt)z.clearRect(kt[0]-90,kt[1]-90,kt[2]-kt[0]+180,kt[3]-kt[1]+180);kt=null;g=g.filter(p=>{const u=(t-p.t0)/p.ms;if(u<0){return true}
      const e=1-(1-Math.min(1,u))**2.2,q={...p,x:p.a+(p.x-p.a)*e+Math.sin(u*7+p.f)*13*(1-e),y:p.b+(p.y-p.b)*e,r:p.r+(1-e)*p.pu};
      if(u<1){lukis(z,q,1-e);return true}lukis(l,p,0);return false});
    if(g.length)raf=requestAnimationFrame(jalan)};
- const renjis=(x,y)=>{saiz();n++;const atasY=$('rN').offsetTop-4+Math.random()*10;const t0=performance.now()+(tenang?0:430),wd=['#5f8f3a','#7ba84a','#4c7a33'];
-   if(!tenang)D.animate([{opacity:0,transform:`translate(${x+90}px,${y+40}px) rotate(38deg)`},{opacity:1,transform:`translate(${x+4}px,${y-120}px) rotate(22deg)`,offset:.3,easing:'ease-in'},{opacity:1,transform:`translate(${x-34}px,${y-96}px) rotate(-26deg)`,offset:.48,easing:'ease-out'},{opacity:1,transform:`translate(${x-10}px,${y-112}px) rotate(4deg)`,offset:.68},{opacity:0,transform:`translate(${x+110}px,${y+30}px) rotate(34deg)`}],{duration:1150,easing:'ease-out'});
-   const a=x-6,b=y-70,sebar=(jx,jy)=>{const s=rw(0,6.28),q=Math.sqrt(Math.random());return[Math.max(8,Math.min(W-8,x+Math.cos(s)*q*jx)),Math.max(atasY,Math.min(H-12,y+Math.sin(s)*q*jy))]};
-   for(let i=0;i<20;i++){const[X,Y]=sebar(125,100);g.push({air:1,a,b,x:X,y:Y,s:rw(1.8,4.6),t0:t0+rw(0,120),ms:rw(330,560)})}
-   for(let i=0;i<9;i++){let[X,Y]=sebar(150,130);const nb=$('rN').offsetTop+$('rN').offsetHeight+10;if(Y<nb)Y=nb+Math.random()*Math.max(40,(H*.8-nb)*.62);const k=i%9<5?0:i%9<7?1:2;g.push({a,b,x:X,y:Y,im:k===0?ros[Math.random()*4|0]:k===1?mel[Math.random()*3|0]:null,w:wd[Math.random()*3|0],s:k===0?rw(20,30):k===1?rw(26,34):rw(24,38),r:rw(0,6.28),pu:rw(-4,4),f:rw(0,6),t0:t0+rw(0,220),ms:rw(1100,2000)})}
-   raf||=requestAnimationFrame(jalan);const i=$('rT').children[n-1];if(i)setTimeout(()=>i.classList.add('k'),650);if(nama)setTimeout(()=>kilau($('rN'),nama),700);
-   if(n===3){const p=$('rA');setTimeout(()=>{p.style.opacity=0;setTimeout(()=>{p.textContent='Terima kasih atas doa dan restu';p.style.opacity=1},420);$('jumpa').classList.add('k')},1500)}};
- $('rB').addEventListener('click',e=>{sentuh=1;const q=R.getBoundingClientRect(),tk=e.detail===0;renjis(tk?W/2:e.clientX-q.left,tk?H*.5:e.clientY-q.top)});
+ const beri=(x,y)=>{saiz();n++;const t0=performance.now(),nb=$('rN').offsetTop+$('rN').offsetHeight+16;
+   // flowers may drift past the names, but they come to rest below them
+   for(let i=0;i<13;i++){const a=rw(0,6.28),q=Math.sqrt(Math.random()),X=Math.max(12,Math.min(W-12,x+Math.cos(a)*q*165));let Y=Math.min(H-14,y+Math.sin(a)*q*130);if(Y<nb)Y=nb+Math.random()*Math.max(40,(H*.8-nb)*.62);
+     const k=i<6;g.push({a:X+rw(-55,55),b:Y-rw(150,260),x:X,y:Y,im:k?mel[Math.random()*3|0]:ros[Math.random()*4|0],s:k?rw(26,40):rw(20,30),r:rw(0,6.28),pu:rw(-3.5,3.5),f:rw(0,6),t0:t0+(i<2?0:rw(0,520)),ms:tenang?1:rw(1300,2300)})}
+   raf||=requestAnimationFrame(jalan);const i=$('rT').children[n-1];if(i)setTimeout(()=>i.classList.add('k'),250);if(nama)setTimeout(()=>kilau($('rN'),nama),900);
+   if(n===3){const p=$('rA');setTimeout(()=>{p.style.opacity=0;setTimeout(()=>{p.textContent='Terima kasih atas ingatan dan doa';p.style.opacity=1},420);$('jumpa').classList.add('k')},1500)}};
+ $('rB').addEventListener('click',e=>{sentuh=1;const q=R.getBoundingClientRect(),tk=e.detail===0;beri(tk?W/2:e.clientX-q.left,tk?H*.5:e.clientY-q.top)});
  saat(R,()=>{R.classList.add('on');saiz();nama=helai(['صوفيا دان ادم'],[1],'tenun',268,84);setTimeout(()=>selit($('rN'),nama,1700,10),500);
-  // nobody is left waiting: if the cloth is not touched, it is sprinkled by itself
-  const T=setInterval(()=>{if(sentuh||n>=3)return clearInterval(T);if(!tunggu--)renjis(W*[.5,.3,.7][n],H*[.5,.56,.46][n]);if(tunggu<0)tunggu=1},1000);let tunggu=6},.55);
+  // nobody is left waiting: if the cloth is not touched, the flowers fall by themselves
+  const T=setInterval(()=>{if(sentuh||n>=3)return clearInterval(T);if(!tunggu--)beri(W*[.5,.3,.7][n],H*[.5,.56,.46][n]);if(tunggu<0)tunggu=1},1000);let tunggu=6},.55);
  addEventListener('resize',()=>{if(R.clientWidth!==W)saiz()})}
 new IntersectionObserver(a=>B.classList.toggle('jauh',!a[0].isIntersecting)).observe($('muka'));
 const O=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');O.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.jalur,.s').forEach(e=>O.observe(e));
