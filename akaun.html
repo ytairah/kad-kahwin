@@ -12,6 +12,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Pinyon+Script&family=Jost:wght@400;500&display=swap">
 <link rel="stylesheet" href="/app.css">
+<style>.pilih{display:flex;gap:16px;align-items:center;margin:14px 0 18px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.pilih img{flex:none;width:64px;height:128px;object-fit:cover;border-radius:10px;box-shadow:0 0 0 2px #1b1416}
+.pilih b{display:block;font:600 23px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--wine)}.pilih .small{display:block}.pilihh{display:block;font-weight:500;color:var(--wine)}.pilihh s{font-weight:400;font-size:13px;color:var(--mute)}
+.pilih p{margin:8px 0 0;font-size:14.5px;line-height:1.45}.pilih>div:only-child p{margin:0}</style>
 <script src="/js/kira.js" defer></script>
 </head>
 <body>
@@ -42,7 +46,12 @@ A=await withAuth(app,u=>{USER=u;clean();
   if(!u){who.innerHTML='';return}
   who.innerHTML=`<span>${esc(u.email||u.displayName||'')}</span><button id="out">${LG==='en'?'Sign out':'Log keluar'}</button>`;
   document.getElementById('out').onclick=()=>A.signOut(A.auth);
-  route()},LG==='en'?{title:'My Account',lead:'Sign in to create and manage your wedding invitations.'}:{title:'Akaun Saya',lead:'Log masuk untuk membina dan mengurus kad jemputan anda.'});
+  route()},(()=>{ // someone who just picked a design sees that design, and that paying comes later
+  const en=LG==='en',biasa=en?{title:'My Account',lead:'Sign in to create and manage your wedding invitations.'}:{title:'Akaun Saya',lead:'Log masuk untuk membina dan mengurus kad jemputan anda.'};
+  if(location.hash!=='#baru')return biasa;
+  const q=new URLSearchParams(location.search),k=pickedTpl(),n=temaNo(k,q.get('tema')),w=(TEMA[k]||[])[n-1],ada=q.has('tpl'),W=en?['Your design','Try it free','Fill in your details and see your own card first.','Pay only when you are happy with it.']:['Kad pilihan anda','Cuba dulu, percuma','Isi maklumat dan tengok kad anda sendiri dulu.','Bayar bila dah puas hati.'];
+  return {title:en?'Create your card':'Buat kad anda',atas:`<div class="pilih">${ada?`<img src="/img/tpl/${k}${n>1?'-t'+n:''}-1.webp?v=6" alt="" width="64" height="128">`:''}<div>${ada?`<span class="small muted">${W[0]}</span><b>${esc(tplName(k))}</b><span class="small">${w?esc(en?w.e:w.n):''}</span><span class="pilihh" id="pilihH"></span>`:''}<p><strong>${W[1]}.</strong> ${W[2]} ${W[3]}</p></div></div>`}})());
+{const e=document.getElementById('pilihH');if(e)fetch('/api/harga').then(r=>r.ok?r.json():null).then(j=>{const h=j&&j[jenisTpl(pickedTpl())];if(h)e.innerHTML=`RM${h.sen/100}${h.promo?` <s>RM${h.biasa/100}</s>`:''}`}).catch(()=>{})}
 addEventListener('hashchange',()=>USER&&route());
 
 function route(){clean();const h=location.hash.slice(1);

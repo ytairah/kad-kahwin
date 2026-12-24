@@ -20,11 +20,11 @@ const alamat=()=>{const q=new URLSearchParams(location.search);q.set('lang',LG);
 const msgOf=e=>W.err[e&&e.code]||(W.ralat+((e&&e.code)||W.tahu));
 
 // Renders the sign-in box into `el`; calls onUser(user, A) on every sign-in state change.
-export async function withAuth(el,onUser,{title,lead=''}={}){
+export async function withAuth(el,onUser,{title,lead='',atas=''}={}){
   const A=await authLib();A.auth.languageCode=LG;title=title||W.in;
   const lang=`<div class="alang" role="group" aria-label="Language / Bahasa">${['en','ms'].map(l=>`<button type="button" data-l="${l}" aria-pressed="${l===LG}">${l==='en'?'EN':'BM'}</button>`).join('')}</div>`;
   el.innerHTML=`<div class="auth box">${lang}
-    <h1 style="font-size:34px">${esc(title)}</h1>${lead?`<p class="muted">${lead}</p>`:''}
+    <h1 style="font-size:34px">${esc(title)}</h1>${lead?`<p class="muted">${lead}</p>`:''}${atas}
     ${DALAM?`<div class="msg info" id="aD">${TX.d}<div class="row" style="margin-top:10px">${/Android/.test(UA)?`<a class="btn sm" href="intent://${esc(alamat())}#Intent;scheme=https;package=com.android.chrome;end">${TX.c}</a>`:''}<button class="btn sm" id="aC" type="button">${TX.s}</button></div></div>`
       :`<button class="btn gbtn" id="aG" type="button" style="margin-top:12px">${G_ICON}${W.g}</button>`}
     <div class="or">${W.or}</div>
