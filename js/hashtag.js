@@ -19,7 +19,7 @@ export function galeriBtn(c,slug,en){
   const live=c&&c.galeri&&c.status==='aktif',mahu=c&&c.status!=='aktif'&&c.d&&c.d.mahuGaleri;
   if(!(live||mahu)||!at||document.getElementById('trgal'))return;
   const p=document.createElement('p');p.id='trgal';p.style.cssText='margin:16px 0 0;text-align:center';
-  const a=document.createElement('a');a.href=live?'/g/'+encodeURIComponent(slug):'/g/contoh';if(!live)a.target='_blank';
+  const a=document.createElement('a');a.href=live?'/g/'+encodeURIComponent(slug):'/g/contoh?lang='+(en?'en':'ms');if(!live)a.target='_blank';
   a.textContent=en?'📷 Share your photos':'📷 Kongsi gambar majlis';
   a.style.cssText='display:inline-block;font:inherit;font-weight:600;color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:99px;padding:9px 18px';
   p.append(a);at.after(p);

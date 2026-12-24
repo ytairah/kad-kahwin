@@ -17,6 +17,7 @@
 <body>
 <header class="top"><a class="brand" href="/">Titik Rintik Creation</a><div class="who" id="who"></div></header>
 <main class="wrap" id="app"><p class="muted"></p></main>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/g/contoh"]');if(a){var u=new URL(a.href);u.searchParams.set('lang',document.documentElement.lang==='ms'?'ms':'en');a.href=u.pathname+u.search}},true)</script>
 <script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('tr-lang');document.documentElement.lang=l==='ms'?'ms':'en';document.querySelector('#app p').textContent=l==='ms'?'Memuatkan…':'Loading…'}catch(e){}</script>
 
 <script type="module">

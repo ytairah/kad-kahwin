@@ -128,6 +128,7 @@ const tarikh=ymd=>{const t=toDate(ymd);return t?`${t.getDate()} ${BULAN[L][t.get
 // open from the wedding day (Malaysia time) to the end of the day after it; the server checks the same
 const tempoh=ymd=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd||'');if(!m)return null;const mula=Date.UTC(+m[1],+m[2]-1,+m[3])-8*3600e3;return {mula,tamat:mula+2*86400e3}};
 const keadaan=()=>{if(demo)return 'demo';const t=tempoh(card.d.tarikh),n=Date.now();return !t||n<t.mula?'belum':n>t.tamat?'tutup':'buka'};
+const lg=()=>demo&&L==='en'?'lang=en':''; // the sample keeps its language from page to page
 const pageUrl=()=>`${location.origin}/g/${slug}`;
 const qrSvg=(text,cell=6)=>{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:cell,margin:2,scalable:true})};
 // a small square from Cloudinary for the grid, the full picture for viewing
@@ -164,7 +165,7 @@ function poster(){
     <div class="lg"><img src="/brand/logo-utama-tanpa-creation.svg" alt="Titik Rintik">titikrintik.com</div></div>`;
   document.body.style.background='#3a302b';
   app.innerHTML=`<div class="noprint"><div class="pbar"><div class="sz" role="group">${['a4','a5','a6'].map((k,i)=>`<button data-sz="${k}">${esc(P.sz[i])}</button>`).join('')}</div>
-    <button class="btn fill sm" id="pr">${esc(T.cetak)}</button><a class="btn sm" href="/g/${esc(slug)}">← ${esc(T.k)}</a></div><p class="ptip">${esc(P.tip)}</p></div>
+    <button class="btn fill sm" id="pr">${esc(T.cetak)}</button><a class="btn sm" href="/g/${esc(slug)}${lg()?'?'+lg():''}">← ${esc(T.k)}</a></div><p class="ptip">${esc(P.tip)}</p></div>
     <div class="sheetw" id="sw"><div class="sheet" id="sheet"></div></div><style id="pg"></style>`;
   const set=sz=>{const n={a4:1,a5:2,a6:4}[sz],sh=$('sheet');sh.className='sheet '+sz;sh.innerHTML=one.repeat(n);
     $('pg').textContent=`@page{size:A4 ${sz==='a5'?'landscape':'portrait'};margin:0}`;
@@ -179,7 +180,7 @@ function page(){
   document.title=`${tag||names} · ${T.k}`;
   app.innerHTML=`<header class="hd"><div class="k">${esc(T.k)}</div><h1>${esc(tag||names)}</h1><div class="nm">${tag?esc(names)+' · ':''}${esc(tarikh(card.d.tarikh))}</div></header>
   ${st==='demo'?`<div class="msg">${esc(T.demo)}</div>`:st==='belum'?`<div class="msg">${esc(T.belum(tarikh(card.d.tarikh)))}</div>`:st==='tutup'?`<div class="msg">${esc(T.tutup)}</div>`:''}
-  <div class="bar">${st==='demo'?'':`<button class="btn sm" id="tyg">${T.tayang}</button>`}<a class="btn sm" href="/g/${esc(slug)}?poster=1">${T.poster}</a><span id="own"></span></div>
+  <div class="bar">${st==='demo'?'':`<button class="btn sm" id="tyg">${T.tayang}</button>`}<a class="btn sm" href="/g/${esc(slug)}?poster=1${lg()?'&'+lg():''}">${T.poster}</a><span id="own"></span></div>
   <p class="note" id="bil"></p><div class="grid" id="grid"></div><div id="emp"></div>
   ${st==='buka'?`<button class="btn fill fab" id="share">${T.kongsi}</button>`:st==='belum'?`<button class="btn fab" disabled style="background:var(--card)">${esc(T.bukaPada(tarikh(card.d.tarikh)))}</button>`:''}`;
   if($('tyg'))$('tyg').onclick=slideshow;
