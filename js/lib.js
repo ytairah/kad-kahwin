@@ -114,7 +114,7 @@ export const DEMO={
   bapa:'Encik Hakim bin Rahman',ibu:'Puan Salmah binti Yusof',
   tarikh:'2027-03-20',mula:'11:00',tamat:'16:00',hijrah:'11 Syawal 1448H',
   tempat:{nama:'Dewan Taman Rimba',kawasan:'Hulu Langat',alamat:'Lot 12, Jalan Hutan Lipur,\n43100 Hulu Langat, Selangor',peta:''},
-  aturcara:[{masa:'11:00',acara:'Ketibaan Tetamu',ket:'Jamuan makan bermula',ikon:'people'},{masa:'12:30',acara:'Ketibaan Pengantin',ket:'Diiringi paluan kompang',ikon:'ring'},{masa:'13:00',acara:'Majlis Bersanding',ket:'Bacaan doa selamat',ikon:'crown'},{masa:'14:00',acara:'Sesi Bergambar',ket:'Bersama keluarga & sahabat',ikon:'cam'},{masa:'16:00',acara:'Majlis Bersurai',ket:'Terima kasih atas kehadiran',ikon:'heart'}],
+  aturcara:[{masa:'11:00',acara:'Ketibaan Tetamu',ikon:'people'},{masa:'12:30',acara:'Ketibaan Pengantin',ikon:'ring'},{masa:'13:00',acara:'Majlis Bersanding',ikon:'crown'},{masa:'14:00',acara:'Sesi Bergambar',ikon:'cam'},{masa:'16:00',acara:'Majlis Bersurai',ikon:'heart'}],
   rsvp:{akhir:'2027-03-01',maks:5},
   pakaian:{on:true,tajuk:'',ket:'Kami amat menghargai jika tetamu dapat memadankan busana dengan palet lembut ini.',warna:[{hex:'#56622c',nama:'Zaitun'},{hex:'#a4505f',nama:'Mawar'},{hex:'#ece0c8',nama:'Krim'}]},
   hubungi:[{nama:'Encik Hakim',peranan:'Bapa pengantin perempuan',tel:'012-345 6789'},{nama:'Puan Salmah',peranan:'Ibu pengantin perempuan',tel:'013-987 6543'},{nama:'Aiman',peranan:'Abang pengantin',tel:'017-123 4567'}],
@@ -150,16 +150,16 @@ export const BLANK=()=>{const d=JSON.parse(JSON.stringify(DEMO));
 // The sample wording in both languages. Switching the card's language swaps only the lines the couple has not changed.
 export const DOA_UMUM_EN='May this union be filled with love, patience and happiness, and may the couple always complete each other, all their lives.';
 const CONTOH=()=>[
- ['Ketibaan Tetamu','Guests Arrive'],['Jamuan makan bermula','Lunch is served'],['Ketibaan Pengantin','Arrival of the Couple'],['Diiringi paluan kompang','With the kompang procession'],
- ['Majlis Bersanding','Bersanding Ceremony'],['Bacaan doa selamat','Blessings and prayers'],['Bersanding & ucapan restu','Blessings and good wishes'],['Sesi Bergambar','Photo Session'],['Bersama keluarga & sahabat','With family and friends'],
- ['Majlis Bersurai','Farewell'],['Terima kasih atas kehadiran','Thank you for coming'],
+ ['Ketibaan Tetamu','Guests Arrive'],['Ketibaan Pengantin','Arrival of the Couple'],
+ ['Majlis Bersanding','Bersanding Ceremony'],['Sesi Bergambar','Photo Session'],
+ ['Majlis Bersurai','Farewell'],
  [DEMO.pakaian.ket,'We would love our guests to dress in this soft palette.'],['Zaitun','Olive'],['Anggur','Wine'],['Mawar','Rose'],['Krim','Cream'],
  ['Pukul berapa sebaiknya saya tiba?','What time should I arrive?'],[DEMO.faq[0].j,'Lunch starts at 11:00 AM. The couple will arrive at about 12:30 PM.'],
  [DEMO.faq[1].s,'Is parking available?'],[DEMO.faq[1].j,'Yes, inside the hall grounds. Space is limited, so please share rides if you can.'],
  [DEMO.faq[2].s,'Can I bring my children?'],[DEMO.faq[2].j,'Of course. Please include them in your number of guests when you reply.'],
  [DEMO.doa,'May this union be blessed with love, patience and joy, and may the couple grow together in faith and kindness for all their days.'],[DOA_UMUM,DOA_UMUM_EN]];
-export const tukarBahasa=(d,en)=>{const m=new Map(CONTOH().map(([a,b])=>en?[a,b]:[b,a]));if(en)m.set('Merenjis & doa selamat','Blessings and prayers');const g=(o,k)=>{if(o&&m.has(o[k]))o[k]=m.get(o[k])};
-  (d.aturcara||[]).forEach(a=>{g(a,'acara');g(a,'ket')});g(d.pakaian,'ket');((d.pakaian||{}).warna||[]).forEach(w=>g(w,'nama'));(d.faq||[]).forEach(q=>{g(q,'s');g(q,'j')});g(d,'doa');
+export const tukarBahasa=(d,en)=>{const m=new Map(CONTOH().map(([a,b])=>en?[a,b]:[b,a]));const g=(o,k)=>{if(o&&m.has(o[k]))o[k]=m.get(o[k])};
+  (d.aturcara||[]).forEach(a=>{g(a,'acara')});g(d.pakaian,'ket');((d.pakaian||{}).warna||[]).forEach(w=>g(w,'nama'));(d.faq||[]).forEach(q=>{g(q,'s');g(q,'j')});g(d,'doa');
   if(Array.isArray(d.geng))[false,true].forEach(b=>{if(JSON.stringify(d.geng)===JSON.stringify(gengAsal(!en,b)))d.geng=gengAsal(en,b)});
   d.bahasa=en?'en':'ms';return d};
 

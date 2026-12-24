@@ -194,7 +194,7 @@ const tm=hm=>{const [H,M]=String(hm||'').split(':').map(Number);if(!hm||isNaN(H)
   return L==='ms'?`${h}:${mm} ${H<12?'pagi':H<14?'tengah hari':H<19?'petang':'malam'}`:`${h}:${mm} ${H<12?'AM':'PM'}`};
 const hex=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v:'#ccc';
 const DEMO_EN={...DEMO,hijrah:'',
-  aturcara:[{masa:'11:00',acara:'Guests Arrive',ket:'Lunch is served'},{masa:'12:30',acara:'Arrival of the Couple',ket:'With the kompang procession'},{masa:'13:00',acara:'Bersanding Ceremony',ket:'Blessings and prayers'},{masa:'14:00',acara:'Photo Session',ket:'With family and friends'},{masa:'16:00',acara:'Farewell',ket:'Thank you for coming'}],
+  aturcara:[{masa:'11:00',acara:'Guests Arrive'},{masa:'12:30',acara:'Arrival of the Couple'},{masa:'13:00',acara:'Bersanding Ceremony'},{masa:'14:00',acara:'Photo Session'},{masa:'16:00',acara:'Farewell'}],
   pakaian:{on:true,tajuk:'',ket:'We would love our guests to dress in this soft palette.',warna:DEMO.pakaian.warna.map((w,i)=>({hex:w.hex,nama:['Olive','Rose','Cream'][i]}))},
   hubungi:[{nama:'Mr Hakim',peranan:'Father of the bride',tel:'012-345 6789'},{nama:'Mrs Salmah',peranan:'Mother of the bride',tel:'013-987 6543'}],
   faq:[{s:'What time should I arrive?',j:'Lunch starts at 11:00 AM. The couple will arrive at about 12:30 PM.'},{s:'Is parking available?',j:'Yes, inside the hall grounds. Space is limited, so please share rides if you can.'},{s:'Can I bring my children?',j:'Of course. Please include them in your number of guests when you reply.'}],
@@ -218,7 +218,7 @@ function tulisSurat(D){
   tajuk(T.tarikh,'tarikh');t(dt(D.tarikh,1),1);if(!umum)t(D.hijrah,.95);t([tm(D.mula),tm(D.tamat)].filter(Boolean).join(` ${T.hingga} `),1);if(D.tarikh){jarak(.5);S.push({b:'kira'})}
   const P=D.tempat||{};tajuk(T.tempat,'lokasi');t(P.nama,1.1);t(P.kawasan,.95);jarak(.3);S.push({b:'peta'});
   const ac=[...(D.aturcara||[])].filter(a=>a.acara).sort((a,b)=>String(a.masa).localeCompare(String(b.masa)));
-  if(ac.length){tajuk(T.atur,'aturcara');ac.forEach((a,i)=>{if(i)jarak(.45);t(tm(a.masa),.9,{r:1});t(a.acara,1.05);t(a.ket,.85,{w:.35})})}
+  if(ac.length){tajuk(T.atur,'aturcara');ac.forEach((a,i)=>{if(i)jarak(.45);t(tm(a.masa),.9,{r:1});t(a.acara,1.05)})}
   if(D.pakaian&&D.pakaian.on){tajuk(T.pakaian,'pakaian');t(D.pakaian.tajuk,1.05);S.push({b:'pakaianB'})}
   tajuk(T.rsvp,'rsvp');t(D.rsvp&&D.rsvp.akhir?T.rsvpBy(dt(D.rsvp.akhir)):T.rsvpAny,.9,{w:.4});jarak(.3);S.push({b:'rsvp'});
   tajuk(T.ucapan,'ucapan');S.push({b:'ucapan'});

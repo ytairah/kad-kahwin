@@ -534,7 +534,7 @@ const tm=hm=>{const [H,M]=String(hm||'').split(':').map(Number);if(isNaN(H))retu
   if(L==='ms')return `${h}:${mm} ${H<12?'pagi':H<14?'tengah hari':H<19?'petang':'malam'}`;return `${h}:${mm} ${H<12?'AM':'PM'}`};
 const hex=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v:null;
 const DEMO_EN={...DEMO,bapa:'Mr Hakim Rahman',ibu:'Mrs Salmah Yusof',hijrah:'',
-  aturcara:[{masa:'11:00',acara:'Guests Arrive',ket:'Lunch is served'},{masa:'12:30',acara:'Arrival of the Couple',ket:'With the kompang procession'},{masa:'13:00',acara:'Bersanding Ceremony',ket:'Blessings and prayers'},{masa:'14:00',acara:'Photo Session',ket:'With family and friends'},{masa:'16:00',acara:'Farewell',ket:'Thank you for coming'}],
+  aturcara:[{masa:'11:00',acara:'Guests Arrive'},{masa:'12:30',acara:'Arrival of the Couple'},{masa:'13:00',acara:'Bersanding Ceremony'},{masa:'14:00',acara:'Photo Session'},{masa:'16:00',acara:'Farewell'}],
   pakaian:{on:true,tajuk:'',ket:'We would love our guests to dress in this soft palette.',warna:DEMO.pakaian.warna.map((w,i)=>({hex:w.hex,nama:['Olive','Rose','Cream'][i]}))},
   hubungi:[{nama:'Mr Hakim',peranan:'Father of the bride',tel:'012-345 6789'},{nama:'Mrs Salmah',peranan:'Mother of the bride',tel:'013-987 6543'}],
   faq:[{s:'What time should I arrive?',j:'Lunch starts at 11:00 AM. The couple will arrive at about 12:30 PM.'},{s:'Is parking available?',j:'Yes, inside the hall grounds. Space is limited, so please share rides if you can.'},{s:'Can I bring my children?',j:'Of course. Please include them in your number of guests when you reply.'}],
@@ -925,7 +925,7 @@ function render(D,media){
  $('pmSvg').innerHTML=bigPostmark(T.kick.toUpperCase(),String(D.tempat.kawasan||names).toUpperCase());
  $('facts').innerHTML=`<div><dt>${T.fTarikh}</dt><dd>${esc(dt(D.tarikh,'long'))}</dd></div><div><dt>${T.fMasa}</dt><dd>${esc(tm(D.mula))}${D.tamat?' – '+esc(tm(D.tamat)):''}</dd></div><div><dt>${T.fTempat}</dt><dd>${esc(D.tempat.nama)}${D.tempat.kawasan?', '+esc(D.tempat.kawasan):''}</dd></div>`;
  const ac_=[...(D.aturcara||[])].filter(a=>a.acara).sort((a,b)=>String(a.masa).localeCompare(String(b.masa)));
- if(ac_.length)$('tl').innerHTML=ac_.map(a=>`<li><time>${esc(tm(a.masa))}</time><div><strong>${esc(a.acara)}</strong>${a.ket?`<small>${esc(a.ket)}</small>`:''}</div></li>`).join('');else $('sAtur').hidden=true;
+ if(ac_.length)$('tl').innerHTML=ac_.map(a=>`<li><time>${esc(tm(a.masa))}</time><div><strong>${esc(a.acara)}</strong></div></li>`).join('');else $('sAtur').hidden=true;
  const pk=D.pakaian&&D.pakaian.on;
  if(pk){$('pkT').textContent=T.warnaTema;$('pkK').textContent=D.pakaian.ket||'';$('pkW').innerHTML=(D.pakaian.warna||[]).map(w=>`<div><i style="background:${hex(w.hex)||'#ccc'}"></i>${esc(w.nama)}</div>`).join('')}else $('sPk').hidden=true;
  const place=[D.tempat.nama,...String(D.tempat.alamat||'').split('\n')].filter(Boolean).join(', '),q=encodeURIComponent(place);
