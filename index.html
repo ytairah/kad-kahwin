@@ -149,6 +149,14 @@ img{display:block;max-width:100%}
 .addon .steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .addon .steps li{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
 .addon .steps .n{flex:none}
+.gal{display:grid;grid-template-columns:repeat(30,1fr);column-gap:0;row-gap:8px;margin:22px 0 20px}
+.gal a{display:block;position:relative;border-radius:12px;overflow:hidden;background:var(--mist);aspect-ratio:1;transition:transform .25s}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.gal .g1,.gal .g2{grid-column:18/31;margin-left:8px;aspect-ratio:auto}.gal .g3{grid-column:1/11;margin-right:5px}.gal .g4{grid-column:11/21;margin:0 2.5px}.gal .g5{grid-column:21/31;margin-left:5px}
+.gal .g3,.gal .g4,.gal .g5{aspect-ratio:auto;height:28vw}
+.gal .ps{grid-column:1/18;grid-row:1/3;aspect-ratio:1419/2000;background:#fff;border-radius:6px;box-shadow:0 1px 2px rgba(43,30,30,.16),0 14px 30px -12px rgba(43,30,30,.34)}
+@media (hover:hover){.gal a:hover{transform:translateY(-3px)}}
+@media (min-width:760px){.gal{grid-template-columns:1419fr 2000fr 1000fr 1000fr;gap:12px;margin:28px 0 26px;align-items:stretch}.gal a,.gal .g1,.gal .g2,.gal .g3,.gal .g4,.gal .g5{aspect-ratio:auto;height:auto;margin:0;grid-column:auto}.gal .ps{aspect-ratio:1419/2000;grid-area:1/1/3/2}.gal .g1{grid-area:1/2/3/3}.gal .g2{grid-area:1/3}.gal .g3{grid-area:1/4}.gal .g4{grid-area:2/3}.gal .g5{grid-area:2/4}}
 .addon .note{color:var(--mute);font-size:14px;margin:16px 0 0}
 .addon .wa{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px}
 .cust .steps .n{width:auto;padding:0 12px;border-radius:99px;background:var(--maroon);color:var(--cream)}
@@ -285,6 +293,14 @@ body.adatik{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
   <p class="mono kick" style="margin:0"><span data-lang="en">Add-on · +RM10</span><span data-lang="ms">Tambahan · +RM10</span></p>
   <h2><span data-lang="en">Guest <span class="pena">photo gallery</span></span><span data-lang="ms">Galeri <span class="pena">gambar tetamu</span></span></h2>
   <p class="lead"><span data-lang="en">Every guest's photos in one place. Guests tap <b>Share your photos</b> in the card, or scan a QR poster at your event, and upload straight from their phone. No app, no sign-in.</span><span data-lang="ms">Semua gambar tetamu di satu tempat. Tetamu tekan <b>Kongsi gambar majlis</b> dalam kad, atau imbas poster QR di majlis, dan muat naik terus dari telefon. Tiada aplikasi, tiada log masuk.</span></p>
+  <div class="gal">
+    <a class="ps" href="/g/contoh?poster=1" target="_blank" rel="noopener"><img data-lang="en" src="/img/poster/contoh-en.webp" alt="QR poster: Capture the love" loading="lazy"><img data-lang="ms" src="/img/poster/contoh-ms.webp" alt="Poster QR: Kongsi kenangan" loading="lazy"></a>
+    <a class="g1" href="/g/contoh" target="_blank" rel="noopener"><img src="/contoh-galeri/t11.jpg" srcset="/contoh-galeri/t11.jpg 420w, /contoh-galeri/11.jpg 1080w" sizes="(min-width:760px) 34vw, 42vw" alt="The couple on the dais" loading="lazy"></a>
+    <a class="g2" href="/g/contoh" target="_blank" rel="noopener"><img src="/contoh-galeri/t12.jpg" alt="Guests taking a selfie" loading="lazy"></a>
+    <a class="g3" href="/g/contoh" target="_blank" rel="noopener"><img src="/contoh-galeri/t13.jpg" alt="The bride's bouquet" loading="lazy"></a>
+    <a class="g4" href="/g/contoh" target="_blank" rel="noopener"><img src="/contoh-galeri/t15.jpg" alt="The wedding food" loading="lazy"></a>
+    <a class="g5" href="/g/contoh" target="_blank" rel="noopener"><img src="/contoh-galeri/t18.jpg" alt="The couple at golden hour" loading="lazy"></a>
+  </div>
   <ol class="steps">
     <li><span class="n">1</span><span data-lang="en">Guests scan the QR or tap the button in the card</span><span data-lang="ms">Tetamu imbas QR atau tekan butang dalam kad</span></li>
     <li><span class="n">2</span><span data-lang="en">Photos appear in a live gallery, with a slideshow for a big screen</span><span data-lang="ms">Gambar terus keluar dalam galeri live, dengan tayangan slaid untuk skrin besar</span></li>
