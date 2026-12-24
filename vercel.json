@@ -42,6 +42,11 @@
       "permanent": false
     },
     {
+      "source": "/contoh-songket",
+      "destination": "/contoh?tpl=songket",
+      "permanent": false
+    },
+    {
       "source": "/contoh-taip",
       "destination": "/contoh?tpl=taip",
       "permanent": false

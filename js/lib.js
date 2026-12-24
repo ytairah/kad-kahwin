@@ -54,7 +54,7 @@ export const RESERVED=['akaun','game','admin','kad','contoh','index','api','asse
 //            https://pixabay.com/music/indie-pop-ukulele-summer-music-348484/
 export const MUSIC={'wedding':['Wedding (HitsLab)','/muzik/wedding.mp3'],'crystal':['Crystal Caverns (Vadim)','/muzik/crystal.mp3'],'flute':['Meadow Breeze (Alex Morgan)','/muzik/flute.mp3'],'ukulele':['Ukulele Summer (Tunetank)','/muzik/ukulele.mp3'],'tiada':['Tiada muzik','']};
 // the song a design plays when the couple has not picked one; a design not listed here is silent
-export const LAGU_TPL={klasik:'wedding',melur:'wedding',kereta:'wedding',taip:'wedding',group:'wedding',telefon:'wedding',taman:'crystal',batik:'flute',jalan:'ukulele',bonceng:'ukulele'};
+export const LAGU_TPL={klasik:'wedding',melur:'wedding',kereta:'wedding',taip:'wedding',group:'wedding',telefon:'wedding',taman:'crystal',batik:'flute',songket:'wedding',jalan:'ukulele',bonceng:'ukulele'};
 // a template's own song: the demo always plays it; a card keeps the song its owner chose, unless that is still the form's default
 // A song the couple uploaded (Cloudinary only), as [name, url]; null when there is none
 export const awanUrl=u=>/^https:\/\/res\.cloudinary\.com\//.test(String(u||''));
@@ -84,10 +84,11 @@ export const TEMPLATES=[
   ['arcade','Arcade Love Game','Masukkan coin, bantu pengantin melompat sampai ke pelamin. Tetamu yang sudi hadir ikut berlari sekali.'],
   ['melur','Melur','Sampul berlapik bunga dengan cop lilin. Nama pengantin ditulis perlahan di depan mata tetamu.'],
   ['kereta','Kereta Pengantin','Kereta pengantin lalu atas kad, reben mengikut skrol tetamu. Boleh letak gambar anda dalam polaroid.'],
-  ['batik','Batik','Bunga batik terbuka dari tengah, kemudian nama pengantin keluar perlahan dalam tulisan Jawi.']
+  ['batik','Batik','Bunga batik terbuka dari tengah, kemudian nama pengantin keluar perlahan dalam tulisan Jawi.'],
+  ['songket','Songket','Tetamu tarik jumbai, kain songket terbuka, dan torak menenun nama pengantin dengan benang emas.']
 ];
 // designs sold at the Classic price
-export const jenisTpl=k=>!k||k==='klasik'||k==='melur'||k==='kereta'||k==='batik'?'klasik':'interaktif';
+export const jenisTpl=k=>!k||k==='klasik'||k==='melur'||k==='kereta'||k==='batik'||k==='songket'?'klasik':'interaktif';
 export const tplName=k=>(TEMPLATES.find(t=>t[0]===k)||TEMPLATES[0])[1];
 export const ICONS={people:'Tetamu',ring:'Cincin',crown:'Mahkota',cam:'Kamera',heart:'Hati',food:'Hidangan',pray:'Doa',music:'Muzik',gift:'Hadiah',car:'Kereta'};
 
@@ -131,7 +132,7 @@ const PASANGAN=[
   [{panggilan:'Rasyad',penuh:'Amrun Rasyad',bin:'bin Abdullah'},{panggilan:'Anggun',penuh:'Anggun Ariana',bin:'binti Saiful Nizam'},['Saiful Nizam','bin Kamarudin'],['Haslinda','binti Yaakob']],
   [{panggilan:'Irfan',penuh:'Irfan Hakimi',bin:'bin Zulkifli'},{panggilan:'Nadia',penuh:'Nadia Safiya',bin:'binti Hakim'},['Hakim','bin Rahman'],['Salmah','binti Yusof']]
 ];
-const PASANGAN_TPL={klasik:0,kad:0,jalan:2,piring:1,surat:3,bonceng:0,taip:4,taman:4,melur:4,kereta:0,batik:0,telefon:0,group:0,arcade:0};
+const PASANGAN_TPL={klasik:0,kad:0,jalan:2,piring:1,surat:3,bonceng:0,taip:4,taman:4,melur:4,kereta:0,batik:0,songket:0,telefon:0,group:0,arcade:0};
 let DEMO_NAMA=['Irfan','Nadia'];
 // The names part of a design's demo, laid over the demo data `base` (Malay, or English with en)
 export const demoNama=(tpl,base,en)=>{
