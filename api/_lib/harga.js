@@ -1,5 +1,5 @@
 // Prices in sen. Launch prices hold for the first 20 paid cards or until 31 Jan 2027 (Malaysia time), whichever comes first.
-export const PROMO_HAD = 20;
+export const PROMO_HAD = 20 + 1; // 20 customers, plus the owner's own RM1 test on 24 Dec 2026, which is in the count
 export const PROMO_TAMAT = Date.parse('2027-02-01T00:00:00+08:00');
 const BIASA = { klasik: 4900, interaktif: 7900 };
 const PROMO = { klasik: 2900, interaktif: 5900 };

@@ -109,7 +109,8 @@ export async function aktifkan(p, origin) {
     if (od.galeri) kemas.galeri = true;
     if (w.exists && (kemas.status || kemas.galeri)) tx.update(wRef, kemas);
     // only a card sale counts towards the launch price (an added gallery does not)
-    if (!p.is_test && !od.tambah) tx.set(mRef, { dibayar: FieldValue.increment(1) }, { merge: true });
+    // and a payment under RM10 is the owner testing (a special price), not a customer
+    if (!p.is_test && !od.tambah && od.sen >= 1000) tx.set(mRef, { dibayar: FieldValue.increment(1) }, { merge: true });
     return { aktif: true, slug: od.slug, baru: true, od };
   });
   if (hasil.baru) {
