@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Contoh: Berjalan di taman rahsia</title>
+<meta name="theme-color" content="#eef0d6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Italiana&display=swap">
+<style>
+/* IDEA: the guest walks through a secret garden on a bright misty morning. Scrolling is walking. Four pictures of the same path each carry a
+   map of how far every leaf is, so near things rush past and far things wait, and the lens is worked out from the same map: whatever is not at
+   the distance the eye is looking at goes soft. The words stand on the path; they are a blur in the distance and turn sharp on arrival. */
+:root{--daun:#24432c;--lumut:#4a6545;--w:min(100vw,56svh)}@media(max-width:560px){:root{--w:100vw}}
+*{box-sizing:border-box}html{background:#e9edcf;scrollbar-width:none;overflow-x:hidden}::-webkit-scrollbar{display:none}
+body{margin:0;--u:min(calc(var(--w)/390),calc(100svh/760));color:var(--daun);font:20px/1.4 Bellefair,Georgia,serif;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body.kunci{overflow:hidden;touch-action:none}p,h1,h2,h3{margin:0;font-weight:400}
+.tetap{position:fixed;top:0;height:100vh;height:100lvh;left:50%;width:var(--w);margin-left:calc(var(--w)/-2);overflow:hidden}
+#taman{display:block;background:#eef0d6 url(/img/jejak/s0-3.webp) 50%/cover}
+#papan{pointer-events:none;height:100svh}
+.tk{position:absolute;left:0;right:0;top:45%;text-align:center;opacity:0;visibility:hidden}.tk>div{position:relative;translate:0 -50%;padding:0 26px;will-change:transform,opacity}.tk .k{position:absolute;inset:0;padding:0 26px;color:transparent;text-shadow:0 0 14px rgba(36,67,44,.8);user-select:none}
+.nm,h2,.bsr,.tk h3{font-family:Italiana,Didot,serif;-webkit-text-stroke:.5px currentColor}.k .nm,.k h2,.k .bsr,.k h3{-webkit-text-stroke:0}
+.nm{display:block;font-size:calc(76*var(--u));line-height:1.02}.nm.dn{font-size:calc(30*var(--u));line-height:1.5}h2{font-size:calc(44*var(--u));line-height:1.1}.bsr{display:block;font-size:calc(128*var(--u));line-height:1}.tk h3{font-size:calc(28*var(--u));line-height:1.15}
+.at{display:grid;gap:calc(20*var(--u));margin-top:calc(22*var(--u))}.at p{line-height:1.2}.hl{color:var(--lumut)}.k .hl{color:transparent}
+#pintu{position:fixed;top:0;left:50%;width:var(--w);height:100svh;margin-left:calc(var(--w)/-2);z-index:5;touch-action:none;cursor:pointer;text-align:center;border:0;background:none;padding:0;color:inherit;font:inherit;transition:opacity .8s ease}
+#pintu>span{position:absolute;left:12%;right:12%;top:33%;display:block}#pintu b{display:block;font:400 calc(50*var(--u))/1.12 Italiana,Didot,serif;-webkit-text-stroke:.5px currentColor;overflow-wrap:break-word;margin:4px 0 0}#pintu>em{position:absolute;left:0;right:0;top:57%;font-style:normal}
+#pintu.buka{opacity:0;pointer-events:none}
+#terus,#turun{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom))}
+#terus{min-height:46px;padding:8px 22px;border:0;border-radius:23px;background:var(--daun);color:#f8f8e8;font:inherit;font-size:18px;cursor:pointer}
+#turun{padding:5px 18px 7px;border-radius:20px;background:rgba(250,250,234,.82);opacity:0;transition:opacity .9s ease;pointer-events:none;white-space:nowrap}
+</style>
+</head>
+<body class="kunci">
+<canvas id="taman" class="tetap" aria-hidden="true"></canvas>
+<main id="papan" class="tetap">
+ <section class="tk" data-g=".5"><div class="t"><p>Walimatulurus</p><h1><span class="nm">Sofea</span><span class="nm dn">dan</span><span class="nm">Adam</span></h1><p style="margin-top:8px">Sabtu, 20 Mac 2027</p></div></section>
+ <section class="tk" data-g="1.72"><div class="t"><h2>Hari bahagia</h2><b class="bsr">20</b><p>Sabtu, Mac 2027</p><p class="hl">11 Syawal 1448H</p><p>11:00 pagi hingga 4:00 petang</p></div></section>
+ <section class="tk" data-g="2.84"><div class="t"><h2>Atur cara</h2><div class="at"><div><p class="hl">11:00 pagi</p><h3>Ketibaan tetamu</h3></div><div><p class="hl">12:30 tengah hari</p><h3>Ketibaan pengantin</h3></div><div><p class="hl">1:00 tengah hari</p><h3>Makan beradab</h3></div></div></div></section>
+ <section class="tk" data-g="3.82"><div class="t"><h2>Dewan Taman Rimba</h2><p style="margin-top:8px">Hulu Langat, Selangor</p></div></section>
+ <section class="tk" data-g="4.3"><div class="t"><h2 style="font-size:calc(52*var(--u));white-space:nowrap">Jumpa di sana!</h2><p style="margin-top:8px">Sofea dan Adam</p></div></section>
+</main>
+<div id="jarak" aria-hidden="true"></div>
+<button id="pintu" type="button" aria-label="Untuk Mak Long. Selak daun untuk masuk"><span>Untuk<b>Mak Long</b></span><em>Selak daun untuk masuk</em></button>
+<button id="terus" type="button">Baca terus</button><p id="turun">Skrol untuk berjalan</p>
+<script>
+const I=i=>document.getElementById(i),B=document.body,had=(v,a,b)=>v<a?a:v>b?b:v,hl=(a,b,x)=>{x=had((x-a)/(b-a),0,1);return x*x*(3-2*x)},campur=(a,b,t)=>a+(b-a)*t,DIR='/img/jejak/',tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
+history.scrollRestoration='manual';scrollTo(0,0);
+// ---- the walk. g is the distance walked; each picture is good for LAJ units, and the next one grows out of its far end
+const LAJ=1.1,TINDIH=.4,YV=[690,690,680,640],C=I('taman'),TK=[...document.querySelectorAll('.tk')].map(e=>({e,g:+e.dataset.g,t:e.firstElementChild}));
+TK.forEach(o=>{const k=o.k=o.t.cloneNode(true);k.className='k';k.setAttribute('aria-hidden','true');o.e.append(k)});
+const G0=TK[0].g,AKHIR=TK.at(-1).g;let W,H,g=0,sasarG=0,buka=0,sasarBuka=0,mula=false,laju=0,langkah=0;
+// scroll to distance: the walk eases off at every stop, so there is time to read
+let KAKI=[];function ukur(){const vh=I('papan').clientHeight;KAKI=[];let y=0;for(let i=1;i<TK.length;i++){const d=TK[i].g-TK[i-1].g,l=(d*.95+.75)*vh;KAKI.push([y,l,TK[i-1].g,d]);y+=l}I('jarak').style.height=y+innerHeight+'px'}
+const jauh=y=>{for(const[a,l,g0,d]of KAKI)if(y<=a+l){const u=had((y-a)/l,0,1),s=u*u*u*(u*(u*6-15)+10);return g0+d*campur(u,s,.82)}return AKHIR};
+// ---- WebGL
+const gl=C.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'});
+const VS=`#version 300 es
+in vec2 a;out vec2 v;uniform vec4 uK;uniform float uR;void main(){v=a*.5+.5;v.y=1.-v.y;float c=cos(uR),s=sin(uR);vec2 p=a*uK.zw;p=vec2(p.x*c-p.y*s,p.x*s+p.y*c);gl_Position=vec4((uK.xy+p)*vec2(2,-2)/vec2(uW)+vec2(-1,1),0,1);}`.replace('uniform float uR;','uniform float uR;uniform vec2 uW;').replace('vec2(uW)','uW').replace('vec2 p=a*uK.zw','vec2 p=vec2(a.x,-a.y)*uK.zw');
+const PEMANDANGAN=`#version 300 es
+precision highp float;in vec2 v;out vec4 o;uniform vec2 uW,uVP,uVI;uniform float uS,uD,uF,uLensa,uTh,uKabut,uLega,uPx;uniform sampler2D s0,s1,s2,s3,b0,b1;uniform highp sampler2D sd,bd;
+// v is the place on screen. Walk along the line of sight from near to far until it meets the garden.
+void main(){vec2 p=v*uW,q=(p-uVP)/uS;float w=min(1.5,.985/max(uD,.001)),dw=w/18.,wa=w,ha=1.;vec2 uv;float h=0.;bool kena=false;
+ for(int i=0;i<18;i++){uv=(uVI+q*(1.-uD*w))/vec2(1024,1536);h=w-texture(sd,uv).r;if(h<=0.){kena=true;break;}wa=w;ha=h;w-=dw;}
+ if(!kena)w=.02;else{float a=wa,b=w,hb=h;for(int i=0;i<5;i++){float m=(a+b)*.5,x=m-texture(sd,(uVI+q*(1.-uD*m))/vec2(1024,1536)).r;if(x>0.){a=m;ha=x;}else{b=m;hb=x;}}w=mix(a,b,ha/max(ha-hb,1e-5));}
+ const vec2 L=vec2(1024,1536);uv=(uVI+q*(1.-uD*w))/L;vec2 d=texture(sd,uv).rg;float zi=clamp(w,.02,1.5),c=zi/max(1.-uD*zi,.08),cn=d.g/max(1.-uD*d.g,.08);
+ float r=max(abs(c-uF),max(0.,cn-uF))*uLensa/sqrt(1./max(1.-uD*zi,.25));
+ // two pictures of the same place: the whole garden, and the garden with its near plants taken away. The second is drawn first, all of it, and the near
+ // plants are laid over it with soft edges. So whatever a leaf uncovers when we walk past is already there, without a seam
+ float dekat=1.;if(uD>.001){float n=0.,jr=6.+min(r,34.)*.75;for(int i=0;i<8;i++){float t=float(i)*2.4+.4,rr=jr*sqrt((float(i)+.6)/8.);vec2 u=uv+vec2(cos(t),sin(t))*rr/L;n+=smoothstep(.03,.09,texture(sd,u).r-texture(bd,u).r);}
+  // a leaf seen edge-on would be pulled out like rubber: let it go instead
+  vec2 ar=q/max(length(q),1.)/L;float cerun=max((texture(sd,uv+ar*5.).r-texture(sd,uv-ar*5.).r)/10.,(texture(sd,uv+ar*12.).r-texture(sd,uv-ar*12.).r)/24.);
+  n=smoothstep(.45,.98,n/8.)*(1.-smoothstep(.30,.60,uD*w*mix(1.,1.75,smoothstep(.33,.48,w))))*(1.-smoothstep(.35,1.3,length(q)*uD*cerun));dekat=mix(1.,n,smoothstep(0.,.10,uD));}
+ vec3 k=vec3(0);if(dekat>.004){k=texture(s0,uv).rgb;k=mix(k,texture(s1,uv).rgb,smoothstep(1.2,5.,r));k=mix(k,texture(s2,uv).rgb,smoothstep(5.,15.,r));k=mix(k,texture(s3,uv).rgb,smoothstep(15.,38.,r));}
+ if(dekat<.996){float x=min(1.5,.985/max(uD,.001)),y=x,dx=x/16.;for(int i=0;i<16;i++){y=x-dx;if(y-texture(bd,(uVI+q*(1.-uD*y))/L).r<=0.)break;x=y;}for(int i=0;i<5;i++){float m=(x+y)*.5;if(m-texture(bd,(uVI+q*(1.-uD*m))/L).r>0.)x=m;else y=m;}
+  float wb=max((x+y)*.5,.02);vec2 ub=(uVI+q*(1.-uD*wb))/L;float cb=wb/max(1.-uD*wb,.08),rb=abs(cb-uF)*uLensa/sqrt(1./max(1.-uD*wb,.25)),tb=smoothstep(.02,.6,texture(bd,ub).g/1.5);
+  vec3 g=mix(texture(s0,ub).rgb,texture(s1,ub).rgb,smoothstep(1.2,5.,rb));g=mix(g,texture(s2,ub).rgb,smoothstep(5.,15.,rb));g=mix(g,texture(s3,ub).rgb,smoothstep(15.,38.,rb));
+  g=mix(g,mix(texture(b0,ub).rgb,texture(b1,ub).rgb,smoothstep(3.,14.,rb)),tb);k=mix(g,k,dekat);c=mix(cb,c,dekat);}
+ vec2 e=(p-uVP)/uW.x;float kb=uKabut*exp(-c*2.2);k=mix(k,vec3(1.,.988,.925),kb);
+ k=mix(k,vec3(.995,.993,.94),uLega*exp(-dot(e*vec2(1.5,1.12),e*vec2(1.5,1.12))*3.1));
+ o=vec4(k,uTh<0.?1.:smoothstep(uTh-.16,uTh+.1,c));}`;
+const HELAI=`#version 300 es
+precision mediump float;in vec2 v;out vec4 o;uniform sampler2D s0,s1;uniform float uA,uB;uniform vec4 uP1;uniform vec3 uT;void main(){vec4 a=vec4(0);vec2 t=(v-uP1.xy)/uP1.zw;if(uB<1.&&t.x>0.&&t.x<1.&&t.y>0.&&t.y<1.)a=texture(s0,t);vec4 k=mix(a,texture(s1,v),uB);o=vec4(k.rgb*uT,k.a)*uA;}`;
+const CAHAYA=`#version 300 es
+precision mediump float;in vec2 v;out vec4 o;uniform float uA,uB;uniform vec3 uT;void main(){float d=length(v*2.-1.),t=exp(-d*d*7.)*(1.-smoothstep(.8,1.,d)),b=(1.-smoothstep(.78,1.,d))*.55;float a=mix(t,b,uB)*uA;o=vec4(uT*a,a*.55);}`;
+let P={},TX={},S=[],skalaR=1;
+function prog(fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};for(let i=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i--;){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return{p,u}}
+const muat=n=>new Promise((r,x)=>{const m=new Image();m.decoding='async';m.onload=()=>(m.decode?m.decode().catch(()=>{}):Promise.resolve()).then(()=>r(m));m.onerror=()=>x(Error(n));m.src=DIR+n+'.webp'});
+function tex(m,pm){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,!!pm);gl.texImage2D(gl.TEXTURE_2D,0,pm?gl.RGBA:gl.RGB,pm?gl.RGBA:gl.RGB,gl.UNSIGNED_BYTE,m);atur();return t}
+function atur(){for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v)}
+function texJarak(m){const c=document.createElement('canvas');c.width=m.width;c.height=m.height;const q=c.getContext('2d',{willReadFrequently:true});q.drawImage(m,0,0);const d=q.getImageData(0,0,c.width,c.height).data,f=new Float32Array(c.width*c.height*2);for(let i=0,j=0;i<d.length;i+=4){f[j++]=(d[i]*256+d[i+1])/65535*1.5;f[j++]=d[i+2]/255*1.5}
+ const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG16F,c.width,c.height,0,gl.RG,gl.FLOAT,f);atur();return t}
+const adegan=async i=>{const m=await Promise.all([0,1,2,3,'d'].map(k=>muat(`s${i}-${k}`)));const b=await Promise.all([0,1,'d'].map(k=>muat(`b${i}-${k}`)));S[i]=[...m.slice(0,4).map(x=>tex(x)),texJarak(m[4]),tex(b[0]),tex(b[1]),texJarak(b[2])]};
+// things that brush past the lens: [picture, distance along the walk, x, y, width, turn] in half-screen widths at arm's length
+const LALU=[['wis1',.98,-.92,-1.25,.62,8],['dahan',1.06,1.0,.72,.74,-14],['paku',1.3,-1.02,.86,.66,20],['wis2',1.36,.9,-1.22,.7,-8],['hydra',2.12,1.04,.95,.6,6],['wis2',2.2,-.92,-1.2,.72,8],['dahan',2.38,-1.04,.3,.72,168],['wis1',2.46,.94,-1.24,.64,-10],['paku',2.5,1.06,.98,.66,-70],['hydra',3.22,-1.04,1.0,.62,-8],['wis1',3.38,.9,-1.2,.66,-9],['wis2',3.5,-.96,-1.2,.7,7],['paku',3.56,1.05,.92,.62,-74]];
+const PAD={wis1:[25,369,574],wis2:[25,428,479],dahan:[25,543,384],paku:[25,421,467],hydra:[25,470,466],tirai1:[36,691,1024],tirai2:[36,634,1024]};
+const BINTIK=Array.from({length:26},(_,i)=>{const r=n=>{const v=Math.sin(i*91.7+n*37.3)*43758.5;return v-Math.floor(v)};return{x:r(1)*2.6-1.3,y:r(2)*3-1.6,z:r(3)*3,f:r(4)*6.28,v:.5+r(5)}});
+let A;function petak(x,y,w,h,rot,pr){gl.uniform4f(pr.u.uK,x,y,w/2,h/2);gl.uniform1f(pr.u.uR,rot);gl.uniform2f(pr.u.uW,W,H);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+const ikat=(u,t,n)=>{gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(u,n)};
+function lukisAdegan(i,d,th,f,K,kabut,lega,ox,oy){const s=S[i];if(!s)return;const p=P.a,u=p.u;gl.useProgram(p.p);['s0','s1','s2','s3','sd','b0','b1','bd'].forEach((n,k)=>ikat(u[n],s[k],k));const sk=Math.max(W/1024*1.05,H/1536*1.09);
+ gl.uniform2f(u.uVP,W/2+ox,H*.45+oy);gl.uniform2f(u.uVI,512,YV[i]);gl.uniform1f(u.uS,sk);gl.uniform1f(u.uD,d);gl.uniform1f(u.uF,f);gl.uniform1f(u.uLensa,K);gl.uniform1f(u.uTh,th);gl.uniform1f(u.uKabut,kabut);gl.uniform1f(u.uLega,lega);gl.uniform1f(u.uPx,C.width/W);petak(W/2,H/2,W,H,0,p)}
+function helai(n,x,y,w,rot,al,kabur){const[b,iw,ih]=PAD[n],p=P.h,u=p.u,k=w/iw,fw=(iw+2*b)*k,fh=(ih+2*b)*k;ikat(u.s1,TX[n+'-k'],1);if(TX[n])ikat(u.s0,TX[n],0);else kabur=1;gl.uniform1f(u.uA,al);gl.uniform1f(u.uB,kabur);gl.uniform4f(u.uP1,b/(iw+2*b),b/(ih+2*b),iw/(iw+2*b),ih/(ih+2*b));gl.uniform3f(u.uT,...(TX[n]?[1.06,1.05,.98]:[1.2,1.2,1.02]));petak(x,y,fw,fh,rot,p)}
+let fokus=2.4,lalu=0,lama=[];
+function lukis(t){const ox=Math.sin(langkah*Math.PI)*W*.0075*laju+Math.sin(t*.5)*W*.0035,oy=-Math.abs(Math.sin(langkah*Math.PI))*H*.0085*laju+Math.sin(t*.37)*H*.002,U=W/2,vx=W/2+ox,vy=H*.45+oy;
+ // near a stop the eye rests on the words, an arm's length away; between stops it looks up the path
+ let henti=0;for(const o of TK)henti=Math.max(henti,1-hl(.05,.42,Math.abs(g-o.g)));if(!mula)henti=0;const sf=buka<.5?2.4:campur(.36,1.25,henti);fokus+=(sf-fokus)*had((t-lalu)*2.2,0,1);
+ let i=had(Math.floor((g-TINDIH)/LAJ),0,3);let d=g-i*LAJ;const lega=.80*henti+.42*(1-hl(0,.6,buka)),K=15;gl.disable(gl.BLEND);
+ if(i<3&&d>LAJ&&S[i+1]){lukisAdegan(i+1,d-LAJ,-1,fokus,K,.15,lega,ox,oy);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE);const u=(d-LAJ)/TINDIH;lukisAdegan(i,d,campur(-.02,3.2,u*u),fokus,K,.15+.3*u,lega,ox,oy)}
+ else lukisAdegan(i,Math.min(d,LAJ+TINDIH),-1,fokus,K,.15+(i<3?.3*hl(LAJ*.7,LAJ,d):0),lega,ox,oy);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ gl.useProgram(P.c.p);for(const b of BINTIK){const z=((b.z-g*1.0)%3+3)%3+.35,x=vx+(b.x+Math.sin(t*.2*b.v+b.f)*.12)/z*U*1.4,y=vy+(b.y+Math.sin(t*.27*b.v+b.f*2)*.12)/z*U*1.4,c=Math.min(30,Math.abs(1/z-fokus)*9),r=Math.max(2.2,c)*(W/390),B_=hl(4,11,r);gl.uniform1f(P.c.u.uA,(.5+.4*Math.sin(t*b.v+b.f))*hl(.35,.6,z)*hl(3.35,2.7,z)*(r>8?had(9/r,.2,.8):1));gl.uniform1f(P.c.u.uB,B_);gl.uniform3f(P.c.u.uT,1,.96,.78);const q=B_>.5?r*2:r*5;petak(x,y,q,q,0,P.c)}
+ gl.useProgram(P.h.p);for(const[n,gz,x,y,w,r]of[...LALU].sort((a,b)=>b[1]-a[1])){const z=gz-g+.12;if(z<.16||z>1.25||!TX[n+'-k'])continue;const a=hl(1.25,.85,z)*hl(.16,.3,z);helai(n,vx+x/z*U*.62,vy+y/z*U*.62,w/z*U*.95,r*Math.PI/180+Math.sin(t*.6+gz)*.02,a,1)}
+ if(buka<1&&TX.tirai1){const b=buka,z=1+.9*b*b,hh=H*1.13*z,kb=hl(.05,.5,b),a=1-hl(.72,1,b),go=Math.sin(t*.55)*.004;for(const[n,s,x0]of[['tirai2',1,.93],['tirai1',-1,.06]]){const w=hh/1024*PAD[n][1];helai(n,W*x0+ox*2+s*W*1.25*b*b*(3-2*b)/1.0,H*.5-hh*.012,w,s*(-.05*b)+go*s,a,kb)}}
+ for(const o of TK){const d=o.g-g,s=d>0?1/(1+d*1.9):1-d*2.1,ada=mula?(d>0?1-hl(.36,.62,d):1-hl(.12,.34,-d)):0,taj=(d>0?1-hl(.07,.3,d):1-hl(.05,.2,-d));if(ada<=.004){if(o.v){o.v=0;o.e.style.visibility='hidden';o.e.style.opacity=0}continue}if(!o.v){o.v=1;o.e.style.visibility='visible';o.e.style.opacity=1}const m=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${s.toFixed(4)})`;o.t.style.transform=o.k.style.transform=m;o.t.style.opacity=(ada*taj).toFixed(3);o.k.style.opacity=(ada*(1-taj)*.9).toFixed(3)}}
+// ---- one clock. If the phone cannot keep up, the picture gets a little coarser instead of slower
+function saiz(){W=C.clientWidth;H=C.clientHeight;const d=Math.min(1.5,devicePixelRatio||1)*skalaR;C.width=W*d;C.height=H*d;gl.viewport(0,0,C.width,C.height)}
+const batas=()=>{let n=0;while(n<4&&S[n])n++;return n>3?99:n*LAJ}; // never walk into a part of the garden that has not arrived yet
+let auto=null;function detik(ms){const t=ms/1000,dt=had(t-lalu,.001,.05);if(lalu){lama.push(ms-lalu*1000);if(lama.length>=45){const m=lama.sort((a,b)=>a-b)[22];lama=[];if(m>21&&skalaR>.5){skalaR=Math.max(.5,skalaR*.82);saiz()}}}
+ buka+=(sasarBuka-buka)*(1-Math.exp(-dt*(sasarBuka===1?1.7:9)));if(sasarBuka===1&&buka>.995)buka=1;
+ const g0=g;if(auto){const u=had((t-auto.t0)/auto.ms,0,1);g=campur(auto.a,auto.b,u<.5?2*u*u:1-2*(1-u)**2);if(u>=1){auto=null;sampai()}}else if(mula)g+=(Math.min(jauh(scrollY),batas())-g)*(1-Math.exp(-dt*5.5));
+ const v=Math.abs(g-g0)/dt;laju+=(had(v/.45,0,1)-laju)*had(dt*4,0,1);langkah+=Math.abs(g-g0)*4.4;if(tenang)laju=0;
+ if(ringan)return;lukis(t);lalu=t;requestAnimationFrame(detik)}
+// ---- the leaves at the entrance: they follow the finger, then the walk begins
+const D=I('pintu');let mx=null,gerak=0;D.onpointerdown=e=>{mx=e.clientX;gerak=0;try{D.setPointerCapture(e.pointerId)}catch{}};D.onpointermove=e=>{if(mx===null||mula)return;gerak=Math.max(gerak,Math.abs(e.clientX-mx));sasarBuka=had(gerak/W*.55,0,.3);if(gerak>W*.34)masuk()};D.onpointerup=D.onpointercancel=()=>{if(mx===null)return;mx=null;if(!mula&&gerak>18){gerak>50?masuk():sasarBuka=0}};D.onclick=()=>masuk();
+let sedia=false,nanti=null;function masuk(terus){if(mula)return;if(!sedia){nanti=terus===true?2:1;return}mula=true;D.classList.add('buka');I('terus').hidden=true;sasarBuka=1;if(terus===true||tenang){buka=1;g=G0;fokus=1.25;sampai()}else auto={t0:lalu+.75,ms:5.4,a:0,b:G0}}
+function sampai(){B.classList.remove('kunci');D.remove();ukur();const T=I('turun');setTimeout(()=>{if(scrollY<30)T.style.opacity=1},tenang?300:1600);addEventListener('scroll',()=>{if(scrollY>60)T.style.opacity=0},{passive:true})}
+I('terus').onclick=()=>masuk(true);
+addEventListener('resize',()=>{if(gl&&!ringan)if(C.clientWidth!==W||Math.abs(C.clientHeight-H)>1)saiz();if(mula)ukur()});
+async function mulakan(){P={a:prog(PEMANDANGAN),h:prog(HELAI),c:prog(CAHAYA)};const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);saiz();
+ await Promise.all([adegan(0),...['tirai1','tirai2','tirai1-k','tirai2-k'].map(async n=>TX[n]=tex(await muat(n),true))]);sedia=true;requestAnimationFrame(detik);if(nanti)masuk(nanti===2);
+ for(const n of['wis1','dahan','paku','wis2','hydra'])TX[n+'-k']=tex(await muat(n+'-k'),true);for(const i of[1,2,3])await adegan(i)}
+// a phone without WebGL2 still gets the whole card, as a calm set of soft pictures
+let ringan=false;function ringkas(){if(ringan)return;ringan=true;D.remove();I('terus').remove();B.classList.remove('kunci');mula=true;ukur();const f=()=>{g=jauh(scrollY);C.style.background=`radial-gradient(75% 42% at 50% 45%,rgba(254,253,240,.86),rgba(254,253,240,0)),url(${DIR}s${had(Math.floor((g-TINDIH)/LAJ),0,3)}-2.webp) 50%/cover`;for(const o of TK){const a=1-hl(.12,.3,Math.abs(o.g-g));o.e.style.visibility=a?'visible':'hidden';o.e.style.opacity=a;o.t.style.opacity=1;o.k.style.opacity=0}};addEventListener('scroll',f,{passive:true});f()}
+C.addEventListener('webglcontextlost',ringkas);
+gl?mulakan().catch(e=>{console.error(e);ringkas()}):ringkas();
+</script>
+</body>
+</html>
