@@ -289,9 +289,8 @@ async function muatTurun(b){const list=photos.filter(p=>!p.demo);if(!list.length
   if(!card||!card.galeri){app.innerHTML=`<p class="note">${esc(W.ms.tiada)}<br><small>${esc(W.en.tiada)}</small></p>`;return}
   L=card.d.bahasa==='en'?'en':'ms';T=W[L];document.documentElement.lang=L;
   if(qs.get('poster'))return poster();
-  // sample gallery: a few real-looking photos, the rest as placeholders
-  if(demo){const C=[['Kak Ina'],['Hafiz'],['Mak Long']].map(([nama],i)=>({id:'c'+i,url:`/contoh-galeri/${i+1}.jpg`,nama,w:1080,h:1080}));
-    photos=C.concat(['#2f3b4a','#4a2f45','#5a4a3a','#2f4a44','#4b3a2a'].map((bg,i)=>({id:'d'+i,demo:true,bg:`linear-gradient(135deg,${bg},#1b1513)`})));page();return}
+  // sample gallery
+  if(demo){photos=['Kak Ina','Aina','Kak Long','Hafiz','Pak Su','Syafiq','Mak Long','Farah'].map((nama,i)=>({id:'c'+i,url:`/contoh-galeri/${11+i}.jpg`,nama,w:1080,h:1080}));page();return}
   page();
   F.onSnapshot(F.query(F.collection(F.db,'weddings',slug,'galeri'),F.orderBy('at','desc'),F.limit(500)),s=>{
     const before=photos.length;photos=s.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.url);draw();if(photos.length>before&&window.__showNew)window.__showNew()},()=>{});
