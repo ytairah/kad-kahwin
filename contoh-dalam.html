@@ -27,10 +27,13 @@ body{background:var(--krim);color:var(--daun);font:21px/1.5 'Fanwood Text',Georg
 #masuk i{display:block;width:1px;height:54px;margin:14px auto 0;background:var(--ros);transform-origin:50% 0;animation:turun 2.4s ease-in-out infinite}
 @keyframes turun{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 #nama{position:absolute;left:0;right:0;bottom:calc(4svh + env(safe-area-inset-bottom));padding:0 16px}
-#nama>*{opacity:0;will-change:opacity,transform}
+/* tertulis sendiri dari kiri ke kanan, satu demi satu */
+#nama .w,#nama b,#nama em,#nama .t{-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/220% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/220% 100% no-repeat;opacity:0}
+#nama.on .w,#nama.on b,#nama.on em,#nama.on .t{-webkit-mask-position:0 0;mask-position:0 0;opacity:1;transition:-webkit-mask-position 1.5s ease-in-out var(--l,0s),mask-position 1.5s ease-in-out var(--l,0s),opacity .3s var(--l,0s)}
+#nama b:first-child{--l:.5s}#nama em{--l:1.2s}#nama b:last-child{--l:1.5s}#nama .t{--l:2.4s}
 #nama .w{font-size:22px;letter-spacing:.02em}
 h1{font:400 min(18vw,9.2svh,98px)/1 'Fleur De Leah',cursive;color:var(--ros)}
-h1 b{display:block;font-weight:400}h1 em{display:block;font-style:normal;font:.4em/1 'Fanwood Text',serif;margin:.06em 0 -.04em}
+h1 b{display:block;font-weight:400;padding:.22em 0;margin:-.22em 0}h1 em{display:block;font-style:normal;font:.4em/1 'Fanwood Text',serif;margin:.06em 0 -.04em}
 #nama .t{font-size:22px;margin-top:10px}
 section{position:relative;max-width:460px;margin:0 auto;padding:64px 30px 0}
 section p+p{margin-top:14px}
@@ -39,7 +42,7 @@ h2{font:400 54px/1.1 'Fleur De Leah',cursive;color:var(--ros);margin-bottom:12px
 #kaki{position:relative;height:300px;margin-top:24px;overflow:hidden}
 #kaki img{position:absolute;left:50%;bottom:-34px;width:max(118vw,620px);transform:translateX(-50%)}
 .naik{opacity:0;transform:translateY(18px);transition:opacity 1.2s,transform 1.2s cubic-bezier(.2,.8,.3,1)}.naik.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){#cahaya,#masuk i{animation:none}}
+@media (prefers-reduced-motion:reduce){#nama *{transition:none!important}#cahaya,#masuk i{animation:none}}
 .jln .jp{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 </style>
 </head>
@@ -117,21 +120,25 @@ const jarak=p=>{const q=(1-Math.pow(1-jep(p/.9),1.1))*MASA[MASA.length-1];let a=
 
 /* ---- lukis dengan cip grafik ---- */
 const kv=$('kv'),gl=kv.getContext('webgl2',{alpha:true,antialias:false,premultipliedAlpha:true,powerPreference:'high-performance'});
-if(!gl){$('pentas').classList.add('xgl');$('jalan').style.height='100svh';$('kd').style.opacity=1;$('masuk').hidden=true;[...$('nama').children].forEach(e=>e.style.opacity=1);lihat();return}
+if(!gl){$('pentas').classList.add('xgl');$('jalan').style.height='100svh';$('kd').style.opacity=1;$('masuk').hidden=true;$('nama').classList.add('on');lihat();return}
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
 const pg=gl.createProgram();gl.bindAttribLocation(pg,0,'p');
 gl.attachShader(pg,sh(gl.VERTEX_SHADER,`#version 300 es
 in vec2 p;uniform vec4 m;uniform vec4 r;uniform vec2 sk;uniform float tepi;out vec2 v;
 void main(){v=p;vec2 q=(p-vec2(.5,r.z))*m.zw;q=mat2(r.x,r.y,-r.y,r.x)*q+m.xy;q=mat2(cos(r.w),sin(r.w),-sin(r.w),cos(r.w))*(q-sk*.5)+sk*.5;gl_Position=vec4(q.x/sk.x*2.-1.,1.-q.y/sk.y*2.,0,1);}`));
 gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,`#version 300 es
-precision highp float;in vec2 v;uniform sampler2D A;uniform sampler2D K;uniform highp vec4 u1,u2,u3;uniform vec4 w;uniform float f,a,tg,tepi2;uniform int md;uniform vec4 ag;uniform float ts;out vec4 o;
+precision highp float;in vec2 v;uniform sampler2D A;uniform sampler2D K;uniform highp vec4 u1,u2,u3;uniform vec4 w;uniform float f,a,tg,tepi2;uniform int md;uniform vec4 ag;uniform float ts,tl,nb,bs[12];out vec4 o;
 vec3 G(vec3 c){float l=dot(c,vec3(.3,.59,.11));c=clamp(mix(vec3(l),c,1.36),0.,1.);c=mix(c,c*c*(3.-2.*c),.5);c=pow(c,vec3(1.1,1.1,1.06));return mix(c,c*vec3(.74,.62,.84),smoothstep(.36,.6,c.r-max(c.g,c.b)));}
 void main(){vec4 c=vec4(0);
  if(md==7){ // kelopak
   vec2 q=(v-.5)*2.;q.x*=1.6+.46*q.y;float r=length(q)+.16*exp(-abs(q.x)*9.)*smoothstep(.2,-1.,q.y),e=1.-smoothstep(1.-u2.x,1.,r);
   vec3 k=mix(u1.rgb,vec3(1.,.97,.94),.42*smoothstep(-.9,.9,q.y)+.12*smoothstep(.25,0.,abs(q.x)));k=mix(k,vec3(.96,.95,.88),f);o=vec4(k,1.)*e*a;return;}
  if(md==1){vec2 q=(v-.5)*2.;float e=max(0.,1.-dot(q,q));e*=e;o=vec4(.984,.969,.925,1.)*e*a;return;}
- if(md==5){vec2 px=1./vec2(textureSize(A,0));float R=tepi2,bi=log2(1.+R*.3);o=vec4(0);float jw=0.;for(int i=0;i<24;i++){float q=(float(i)+.5)/24.,rr=sqrt(q)*R*1.7,an=float(i)*2.39996,wt=exp(-q*1.6);o+=texture(A,v+vec2(cos(an),sin(an))*rr*px,bi)*wt;jw+=wt;if(R<.3)break;}o/=jw;o.rgb=mix(o.rgb,vec3(.96,.95,.88)*o.a,f);o*=a;return;}
+ if(md==5){vec2 px=1./vec2(textureSize(A,0));float R=tepi2,sp=1.,kl=0.;vec2 vb=v;
+  if(tl<.999){ // tertulis sendiri: baris demi baris, kiri ke kanan
+   float br=0.;for(int i=0;i<12;i++){if(float(i)>=nb-1.)break;br+=smoothstep(bs[i]-.012,bs[i]+.012,v.y);}
+   float g=clamp((tl*(nb+1.1)-br)/2.1,0.,1.)*1.36-.18,x=(v.x-.06)/.88;sp=1.-smoothstep(g-.16,g+.02,x);kl=smoothstep(g-.24,g-.05,x)*sp*step(.001,tl);vb.y-=(1.-sp)*.012;R+=(1.-sp)*7.;}
+  float bi=log2(1.+R*.3);o=vec4(0);float jw=0.;for(int i=0;i<24;i++){float q=(float(i)+.5)/24.,rr=sqrt(q)*R*1.7,an=float(i)*2.39996,wt=exp(-q*1.6);o+=texture(A,vb+vec2(cos(an),sin(an))*rr*px,bi)*wt;jw+=wt;if(R<.3)break;}o/=jw;o*=sp;o.rgb=mix(o.rgb,vec3(.93,.70,.30)*o.a,kl*.85);o.rgb=mix(o.rgb,vec3(.96,.95,.88)*o.a,f);o*=a;return;}
  if(md==6){float e=1.-smoothstep(.3,1.,length((v-.5)*2.));o=vec4(.988,.973,.935,1.)*e*a;return;}
  if(md==2){vec2 q=(v-.5)*2.;float e=max(0.,1.-dot(q,q));o=vec4(.243,.306,.149,1.)*e*a;return;}
  if(md==3){float air=smoothstep(.43,.475,v.y)*smoothstep(.585,.55,v.y);vec2 q=v+air*vec2(.0026*sin(v.y*190.+ts*1.5)+.0016*sin(v.y*90.-ts),.0010*sin(v.x*46.+ts*1.2));vec3 z=mix(texture(A,q).rgb,texture(K,q).rgb,w.y);o=vec4(mix(z,G(z),.72),1.);return;}
@@ -143,7 +150,7 @@ void main(){vec4 c=vec4(0);
  c.rgb=G(c.rgb/max(c.a,.004))*c.a;
  vec3 kb=mix(vec3(.985,.945,.865),vec3(.86,.935,.90),clamp(gl_FragCoord.y/tg*1.7-.55,0.,1.));
  c.rgb=mix(c.rgb,kb*c.a,f);o=c*a;}`));
-gl.linkProgram(pg);gl.useProgram(pg);const U={};for(const n of['m','r','sk','A','K','u1','u2','u3','w','f','a','tg','md','tepi2','ag','ts'])U[n]=gl.getUniformLocation(pg,n);
+gl.linkProgram(pg);gl.useProgram(pg);const U={};for(const n of['m','r','sk','A','K','u1','u2','u3','w','f','a','tg','md','tepi2','ag','ts','tl','nb','bs'])U[n]=gl.getUniformLocation(pg,n);
 const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);const lp=0;gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
 gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1i(U.A,0);gl.uniform1i(U.K,1);
 // tanah: rumput dan laluan berliku, dikira terus ikut perspektif kamera
@@ -181,7 +188,7 @@ function teks(){if(!fon||lebarTeks===W)return;lebarTeks=W;const cw=Math.min(W*.7
     const pd=26;h+=14;cv.width=Math.ceil((cw+2*pd)*Dt);cv.height=Math.ceil(h*Dt);g.scale(Dt,Dt);g.textBaseline='top';const mx=cw/2+pd;
     for(const b of B){if(b.jd){g.font=f(b.z*.95,0);g.fillStyle=wr[0];g.textAlign='right';g.fillText(b.jd[0],mx-cw*.045,b.y);g.fillStyle=wr[1];g.textAlign='left';g.fillText(b.jd[1],mx+cw*.03,b.y)}
       else{g.font=f(b.z,b.j);g.fillStyle=wr[b.j];g.textAlign='center';g.fillText(b.l,mx,b.y)}}
-    t.w=cw+2*pd;t.h=h;t.D=Dt;
+    t.w=cw+2*pd;t.h=h;t.D=Dt;t.nb=B.length;t.bs=new Float32Array(12);B.forEach((b,i)=>i&&(t.bs[i-1]=(b.y-3)/h));
     const q=gl.createTexture(),n='teks'+i;if(TX[n])gl.deleteTexture(TX[n]);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,q);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);TX[n]=q});
   letak()}
@@ -217,13 +224,15 @@ function lukis(t){const p=kam,c=jarak(p),akhir=lic((p-.87)/.09);
   let ib=0;const terbang=had=>{for(;ib<TB.length&&TB[ib].d>=had;ib++){const {k,d,x,y,al,ar}=TB[ib],s=F/d,X=W/2+(x-ex)*u*s+pan,Y=VY+(y-ey)*H*s,w=k.w*u*s,a=al*lic((d-130)/150);if(a<.03||X<-w||X>W+w||Y<-w||Y>H+w)continue;
       const kf=Math.min(.55,1-Math.exp(-Math.max(0,d-750)/3600)),rk=bukaan*(s<sf?.5:1)*Math.max(0,Math.abs(s-sf)-.06);gl.uniform1f(U.f,kf);
       if(k.kelopak){const q=T1*.9+k.f,ww=w*1.3+rk*1.8;set(7);gl.uniform1f(U.a,a*.95/(1+rk/w*1.1));gl.uniform4f(U.u1,...k.k,1);gl.uniform4f(U.u2,Math.min(.95,.08+rk*1.9/ww),0,0,0);gl.uniform4f(U.m,X,Y,ww*(.35+.65*Math.abs(Math.sin(q*1.3))),ww*1.15);gl.uniform4f(U.r,Math.cos(q),Math.sin(q),.5,rol)}
-      else{const kp=.22+.78*Math.abs(Math.sin(T1*8.5+k.f*3)),q=ar;set(5);pada(0,TX[k.g]);gl.uniform1f(U.a,a);gl.uniform1f(U.tepi2,Math.min(44,rk*256/w*.7));for(const sd of[-1,1]){const lw=w*1.75*kp*(sd>0?1:.86),cx=X+Math.cos(q)*sd*lw*.24,cy=Y+Math.sin(q)*sd*lw*.24;gl.uniform4f(U.m,cx,cy,sd*lw,w*1.75);gl.uniform4f(U.r,Math.cos(q),Math.sin(q),.5,rol);if(sd<0)gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}
+      else{const kp=.46+.54*Math.abs(Math.sin(T1*8.5+k.f*3)),q=ar;set(5);gl.uniform1f(U.tl,1);pada(0,TX[k.g]);gl.uniform1f(U.a,a);gl.uniform1f(U.tepi2,Math.min(44,rk*256/w*.7));for(const sd of[-1,1]){const lw=w*1.75*kp*(sd>0?1:.86),cx=X+Math.cos(q)*sd*lw*.24,cy=Y+Math.sin(q)*sd*lw*.24;gl.uniform4f(U.m,cx,cy,sd*lw,w*1.75);gl.uniform4f(U.r,Math.cos(q),Math.sin(q),.5,rol);if(sd<0)gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}
       kini='';gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}};
   gl.uniform1f(U.ts,T1%6283);
   for(const o of LAPIS){const d=o.z-c;if(d>129)terbang(d);if(d<130||d>7600&&!o.akhir)continue;const s=F/d,kb=o.g==='kabus',ds=kb||o.teks?0:DATA[o.g],w=o.w*u*s*(kb?1:1.22),h=w*(kb?.34:ds[0]);
-    if(o.teks){const t=o.teks,al=lic((d-215)/170)*lic((4200-d)/2600);if(al<.02||!TX[o.g])continue;const k=JB/d,X=W/2+(t.x-ex)*u*s+pan,Y=VY+(t.y-ey)*H*s,tw=t.w*k,th=t.h*k,rk=bukaan*(s<sf?.6:1)*Math.max(0,Math.abs(s-sf)-.1);bil++;
-      set(6);gl.uniform4f(U.r,1,0,.5,rol);gl.uniform1f(U.a,al*.9);gl.uniform4f(U.m,X,Y,tw*1.75,th*1.55+tw*.42);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-      set(5);pada(0,TX[o.g]);kini=o.g;gl.uniform1f(U.f,Math.min(.6,1-Math.exp(-Math.max(0,d-800)/2600)));gl.uniform1f(U.a,al);gl.uniform1f(U.tepi2,rk*t.D/k*.8);gl.uniform4f(U.m,X,Y,tw,th);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);continue}
+    if(o.teks){const t=o.teks,al=lic((d-215)/170);
+      if(d>1180)t.m=0;else if(!t.m&&d<JB+250)t.m=lama||1;           // dah dekat: mula menulis
+      const tl=!t.m?0:tenang?1:Math.max(jep((lama-t.m)/2500),lic((c-(t.c-90))/210)),kb2=lic(tl*3.2);if(al<.02||!t.m||!TX[o.g])continue;const k=JB/d,X=W/2+(t.x-ex)*u*s+pan,Y=VY+(t.y-ey)*H*s,tw=t.w*k,th=t.h*k,rk=bukaan*(s<sf?.6:1)*Math.max(0,Math.abs(s-sf)-.1);bil++;
+      set(6);gl.uniform4f(U.r,1,0,.5,rol);gl.uniform1f(U.a,al*.9*kb2);gl.uniform4f(U.m,X,Y,tw*1.75*(.72+.28*kb2),(th*1.55+tw*.42)*(.72+.28*kb2));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      set(5);gl.uniform1f(U.tl,tl);gl.uniform1f(U.nb,t.nb);gl.uniform1fv(U.bs,t.bs);pada(0,TX[o.g]);kini=o.g;gl.uniform1f(U.f,Math.min(.6,1-Math.exp(-Math.max(0,d-800)/2600)));gl.uniform1f(U.a,al);gl.uniform1f(U.tepi2,rk*t.D/k*.8);gl.uniform4f(U.m,X,Y,tw,th);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);continue}
     let X=W/2+(o.x-ex)*u*s+pan,Y=VY+(o.y-ey)*H*s+o.yu*u*s;if(o.tir)X+=Math.sign(o.x-ex||1)*lic((900-d)/620)*.4*u*s;
     const hw=o.q?Math.hypot(w,h)/2:w/2+W*.05;if(X+hw<0||X-hw>W||(o.q?Y+hw<0||Y-hw>H:Y+h*(1-o.s)<-20||Y-h*o.s>H+20))continue;
     let al=lic((d-130)/130)*(o.al||1)*(o.akhir?1:lic((7600-d)/1700));
@@ -239,7 +248,7 @@ function lukis(t){const p=kam,c=jarak(p),akhir=lic((p-.87)/.09);
     gl.uniform4f(U.ag,am*(o.b?-1:1),jn,gt,o.z*.0021+o.x*1.3);gl.uniform4fv(U.w,W4);gl.uniform1f(U.f,kf);gl.uniform1f(U.a,al);gl.uniform4f(U.m,X,Y,w*(o.b?-1:1),h);gl.uniform4f(U.r,Math.cos(q),Math.sin(q),o.s,rol);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
   terbang(0);
   $('kd').style.opacity=akhir.toFixed(3);$('masuk').style.opacity=(1-lic(p/.035)).toFixed(3);
-  [...$('nama').children].forEach((e,i)=>{const a=lic((p-.905-i*.018)/.045);e.style.opacity=a.toFixed(3);e.style.transform=`translate3d(0,${(1-a)*16}px,0)`})}
+  if(p>.905)$('nama').classList.add('on');else if(p<.87)$('nama').classList.remove('on')}
 let lb=0,nb=0;
 function rangka(t){requestAnimationFrame(rangka);if(!hidup||!sedia)return;const dr=t-lama,dt=Math.min(.05,dr/1000||0);lama=t;const m=maju();if(kam<0||tenang)kam=m;else kam+=(m-kam)*(1-Math.exp(-dt*5.5));lukis(t);
   // telefon perlahan: kurangkan kehalusan, bukan kelancaran
