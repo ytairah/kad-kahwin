@@ -9,7 +9,7 @@
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fanwood+Text&family=Fleur+De+Leah&display=swap">
-<link rel="preload" as="image" href="/img/rimbun/gl/latar.webp">
+<link rel="preload" as="image" href="/img/rimbun/gl/latar.webp?v=2">
 <style>
 :root{--ros:#7a1c33;--daun:#46542f;--krim:#fbf6ec}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -18,7 +18,7 @@ body{background:var(--krim);color:var(--daun);font:21px/1.5 'Fanwood Text',Georg
 #jalan{position:relative;height:1320svh}
 #pentas{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--krim)}
 #kv{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s}#kv.on{opacity:1}
-#pentas.xgl{background:url(/img/rimbun/gl/latar.webp) 50% 30%/cover}
+#pentas.xgl{background:url(/img/rimbun/gl/latar.webp?v=2) 50% 30%/cover}
 #kd{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(rgba(251,246,236,0) 55%,rgba(251,246,236,.9) 65%,#fbf6ec 71%)}
 #cahaya{position:absolute;inset:-10%;pointer-events:none;background:linear-gradient(118deg,rgba(255,244,200,0) 22%,rgba(255,244,200,.5) 30%,rgba(255,244,200,0) 37%,rgba(255,244,200,.34) 45%,rgba(255,244,200,0) 54%);mix-blend-mode:normal;animation:silau 9s ease-in-out infinite alternate}
 @keyframes silau{from{opacity:.35;transform:translateX(-2%)}to{opacity:.9;transform:translateX(3%)}}
@@ -53,13 +53,13 @@ h2{font:400 54px/1.1 'Fleur De Leah',cursive;color:var(--ros);margin-bottom:12px
 </div></div>
 <section class="naik jp"><p>Encik Muhammad Saifuddin bin Ahmad<br>&amp; Puan Rohani binti Hassan</p><p>Dengan penuh kesyukuran, kami menjemput anda ke majlis perkahwinan anakanda kami.</p></section>
 <section class="naik"><h2>Jumpa di sini</h2><p>Sabtu, 20 Mac 2027<br>11:00 pagi hingga 4:00 petang</p><p>Dewan Taman Rimba<br>Lot 12, Jalan Hutan Lipur,<br>43100 Hulu Langat, Selangor</p><a class="bt" target="_blank" rel="noopener" href="https://waze.com/ul?q=Hulu%20Langat%20Selangor&amp;navigate=yes">Waze</a><a class="bt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Hulu%20Langat%20Selangor">Google Maps</a></section>
-<div id="kaki"><img src="/img/rimbun/gl/bawah.webp" alt="" loading="lazy"></div>
+<div id="kaki"><img src="/img/rimbun/gl/bawah.webp?v=2" alt="" loading="lazy"></div>
 <script>
 (()=>{'use strict';
 const $=i=>document.getElementById(i),tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const jep=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lic=v=>(v=jep(v),v*v*(3-2*v));
 /* DATA: nama → [tinggi/lebar, 3 petak kabur dalam helaian kabur.webp] */
-const DATA={"dahan":[0.4458,[0.00098,0.91995,0.19531,0.05654],[0.86035,0.91995,0.09277,0.027],[0.28223,0.97776,0.04492,0.01302]],"gerbang":[1.4078,[0.51172,0.48158,0.19531,0.17884],[0.67773,0.70108,0.09277,0.08482],[0.3877,0.91995,0.04492,0.0413]],"pengantin":[1.4095,[0.31445,0.48158,0.19531,0.17916],[0.58301,0.70108,0.09277,0.08513],[0.43457,0.91995,0.04492,0.0413]],"bawah":[0.5414,[0.44238,0.83609,0.19531,0.06893],[0.6709,0.91995,0.09277,0.03272],[0.18848,0.97776,0.04492,0.01588]],"batang1":[2.9803,[0.16406,0.00064,0.19531,0.37865],[0.21973,0.48158,0.09277,0.1798],[0.48926,0.70108,0.04492,0.08704]],"batang2":[2.8443,[0.36133,0.00064,0.19531,0.3615],[0.80371,0.48158,0.09277,0.17154],[0.77246,0.70108,0.04492,0.08323]],"wis1":[2.9346,[0.81641,0.00064,0.12207,0.23316],[0.70898,0.48158,0.09277,0.17726],[0.53613,0.70108,0.04492,0.08577]],"wis2":[2.7484,[0.00098,0.48158,0.12207,0.21823],[0.89844,0.48158,0.09277,0.16582],[0.19824,0.83609,0.04492,0.08037]],"semak1":[0.5747,[0.24512,0.83609,0.19531,0.07306],[0.57617,0.91995,0.09277,0.03463],[0.1416,0.97776,0.04492,0.01684]],"semak2":[0.6496,[0.00098,0.83609,0.19531,0.08259],[0.48145,0.91995,0.09277,0.03907],[0.09473,0.97776,0.04492,0.01906]],"semak3":[0.4727,[0.63965,0.83609,0.19531,0.06004],[0.76562,0.91995,0.09277,0.02859],[0.23535,0.97776,0.04492,0.01366]],"juntai1":[4.5746,[0.00098,0.00064,0.16113,0.47967],[0.72168,0.00064,0.09277,0.27605],[0.00098,0.70108,0.04492,0.13374]],"juntai2":[3.3706,[0.55859,0.00064,0.16113,0.35324],[0.125,0.48158,0.09277,0.2033],[0.04785,0.70108,0.04492,0.09848]],"tajuk1":[0.7158,[0.09473,0.70108,0.19531,0.09085],[0.19824,0.91995,0.09277,0.0432],[0.00098,0.97776,0.04492,0.02097]],"tajuk2":[0.7049,[0.29199,0.70108,0.19531,0.08958],[0.29297,0.91995,0.09277,0.04257],[0.04785,0.97776,0.04492,0.02065]]};
+const DATA={"dahan":[0.4458,[0.00098,0.92666,0.19531,0.05021],[0.86035,0.92666,0.09277,0.02398],[0.28223,0.978,0.04492,0.01157]],"pengantin":[1.4095,[0.37793,0.42877,0.19531,0.1591],[0.19824,0.8457,0.09277,0.0756],[0.57715,0.92666,0.04492,0.03667]],"bawah":[0.5414,[0.5752,0.8457,0.19531,0.06121],[0.6709,0.92666,0.09277,0.02906],[0.18848,0.978,0.04492,0.0141]],"batang1":[2.5359,[0.51465,0.00056,0.19531,0.28604],[0.00098,0.7086,0.09277,0.13597],[0.48145,0.8457,0.04492,0.06573]],"batang2":[2.5115,[0.71191,0.00056,0.19531,0.2835],[0.0957,0.7086,0.09277,0.13456],[0.52832,0.8457,0.04492,0.06516]],"wis1":[2.8793,[0.32715,0.00056,0.18555,0.3086],[0.5752,0.42877,0.09277,0.1543],[0.29297,0.8457,0.04492,0.07475]],"wis2":[2.5991,[0.00098,0.42877,0.18555,0.2787],[0.86719,0.42877,0.09277,0.13935],[0.43457,0.8457,0.04492,0.06742]],"semak1":[0.7086,[0.00098,0.8457,0.19531,0.07983],[0.48242,0.92666,0.09277,0.03808],[0.1416,0.978,0.04492,0.01834]],"semak2":[0.8033,[0.2373,0.7086,0.19531,0.09055],[0.19824,0.92666,0.09277,0.04316],[0.00098,0.978,0.04492,0.02087]],"semak3":[0.5367,[0.77246,0.8457,0.19531,0.06065],[0.76562,0.92666,0.09277,0.02877],[0.23535,0.978,0.04492,0.01382]],"juntai1":[4.5871,[0.00098,0.00056,0.16113,0.42708],[0.18848,0.42877,0.09277,0.24598],[0.19043,0.7086,0.04492,0.11904]],"juntai2":[3.3731,[0.16406,0.00056,0.16113,0.31396],[0.2832,0.42877,0.09277,0.18082],[0.43457,0.7086,0.04492,0.08745]],"gerbang":[1.3159,[0.66992,0.42877,0.19531,0.14838],[0.33984,0.8457,0.09277,0.07052],[0.62402,0.92666,0.04492,0.03413]],"tajuk1":[0.7286,[0.67871,0.7086,0.19531,0.08209],[0.3877,0.92666,0.09277,0.03893],[0.09473,0.978,0.04492,0.0189]],"tajuk2":[0.735,[0.48145,0.7086,0.19531,0.08293],[0.29297,0.92666,0.09277,0.03949],[0.04785,0.978,0.04492,0.01918]]};
 const F=1000,AKHIR=8380;
 /* Laluan kamera: z, kiri/kanan (u), atas/bawah (tinggi skrin, negatif = naik) */
 const LALU=[[0,0,0],[560,0,.09],[930,.02,.2],[1170,0,.03],[1420,-.02,0],[2220,-.1,-.42],[2540,.02,-.05],[2780,.1,0],[3660,.62,.03],[4080,.08,.02],[4500,-.6,.02],[4790,-.16,.01],[5030,-.04,.02],[5800,.02,.15],[6240,.08,0],[6480,.06,0],[7160,.03,-.03],[7620,-.2,-.46],[8060,-.05,-.1],[8380,0,0],[13000,0,0]];
@@ -81,7 +81,8 @@ const semak=(z,x,w,o)=>{const g=(o&&o.g)||pil(['semak1','semak2','semak3','semak
 // pokok = batang + dahan + tajuk + juntaian, semua pada jarak yang sama
 function pokok(z,x,w,o={}){const g=o.g||pil(['batang1','batang2']),tg=w*2.75,tj=o.tj||pil(['tajuk1','tajuk1','tajuk2']);
   T(g,z,x,TANAH,w,{s:tanah(g),by:1,b:o.b??R()<.5});
-  T(tj,z+14,x+(R()-.5)*.15,TANAH,w*2.5,{yu:-tg-.12*w,b:R()<.5,ayun:.25});
+  if(!dekatTeks(z,x))for(const q of[-.42,.4])semak(z-18-R()*14,x+q*w,w*(.62+R()*.2));
+  T(tj,z+14,x+(R()-.5)*.15,TANAH,w*2.6,{yu:-tg-.2*w,b:R()<.5,ayun:.25});
   if(!o.kosong){const n=o.n??3;for(let i=0;i<n;i++){const j=pil(['juntai1','juntai2','wis1','wis2']),dx=((i+.5)/n-.5)*1.75*w+(R()-.5)*.1;if(!dekatTeks(z,x+dx))T(j,z+(i%2?-10:8),x+dx,TANAH,(j[0]==='w'?.24:.2)*(.8+R()*.4),{s:atas(j),yu:-tg+.12*w+Math.abs(dx)*.12,b:R()<.5,ayun:1.3})}}
   T(tj==='tajuk1'?'tajuk2':'tajuk1',z-16,x+(R()-.5)*.5*w,TANAH,w*1.7,{yu:-tg-.3*w,b:R()<.5,ayun:.25})}
 // ---- penghalang di atas laluan, ikut turutan ----
@@ -124,10 +125,10 @@ gl.attachShader(pg,sh(gl.VERTEX_SHADER,`#version 300 es
 in vec2 p;uniform vec4 m;uniform vec4 r;uniform vec2 sk;uniform float tepi;out vec2 v;
 void main(){v=p;vec2 q=(p-vec2(.5,r.z))*m.zw;q=mat2(r.x,r.y,-r.y,r.x)*q+m.xy;q=mat2(cos(r.w),sin(r.w),-sin(r.w),cos(r.w))*(q-sk*.5)+sk*.5;gl_Position=vec4(q.x/sk.x*2.-1.,1.-q.y/sk.y*2.,0,1);}`));
 gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,`#version 300 es
-precision mediump float;in vec2 v;uniform sampler2D A;uniform sampler2D K;uniform highp vec4 u1,u2,u3;uniform vec4 w;uniform float f,a,tg,tepi2;uniform int md;out vec4 o;
+precision highp float;in vec2 v;uniform sampler2D A;uniform sampler2D K;uniform highp vec4 u1,u2,u3;uniform vec4 w;uniform float f,a,tg,tepi2;uniform int md;out vec4 o;
 void main(){vec4 c=vec4(0);
  if(md==1){vec2 q=(v-.5)*2.;float e=max(0.,1.-dot(q,q));e*=e;o=vec4(.984,.969,.925,1.)*e*a;return;}
- if(md==5){o=texture(A,v,tepi2);o.rgb=mix(o.rgb,vec3(.96,.95,.88)*o.a,f);o*=a;return;}
+ if(md==5){vec2 px=1./vec2(textureSize(A,0));float R=tepi2,bi=log2(1.+R*.3);o=vec4(0);float jw=0.;for(int i=0;i<24;i++){float q=(float(i)+.5)/24.,rr=sqrt(q)*R*1.7,an=float(i)*2.39996,wt=exp(-q*1.6);o+=texture(A,v+vec2(cos(an),sin(an))*rr*px,bi)*wt;jw+=wt;if(R<.3)break;}o/=jw;o.rgb=mix(o.rgb,vec3(.96,.95,.88)*o.a,f);o*=a;return;}
  if(md==6){float e=1.-smoothstep(.3,1.,length((v-.5)*2.));o=vec4(.988,.973,.935,1.)*e*a;return;}
  if(md==2){vec2 q=(v-.5)*2.;float e=max(0.,1.-dot(q,q));o=vec4(.243,.306,.149,1.)*e*a;return;}
  if(md==3){o=vec4(mix(texture(A,v).rgb,texture(K,v).rgb,w.y),1.);return;}
@@ -157,7 +158,7 @@ void main(){float dy=max(q.y-vy,.5),d=1000.*gy/dy,z=c+d,x=(q.x-sk.x*.5-pan)*d/10
 gl.linkProgram(pt);const V={};for(const n of['sk','vy','c','ex','pan','gy','u','rol','L'])V[n]=gl.getUniformLocation(pt,n);
 const lal=gl.createTexture();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,lal);gl.texImage2D(gl.TEXTURE_2D,0,gl.R32F,320,1,0,gl.RED,gl.FLOAT,new Float32Array(320).map((_,i)=>kamera(i*40)[0]));for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
 const TX={},muat=(n,mip)=>new Promise(k=>{const i=new Image();i.onload=()=>{const go=()=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);
-  if(mip)gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);TX[n]=t;k()};(i.decode?i.decode():Promise.resolve()).then(go,go)};i.onerror=k;i.src='/img/rimbun/gl/'+n+'.webp'});
+  if(mip)gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);TX[n]=t;k()};(i.decode?i.decode():Promise.resolve()).then(go,go)};i.onerror=k;i.src='/img/rimbun/gl/'+n+'.webp?v=2'});
 let W,H,u,D,mutu=2,kam=-1,lama=0,hidup=true,sedia=false,kotor=true;
 function saiz(){const p=$('pentas');W=p.clientWidth;H=p.clientHeight;u=Math.min(W,H*.62);D=Math.min(devicePixelRatio||1,mutu);if(W*D>1700)D=1700/W;kv.width=Math.round(W*D);kv.height=Math.round(H*D);gl.viewport(0,0,kv.width,kv.height);gl.uniform2f(U.sk,W,H);gl.uniform1f(U.tg,kv.height);kotor=true;letak();teks()}
 let lebarTeks=0,fon=false;
@@ -190,7 +191,7 @@ function lukis(t){const p=kam,c=jarak(p),akhir=lic((p-.87)/.09);
   for(const o of LAPIS){const d=o.z-c;if(d<130||d>7600&&!o.akhir)continue;const s=F/d,kb=o.g==='kabus',ds=kb||o.teks?0:DATA[o.g],w=o.w*u*s*(kb?1:1.22),h=w*(kb?.34:ds[0]);
     if(o.teks){const t=o.teks,al=lic((d-215)/170)*lic((4200-d)/2600);if(al<.02||!TX[o.g])continue;const k=JB/d,X=W/2+(t.x-ex)*u*s+pan,Y=VY+(t.y-ey)*H*s,tw=t.w*k,th=t.h*k,rk=bukaan*(s<sf?.6:1)*Math.max(0,Math.abs(s-sf)-.1);bil++;
       set(6);gl.uniform4f(U.r,1,0,.5,rol);gl.uniform1f(U.a,al*.9);gl.uniform4f(U.m,X,Y,tw*1.75,th*1.55+tw*.42);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-      set(5);pada(0,TX[o.g]);kini=o.g;gl.uniform1f(U.f,Math.min(.6,1-Math.exp(-Math.max(0,d-800)/2600)));gl.uniform1f(U.a,al);gl.uniform1f(U.tepi2,Math.log2(1+rk*t.D/k*.8));gl.uniform4f(U.m,X,Y,tw,th);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);continue}
+      set(5);pada(0,TX[o.g]);kini=o.g;gl.uniform1f(U.f,Math.min(.6,1-Math.exp(-Math.max(0,d-800)/2600)));gl.uniform1f(U.a,al);gl.uniform1f(U.tepi2,rk*t.D/k*.8);gl.uniform4f(U.m,X,Y,tw,th);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);continue}
     let X=W/2+(o.x-ex)*u*s+pan,Y=VY+(o.y-ey)*H*s+o.yu*u*s;if(o.tir)X+=Math.sign(o.x-ex||1)*lic((900-d)/620)*.4*u*s;
     const hw=o.q?Math.hypot(w,h)/2:w/2+W*.05;if(X+hw<0||X-hw>W||(o.q?Y+hw<0||Y-hw>H:Y+h*(1-o.s)<-20||Y-h*o.s>H+20))continue;
     let al=lic((d-130)/130)*(o.al||1)*(o.akhir?1:lic((7600-d)/1700));
