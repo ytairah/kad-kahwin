@@ -59,7 +59,7 @@ details{text-align:left;border-bottom:1.5px solid #c9d4b0;padding:4px 0}summary{
 .tm .tk{width:62%;left:19%;top:47%;transition:opacity 1.2s 1.2s}.buka .tm .tk{opacity:0}
 .jb{position:absolute;transition:translate 5.2s cubic-bezier(.45,0,.4,1),rotate 5.2s cubic-bezier(.45,0,.4,1),opacity 1.6s 3.2s}.pisah .jb{translate:var(--dx) var(--dy);rotate:var(--r);opacity:0}
 #terus{position:absolute;z-index:5;left:50%;translate:-50% 0;bottom:calc(80px + env(safe-area-inset-bottom,0px));border:0;border-radius:24px;background:#fdf8ee;font:inherit;font-size:16px;color:#3f6a48;text-decoration:underline;text-underline-offset:4px;min-height:48px;padding:0 22px;cursor:pointer;transition:opacity .5s}.pisah #terus{opacity:0}html.tutup{overflow:hidden}
-#buka{grid-template-columns:minmax(0,1fr)}#buka>*{min-width:0;max-width:100%}.pv #bunyi,.pv #semula{display:none}.pv *,.pv *::before{transition:none!important;animation:none!important}
+#cpl{margin-top:26px!important}#cpl .np{font-size:46px;line-height:1.08;--hj:110ms}#cpl .np:not(.ada) .hf{scale:.05;opacity:0;rotate:-38deg}#cpl .bn{margin-top:8px;opacity:0;translate:0 12px;transition:opacity 1.2s 1.3s,translate 1.2s 1.3s}#cpl .ada+.bn{opacity:1;translate:0 0}#buka{grid-template-columns:minmax(0,1fr)}#buka>*{min-width:0;max-width:100%}.pv #bunyi,.pv #semula{display:none}.pv *,.pv *::before{transition:none!important;animation:none!important}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 </head>
@@ -244,7 +244,7 @@ function render(D,media,c){
  for(const id of['nama','nama2']){const e=I(id),m=document.createElement('em');m.textContent=T.dan;e.append(n1,m,n2);e.dataset.n=`${n1} ${T.dan} ${n2}`}
  I('tk1').innerHTML=[dt(D.tarikh,1),[P.nama,P.kawasan].filter(Boolean).join(', ')].filter(Boolean).map(esc).join('<br>');
  isi('bism',T.bism);I('ibp').innerHTML=[D.bapa,D.ibu].filter(Boolean).map(esc).join('<br>&amp; ');isi('inv',T.inv(D.pihak).replace(/ \| /g,'\u00a0| '));
- const penuh=p=>{p=pecahNama(p);return `<h3>${esc(p.penuh||p.panggilan||'')}${p.bin?`<br>${esc(p.bin)}`:''}</h3>`};I('cpl').innerHTML=penuh(tuan)+`<p style="margin:6px 0">${esc(T.dengan)}</p>`+penuh(lain);
+ const penuh=p=>{p=pecahNama(p);return `<p class="nama np">${esc((p.penuh||p.panggilan||'').trim())}</p>${p.bin?`<h3 class="bn">${esc(p.bin)}</h3>`:''}`};I('cpl').innerHTML=penuh(tuan)+`<p style="margin:26px 0 20px">${esc(T.dengan)}</p>`+penuh(lain);
  I('tk2').innerHTML=[dt(D.tarikh,1),umum?'':D.hijrah,[tm(D.mula),tm(D.tamat)].filter(Boolean).join(` ${T.hingga} `)].filter(Boolean).map(esc).join('<br>');ada('tarikh',D.tarikh);
  isi('lNama',P.nama);isi('lKaw',P.kawasan);ada('lokasi',P.nama||P.alamat);
  const ac=[...(D.aturcara||[])].filter(a=>a.acara).sort((a,b)=>String(a.masa).localeCompare(String(b.masa)));ada('aturcara',ac.length);
@@ -313,7 +313,7 @@ function doneGift(x,n){const addr=[GD.penerima,GD.tel,GD.alamat].filter(Boolean)
   const my=mine();delete my[x.id];local(GK,my);drawGifts();closeSheet()}}
 function watchGifts(){if(demo||!GD||gUnsub)return;gUnsub=F.onSnapshot(F.collection(F.db,'weddings',slug,'hadiah'),s=>{claims={};s.docs.forEach(d=>{const v=d.data({serverTimestamps:'estimate'});claims[d.id]={name:v.name,at:msOf(v.at)}});drawGifts()},()=>{})}
 /* ---------- mula ---------- */
-const muatNama=()=>document.querySelectorAll('h1,h2,.nama').forEach(h=>{h.style.fontSize='';const w=h.clientWidth;if(!w)return;let m=0;h.querySelectorAll('span[style*=nowrap]').forEach(k=>m=Math.max(m,k.offsetWidth));if(m>w)h.style.fontSize=parseFloat(getComputedStyle(h).fontSize)*w/m*.98+'px'});
+const muatNama=()=>{document.querySelectorAll('h1,h2,.nama').forEach(h=>{h.style.fontSize='';const w=h.clientWidth;if(!w)return;let m=0;h.querySelectorAll('span[style*=nowrap]').forEach(k=>m=Math.max(m,k.offsetWidth));if(m>w)h.style.fontSize=parseFloat(getComputedStyle(h).fontSize)*w/m*.98+'px'});const a=[...document.querySelectorAll('.np')],k=Math.min(...a.map(e=>parseFloat(getComputedStyle(e).fontSize)));a.forEach(e=>e.style.fontSize=k+'px')};
 const fail=u=>{const i=new Image();i.src=u;return i.decode().catch(()=>{})};
 (async()=>{
  history.scrollRestoration='manual';scrollTo(0,0);H_.classList.add('tutup');if(PV)H_.classList.add('pv');
@@ -334,13 +334,13 @@ const fail=u=>{const i=new Image();i.src=u;return i.decode().catch(()=>{})};
   for(const[x,ww,t,d]of[[17,13,1,6],[33,11,-1,5],[55,11,0,7],[70,13,2,5.6]])io.observe(el('jn','juntai',{'--x':x-18.5+'cqw','--w':ww+'cqw',top:12+t+'cqw','--t':d+'s',position:'absolute'},e));taman('dahan',{left:'-22.5cqw',top:'0',width:'108cqw'},e)});
  hujung(bukanMuslim(D));sambung();new ResizeObserver(()=>sambung()).observe(kad);senaraiTJ();
  kd=taman('kuntum',{left:'0',top:'0',width:Math.round(Math.min(kad.clientWidth*.6,Math.max(170,innerHeight*.36)))+'px'},$('kudup'),0);$('kudup').prepend(kd);{const i=new Image;i.src=G+'tangkai.webp';i.alt='';i.className='tk';kd.prepend(i)}if(kd.T){kd.T.awal=1;kd.T.pt=1;kd.T.go=1;kd.T.had=tenang?0:.1}
- document.querySelectorAll('.ms>*').forEach(e=>io.observe(e));
+ document.querySelectorAll('.ms>*,.np').forEach(e=>io.observe(e));
  const saved=PV?null:local(RK);if(saved)showOk(saved);
  let lebar=innerWidth;addEventListener('resize',()=>{if(innerWidth===lebar)return;lebar=innerWidth;muatNama()});
  I('load').classList.add('done');if(Tm)setTimeout(()=>['rumpun-k','dahan-k','padang-k'].reduce((p,n)=>p.then(()=>Tm.muat(n)),Promise.resolve()).catch(()=>{}),600);
  const ke=e=>{scrollTo(0,Math.max(0,e.getBoundingClientRect().top+scrollY-(e.querySelector('.hias')?0:-innerWidth*.04)))};
  if(!PV)menuKad(D,{en:L==='en',z:50,kiri:'max(14px,calc(50vw - 226px))',bawah:'15px',warna:{b:'var(--w)',t:'#fffaf0',k:'#fdf8ee',d:'#4b3d36'},ke:async e=>{terbuka=true;masuk(1);muzik();await tidur(60);ke(e)}});
- else{masuk(1);document.querySelectorAll('.ms>*').forEach(e=>e.classList.add('ada'));pvReady(k=>{k={gambar:'tarikh'}[k]||k;const e=k!=='muka'&&document.querySelector(`section[data-k="${k}"]:not([hidden])`);e?ke(e):scrollTo(0,0)})}
+ else{masuk(1);document.querySelectorAll('.ms>*,.np').forEach(e=>e.classList.add('ada'));pvReady(k=>{k={gambar:'tarikh'}[k]||k;const e=k!=='muka'&&document.querySelector(`section[data-k="${k}"]:not([hidden])`);e?ke(e):scrollTo(0,0)})}
 })();
 </script>
 </body>
