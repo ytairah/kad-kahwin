@@ -386,6 +386,9 @@ const T=[
  {k:'songket',n:'Songket',c:'#74142a',cat:['classic'],b:['new'],p:[29,49],
   en:'Guests pull the tassel and the songket opens. A shuttle crosses the cloth and weaves your names in gold thread, in Jawi or Rumi.',ms:'Tetamu tarik jumbai dan kain songket terbuka. Torak lalu dan menenun nama anda dengan benang emas, dalam Jawi atau Rumi.',
   tags:{en:['Names woven in gold','Jawi or Rumi','8 colours'],ms:['Nama ditenun','Jawi atau Rumi','8 warna']}},
+ {k:'garden',n:'Klasik Garden',c:'#e0607f',cat:['classic'],b:['new'],p:[29,49],
+  en:'Guests step into a painted garden of orchids and jasmine. Flowers bloom and leaves sway all the way down the card.',ms:'Tetamu masuk ke taman orkid dan melur. Bunga berkembang dan daun bergerak sampai ke hujung kad.',
+  tags:{en:['Blooming flowers','8 colours'],ms:['Bunga berkembang','8 warna']}},
  {k:'piring',n:'Piring Hitam',c:'#9EC8ED',cat:['interactive','music'],b:['music'],p:[59,79],
   en:'Your invitation as a vinyl record. Every track is one part of the day.',ms:'Jemputan dalam bentuk piring hitam. Setiap trek satu bahagian majlis.',
   tags:{en:['Vinyl','Your own songs','6 colours'],ms:['Piring hitam','Lagu sendiri','6 warna']}},
@@ -433,7 +436,7 @@ document.querySelectorAll('h1>[data-lang],h2>[data-lang]').forEach(e=>{const v=d
 const solid=()=>hdr.classList.toggle('solid',scrollY>hero.offsetHeight*.55);addEventListener('scroll',solid,{passive:true});solid();
 
 // ---- the shop: the most eye-catching designs first, both prices in every screenful
-{const U=['taman','group','songket','melur','taip','klasik','jalan','batik','telefon','kereta','piring','bonceng','arcade'];T.sort((a,b)=>U.indexOf(a.k)-U.indexOf(b.k))}
+{const U=['taman','garden','group','songket','melur','taip','klasik','jalan','batik','telefon','kereta','piring','bonceng','arcade'];T.sort((a,b)=>U.indexOf(a.k)-U.indexOf(b.k))}
 $('grid').innerHTML=T.map((t,i)=>`<article class="prod" data-k="${t.k}" style="--c:${t.c}">
   <button type="button" class="pbox" data-k="${t.k}" aria-label="${t.n}"><div class="badges">${badges(t)}</div><div class="scene">${phone(t.k,i>3)}<span class="shelf"></span></div></button>
   <div class="pinfo"><h3>${t.n} ${price(t)}</h3><p>${L(t.en,t.ms)}</p></div></article>`).join('');
@@ -463,7 +466,7 @@ if(!reduce){const live=new Set();
 // ---- compare
 $('cmp').innerHTML=(()=>{const J=[
   ['classic','songket','melur',29,49,L('Classic','Klasik'),L('A beautiful card that opens like a real one.','Kad cantik yang terbuka macam kad betul.'),
-   [L('Guests open it, then scroll and read','Tetamu buka, skrol dan baca'),L('Elegant and traditional','Elegan dan tradisional'),L('Easy for every age','Senang untuk semua umur')],L('See 5 Classic designs','Tengok 5 kad Klasik')],
+   [L('Guests open it, then scroll and read','Tetamu buka, skrol dan baca'),L('Elegant and traditional','Elegan dan tradisional'),L('Easy for every age','Senang untuk semua umur')],L('See 6 Classic designs','Tengok 6 kad Klasik')],
   ['interactive','taman','group',59,79,L('Interactive','Interaktif'),L('A little story your guests play a part in.','Cerita kecil, dan tetamu jadi sebahagian darinya.'),
    [L('Guests tap, play and join in','Tetamu tekan, main dan ikut serta'),L('Walk a garden, join a group chat, play a game','Jalan dalam taman, masuk group chat, main game'),L('Fun, and a little different','Seronok, dan lain dari yang lain')],L('See 8 Interactive designs','Tengok 8 kad Interaktif')]];
   const f=k=>`<img src="/img/tpl/${k}-1.webp?v=8" alt="" width="390" height="780" loading="lazy">`;

@@ -155,6 +155,7 @@ const D={
   'Kereta pengantin lalu atas kad, reben mengikut skrol tetamu. Boleh letak gambar anda dalam polaroid.':'The wedding car drives over the card, and a ribbon follows your guests as they scroll. Your own photos can go in the polaroids.',
   'Bunga batik terbuka dari tengah, kemudian nama pengantin keluar perlahan dalam tulisan Jawi.':'Batik flowers part from the middle, then your names appear slowly in Jawi script.',
   'Tetamu tarik jumbai, kain songket terbuka, dan torak menenun nama pengantin dengan benang emas.':'Guests pull the tassel, the songket opens, and a shuttle weaves your names in gold thread.',
+  'Tetamu masuk ke taman orkid dan melur. Bunga berkembang dan daun bergerak sepanjang kad dibaca.':'Guests step into a garden of orchids and jasmine. Flowers bloom and leaves sway as they read.',
   'Sampul berlapik bunga dengan cop lilin. Nama pengantin ditulis perlahan di depan mata tetamu.':'A flower-lined envelope with a wax seal. The couple\'s names are written slowly before your guests\' eyes.',
   'Skrin tetamu bertukar jadi telefon pengantin. Setiap app satu bahagian majlis.':"The guest's screen turns into the couple's phone. Every app is one part of the day.",
   'Tetamu ditambah ke dalam group chat keluarga. Tekan untuk tanya, pengantin balas dengan tarikh, peta dan kod pakaian.':'Guests are added to the family group chat. They tap to ask, and the couple reply with the date, the map and the dress code.',

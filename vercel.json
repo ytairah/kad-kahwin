@@ -47,6 +47,11 @@
       "permanent": false
     },
     {
+      "source": "/contoh-garden",
+      "destination": "/contoh?tpl=garden",
+      "permanent": false
+    },
+    {
       "source": "/contoh-taip",
       "destination": "/contoh?tpl=taip",
       "permanent": false
