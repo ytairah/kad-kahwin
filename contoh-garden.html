@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>Contoh Klasik Garden</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#fdf8ee">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alice&family=Corinthia:wght@700&display=swap">
+<link rel="preload" as="image" href="/img/rimbun/gl/gerbang.webp">
+<style>
+*{box-sizing:border-box;margin:0}html{background:#f3ead8;scroll-behavior:auto}body{color:#4b3d36;font:400 17px/1.6 Alice,Georgia,serif;-webkit-tap-highlight-color:transparent}
+#kad{container-type:inline-size;position:relative;width:min(100vw,480px);margin:auto;overflow:clip;background:linear-gradient(#fdf8ee 0,#fdf8ee 45%,#f6f5e2 80%,#eaf0d2)}
+img{display:block;height:auto;user-select:none;-webkit-user-drag:none}
+h1,h2,.nama{font:700 62px/.86 Corinthia,cursive;color:#7d2140}h2{font-size:50px;line-height:1;position:relative}
+section{position:relative;z-index:2;padding:0 18.5cqw;text-align:center}
+/* pokok yang sama dari atas sampai tanah */
+#pokok{position:absolute;inset:0;z-index:1;pointer-events:none}#pokok>*{position:absolute}
+.gb{top:0;width:79cqw;height:207.9cqw;background:url(/img/rimbun/gl/gerbang.webp) 0 0/158cqw 100% no-repeat}.gb.ki{left:-38cqw}.gb.ka{left:59cqw;background-position:100% 0}
+.gb,.sg{-webkit-mask:linear-gradient(#000 calc(100% - 40px),#0000) 0 0/100% 0 no-repeat;mask:linear-gradient(#000 calc(100% - 40px),#0000) 0 0/100% 0 no-repeat;transition:mask-size 1.7s cubic-bezier(.3,.1,.3,1),-webkit-mask-size 1.7s cubic-bezier(.3,.1,.3,1)}
+.gi{position:absolute;inset:0 auto auto 0;width:100%;height:210cqw}.gi.ki{-webkit-mask:linear-gradient(90deg,#000 32cqw,#0000 41cqw);mask:linear-gradient(90deg,#000 32cqw,#0000 41cqw)}.gi.ka{-webkit-mask:linear-gradient(90deg,#0000 59cqw,#000 68cqw);mask:linear-gradient(90deg,#0000 59cqw,#000 68cqw)}.gi .gb{position:absolute}
+.gb{-webkit-mask-image:linear-gradient(#0000,#000 40px);mask-image:linear-gradient(#0000,#000 40px);-webkit-mask-position:0 100%;mask-position:0 100%;transition-duration:2.2s}.ada{-webkit-mask-size:100% calc(100% + 42px)!important;mask-size:100% calc(100% + 42px)!important}
+.sg{height:125.3cqw;background:0 0/100% 100% no-repeat}.sg.ki{left:-27.6cqw;width:49.4cqw;background-image:url(/img/rimbun/gl/batang1.webp)}.sg.ka{left:77.7cqw;width:50.2cqw;background-image:url(/img/rimbun/gl/batang2.webp)}.sg i{display:none}
+.rp{width:var(--w);left:var(--x);scale:.35;opacity:0;transition:scale 1s cubic-bezier(.2,1.3,.4,1) var(--d,0s),opacity .4s var(--d,0s)}.rp.ada{scale:1;opacity:1}
+.jn{transform-origin:50% 0;width:var(--w);left:var(--x);opacity:0;translate:0 -14cqw;transition:opacity 1.2s,translate 1.6s cubic-bezier(.2,.8,.3,1)}.jn.ada{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:no-preference){.jn{animation:ayun var(--t,6s) ease-in-out infinite alternate}@keyframes ayun{from{rotate:-2.2deg}to{rotate:2.2deg}}}
+/* bahagian */
+#buka{height:max(100svh,186cqw);display:grid;align-content:start;padding-top:61cqw}#buka>*{opacity:0;translate:0 10px;transition:opacity 1.3s,translate 1.3s}#buka.ada>*{opacity:1;translate:0 0}
+#buka small{font-size:16px;letter-spacing:.01em}#buka h1{margin:22px 0 20px;font-size:clamp(58px,17.5cqw,80px)}h1 em,.nama em{display:block;font:400 26px/1.35 Alice,serif;color:#7b8f56}
+#skrol{margin-top:9cqw!important;justify-self:center;font-size:15px;color:#6b7c49}#skrol svg{display:block;margin:4px auto 0;width:18px;height:30px;overflow:visible}
+.ms>*{opacity:0;translate:0 16px;transition:opacity .9s,translate .9s}.ms>.ada{opacity:1;translate:0 0}
+#jemput{padding-top:4cqw}section p,h2,blockquote{text-wrap:balance}body{font-variant-numeric:lining-nums}#jemput p+p{margin-top:16px}.ib{color:#7d2140}
+.dahan{position:relative;left:50%;width:128cqw;margin-left:-64cqw}
+#kira{padding-top:22cqw}#kira .hr{display:grid;grid-template-columns:repeat(4,1fr);margin:-11cqw -2cqw 0;position:relative}.hr div{padding-top:var(--p);position:relative}.hr div::before{content:"";position:absolute;left:50%;top:0;height:calc(var(--p) - 4px);width:1.5px;background:#94a870}.hr b{display:block;font:400 34px/1.1 Alice,serif;color:#7d2140;font-variant-numeric:lining-nums tabular-nums}.hr span{font-size:14px}
+.bt{font:inherit;display:block;width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:24px;background:#7d2140;color:#fffaf0;text-decoration:none;cursor:pointer;margin-top:12px}.bt.k{background:#dfe9c9;color:#42522a}:focus-visible{outline:3px solid #5b7fc4;outline-offset:3px}
+#atur{padding-top:26cqw}#atur ol{list-style:none;padding:0;margin-top:20px;display:grid;gap:26px}#atur li b{display:block;font-weight:400;color:#7d2140;font-size:19px}
+.kb{width:74px;height:74px;margin:0 auto 2px;background:url(/img/rimbun/gl/ros.webp) calc(var(--n)*-74px) 0/296px 74px;scale:0;rotate:-70deg;transition:scale 1.1s cubic-bezier(.2,1.25,.4,1),rotate 1.3s cubic-bezier(.2,.8,.3,1)}.ada .kb{scale:1;rotate:0deg}
+#lokasi{padding-top:58cqw}#lokasi p{margin-top:12px}#rsvp{padding-top:30cqw}#rsvp label{display:block;margin-top:16px}#rsvp input{font:inherit;width:100%;height:46px;margin-top:4px;padding:0 14px;border:1.5px solid #b9c79a;border-radius:23px;background:#fffdf6;color:inherit;text-align:center}.dua{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#ucap{padding-top:32cqw}#ucap blockquote{margin:18px 0 0}#ucap cite{display:block;font-style:normal;font-size:15px;color:#6b7c49}
+#tanah{height:218cqw;padding-top:36cqw;z-index:0}#tanah>*{z-index:3;position:relative}#tanah .nama{font-size:clamp(54px,16cqw,74px);margin-bottom:14px}
+#padang{position:absolute!important;z-index:0!important;inset:20cqw 0 0;pointer-events:none}#padang>*{position:absolute}#padang .lt{width:100%;height:100%;object-fit:cover;object-position:50% 100%;-webkit-mask:linear-gradient(#0000,#000 38%);mask:linear-gradient(#0000,#000 38%);opacity:.85}
+.sm{width:var(--w);left:var(--x);bottom:var(--b);transform-origin:50% 100%;scale:.3;opacity:0;transition:scale 1.3s cubic-bezier(.2,1.15,.4,1) var(--d),opacity .5s var(--d)}.ada .sm{scale:1;opacity:1}#depan{position:absolute;inset:auto 0 0;height:100cqw;z-index:3;pointer-events:none}#depan>*{position:absolute}
+#rama{position:absolute;z-index:5;left:0;top:0;width:58px;height:58px;pointer-events:none;will-change:transform}#rama i{display:block;width:58px;height:58px;background:url(/img/taman3/rama.webp) 0 0/348px 58px;filter:hue-rotate(-8deg) saturate(1.25)}
+#lagu{position:fixed;z-index:9;right:max(14px,calc(50vw - 226px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border:0;border-radius:50%;background:#7d2140;color:#fffaf0;display:grid;place-items:center;cursor:pointer}
+#pesan{position:fixed;z-index:9;left:50%;translate:-50% 0;bottom:80px;background:#42522a;color:#fffaf0;border-radius:22px;padding:9px 18px;opacity:0;transition:opacity .3s;pointer-events:none;width:max-content;max-width:86vw;text-align:center}#pesan.ada{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
+</style></head><body><main id="kad">
+<div id="pokok" aria-hidden="true"><div class="gi ki"><div class="gb ki"></div></div><div class="gi ka"><div class="gb ka"></div></div></div>
+<section id="buka"><small>Walimatulurus</small><h1>Aisyah<em>dan</em>Haziq</h1><p>Sabtu, 12 Jun 2027<br>Kluang, Johor</p><div id="skrol">Turun ke taman<svg viewBox="0 0 18 30" fill="none" stroke="#6b7c49" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 1c-5 7 5 12 0 26M4 22l5 6 5-6"/></svg></div></section>
+<section id="jemput" class="ms"><h2 data-r>Jemputan</h2><p>Assalamualaikum dan salam sejahtera</p><p>Dengan penuh kesyukuran, kami</p><p class="ib">Encik Rahman bin Yusof<br>dan Puan Salmah binti Ali</p><p>menjemput anda sekeluarga ke majlis perkahwinan anakanda kami</p><p class="ib">Aisyah binti Rahman<br>dan<br>Haziq bin Kamal</p></section>
+<section id="kira" class="ms"><h2 data-r>Menghitung hari</h2><img class="dahan" src="/img/rimbun/gl/dahan.webp" alt="" width="1586" height="707"><div class="hr" id="hr"><div style="--p:26px"><b>0</b><span>hari</span></div><div style="--p:46px"><b>0</b><span>jam</span></div><div style="--p:34px"><b>0</b><span>minit</span></div><div style="--p:52px"><b>0</b><span>saat</span></div></div><button class="bt k" data-c="Dalam kad sebenar, tarikh terus masuk kalendar">Simpan tarikh</button></section>
+<section id="atur" class="ms"><h2 data-r>Atur cara</h2><ol class="ms"><li><div class="kb" style="--n:0"></div><b>11.00 pagi</b>Majlis bermula</li><li><div class="kb" style="--n:2"></div><b>12.30 tengah hari</b>Ketibaan pengantin</li><li><div class="kb" style="--n:0;transform:scaleX(-1)"></div><b>1.30 petang</b>Makan beradab</li><li><div class="kb" style="--n:2;transform:scaleX(-1)"></div><b>4.00 petang</b>Majlis selesai</li></ol></section>
+<section id="lokasi" class="ms"><h2 data-r>Lokasi</h2><p class="ib">Dewan Seri Melati</p><p>Jalan Batu Pahat, 86000 Kluang, Johor</p><p>11.00 pagi hingga 4.00 petang</p><button class="bt" data-c="Dalam kad sebenar, Google Maps terbuka">Google Maps</button><button class="bt k" data-c="Dalam kad sebenar, Waze terbuka">Waze</button></section>
+<section id="rsvp" class="ms"><h2 data-r>Kehadiran</h2><label>Nama anda<input autocomplete="off"></label><label>Berapa orang<input inputmode="numeric" autocomplete="off"></label><div class="dua"><button class="bt" data-c="Ini contoh. Jawapan tak disimpan">Hadir</button><button class="bt k" data-c="Ini contoh. Jawapan tak disimpan">Tak dapat</button></div></section>
+<section id="ucap" class="ms"><h2 data-r>Ucapan</h2><blockquote>Semoga berkekalan sampai ke syurga. Tahniah!<cite>Kak Long</cite></blockquote><blockquote>Akhirnya! Tak sabar nak makan nasi minyak.<cite>Geng sekolah</cite></blockquote></section>
+<section id="tanah"><div id="padang" aria-hidden="true"><img class="lt" src="/img/rimbun/gl/latar.webp" alt="" loading="lazy"></div><div class="ms"><p class="nama" data-r>Aisyah<em>dan</em>Haziq</p><p>Terima kasih sudi masuk ke taman kami. Jumpa di sana!</p></div><div id="depan" aria-hidden="true"></div></section>
+<div id="rama" aria-hidden="true"><i></i></div></main>
+<button id="lagu" aria-label="Pasang lagu" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 15V4l9-2v11"/><circle cx="4.8" cy="15" r="2.3"/><circle cx="13.8" cy="13" r="2.3"/></svg></button><div id="pesan" role="status"></div>
+<script>
+const $=i=>document.getElementById(i),kad=$('kad'),P=$('pokok'),G='/img/rimbun/gl/',tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(c,g,s,ke=P)=>{const e=document.createElement(g?'img':'div');e.className=c;if(g){e.src=G+g+'.webp';e.alt='';}for(const k in s)k[0]==='-'?e.style.setProperty(k,s[k]):e.style[k]=s[k];ke.append(e);return e};
+const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('ada');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.01});
+/* juntaian dan puncak gerbang */
+const atas=[['juntai2',-7,24,-24,7],['wis1',6,22,-26,6],['juntai1',84,22,-40,8],['wis2',72,21,-30,5.5]].map(([g,x,w,y,t])=>el('jn',g,{'--x':x+'cqw','--w':w+'cqw',top:y+'cqw','--t':t+'s'}));
+const puncak=[['semak2',22,46,8,.9],['semak3',0,44,20,1.1],['semak3',56,44,19,1.2],['semak1',18,64,13,1.35]].map(([g,x,w,y,d])=>el('rp',g,{'--x':x+'cqw','--w':w+'cqw',top:y+'cqw','--d':d+'s'}));
+/* batang kiri kanan: kaki gerbang disambung, setiap keping bertemu hujung sama hujung */
+let H=0;const sambung=()=>{const w=kad.clientWidth/100,h=kad.scrollHeight/w;if(Math.abs(h-H)<2)return;H=h;P.querySelectorAll('.sg,.sd').forEach(e=>{io.unobserve(e);e.remove()});
+ for(const s of['ki','ka']){let y=s==='ki'?181.5:180.5,i=0;for(;y<h-60;y+=107,i++){const e=el('sg '+s,'',{top:y+'cqw'});if(i%2===0)e.style.transform='scaleY(-1)',e.classList.add('tb');io.observe(e);const k=el('rp sd',['semak1','tajuk1','semak2'][(i+(s==='ka'))%3],{'--x':(s==='ki'?-21:83)+'cqw','--w':'38cqw',top:y+-10+'cqw'});io.observe(k)}}
+ const L=$('lokasi').offsetTop/w;for(const [g,x,ww,t,d] of[['wis1',14,20,0,6],['wis2',31,18,-6,5],['wis1',49,19,-8,7],['wis2',66,20,0,5.6]])io.observe(el('jn sd',g,{'--x':x+'cqw','--w':ww+'cqw',top:L+12+t+'cqw','--t':d+'s'}));io.observe(el('rp sd','dahan',{'--x':'-10cqw','--w':'122cqw',top:L-9+'cqw'}));
+ const A=$('atur').offsetTop/w,U=$('ucap').offsetTop/w,R=$('rsvp').offsetTop/w;io.observe(el('rp sd','bawah',{'--x':'14cqw','--w':'72cqw',top:A-4+'cqw'}));io.observe(el('rp sd','bawah',{'--x':'10cqw','--w':'80cqw',top:R-4+'cqw'}));for(const [g,x,ww,y] of[['semak1',22,56,U-6]])io.observe(el('rp sd',g,{'--x':x+'cqw','--w':ww+'cqw',top:y+'cqw'}))};
+/* padang bunga: hujung kad */
+const D=$('depan');[['tajuk1',-18,66,40],['tajuk2',52,68,42],['semak2',22,54,34],['semak1',-20,64,22],['semak1',54,66,20],['pengantin',33,34,24],['semak3',12,70,8],['semak2',-22,60,2],['semak2',62,58,0],['semak1',18,66,-10],['semak3',-20,70,-12],['semak3',50,72,-13]].forEach(([g,x,w,b],i)=>el('sm',g,{'--x':x+'cqw','--w':w+'cqw','--b':b+'cqw','--d':i*.09+'s'},D));io.observe(D);
+document.querySelectorAll('.ms>*').forEach(e=>io.observe(e));
+/* kira detik */
+const T=new Date('2027-06-12T11:00:00+08:00'),hb=$('hr').querySelectorAll('b'),kira=()=>{let s=Math.max(0,(T-Date.now())/1000|0);[s/86400|0,s/3600%24|0,s/60%60|0,s%60].forEach((v,i)=>hb[i].textContent=v)};kira();setInterval(kira,1000);
+/* rama-rama: hinggap di tajuk bahagian yang sedang dibaca */
+const Rm=$('rama'),sy=Rm.firstElementChild,TJ=[...document.querySelectorAll('[data-r]')],r={x:-60,y:260,dari:null,ke:null,t:0,L:0,arah:1};
+const tempat=()=>{const t=scrollY+innerHeight*.62;let q=null;for(const h of TJ)if(h.getBoundingClientRect().top+scrollY<t)q=h;const k=kad.getBoundingClientRect();if(!q){const h=document.querySelector('h1').getBoundingClientRect();return{x:h.right-k.left-52,y:h.top-k.top-58,h:null}}const s=document.createRange();s.selectNodeContents(q);const b=s.getBoundingClientRect();return{x:Math.min(k.width-92,b.right-k.left-14),y:b.top-k.top-34,h:q}};
+let mula=0;const terbang=t=>{requestAnimationFrame(terbang);if(!mula)return;const q=tempat();if(!r.ke||r.ke.h!==q.h){r.dari={x:r.x,y:r.y};r.ke=q;r.t=t;r.L=Math.min(2600,900+Math.hypot(q.x-r.x,q.y-r.y)*1.7);if(Math.abs(q.y-r.y)>innerHeight*1.5){r.dari.y=scrollY-60;r.dari.x=kad.clientWidth*.7}r.arah=q.x>r.dari.x?-1:1}else r.ke=q;
+ const u=Math.min(1,(t-r.t)/r.L),e=u*u*(3-2*u),b=Math.sin(Math.PI*u);r.x=r.dari.x+(r.ke.x-r.dari.x)*e+Math.sin(u*9)*34*b;r.y=r.dari.y+(r.ke.y-r.dari.y)*e+Math.sin(u*15)*13*b;if(tenang){r.x=r.ke.x;r.y=r.ke.y}
+ const kp=tenang?1:u<1?.35+.65*Math.abs(Math.cos(t/62)):.72+.28*Math.cos(t/620);Rm.style.transform=`translate(${r.x}px,${r.y}px)`;sy.style.transform=`rotate(${(u<1?Math.sin(u*12)*12:-8)*r.arah}deg) scale(${r.arah*kp},1)`};requestAnimationFrame(terbang);
+/* mula */
+const go=()=>{document.querySelectorAll('.gb').forEach(e=>e.classList.add('ada'));atas.forEach((e,i)=>setTimeout(()=>e.classList.add('ada'),i*160));puncak.forEach(e=>e.classList.add('ada'));setTimeout(()=>{const b=$('buka');[...b.children].forEach((e,i)=>e.style.transitionDelay=i*.28+'s');b.classList.add('ada')},tenang?0:1500);setTimeout(()=>mula=1,tenang?0:2300);sambung()};
+const im=new Image;im.onload=im.onerror=()=>document.fonts.ready.then(go);im.src=G+'gerbang.webp';new ResizeObserver(()=>sambung()).observe(kad);
+let pt;document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const p=$('pesan');p.textContent=b.dataset.c;p.classList.add('ada');clearTimeout(pt);pt=setTimeout(()=>p.classList.remove('ada'),2400)});
+let A=null;$('lagu').onclick=()=>{if(!A){A=new Audio('/muzik/flute.mp3');A.loop=true;A.volume=.6}const on=A.paused;on?A.play().catch(()=>{}):A.pause();$('lagu').setAttribute('aria-pressed',on);$('lagu').setAttribute('aria-label',on?'Tutup lagu':'Pasang lagu')};
+</script></body></html>
