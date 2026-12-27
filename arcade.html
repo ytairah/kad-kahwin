@@ -396,7 +396,7 @@ async function loadCard(){
  if(denied){const A=await authLib();const user=await new Promise(r=>{const u=A.onAuthStateChanged(A.auth,x=>{u();r(x)})});if(user){try{w=await get()}catch(e){}}if(!w)return {blocked:true}}
  if(!w)return null;
  let media={};try{const m=await F.getDoc(F.doc(F.db,'weddings',slug,'media','main'));if(m.exists())media=m.data()}catch(e){}
- return {d:w.d,media,status:w.status,galeri:!!w.galeri}}
+ return {d:w.d,media,status:w.status,galeri:!!w.galeri,suara:!!w.suara}}
 const adaHadiah=D=>!!(D.hadiah&&D.hadiah.on&&(D.hadiah.item||[]).some(x=>x.nama));
 // two guests wearing the colour picked, whatever shades the theme itself allows
 function bajuW(x,h){const W0=W,p0=pilih;pilih=null;W={...W0,mono:null,melayu:h,samping:campur(h,.35,terang(h)>140?0:255),tudung:campur(h,.6),baju:[h,h],a:campur(h,.4)};const k='#'+h,g=j=>sprit(j+k,24,34,R=>{R(HITAM,10,32,4,1);R(HITAM,14,32,4,1);R(h,8,13,9,8);R(h,7,21,11,4);R(h,6,25,13,4);R(h,5,28,15,4);R(campur(h,.16,0),5,28,2,4);R(campur(h,.16,0),11,24,1,8);R(campur(h,.45),8,20,9,1);R(KULIT,10,12,6,2);R(COKLAT,5,1,13,4);R(COKLAT,5,4,4,13);R(KULIT,11,11,4,3);R(KULIT,8,4,10,8);R(COKLAT,8,3,6,2);R(HITAM,12,6,1,2);R(HITAM,16,6,1,2);R(MERAH,13,10,3,1);R(MERAH,12,9);R(MERAH,16,9);R(KULIT,15,15,3,8)});

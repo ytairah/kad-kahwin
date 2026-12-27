@@ -286,7 +286,7 @@ async function loadCard(){
  if(denied){const A=await authLib();const user=await new Promise(r=>{const u=A.onAuthStateChanged(A.auth,x=>{u();r(x)})});if(user){try{w=await get()}catch(e){}}if(!w)return {blocked:true}}
  if(!w)return null;
  let media={};try{const m=await F.getDoc(F.doc(F.db,'weddings',slug,'media','main'));if(m.exists())media=m.data()}catch(e){}
- return {d:w.d,media,status:w.status,galeri:!!w.galeri}}
+ return {d:w.d,media,status:w.status,galeri:!!w.galeri,suara:!!w.suara}}
 const adaHadiah=D=>!!(D.hadiah&&D.hadiah.on&&(D.hadiah.item||[]).some(x=>x.nama));
 let MAIN=null;
 // the conversation: who says what, in order. Every message is built first and shown one at a time by jalan()

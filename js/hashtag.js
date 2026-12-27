@@ -1,3 +1,8 @@
+// Remember what is playing, so the card's music can step aside while a voice is recorded or heard.
+const asal=HTMLMediaElement.prototype.play,hidup=new Set();let diam=null;
+HTMLMediaElement.prototype.play=function(){if(!this.dataset.suara)hidup.add(this);return asal.apply(this,arguments)};
+export const muzik={diam(){if(diam)return;diam=[...hidup].filter(a=>!a.paused);diam.forEach(a=>a.pause())},sambung(){const d=diam||[];diam=null;d.forEach(a=>a.play().catch(()=>{}))}};
+
 // The wedding hashtag, shown under the couple's names on every design; tap to copy.
 export const cleanTag=v=>{const s=String(v||'').replace(/[^\p{L}\p{N}_]/gu,'').slice(0,40);return s?'#'+s:''};
 export function hashtag(D,en){
@@ -14,6 +19,7 @@ export function hashtag(D,en){
 
 // "Share your photos" button under the names (and hashtag) when the couple has the guest gallery
 export function galeriBtn(c,slug,en){
+  if(document.getElementById('wf'))import('/js/suara-kad.js').then(m=>m.suaraKad(c,slug,en)).catch(e=>console.error(e));
   const at=document.getElementById('trhash')||document.getElementById('cpl');
   // live with the gallery → its page; a draft whose owner chose the gallery → the sample, so they see where it goes
   const live=c&&c.galeri&&c.status==='aktif',mahu=c&&c.status!=='aktif'&&c.d&&c.d.mahuGaleri;

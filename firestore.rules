@@ -6,6 +6,8 @@ service cloud.firestore {
     function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
     function card(slug) { return get(/databases/$(database)/documents/weddings/$(slug)).data; }
     function isOwner(slug) { return signedIn() && card(slug).uid == request.auth.uid; }
+    // voice wishes: included with the interactive designs, an add-on for the classic ones
+    function adaSuara(slug) { return card(slug).get('suara', false) == true || card(slug).d.get('tpl', 'klasik') in ['piring', 'jalan', 'surat', 'bonceng', 'taip', 'taman', 'telefon', 'group', 'arcade']; }
     function isLive(slug) { return card(slug).status == 'aktif'; }
 
     // Admin list: added by hand in the Firebase console (document id = admin's UID)
@@ -36,10 +38,11 @@ service cloud.firestore {
         && request.resource.data.d is map;
       allow update: if isAdmin()
         || (signedIn() && resource.data.uid == request.auth.uid
-          && request.resource.data.keys().hasOnly(['uid', 'email', 'status', 'd', 'createdAt', 'updatedAt', 'hargaKhas', 'dari', 'galeri'])
+          && request.resource.data.keys().hasOnly(['uid', 'email', 'status', 'd', 'createdAt', 'updatedAt', 'hargaKhas', 'dari', 'galeri', 'suara'])
           && request.resource.data.get('hargaKhas', 0) == resource.data.get('hargaKhas', 0)
           // the guest gallery is switched on only by payment (server) or an admin
           && request.resource.data.get('galeri', false) == resource.data.get('galeri', false)
+          && request.resource.data.get('suara', false) == resource.data.get('suara', false)
           && request.resource.data.uid == resource.data.uid
           && request.resource.data.status == resource.data.status
           && request.resource.data.d is map
@@ -106,6 +109,43 @@ service cloud.firestore {
           && request.resource.data.at == request.time;
         allow update: if false;
         allow delete: if isOwner(slug) || isAdmin();
+      }
+
+      // voice wishes: a guest sends one with its sound file in the same write. It is private to the couple
+      // until they choose to show it in the card; they can hide it again or delete it
+      match /suara/{id} {
+        allow read: if (isLive(slug) && resource.data.tunjuk == true) || isOwner(slug) || isAdmin();
+        allow create: if isLive(slug) && adaSuara(slug)
+          && request.resource.data.keys().hasOnly(['name', 'saat', 'puncak', 'jenis', 'tunjuk', 'at'])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 60
+          && request.resource.data.saat is number
+          && request.resource.data.saat > 0
+          && request.resource.data.saat <= 21
+          && request.resource.data.puncak is list
+          && request.resource.data.puncak.size() == 16
+          && request.resource.data.jenis in ['audio/mp4', 'audio/webm', 'audio/ogg']
+          && request.resource.data.tunjuk == false
+          && request.resource.data.at == request.time
+          && existsAfter(/databases/$(database)/documents/weddings/$(slug)/suara/$(id)/fail/a);
+        allow update: if isOwner(slug)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tunjuk'])
+          && request.resource.data.tunjuk is bool;
+        allow delete: if isOwner(slug) || isAdmin();
+        match /fail/{f} {
+          allow read: if isOwner(slug) || isAdmin()
+            || (isLive(slug) && get(/databases/$(database)/documents/weddings/$(slug)/suara/$(id)).data.tunjuk == true);
+          allow create: if f == 'a' && isLive(slug) && adaSuara(slug)
+            && !exists(/databases/$(database)/documents/weddings/$(slug)/suara/$(id))
+            && existsAfter(/databases/$(database)/documents/weddings/$(slug)/suara/$(id))
+            && request.resource.data.keys().hasOnly(['data'])
+            && request.resource.data.data is bytes
+            && request.resource.data.data.size() > 0
+            && request.resource.data.data.size() <= 400000;
+          allow update: if false;
+          allow delete: if isOwner(slug) || isAdmin();
+        }
       }
 
       // RSVP: guests can only send; the couple reads them in their account page

@@ -429,7 +429,7 @@ async function loadCard(){
  if(denied){const A=await authLib();const user=await new Promise(r=>{const u=A.onAuthStateChanged(A.auth,x=>{u();r(x)})});if(user){try{w=await get()}catch(e){}}if(!w)return {blocked:true}}
  if(!w)return null;
  let media={};try{const m=await F.getDoc(F.doc(F.db,'weddings',slug,'media','main'));if(m.exists())media=m.data()}catch(e){}
- return {d:w.d,media,status:w.status,galeri:!!w.galeri}}
+ return {d:w.d,media,status:w.status,galeri:!!w.galeri,suara:!!w.suara}}
 
 function warnaTema(n){
  const r=document.documentElement.style,c=DAKWAT[n-1],p='/img/taip/'+n+'/',[a,b,d]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));

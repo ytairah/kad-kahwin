@@ -5,6 +5,8 @@ const BIASA = { klasik: 4900, interaktif: 7900 };
 const PROMO = { klasik: 2900, interaktif: 5900 };
 // The guest photo gallery, bought with the card or added later
 export const GALERI_SEN = 1000;
+// Voice wishes: an add-on for the classic designs; the interactive ones include it
+export const SUARA_SEN = 1000;
 export const NAMA = { klasik: 'Klasik', piring: 'Piring Hitam', jalan: 'Jalan', surat: 'Surat', bonceng: 'Bonceng', taip: 'Typewriter', taman: 'Secret Garden', melur: 'Melur', kereta: 'Kereta Pengantin', batik: 'Batik', songket: 'Songket', garden: 'Klasik Garden', telefon: 'Telefon Pengantin', group: 'Group Chat', arcade: 'Arcade Love Game' };
 
 export const jenis = tpl => (['klasik', 'melur', 'kereta', 'batik', 'songket', 'garden'].includes(tpl) || !NAMA[tpl] ? 'klasik' : 'interaktif');

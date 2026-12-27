@@ -110,15 +110,16 @@ export async function aktifkan(p, origin) {
     const kemas = { updatedAt: FieldValue.serverTimestamp() };
     if (!od.tambah && w.exists && w.data().status === 'draf') kemas.status = 'aktif';
     if (od.galeri) kemas.galeri = true;
-    if (w.exists && (kemas.status || kemas.galeri)) tx.update(wRef, kemas);
-    // only a card sale counts towards the launch price (an added gallery does not)
+    if (od.suara) kemas.suara = true;
+    if (w.exists && (kemas.status || kemas.galeri || kemas.suara)) tx.update(wRef, kemas);
+    // only a card sale counts towards the launch price (an add-on does not)
     // and a payment under RM10 is the owner testing (a special price), not a customer
     if (!p.is_test && !od.tambah && od.sen >= 1000) tx.set(mRef, { dibayar: FieldValue.increment(1) }, { merge: true });
     return { aktif: true, slug: od.slug, baru: true, od };
   });
   if (hasil.baru) {
     const od = hasil.od;
-    await telegram(`${od.tambah ? '📷 Tambah galeri' : '💌 Order baru'}${p.is_test ? ' (UJIAN)' : ''}\n${od.nama} · ${rm(od.sen)}\nKad: ${origin}/${od.slug}\nEmel: ${od.email || '-'}`);
+    await telegram(`${od.tambah ? (od.suara ? '🎙️ Tambah ucapan suara' : '📷 Tambah galeri') : '💌 Order baru'}${p.is_test ? ' (UJIAN)' : ''}\n${od.nama} · ${rm(od.sen)}\nKad: ${origin}/${od.slug}\nEmel: ${od.email || '-'}`);
   }
   return { aktif: hasil.aktif, slug: hasil.slug };
 }

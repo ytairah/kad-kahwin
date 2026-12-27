@@ -3,7 +3,7 @@
 export const HAD=20,KELOPAK=16;
 const AC=window.AudioContext||window.webkitAudioContext;
 export const boleh=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder&&AC);
-const jenis=()=>['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+const jenis=()=>['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'].find(t=>MediaRecorder.isTypeSupported(t))||'';
 export const fail=t=>/mp4|aac/.test(t)?'m4a':/ogg/.test(t)?'ogg':'webm';
 export const masa=s=>`0:${String(Math.max(1,Math.round(s))).padStart(2,'0')}`;
 
@@ -45,10 +45,12 @@ export async function rakam({had=HAD,onTick=()=>{},onTamat=()=>{}}={}){
 
 // one player for the whole page: starting one voice stops the other
 let au=null,kini=null;
-export function main(url,saat,{onTick=()=>{},onHabis=()=>{}}){
+// call this inside the tap itself: Safari only lets a page play sound it was touched for, and the clip still has to load
+export function sedia(){if(au)return;au=new Audio();au.dataset.suara=1;au.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';au.play().catch(()=>{})}
+export function main(url,saat,{onTick=()=>{},onHabis=()=>{},onGagal=()=>{}}={}){
   const sama=kini&&kini.url===url;berhenti();if(sama)return false;
-  au=au||new Audio();au.src=url;const k=kini={url,onHabis,raf:0};
+  sedia();au.src=url;const k=kini={url,onHabis,raf:0};
   const f=()=>{if(kini!==k)return;onTick(Math.min(1,au.currentTime/saat));k.raf=requestAnimationFrame(f)};
-  au.onended=()=>kini===k&&berhenti();au.onerror=()=>kini===k&&berhenti();au.play().then(f,()=>kini===k&&berhenti());return true;
+  const g=()=>{if(kini===k){berhenti();onGagal()}};au.onended=()=>kini===k&&berhenti();au.onerror=g;au.play().then(f,g);return true;
 }
 export function berhenti(){if(!kini)return;const k=kini;kini=null;cancelAnimationFrame(k.raf);au.pause();k.onHabis()}

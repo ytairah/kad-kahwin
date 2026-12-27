@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Pinyon+Script&family=Jost:wght@400;500&display=swap">
 <link rel="stylesheet" href="/app.css">
-<style>.pilih{display:flex;gap:16px;align-items:center;margin:14px 0 18px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+<style>body:not(.suaraOK) .sTam{display:none!important}#sP:not(:empty){margin-bottom:16px}.pilih{display:flex;gap:16px;align-items:center;margin:14px 0 18px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}
 .pilih img{flex:none;width:64px;height:128px;object-fit:cover;border-radius:10px;box-shadow:0 0 0 2px #1b1416}
 .pilih b{display:block;font:600 23px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--wine)}.pilih .small{display:block}.pilihh{display:block;font-weight:500;color:var(--wine)}.pilihh s{font-weight:400;font-size:13px;color:var(--mute)}
 .pilih p{margin:8px 0 0;font-size:14.5px;line-height:1.45}.pilih>div:only-child p{margin:0}</style>
@@ -92,7 +92,7 @@ async function manage(slug){
   app.innerHTML='<p class="muted">Memuatkan…</p>';
   const ref=F.doc(F.db,'weddings',slug);let w;
   try{const s=await F.getDoc(ref);if(!s.exists())throw {code:'not-found'};w=s.data()}catch(e){app.innerHTML=`<p><a href="#">← Kad Saya</a></p><div class="msg bad">Kad tidak dijumpai atau anda tiada akses.</div>`;return}
-  const D=w.d;window.__kad={galeri:!!w.galeri,hargaKhas:w.hargaKhas};
+  await semakSuara(slug);const D=w.d;window.__kad={galeri:!!w.galeri,suara:!!w.suara,hargaKhas:w.hargaKhas};
   app.innerHTML=`<p><a href="#">← Kad Saya</a></p>
   <div class="row" style="justify-content:space-between"><div><span class="badge ${w.status}">${STATUS[w.status]||w.status}</span><h1 style="font-size:38px;margin-top:6px" id="mT"></h1><div class="muted small">${isTmp(slug)?'Link dipilih semasa bayaran':esc(location.host)+'/'+esc(slug)}</div></div>
   <a class="btn" href="/${esc(slug)}" target="_blank" rel="noopener">Pratonton kad ↗</a></div>
@@ -101,8 +101,8 @@ async function manage(slug){
   <div id="pane"></div>`;
   const setT=()=>document.getElementById('mT').textContent=`${D.lelaki.panggilan||'?'} & ${D.perempuan.panggilan||'?'}`;setT();
   const tabs=[...app.querySelectorAll('.tabs button')];
-  const show=t=>{clean();tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));({butiran:editForm,rsvp:rsvpTab,ucapan:wishTab,hadiah:giftTab,kongsi:shareTab,galeri:(s,D)=>galeriTab(s,D,w)})[t](slug,D,setT,w.status)};
-  tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));show(new URLSearchParams(location.search).get('galeri')?'galeri':'butiran');
+  const show=t=>{clean();tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));({butiran:editForm,rsvp:rsvpTab,ucapan:(s,D)=>wishTab(s,D,w),hadiah:giftTab,kongsi:shareTab,galeri:(s,D)=>galeriTab(s,D,w)})[t](slug,D,setT,w.status)};
+  tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));{const q=new URLSearchParams(location.search);show(q.get('galeri')?'galeri':q.get('suara')?'ucapan':'butiran')}
   payBox(slug,w,D);
 }
 
@@ -110,7 +110,7 @@ async function manage(slug){
 const galeriLepas=D=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec((D&&D.tarikh)||'');return !!m&&Date.now()>Date.UTC(+m[1],+m[2]-1,+m[3])-8*3600e3+2*86400e3};
 // today's prices (cached for the page)
 let hargaP=null;
-const hargaKini=()=>hargaP||(hargaP=fetch('/api/harga').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>j&&j.klasik?{galeri:1000,...j}:{...HARGA0,galeri:1000}));
+const hargaKini=()=>hargaP||(hargaP=fetch('/api/harga').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>j&&j.klasik?{galeri:1000,suara:1000,...j}:{...HARGA0,galeri:1000,suara:1000}));
 // "How the gallery works"
 function galeriInfo(){
   const d=document.createElement('div');d.className='modal';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
@@ -127,10 +127,13 @@ function galeriInfo(){
   d.onclick=e=>{if(e.target===d||e.target.closest('.mx'))close()};addEventListener('keydown',k);document.body.append(d);d.querySelector('.mx').focus()}
 
 // ---------- payment page: choose the link (first time), then pay
+// voice wishes can only be sold once the database rules for them are published: ask the database itself
+const semakSuara=slug=>F.getDocs(F.query(F.collection(F.db,'weddings',slug,'suara'),F.limit(1))).then(()=>document.body.classList.add('suaraOK')).catch(()=>{});
 async function payView(slug,msg){
   app.innerHTML='<p class="muted">Memuatkan…</p>';
   let w;try{const s=await F.getDoc(F.doc(F.db,'weddings',slug));if(!s.exists())throw 0;w=s.data()}catch(e){app.innerHTML=`<p><a href="#">← Kad Saya</a></p><div class="msg bad">Kad tidak dijumpai atau anda tiada akses.</div>`;return}
   if(w.status!=='draf'){location.hash='kad/'+slug;return}
+  await semakSuara(slug);
   const D=w.d||{};
   app.innerHTML=`<p><a href="#kad/${esc(slug)}">← Kembali ke butiran kad</a></p><h1 style="font-size:38px">Bayar dan aktifkan</h1>
   <div class="box"><div class="muted small">Kad anda</div><h2 style="font-size:26px;margin:4px 0">${esc(D.lelaki&&D.lelaki.panggilan||'?')} &amp; ${esc(D.perempuan&&D.perempuan.panggilan||'?')}</h2>
@@ -158,10 +161,10 @@ async function api(path,body){const t=await A.auth.currentUser.getIdToken();
   const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+t},body:JSON.stringify(body)});
   let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.error||'Ralat '+r.status),{kod:j.kod});return j}
 // until the payment gateway is switched on: pay by hand, arranged on WhatsApp (an admin then activates the card in /admin)
-function bayarWA(slug,D,sen,galeri,tambah){
-  const en=LG==='en',j='RM'+(sen/100).toFixed(sen%100?2:0),t=(en?['Hi Titik Rintik, I would like to pay for this '+(tambah?'add-on.':'card.'),'Card: ','Design: ','Photo gallery: ','Yes','No','Total: ']:['Hai Titik Rintik, saya nak bayar untuk '+(tambah?'tambahan ini.':'kad ini.'),'Kad: ','Reka bentuk: ','Galeri gambar: ','Ya','Tidak','Jumlah: ']);
-  const m=[t[0],t[1]+location.host+'/'+slug,t[2]+tplName(D.tpl),t[3]+(galeri?t[4]:t[5]),t[6]+j].join('\n');
-  return `<div class="msg info" style="font-size:15px"><b>Satu langkah lagi: bayar melalui WhatsApp</b><br><span>Kad anda sudah disimpan. Tekan butang di bawah dan hantar mesej yang sudah siap ditulis; kami akan balas dengan cara bayaran. </span><span>${tambah?'Galeri dihidupkan':'Kad diaktifkan'} selepas bayaran disahkan, dalam masa 1 hari bekerja.</span>
+function bayarWA(slug,D,sen,galeri,tambah,suara){
+  const en=LG==='en',j='RM'+(sen/100).toFixed(sen%100?2:0),t=(en?['Hi Titik Rintik, I would like to pay for this '+(tambah?'add-on.':'card.'),'Card: ','Design: ','Photo gallery: ','Yes','No','Total: ','Voice wishes: ']:['Hai Titik Rintik, saya nak bayar untuk '+(tambah?'tambahan ini.':'kad ini.'),'Kad: ','Reka bentuk: ','Galeri gambar: ','Ya','Tidak','Jumlah: ','Ucapan suara: ']);
+  const m=[t[0],t[1]+location.host+'/'+slug,t[2]+tplName(D.tpl),t[3]+(galeri?t[4]:t[5]),t[7]+(suara||jenisTpl(D.tpl)!=='klasik'?t[4]:t[5]),t[6]+j].join('\n');
+  return `<div class="msg info" style="font-size:15px"><b>Satu langkah lagi: bayar melalui WhatsApp</b><br><span>Kad anda sudah disimpan. Tekan butang di bawah dan hantar mesej yang sudah siap ditulis; kami akan balas dengan cara bayaran. </span><span>${tambah==='suara'?'Ucapan suara dihidupkan':tambah?'Galeri dihidupkan':'Kad diaktifkan'} selepas bayaran disahkan, dalam masa 1 hari bekerja.</span>
     <div class="row" style="margin-top:12px"><a class="btn fill" id="pWA" target="_blank" rel="noopener" href="https://wa.me/601164431810?text=${encodeURIComponent(m)}"><span>Bayar melalui WhatsApp</span> · ${j}</a></div>
     <p class="small" style="margin:10px 0 0">Bayar hanya mengikut butiran yang diberi oleh nombor rasmi kami, +60 11-6443 1810.</p></div>`}
 function payBox(slug,w,D,msg,full){
@@ -169,7 +172,7 @@ function payBox(slug,w,D,msg,full){
   const q=new URLSearchParams(location.search);
   const tidyUrl=()=>history.replaceState(null,'','/akaun'+location.hash);
   if(w.status==='aktif'){
-    if(q.get('bayar')===slug&&!q.get('galeri')){tidyUrl();el.innerHTML=`<div class="msg ok"><b>Terima kasih! Kad anda kini aktif.</b> Resit telah dihantar ke e-mel anda. Kongsi link kad kepada tetamu melalui tab <b>Kongsi</b>.</div>`}
+    if(q.get('bayar')===slug&&!q.get('galeri')&&!q.get('suara')){tidyUrl();el.innerHTML=`<div class="msg ok"><b>Terima kasih! Kad anda kini aktif.</b> Resit telah dihantar ke e-mel anda. Kongsi link kad kepada tetamu melalui tab <b>Kongsi</b>.</div>`}
     return}
   if(w.status==='tamat'){el.innerHTML=`<div class="msg info">Tempoh kad ini telah tamat (4 bulan selepas tarikh majlis). Tetamu tidak lagi boleh membukanya.</div>`;return}
   // on the edit page a draft only shows a short note; payment has its own page
@@ -186,20 +189,22 @@ function payBox(slug,w,D,msg,full){
       <div class="row" style="flex-wrap:nowrap;margin-top:6px"><span class="muted small" style="white-space:nowrap;flex:none">${esc(location.host)}/</span><input id="pL" maxlength="40" placeholder="irfan-nadia"></div><div class="small" id="pLm" style="margin-top:6px"></div></label>`:''}
     <div class="row" style="align-items:baseline;gap:10px"><b id="pP" style="font:600 30px/1 'Cormorant Garamond',serif"></b><s class="muted" id="pS"></s><span class="small muted" id="pN"></span></div>
     ${w.galeri?'':`<label class="small galx" style="display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-weight:400;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fffaf0"><input type="checkbox" id="pG" style="width:auto;margin-top:3px" ${D.mahuGaleri?'checked':''}> <span><b style="color:var(--wine)">Tambah Galeri gambar tetamu (+RM10)</b> <button type="button" class="qbtn" id="pGi" aria-label="Macam mana galeri berfungsi">?</button><br>Tetamu tekan butang dalam kad atau imbas poster QR untuk berkongsi gambar majlis. Gambar terus keluar dalam galeri live, ada tayangan slaid untuk skrin besar, dan anda boleh muat turun semuanya.</span></label>`}
+    ${w.suara||k!=='klasik'?'':`<label class="small galx sTam" style="display:flex;gap:10px;align-items:flex-start;margin:10px 0 4px;font-weight:400;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fffaf0"><input type="checkbox" id="pU" style="width:auto;margin-top:3px" ${D.mahuSuara?'checked':''}> <span><b style="color:var(--wine)">Tambah ucapan suara (+RM10)</b><br>Tetamu rakam ucapan suara dalam kad. Anda dengar dulu, kemudian pilih mana yang ditunjuk.</span></label>`}
     <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin:14px 0 12px;font-weight:400"><input type="checkbox" id="pT" style="width:auto;margin-top:3px"> <span>Saya setuju dengan <a href="/terma" target="_blank" rel="noopener">Terma</a> dan <a href="/terma#refund" target="_blank" rel="noopener">Polisi refund</a>.</span></label>
     <div class="row"><button class="btn fill" id="pB" type="button">Bayar &amp; aktifkan</button></div>
     <div id="pM"></div></div>`;
   const $=id=>document.getElementById(id);
   const say=(t,c='bad')=>$('pM').innerHTML=t?`<div class="msg ${c}">${t}</div>`:'';
-  let lastH=null,GAL=1000,manual=false;const tunjukWA=()=>{manual=true;$('pB').hidden=true;$('pM').innerHTML=bayarWA(slug,D,lastH.sen+gal(),!!gal()||!!w.galeri)};
-  const gal=()=>$('pG')&&$('pG').checked?GAL:0;
-  const showP=h=>{lastH=h;$('pP').textContent=rm(h.sen+gal());$('pS').textContent=h.promo?rm(h.biasa+gal()):'';$('pN').textContent=h.sen===+w.hargaKhas?'Harga design khas':h.promo?'Harga pelancaran':'';if(manual)tunjukWA()};
+  let lastH=null,GAL=1000,SUA=1000,manual=false;const tunjukWA=()=>{manual=true;$('pB').hidden=true;$('pM').innerHTML=bayarWA(slug,D,lastH.sen+tam(),!!gal()||!!w.galeri,false,!!sua()||!!w.suara)};
+  const gal=()=>$('pG')&&$('pG').checked?GAL:0,sua=()=>$('pU')&&$('pU').checked&&document.body.classList.contains('suaraOK')?SUA:0,tam=()=>gal()+sua();
+  const showP=h=>{lastH=h;$('pP').textContent=rm(h.sen+tam());$('pS').textContent=h.promo?rm(h.biasa+tam()):'';$('pN').textContent=h.sen===+w.hargaKhas?'Harga design khas':h.promo?'Harga pelancaran':'';if(manual)tunjukWA()};
   if($('pG')){$('pG').onchange=()=>lastH&&showP(lastH);$('pGi').onclick=e=>{e.preventDefault();galeriInfo()}}
+  if($('pU'))$('pU').onchange=()=>lastH&&showP(lastH);
   let H=HARGA0;const kOf=jenisTpl;
   const khas=Math.round(+w.hargaKhas||0)>=100?{sen:Math.round(+w.hargaKhas),promo:false}:null;
   if(khas){showP(khas);$('pN').textContent='Harga design khas'}else{
   showP(H[k]);
-  fetch('/api/harga').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.klasik){H=j;if(j.galeri)GAL=j.galeri;showP(H[kOf(D.tpl)])}}).catch(()=>{});
+  fetch('/api/harga').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.klasik){H=j;if(j.galeri)GAL=j.galeri;if(j.suara)SUA=j.suara;showP(H[kOf(D.tpl)])}}).catch(()=>{});
   // the price follows the design picked in the form below (it is charged for the design that is saved)
   document.addEventListener('change',e=>{if(e.target.name==='tpl'&&$('pP'))showP(H[kOf(e.target.value)])})}
   const okLink=v=>validSlug(v)&&!isTmp(v);let cekN=0;
@@ -209,7 +214,7 @@ function payBox(slug,w,D,msg,full){
     m.innerHTML=ok?`<span style="color:#1b6b3a">✓ ${esc(location.host)}/${esc(v)} boleh digunakan</span>`:'<span style="color:#b3261e">Link ini sudah digunakan. Cuba link lain.</span>';return ok};
   if(tmp){let t;$('pL').value=slugify(((D.lelaki||{}).panggilan||'')+' '+((D.perempuan||{}).panggilan||''));
     $('pL').oninput=()=>{const c=slugify($('pL').value);if($('pL').value!==c&&!/-$/.test($('pL').value))$('pL').value=c;clearTimeout(t);t=setTimeout(cek,400)};cek()}
-  if(msg&&msg.manual){if($('pG'))$('pG').checked=msg.galeri;$('pT').checked=true;showP(lastH);tunjukWA()}else if(msg)say(msg);
+  if(msg&&msg.manual){if($('pG'))$('pG').checked=msg.galeri;if($('pU'))$('pU').checked=msg.suara;$('pT').checked=true;showP(lastH);tunjukWA()}else if(msg)say(msg);
   $('pB').onclick=async()=>{say('');
     if(!D.tarikh)return say('Sila isi <b>tarikh majlis</b> dalam butiran kad dahulu.');
     if(!$('pT').checked)return say('Sila tandakan persetujuan dengan Terma dan Polisi refund.');
@@ -220,8 +225,8 @@ function payBox(slug,w,D,msg,full){
       try{await pindah(slug,v,w);s=v;history.replaceState(null,'','/akaun#bayar/'+v)}
       catch(e){$('pB').disabled=false;$('pB').textContent='Bayar & aktifkan';return say(e.code==='permission-denied'?'Link ini sudah digunakan. Sila pilih link lain.':'Link tidak dapat disimpan ('+esc(e.code||e.message)+').')}}
     $('pB').disabled=true;$('pB').textContent='Membuka halaman bayaran…';
-    try{const j=await api('/api/bayar',{slug:s,galeri:!!($('pG')&&$('pG').checked)});location.href=j.url}
-    catch(e){if(e.kod==='manual'){if(s===slug)return tunjukWA();return payView(s,{manual:true,galeri:!!gal()})}
+    try{const j=await api('/api/bayar',{slug:s,galeri:!!($('pG')&&$('pG').checked),suara:!!sua()});location.href=j.url}
+    catch(e){if(e.kod==='manual'){if(s===slug)return tunjukWA();return payView(s,{manual:true,galeri:!!gal(),suara:!!sua()})}
       if(s!==slug)return payView(s,esc(e.message));$('pB').disabled=false;$('pB').textContent='Bayar & aktifkan';say(esc(e.message))}};
   if(q.get('batal')||q.get('gagal')){tidyUrl();say(q.get('batal')?'Pembayaran dibatalkan. Anda boleh cuba semula bila-bila masa.':'Pembayaran tidak berjaya. Tiada caj dibuat; sila cuba semula.','info')}
   if(q.get('bayar')===slug){
@@ -324,14 +329,18 @@ async function editForm(slug,D,setT,st){
     if(st!=='draf')return `<div class="full addon"><div class="row" style="justify-content:space-between"><b>📷 Galeri gambar tetamu · RM10</b><button type="button" class="qbtn" data-ginfo aria-label="Macam mana galeri berfungsi">?</button></div><p class="small muted" style="margin:6px 0 10px">Tetamu berkongsi gambar majlis dalam satu galeri live.</p><button type="button" class="btn sm fill" data-gtab>Tambah galeri</button></div>`;
     return `<div class="full addon${D.mahuGaleri?' on':''}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><label class="check" style="margin:0"><input type="checkbox" data-p="mahuGaleri" ${D.mahuGaleri?'checked':''}><b>📷 Galeri gambar tetamu (+RM10)</b></label><button type="button" class="qbtn" data-ginfo aria-label="Macam mana galeri berfungsi">?</button></div>
       <p class="small muted" style="margin:6px 0 0">Tetamu tekan butang <b>📷 Kongsi gambar majlis</b> dalam kad, atau imbas poster QR, untuk berkongsi gambar. Bila ditanda, butang itu keluar dalam pratonton dan harga dikemas kini.</p></div>`};
+  const suaraHTML=()=>{const K=window.__kad||{},n='<b>🎙️ Ucapan suara tetamu</b>',i=t=>`<p class="small muted" style="margin:6px 0 0">${t}</p>`;
+    if(jenisTpl(D.tpl)!=='klasik'||K.suara)return `<div class="full addon on">${n} <span class="badge aktif">${K.suara?'Aktif':'Termasuk'}</span>${i('Tetamu rakam ucapan dalam kad. Dengar dan pilih mana yang ditunjuk dalam tab <b>Ucapan</b>.')}</div>`;
+    if(st!=='draf')return `<div class="full addon sTam"><b>🎙️ Ucapan suara tetamu · RM10</b>${i('Tetamu rakam ucapan suara dalam kad. Anda dengar dulu, kemudian pilih mana yang ditunjuk.')}<button type="button" class="btn sm fill" data-utab style="margin-top:10px">Tambah ucapan suara</button></div>`;
+    return `<div class="full addon sTam${D.mahuSuara?' on':''}"><label class="check" style="margin:0"><input type="checkbox" data-p="mahuSuara" ${D.mahuSuara?'checked':''}><b>🎙️ Ucapan suara tetamu (+RM10)</b></label>${i('Tetamu rakam ucapan suara dalam kad. Anda dengar dulu, kemudian pilih mana yang ditunjuk.')}</div>`};
   const jawiF=[['perempuan','Nama Jawi pengantin perempuan'],['lelaki','Nama Jawi pengantin lelaki']].map(([k,l])=>F_(k+'.jawi',l,'jawi',{hint:'Nama panggilan, ditulis besar dalam kad. Isi kedua-duanya; jika kosong, nama Rumi dipaparkan.'}));
   const secs=()=>SECTIONS.filter(([t])=>t==='Geng dalam group'?window.__tplNow==='group':t!=='Gambar'||jenisTpl(window.__tplNow)==='klasik'&&!['batik','songket','garden'].includes(window.__tplNow)||['telefon','group'].includes(window.__tplNow)).map(s=>s[0]==='Gambar'&&window.__tplNow==='group'?['Gambar',[{media:'photo',label:'Gambar group',hint:'Gambar anda berdua, atau kucing anda! Jika tiada, sepasang kucing pengantin dipaparkan.',max:900,q:.78}]]:s[0]==='Gambar'&&window.__tplNow==='telefon'?['Gambar',[{media:'photo',label:'Gambar wallpaper',hint:'Gambar anda berdua, menegak. Contohnya gambar tunang. Jika tiada, wallpaper tema yang anda pilih dipaparkan.',max:1200,q:.78}]]:s[0]==='Pengantin'&&['batik','songket'].includes(window.__tplNow)&&D.agama!=='bukan'?[s[0],s[1].flatMap(f=>f.p==='perempuan.panggilan'?[f,...jawiF]:[f]),s[2]]:s[0]==='Gambar'&&window.__tplNow==='kereta'?['Gambar',['photo','photo2','photo3'].map((m,i)=>({media:m,label:'Gambar polaroid '+(i+1),hint:'Jika tiada, huruf awal nama pengantin dipaparkan.',max:700,q:.8}))]:s[0]==='Gambar'&&window.__tplNow==='melur'?['Gambar',[{...s[1][0],label:'Gambar pengantin',hint:'Terselit di sebelah kad tarikh. Jika tiada, corak bunga dipaparkan.'}],s[2]]:D.agama!=='bukan'?s:
     s[0]==='Doa dan muzik'?['Ucapan & harapan dan muzik',[F_('doa','Ucapan & harapan untuk pengantin','textarea',{full:1}),{lagu:1}],s[2]]:
     [s[0],s[1].filter(f=>f.p!=='hijrah'),s[2]]);
   const harga=async()=>{const el=document.getElementById('hrg');if(!el)return;const H=await hargaKini(),K=window.__kad||{};
-    const khas=Math.round(+K.hargaKhas||0)>=100?Math.round(+K.hargaKhas):0,asas=khas||H[jenisTpl(D.tpl)].sen,g=D.mahuGaleri?H.galeri:0;
-    el.innerHTML=`Harga: <b>${rm(asas)}</b>${khas?' (design khas)':''}${g?` + Galeri <b>${rm(g)}</b> = <b class="tot">${rm(asas+g)}</b>`:''}`};
-  const draw=()=>{if(window.__tplNow==='group'&&!Array.isArray(D.geng))D.geng=gengAsal(D.bahasa==='en',D.agama==='bukan');pane.innerHTML=secs().map(([t,fs,open])=>`<details class="sec" data-t="${t}" ${open?'open':''}><summary>${t}</summary><div class="in grid">${fs.map(f=>f.rep?`<div class="full rep" data-rep="${f.rep}">${repHTML(f)}</div>`:f.lagu?laguHTML():f.tambahan?tambahanHTML():f.media?mediaHTML(f):fieldHTML(f,get(D,f.p),`data-p="${f.p}"`)).join('')}</div></details>`).join('')+
+    const khas=Math.round(+K.hargaKhas||0)>=100?Math.round(+K.hargaKhas):0,asas=khas||H[jenisTpl(D.tpl)].sen,g=D.mahuGaleri?H.galeri:0,u=D.mahuSuara&&jenisTpl(D.tpl)==='klasik'&&document.body.classList.contains('suaraOK')?H.suara:0;
+    el.innerHTML=`Harga: <b>${rm(asas)}</b>${khas?' (design khas)':''}${g?` + Galeri <b>${rm(g)}</b>`:''}${u?` + Ucapan suara <b>${rm(u)}</b>`:''}${g+u?` = <b class="tot">${rm(asas+g+u)}</b>`:''}`};
+  const draw=()=>{if(window.__tplNow==='group'&&!Array.isArray(D.geng))D.geng=gengAsal(D.bahasa==='en',D.agama==='bukan');pane.innerHTML=secs().map(([t,fs,open])=>`<details class="sec" data-t="${t}" ${open?'open':''}><summary>${t}</summary><div class="in grid">${fs.map(f=>f.rep?`<div class="full rep" data-rep="${f.rep}">${repHTML(f)}</div>`:f.lagu?laguHTML():f.tambahan?tambahanHTML()+suaraHTML():f.media?mediaHTML(f):fieldHTML(f,get(D,f.p),`data-p="${f.p}"`)).join('')}</div></details>`).join('')+
     `${st==='draf'?'<div class="hrg" id="hrg"></div>':''}<div class="save"><span class="small muted" id="sv"></span><a class="btn pvl" href="/${esc(slug)}" target="_blank" rel="noopener">Pratonton ↗</a><button class="btn${st==='draf'?'':' fill'}" id="saveB" type="button">Simpan</button>${st==='draf'?`<button class="btn fill" id="nextB" type="button">Seterusnya: Bayar →</button>`:''}</div><div id="sM"></div>`;
     bind()};
   const openNow=()=>Object.fromEntries([...pane.querySelectorAll('details.sec')].map(d=>[d.dataset.t,d.open]));
@@ -370,6 +379,8 @@ async function editForm(slug,D,setT,st){
     pane.querySelectorAll('[data-ginfo]').forEach(b=>b.onclick=galeriInfo);
     pane.querySelectorAll('[data-gtab]').forEach(b=>b.onclick=()=>{const t=document.querySelector('.tabs [data-t=galeri]');if(t){t.click();scrollTo({top:0,behavior:'smooth'})}});
     const g=pane.querySelector('[data-p="mahuGaleri"]');if(g)g.addEventListener('change',()=>{g.closest('.addon').classList.toggle('on',g.checked);harga()});
+    const u=pane.querySelector('[data-p="mahuSuara"]');if(u)u.addEventListener('change',()=>{u.closest('.addon').classList.toggle('on',u.checked);harga()});
+    pane.querySelectorAll('[data-utab]').forEach(b=>b.onclick=()=>{const t=document.querySelector('.tabs [data-t=ucapan]');if(t){t.click();scrollTo({top:0,behavior:'smooth'})}});
     harga();
     document.getElementById('saveB').onclick=save;
     const nx=document.getElementById('nextB');if(nx)nx.onclick=async()=>{if(await window.__simpan())location.hash='bayar/'+slug}}
@@ -443,12 +454,51 @@ function rsvpTab(slug){
 }
 
 // ---------- wishes (with remove)
-function wishTab(slug){
-  const pane=document.getElementById('pane');pane.innerHTML='<p class="muted">Memuatkan ucapan…</p>';
+function wishTab(slug,D,w){
+  const luar=document.getElementById('pane');luar.innerHTML='<div id="sP"></div><div id="uP"></div>';suaraBox(slug,D,w);
+  const pane=document.getElementById('uP');pane.innerHTML='<p class="muted">Memuatkan ucapan…</p>';
   unsub.push(F.onSnapshot(F.query(F.collection(F.db,'weddings',slug,'wishes'),F.orderBy('at','desc')),s=>{
     pane.innerHTML=s.empty?'<div class="box muted">Belum ada ucapan.</div>':`<p class="muted small">${s.size} ucapan. Anda boleh membuang ucapan yang tidak sesuai.</p><div class="cards">${s.docs.map(d=>{const w=d.data();return `<div class="cardi"><div style="flex:1"><b>${esc(w.name)}</b><p style="margin:4px 0 0;white-space:pre-wrap">${esc(w.msg)}</p></div><button class="btn sm danger" data-x="${d.id}">Buang</button></div>`}).join('')}</div>`;
     pane.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{if(confirm('Buang ucapan ini?'))try{await F.deleteDoc(F.doc(F.db,'weddings',slug,'wishes',b.dataset.x))}catch(e){alert('Tidak dapat dibuang.')}})},
     e=>pane.innerHTML=`<div class="msg bad">Ucapan tidak dapat dimuatkan (${esc(e.code)}).</div>`));
+}
+
+// voice wishes: private until the couple shows them in the card
+async function suaraBox(slug,D,w){
+  const box=document.getElementById('sP'),q=new URLSearchParams(location.search),tpl=D.tpl||'klasik';
+  if(jenisTpl(tpl)==='klasik'&&!w.suara){
+    const p='<p class="muted small" style="margin:6px 0 0">Tetamu rakam ucapan suara dalam kad. Anda dengar dulu, kemudian pilih mana yang ditunjuk.</p>';
+    if(w.status!=='aktif')return;
+    box.innerHTML=`<div class="box sTam"><h2>Ucapan suara</h2>${p}<div class="row" style="margin-top:12px"><b style="font:600 26px/1 'Cormorant Garamond',serif">RM10</b><button class="btn fill" id="uB" type="button">Tambah ucapan suara</button></div><div id="uM"></div></div>`;
+    const b=document.getElementById('uB'),say=(t,c='bad')=>{const m=document.getElementById('uM');if(m)m.innerHTML=t?`<div class="msg ${c}">${t}</div>`:''};
+    if(q.get('suara')&&q.get('bayar')===slug){b.disabled=true;say('Mengesahkan bayaran anda…','info');
+      (async()=>{for(let i=0;i<6;i++){try{const j=await api('/api/semak',{slug,suara:1});if(j.aktif){history.replaceState(null,'','/akaun?suara=1#kad/'+slug);return manage(slug)}}catch(e){}await new Promise(r=>setTimeout(r,3000))}
+        history.replaceState(null,'','/akaun'+location.hash);b.disabled=false;say('Bayaran belum dapat disahkan. Jika anda sudah membayar, ucapan suara akan aktif dalam beberapa minit; muat semula halaman ini nanti.','info')})()}
+    b.onclick=async()=>{say('');b.disabled=true;b.textContent='Membuka halaman bayaran…';
+      try{const j=await api('/api/bayar',{slug,tambah:'suara'});location.href=j.url}catch(e){b.disabled=false;b.textContent='Tambah ucapan suara';if(e.kod==='manual'){b.hidden=true;document.getElementById('uM').innerHTML=bayarWA(slug,D,(await hargaKini()).suara,!!w.galeri,'suara',true)}else say(esc(e.message))}};
+    return}
+  const baru=q.get('suara');if(baru)history.replaceState(null,'','/akaun'+location.hash);
+  const [S,B]=await Promise.all([import('/js/suara.js'),import('/js/suara-bentuk.js')]);if(!box.isConnected)return;
+  box.innerHTML=`<style>${B.GAYA}.su{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.su .sr{padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit}.su .sr>span{display:block;border-radius:12px;overflow:hidden}.su .sr small{display:block;margin-top:4px}.su .sr:focus-visible{outline:3px solid #5b7fc4;outline-offset:3px;border-radius:12px}</style>
+    <div class="box"><h2>Ucapan suara</h2>${baru?'<div class="msg ok"><b>Ucapan suara sudah aktif.</b></div>':''}<p class="muted small" style="margin:6px 0 12px">Hanya anda boleh dengar suara baru. Hidupkan <b>Tunjuk dalam kad</b> untuk suara yang tetamu lain boleh dengar.</p><div id="sL"></div><p class="small" id="sE" role="status" style="color:#b3261e"></p></div>`;
+  const L=document.getElementById('sL'),say=t=>document.getElementById('sE').textContent=t,blob={},data={},url=async id=>{if(!blob[id]){const x=await F.getDoc(F.doc(F.db,'weddings',slug,'suara',id,'fail','a')),j=data[id].jenis;blob[id]=URL.createObjectURL(new Blob([x.data().data.toUint8Array()],{type:/^audio\/(mp4|webm|ogg)$/.test(j)?j:'audio/mp4'}))}return blob[id]};
+  let ada='?';unsub.push(()=>{S.berhenti();Object.values(blob).forEach(u=>URL.revokeObjectURL(u))});
+  unsub.push(F.onSnapshot(F.collection(F.db,'weddings',slug,'suara'),s=>{
+    const a=s.docs.map(d=>({id:d.id,...d.data({serverTimestamps:'estimate'})})).sort((x,y)=>(y.at&&y.at.toMillis?y.at.toMillis():0)-(x.at&&x.at.toMillis?x.at.toMillis():0));a.forEach(x=>data[x.id]=x);
+    const ids=a.map(x=>x.id).join();
+    if(ids===ada){a.forEach(x=>{const c=L.querySelector(`[data-tj="${x.id}"]`);if(c)c.checked=!!x.tunjuk});return}
+    ada=ids;S.berhenti();
+    L.innerHTML=a.length?a.map(x=>`<div class="su"><button type="button" class="sr" data-m="${esc(x.id)}" aria-label="Dengar suara ${esc(x.name)}"><span style="--sa:${B.AKSEN[tpl]||'#7a1230'};${B.alas(tpl)}">${B.lukis(tpl,B.bersih(x.puncak))}</span><small class="muted">▶ ${S.masa(Math.min(20,Math.max(1,+x.saat||1)))}</small></button>
+      <div><b>${esc(x.name)}</b><label class="check" style="margin:8px 0"><input type="checkbox" data-tj="${esc(x.id)}" ${x.tunjuk?'checked':''}><span>Tunjuk dalam kad</span></label><div class="row"><button type="button" class="btn sm" data-sv="${esc(x.id)}">Simpan</button><button type="button" class="btn sm danger" data-pd="${esc(x.id)}">Buang</button></div></div></div>`).join(''):'<p class="muted">Belum ada suara. Bila tetamu hantar, suara mereka keluar di sini.</p>';
+    L.querySelectorAll('.sr').forEach(e=>B.maju(e,null))},
+    e=>{L.innerHTML='<p class="muted">Ucapan suara belum dibuka. Cuba lagi nanti.</p>'}));
+  L.onclick=async e=>{const b=e.target.closest('button');if(!b)return;say('');
+    const {m,sv,pd}=b.dataset;
+    if(m){if(!b.classList.contains('main'))S.berhenti();S.sedia();const gagal=()=>say('Suara ini tidak dapat dimainkan. Cuba Simpan.');
+      try{const u=await url(m);if(S.main(u,Math.min(20,Math.max(1,+data[m].saat||1)),{onTick:t=>B.maju(b,t),onHabis(){b.classList.remove('main');B.maju(b,null)},onGagal:gagal}))b.classList.add('main')}catch(x){gagal()}}
+    if(sv)try{const l=document.createElement('a');l.href=await url(sv);l.download=`suara-${slugify(data[sv].name)||'tetamu'}.${S.fail(data[sv].jenis)}`;document.body.append(l);l.click();l.remove()}catch(x){say('Suara tidak dapat disimpan. Cuba lagi.')}
+    if(pd&&confirm('Buang suara ini? Ia tidak boleh dikembalikan.'))try{S.berhenti();const r=F.doc(F.db,'weddings',slug,'suara',pd),t=F.writeBatch(F.db);t.delete(F.doc(r,'fail','a'));t.delete(r);await t.commit()}catch(x){say('Suara tidak dapat dibuang. Cuba lagi.')}};
+  L.onchange=async e=>{const c=e.target,id=c.dataset.tj;if(!id)return;say('');try{await F.updateDoc(F.doc(F.db,'weddings',slug,'suara',id),{tunjuk:c.checked})}catch(x){c.checked=!c.checked;say('Tidak dapat disimpan. Cuba lagi.')}};
 }
 
 // ---------- gift list: who reserved what

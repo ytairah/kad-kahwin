@@ -1,4 +1,4 @@
-// POST /api/jual {slug, sen, galeri} with an admin's ID token: a customer paid by hand (bank transfer or QR,
+// POST /api/jual {slug, sen, galeri, suara} with an admin's ID token: a customer paid by hand (bank transfer or QR,
 // arranged on WhatsApp). {uji: true} only sends a test message to the owner's Telegram.
 // {percuma: true, slug, link, galeri} gives a card away: a draft gets its link if it has none yet, goes live, and is
 // recorded at RM0. It does not use up a launch slot.
@@ -31,13 +31,13 @@ export async function POST(request) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test((x.d || {}).tarikh || '')) return 'Tarikh majlis belum diisi. Minta dia isi dulu.';
       if (pindah && (await tx.get(kRef)).exists) return 'Link ini sudah digunakan. Pilih link lain.';
       const media = pindah ? (await tx.get(dRef.collection('media'))).docs : [];
-      const now = FieldValue.serverTimestamp(), baru = { status: 'aktif', updatedAt: now, ...(b.galeri || x.galeri ? { galeri: true } : {}) };
+      const now = FieldValue.serverTimestamp(), baru = { status: 'aktif', updatedAt: now, ...(b.galeri || x.galeri ? { galeri: true } : {}), ...(b.suara || x.suara ? { suara: true } : {}) };
       if (pindah) {
         tx.set(kRef, { ...x, ...baru, dari: slug });
         media.forEach(m => { tx.set(kRef.collection('media').doc(m.id), m.data()); tx.delete(m.ref); });
         tx.delete(dRef);
       } else tx.update(dRef, baru);
-      tx.set(db.collection('orders').doc('percuma-' + link), { slug: link, uid: x.uid, email: x.email || '', tpl: (x.d || {}).tpl || 'klasik', sen: 0, galeri: !!b.galeri, tambah: false,
+      tx.set(db.collection('orders').doc('percuma-' + link), { slug: link, uid: x.uid, email: x.email || '', tpl: (x.d || {}).tpl || 'klasik', sen: 0, galeri: !!b.galeri, suara: !!b.suara, tambah: false,
         cara: 'percuma', oleh: u.uid, status: 'percuma', test: false, createdAt: now });
       return '';
     });
@@ -50,8 +50,8 @@ export async function POST(request) {
     if (!w.exists) return 'Kad tidak dijumpai.';
     if (w.data().status !== 'draf') return 'Kad ini sudah aktif.';
     const galeri = !!b.galeri || !!w.data().galeri, now = FieldValue.serverTimestamp();
-    tx.update(wRef, { status: 'aktif', updatedAt: now, ...(galeri ? { galeri: true } : {}) });
-    tx.set(oRef, { slug, uid: w.data().uid, email: w.data().email || '', tpl: (w.data().d || {}).tpl || 'klasik', sen, galeri: !!b.galeri, tambah: false,
+    tx.update(wRef, { status: 'aktif', updatedAt: now, ...(galeri ? { galeri: true } : {}), ...(b.suara || w.data().suara ? { suara: true } : {}) });
+    tx.set(oRef, { slug, uid: w.data().uid, email: w.data().email || '', tpl: (w.data().d || {}).tpl || 'klasik', sen, galeri: !!b.galeri, suara: !!b.suara, tambah: false,
       cara: 'manual', oleh: u.uid, status: 'paid', test: false, createdAt: now, paidAt: now });
     tx.set(db.collection('meta').doc('kedai'), { dibayar: FieldValue.increment(1) }, { merge: true });
     return '';
