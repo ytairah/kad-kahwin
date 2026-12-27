@@ -70,7 +70,7 @@ export const PIRING_DEF=[
 export const songFor=(lagu,tpl,demo)=>MUSIC[demo||!lagu||lagu==='its-you'?LAGU_TPL[tpl]:lagu]||MUSIC[LAGU_TPL[tpl]]||['',''];
 // the designs a customer can choose; a card with no tpl is Klasik
 // designs not offered to new customers for now; cards already made with them keep working
-export const SOROK=['surat'];
+export const SOROK=['surat','group'];
 export const TEMPLATES=[
   ['klasik','Klasik','Sampul berlilin dan kad berenda, gaya tradisional.'],
   ['piring','Piring Hitam','Jemputan dalam bentuk piring hitam: setiap trek satu bahagian majlis.'],

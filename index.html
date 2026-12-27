@@ -411,7 +411,7 @@ const T=[
  {k:'telefon',n:'Telefon Pengantin',c:'#E9B3C8',cat:['interactive','music'],b:['new'],p:[59,79],
   en:"A guest's screen turns into the couple's own phone. They swipe to unlock, and every app is one part of the day.",ms:'Skrin tetamu bertukar jadi telefon pengantin. Leret untuk buka, dan setiap app satu bahagian majlis.',
   tags:{en:['5 wallpapers','Apps','Or your own photo'],ms:['5 wallpaper','App','Atau gambar sendiri']}},
- {k:'group',n:'Group Chat',c:'#2f5d3a',cat:['interactive','music'],b:['new'],p:[59,79],
+ {k:'group',sorok:1,n:'Group Chat',c:'#2f5d3a',cat:['interactive','music'],b:['new'],p:[59,79],
   en:'Guests are added to the family group chat. They tap to ask, and the couple reply with the date, the map and the dress code.',ms:'Tetamu ditambah ke dalam group chat keluarga. Tekan untuk tanya, pengantin balas dengan tarikh, peta dan kod pakaian.',
   tags:{en:['Family chat','Cat stickers','Your own gang'],ms:['Chat keluarga','Sticker kucing','Geng sendiri']}},
  {k:'arcade',n:'Arcade Love Game',c:'#4fa8e0',cat:['interactive','music'],b:['new'],p:[59,79],
@@ -468,8 +468,8 @@ if(!reduce){const live=new Set();
 $('cmp').innerHTML=(()=>{const J=[
   ['classic','songket','melur',29,49,L('Classic','Klasik'),L('A beautiful card that opens like a real one.','Kad cantik yang terbuka macam kad betul.'),
    [L('Guests open it, then scroll and read','Tetamu buka, skrol dan baca'),L('Elegant and traditional','Elegan dan tradisional'),L('Easy for every age','Senang untuk semua umur')],L('See 6 Classic designs','Tengok 6 kad Klasik')],
-  ['interactive','taman','group',59,79,L('Interactive','Interaktif'),L('A little story your guests play a part in.','Cerita kecil, dan tetamu jadi sebahagian darinya.'),
-   [L('Guests tap, play and join in','Tetamu tekan, main dan ikut serta'),L('Walk a garden, join a group chat, play a game','Jalan dalam taman, masuk group chat, main game'),L('Fun, and a little different','Seronok, dan lain dari yang lain')],L('See 8 Interactive designs','Tengok 8 kad Interaktif')]];
+  ['interactive','taman','taip',59,79,L('Interactive','Interaktif'),L('A little story your guests play a part in.','Cerita kecil, dan tetamu jadi sebahagian darinya.'),
+   [L('Guests tap, play and join in','Tetamu tekan, main dan ikut serta'),L('Walk a garden, type a letter, play a game','Jalan dalam taman, taip surat, main game'),L('Fun, and a little different','Seronok, dan lain dari yang lain')],L('See 7 Interactive designs','Tengok 7 kad Interaktif')]];
   const f=k=>`<img src="/img/tpl/${k}-1.webp?v=8" alt="" width="390" height="780" loading="lazy">`;
   return J.map(([c,a,b,p,q,n,d,li,t])=>`<div class="jn ${c}"><div class="jg" aria-hidden="true">${f(b)}${f(a)}</div><h3>${n}</h3><span class="price"><b>RM${p}</b><s>RM${q}</s></span><p>${d}</p><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn line" href="#designs" data-c="${c}">${t}</a></div>`).join('')+
   `<div class="jd"><b>${L('Both come with','Dua-dua dapat')}</b><span>${L('RSVP & guest list · live wishes · Waze & Google Maps · music · countdown · money gift QR · Malay & English · online until 4 months after','RSVP & senarai tetamu · ucapan tetamu · Waze & Google Maps · muzik · kiraan detik · QR duit hadiah · BM & English · aktif hingga 4 bulan selepas majlis')}</span></div>`})();
