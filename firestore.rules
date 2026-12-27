@@ -7,7 +7,11 @@ service cloud.firestore {
     function card(slug) { return get(/databases/$(database)/documents/weddings/$(slug)).data; }
     function isOwner(slug) { return signedIn() && card(slug).uid == request.auth.uid; }
     // voice wishes: included with the interactive designs, an add-on for the classic ones
-    function adaSuara(slug) { return card(slug).get('suara', false) == true || card(slug).d.get('tpl', 'klasik') in ['piring', 'jalan', 'surat', 'bonceng', 'taip', 'taman', 'telefon', 'group', 'arcade']; }
+    function adaSuara(slug) { return card(slug).get('suara', false) == true || interaktif(card(slug).d); }
+    // the interactive designs cost more
+    function interaktif(d) { return d.get('tpl', 'klasik') in ['piring', 'jalan', 'surat', 'bonceng', 'taip', 'taman', 'telefon', 'group', 'arcade']; }
+    // a picture is stored as text that starts like a picture (the pages check the rest before showing it)
+    function gambar(m, k) { return !(k in m) || (m[k] is string && (m[k] == '' || (m[k].size() > 22 && m[k].size() < 1000000 && m[k][0:22].matches('^data:image/(jpeg|png|webp);base.*')))); }
     function isLive(slug) { return card(slug).status == 'aktif'; }
 
     // Admin list: added by hand in the Firebase console (document id = admin's UID)
@@ -16,18 +20,29 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // A customer's email, kept apart because anyone with a card's link can read that card's document
+    match /pelanggan/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email'])
+        && request.resource.data.email == request.auth.token.email;
+      allow delete: if isAdmin();
+    }
+
     // One document per wedding card; the id is the card's link, e.g. irfan-nadia
     match /weddings/{slug} {
       // a link nobody has taken can be checked (it reads as empty)
-      allow read: if resource == null
+      allow get: if resource == null
         || resource.data.status == 'aktif'
         || (signedIn() && resource.data.uid == request.auth.uid)
         || isAdmin();
+      // nobody can list other people's cards
+      allow list: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
       // a customer creates a draft; only an admin can make it live
       allow create: if signedIn()
         && slug.matches('^[a-z0-9][a-z0-9-]{2,39}$')
         && !(slug in ['akaun', 'admin', 'kad', 'contoh', 'index', 'api', 'assets', 'js', 'muzik', 'borang', 'daftar', 'login', 'garden', 'songket', 'piring', 'jalan', 'surat', 'tiket', 'bonceng', 'taip', 'taman', 'melur', 'kereta', 'batik', 'telefon', 'group', 'arcade', 'jodoh', 'emboss', 'terma', 'soalan-lazim', 'hubungi', 'info', 'refund', 'privasi', 'galeri', 'g'])
-        && request.resource.data.keys().hasOnly(['uid', 'email', 'status', 'd', 'createdAt', 'updatedAt', 'dari', 'hargaKhas'])
+        && request.resource.data.keys().hasOnly(['uid', 'status', 'd', 'createdAt', 'updatedAt', 'dari', 'hargaKhas'])
         && request.resource.data.uid == request.auth.uid
         // moving a draft to its chosen link: a custom price may only come from the customer's own draft
         && (!('hargaKhas' in request.resource.data)
@@ -39,6 +54,7 @@ service cloud.firestore {
       allow update: if isAdmin()
         || (signedIn() && resource.data.uid == request.auth.uid
           && request.resource.data.keys().hasOnly(['uid', 'email', 'status', 'd', 'createdAt', 'updatedAt', 'hargaKhas', 'dari', 'galeri', 'suara'])
+          && request.resource.data.get('email', '') == resource.data.get('email', '')
           && request.resource.data.get('hargaKhas', 0) == resource.data.get('hargaKhas', 0)
           // the guest gallery is switched on only by payment (server) or an admin
           && request.resource.data.get('galeri', false) == resource.data.get('galeri', false)
@@ -46,6 +62,8 @@ service cloud.firestore {
           && request.resource.data.uid == resource.data.uid
           && request.resource.data.status == resource.data.status
           && request.resource.data.d is map
+          // a live card bought at the classic price stays a classic design
+          && (resource.data.status == 'draf' || interaktif(resource.data.d) || !interaktif(request.resource.data.d))
           // the colour theme is fixed once the card is paid and live
           && (resource.data.status == 'draf' || request.resource.data.d.get('tema', 1) == resource.data.d.get('tema', 1)));
       // a temporary draft (draf-…) is removed when it moves to its chosen link
@@ -55,8 +73,12 @@ service cloud.firestore {
       // couple photo and QR image (kept apart so the main document stays small)
       match /media/{m} {
         allow read: if isLive(slug) || isOwner(slug) || isAdmin();
-        allow write: if isOwner(slug) || isAdmin()
-          || (signedIn() && getAfter(/databases/$(database)/documents/weddings/$(slug)).data.uid == request.auth.uid);
+        allow create, update: if (isOwner(slug) || isAdmin()
+            || (signedIn() && getAfter(/databases/$(database)/documents/weddings/$(slug)).data.uid == request.auth.uid))
+          && request.resource.data.keys().hasOnly(['photo', 'photo2', 'photo3', 'qr'])
+          && gambar(request.resource.data, 'photo') && gambar(request.resource.data, 'photo2')
+          && gambar(request.resource.data, 'photo3') && gambar(request.resource.data, 'qr');
+        allow delete: if isOwner(slug) || isAdmin();
       }
 
       // guest wishes: anyone can post on a live card; the couple can remove one
@@ -99,7 +121,7 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['url', 'pid', 'nama', 'w', 'h', 'at'])
           && request.resource.data.url is string
           && request.resource.data.url.size() < 300
-          && request.resource.data.url.matches('^https://res[.]cloudinary[.]com/[a-z0-9_-]+/image/upload/.*')
+          && request.resource.data.url.matches('^https://res[.]cloudinary[.]com/[a-z0-9_-]+/image/upload/[A-Za-z0-9_/.-]+$')
           && request.resource.data.pid is string
           && request.resource.data.pid.matches('^tr/g/' + slug + '/[A-Za-z0-9_-]+$')
           && request.resource.data.nama is string

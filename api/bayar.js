@@ -66,7 +66,7 @@ export async function POST(request) {
     return json({ error: 'Halaman pembayaran tidak dapat dibuka. Sila cuba lagi.' }, 502);
   }
   await db.collection('orders').doc(p.id).set({
-    slug, uid: u.uid, email: u.email || '', tpl, nama, sen: jumlah, promo: !tambah && h.promo, galeri, suara, tambah,
+    slug, uid: u.uid, email: u.email || '', tpl, nama, sen: jumlah, khas: khas >= 100, promo: !tambah && h.promo, galeri, suara, tambah,
     status: 'created', test: !!p.is_test, createdAt: FieldValue.serverTimestamp(),
   });
   return json({ url: p.checkout_url });

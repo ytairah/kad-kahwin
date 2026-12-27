@@ -387,7 +387,7 @@ form .btn{width:100%}
 
 <div id="gSheet" hidden role="dialog" aria-modal="true" aria-labelledby="gsT"><div class="pan"><button class="x" id="gsX" type="button" aria-label="Tutup">×</button><div id="gsB"></div></div></div>
 <script type="module">
-import {firestore,authLib,DEMO,demoNama,MUSIC,songFor,laguSendiri,esc,toDate,waNum,pecahNama,bukanMuslim,UMUM_T} from '/js/lib.js';
+import {tapisMedia,firestore,authLib,DEMO,demoNama,MUSIC,songFor,laguSendiri,esc,toDate,waNum,pecahNama,bukanMuslim,UMUM_T} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
 import {drafMode} from '/js/draf.js';
@@ -732,7 +732,7 @@ async function loadCard(){
  let w=null,denied=false;try{w=await get()}catch(e){denied=true}
  if(denied){const A=await authLib();const user=await new Promise(r=>{const u=A.onAuthStateChanged(A.auth,x=>{u();r(x)})});if(user){try{w=await get()}catch(e){}}if(!w)return {blocked:true}}
  if(!w)return null;
- let media={};try{const m=await F.getDoc(F.doc(F.db,'weddings',slug,'media','main'));if(m.exists())media=m.data()}catch(e){}
+ let media={};try{const m=await F.getDoc(F.doc(F.db,'weddings',slug,'media','main'));if(m.exists())media=tapisMedia(m.data())}catch(e){}
  return {d:w.d,media,status:w.status,galeri:!!w.galeri,suara:!!w.suara}}
 
 let daysLeft=0;
@@ -766,7 +766,7 @@ function render(D,media){
  setupGifts(D);
  const sl=D.salam&&D.salam.on;
  if(sl){$('bank').innerHTML=`<b>${esc(D.salam.bank)}<br>${esc(D.salam.akaun)}</b>${esc(D.salam.nama)}`;
-  if(media.qr)$('qrBox').innerHTML=`<img src="${media.qr}" alt="QR" style="width:100%;height:100%;object-fit:contain">`;else if(demo)fakeQR();else $('qrBox').hidden=true;
+  if(media.qr)$('qrBox').innerHTML=`<img src="${esc(media.qr)}" alt="QR" style="width:100%;height:100%;object-fit:contain">`;else if(demo)fakeQR();else $('qrBox').hidden=true;
   $('qrNote').hidden=!demo;const acc=String(D.salam.akaun||'').replace(/\s/g,'');
   $('copyacc').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(acc);b.textContent=T.disalin+' ✓'}catch(err){b.textContent=acc}setTimeout(()=>b.textContent=T.salin,2500)}}else $('sSalam').hidden=true;
  if((D.faq||[]).length)$('faq').innerHTML=D.faq.map(f=>`<details><summary>${esc(f.s)}</summary><p>${esc(f.j)}</p></details>`).join('');else $('sFaq').hidden=true;

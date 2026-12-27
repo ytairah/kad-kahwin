@@ -93,6 +93,8 @@ export const jenisTpl=k=>!k||k==='klasik'||k==='melur'||k==='kereta'||k==='batik
 export const tplName=k=>(TEMPLATES.find(t=>t[0]===k)||TEMPLATES[0])[1];
 export const ICONS={people:'Tetamu',ring:'Cincin',crown:'Mahkota',cam:'Kamera',heart:'Hati',food:'Hidangan',pray:'Doa',music:'Muzik',gift:'Hadiah',car:'Kereta'};
 
+// pictures come from the database as text: keep only real picture data, so nothing else can reach the page
+export const tapisMedia=m=>{const o={};for(const[k,v]of Object.entries(m||{}))if(typeof v==='string'&&/^data:(image\/(jpeg|png|webp|gif)|audio\/[a-z0-9.+-]+);base64,[A-Za-z0-9+/=]+$/.test(v))o[k]=v;return o};
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const slugify=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/&/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
 export const validSlug=s=>/^[a-z0-9][a-z0-9-]{2,39}$/.test(s)&&!RESERVED.includes(s);

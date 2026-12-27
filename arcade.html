@@ -114,7 +114,7 @@ details{border-top:.3rem dotted var(--r);text-align:left}details:first-child{bor
 </template>
 
 <script type="module">
-import {firestore,authLib,DEMO,demoNama,MUSIC,laguSendiri,esc,toDate,waNum,pecahNama,bukanMuslim,UMUM_T} from '/js/lib.js';
+import {tapisMedia,firestore,authLib,DEMO,demoNama,MUSIC,laguSendiri,esc,toDate,waNum,pecahNama,bukanMuslim,UMUM_T} from '/js/lib.js';
 import {temaNo} from '/js/tema.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
 import {drafMode} from '/js/draf.js';
@@ -395,7 +395,7 @@ async function loadCard(){
  let w=null,denied=false;try{w=await get()}catch(e){denied=true}
  if(denied){const A=await authLib();const user=await new Promise(r=>{const u=A.onAuthStateChanged(A.auth,x=>{u();r(x)})});if(user){try{w=await get()}catch(e){}}if(!w)return {blocked:true}}
  if(!w)return null;
- let media={};try{const m=await F.getDoc(F.doc(F.db,'weddings',slug,'media','main'));if(m.exists())media=m.data()}catch(e){}
+ let media={};try{const m=await F.getDoc(F.doc(F.db,'weddings',slug,'media','main'));if(m.exists())media=tapisMedia(m.data())}catch(e){}
  return {d:w.d,media,status:w.status,galeri:!!w.galeri,suara:!!w.suara}}
 const adaHadiah=D=>!!(D.hadiah&&D.hadiah.on&&(D.hadiah.item||[]).some(x=>x.nama));
 // two guests wearing the colour picked, whatever shades the theme itself allows

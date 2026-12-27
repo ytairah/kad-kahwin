@@ -25,7 +25,7 @@
 <script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('tr-lang');document.documentElement.lang=l==='ms'?'ms':'en';document.querySelector('#app p').textContent=l==='ms'?'Memuatkan…':'Loading…'}catch(e){}</script>
 
 <script type="module">
-import {firestore,DEMO,BLANK,MUSIC,LAGU_TPL,PIRING_DEF,ICONS,TEMPLATES,SOROK,tplName,jenisTpl,esc,slugify,validSlug,tarikhPanjang,masa,DOA_UMUM,DOA_UMUM_EN,tukarBahasa,gengAsal} from '/js/lib.js';
+import {tapisMedia,firestore,DEMO,BLANK,MUSIC,LAGU_TPL,PIRING_DEF,ICONS,TEMPLATES,SOROK,tplName,jenisTpl,esc,slugify,validSlug,tarikhPanjang,masa,DOA_UMUM,DOA_UMUM_EN,tukarBahasa,gengAsal} from '/js/lib.js';
 import {withAuth,LG} from '/js/auth.js';
 {const q=new URLSearchParams(location.search);if(q.get('baru')==='1'){q.delete('baru');history.replaceState(null,'','/akaun?'+q+(location.hash||'#baru'))}}
 import {TEMA,temaNo} from '/js/tema.js';
@@ -37,7 +37,7 @@ let USER=null,A=null,unsub=[];
 const clean=()=>{unsub.forEach(f=>f());unsub=[]};
 const STATUS={draf:'Draf',aktif:'Aktif',tamat:'Tamat'};
 const demoUrl=k=>k==='klasik'?'/contoh':'/contoh?tpl='+k;
-const tplHTML=(sel,attr='')=>`<div class="tplp" role="radiogroup" aria-label="Reka bentuk">${TEMPLATES.filter(t=>!SOROK.includes(t[0])||t[0]===sel).map(([k,n,s])=>`<label class="tpl"><input type="radio" name="tpl" value="${k}" ${attr} ${k===sel?'checked':''}><b>${esc(n)}</b><span>${esc(s)}</span><a href="${demoUrl(k)}" target="_blank" rel="noopener">Lihat demo ↗</a></label>`).join('')}</div>`;
+const tplHTML=(sel,attr='')=>`<div class="tplp" role="radiogroup" aria-label="Reka bentuk">${TEMPLATES.filter(t=>(!SOROK.includes(t[0])||t[0]===sel)&&!(window.__temaLock&&jenisTpl(window.__tplAsal)==='klasik'&&jenisTpl(t[0])!=='klasik')).map(([k,n,s])=>`<label class="tpl"><input type="radio" name="tpl" value="${k}" ${attr} ${k===sel?'checked':''}><b>${esc(n)}</b><span>${esc(s)}</span><a href="${demoUrl(k)}" target="_blank" rel="noopener">Lihat demo ↗</a></label>`).join('')}</div>`;
 const temaHTML=(k,val,attr,locked=window.__temaLock)=>{const n=temaNo(k,val);return `<label>Warna tema<span class="hint">${locked?'Warna dikunci selepas kad aktif.':'Pilih satu warna. Boleh ditukar selagi kad masih draf; selepas bayar dan aktif, warna tidak boleh ditukar.'}</span></label>
   <div class="temap" role="radiogroup" aria-label="Warna tema">${(TEMA[k]||[]).map((t,i)=>t.x&&i+1!==n?'':`<label class="tema"><input type="radio" name="tema" value="${i+1}" ${attr} ${i+1===n?'checked':''} ${locked?'disabled':''}><i style="background:${t.c}"></i><span>${esc(t.n)}</span></label>`).join('')}</div>`};
 const pickedTpl=()=>{const q=new URLSearchParams(location.search).get('tpl');return TEMPLATES.some(t=>t[0]===q&&!SOROK.includes(q))?q:'klasik'};
@@ -46,6 +46,7 @@ A=await withAuth(app,u=>{USER=u;clean();
   if(!u){who.innerHTML='';return}
   who.innerHTML=`<span>${esc(u.email||u.displayName||'')}</span><button id="out">${LG==='en'?'Sign out':'Log keluar'}</button>`;
   document.getElementById('out').onclick=()=>A.signOut(A.auth);
+  if(u.email)F.setDoc(F.doc(F.db,'pelanggan',u.uid),{email:u.email}).catch(()=>{}); // private: only the customer and the admin can read it
   route()},(()=>{ // someone who just picked a design sees that design, and that paying comes later
   const en=LG==='en',biasa=en?{title:'My Account',lead:'Sign in to create and manage your wedding invitations.'}:{title:'Akaun Saya',lead:'Log masuk untuk membina dan mengurus kad jemputan anda.'};
   if(location.hash!=='#baru')return biasa;
@@ -82,7 +83,7 @@ async function newDraft(){
     else{id='draf-'+Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('');
       const d=BLANK();d.lelaki={panggilan:'Irfan',penuh:'Irfan bin Zulkifli',bin:''};d.perempuan={panggilan:'Nadia',penuh:'Nadia binti Hakim',bin:''};
       d.hashtag='#IrfanNadiaSelamanya';d.tpl=tpl;d.tema=tema;d.baru=true;tukarBahasa(d,LG==='en');
-      await F.setDoc(F.doc(F.db,'weddings',id),{uid:USER.uid,email:USER.email||'',status:'draf',d,createdAt:F.serverTimestamp(),updatedAt:F.serverTimestamp()})}
+      await F.setDoc(F.doc(F.db,'weddings',id),{uid:USER.uid,status:'draf',d,createdAt:F.serverTimestamp(),updatedAt:F.serverTimestamp()})}
     history.replaceState(null,'','/akaun#kad/'+id);route()}
   catch(e){app.innerHTML=`<p><a href="#">← Kad Saya</a></p><div class="msg bad">Kad tidak dapat dibuat (${esc(e.code||e.message)}). Sila cuba lagi.</div>`}
 }
@@ -146,10 +147,10 @@ async function payView(slug,msg){
 async function pindah(from,to,w){
   const b=F.writeBatch(F.db),mOld=F.doc(F.db,'weddings',from,'media','main');
   const m=await F.getDoc(mOld).catch(()=>null);
-  const data={uid:w.uid,email:w.email||'',status:'draf',d:w.d,createdAt:w.createdAt||F.serverTimestamp(),updatedAt:F.serverTimestamp(),dari:from};
+  const data={uid:w.uid,status:'draf',d:w.d,createdAt:w.createdAt||F.serverTimestamp(),updatedAt:F.serverTimestamp(),dari:from};
   if(w.hargaKhas)data.hargaKhas=w.hargaKhas;
   b.set(F.doc(F.db,'weddings',to),data);
-  if(m&&m.exists()){b.set(F.doc(F.db,'weddings',to,'media','main'),m.data());b.delete(mOld)}
+  if(m&&m.exists()){b.set(F.doc(F.db,'weddings',to,'media','main'),tapisMedia(m.data()));b.delete(mOld)}
   b.delete(F.doc(F.db,'weddings',from));await b.commit()}
 // Is a link free? A missing card can be read (it is empty); someone else's draft cannot
 async function linkBebas(s){try{return !(await F.getDoc(F.doc(F.db,'weddings',s))).exists()}catch(e){return false}}
@@ -283,15 +284,15 @@ const fieldHTML=(f,val,attr)=>{const id='f'+Math.random().toString(36).slice(2,8
 async function editForm(slug,D,setT,st){
   const locked=st&&st!=='draf';
   const mref=F.doc(F.db,'weddings',slug,'media','main');
-  let media={};try{const m=await F.getDoc(mref);if(m.exists())media=m.data()}catch(e){}
+  let media={};try{const m=await F.getDoc(mref);if(m.exists())media=tapisMedia(m.data())}catch(e){}
   const pane=preview(D,()=>media);
   // one full-name field now: an older card's separate bin part joins the name
   ['lelaki','perempuan'].forEach(k=>{const p=D[k];if(p&&p.bin){let n=String(p.penuh||'').trim();const bapa=p.bin.replace(/^\S+\s+/,'');if(bapa&&n.endsWith(' '+bapa))n=n.slice(0,-bapa.length).trim();p.penuh=`${n} ${p.bin}`.trim();p.bin=''}});
   // a draft from before cards had a language follows the site's; a live card stays as its guests know it
   let bahasaBaru=false;if(!D.bahasa){if(locked)D.bahasa='ms';else{tukarBahasa(D,LG==='en');bahasaBaru=true}}
-  let dirty=false,mediaDirty=false;window.__tplNow=D.tpl||'klasik';window.__temaLock=locked;
+  let dirty=false,mediaDirty=false;window.__tplNow=window.__tplAsal=D.tpl||'klasik';window.__temaLock=locked;
   const repHTML=r=>{const arr=get(D,r.rep)||[];return (r.nota?`<p class="small muted" style="margin:0 0 12px">${r.nota}</p>`:'')+arr.map((it,i)=>`<div class="it"><div class="row">${r.fields.map(f=>fieldHTML(f,it[f.p],`data-r="${r.rep}" data-i="${i}" data-k="${f.p}"`)).join('')}<button type="button" class="btn sm danger x" data-del="${r.rep}" data-i="${i}" aria-label="Buang">✕</button></div></div>`).join('')+(arr.length<(r.max||12)?`<div><button type="button" class="btn sm ghost" data-add="${r.rep}">${esc(r.add)}</button></div>`:'')};
-  const mediaHTML=m=>`<div class="full"><label>${esc(m.label)}<span class="hint">${esc(m.hint)}</span></label><div class="row" style="margin-top:8px">${media[m.media]?`<img class="thumb" src="${media[m.media]}" alt="">`:'<div class="thumb" style="display:grid;place-items:center;color:var(--mute);font-size:12px">Tiada</div>'}<div style="display:grid;gap:8px"><input type="file" accept="image/*" data-media="${m.media}" data-max="${m.max}" data-q="${m.q}">${media[m.media]?`<button type="button" class="btn sm danger" data-mdel="${m.media}">Buang gambar</button>`:''}</div></div></div>`;
+  const mediaHTML=m=>`<div class="full"><label>${esc(m.label)}<span class="hint">${esc(m.hint)}</span></label><div class="row" style="margin-top:8px">${media[m.media]?`<img class="thumb" src="${esc(media[m.media])}" alt="">`:'<div class="thumb" style="display:grid;place-items:center;color:var(--mute);font-size:12px">Tiada</div>'}<div style="display:grid;gap:8px"><input type="file" accept="image/*" data-media="${m.media}" data-max="${m.max}" data-q="${m.q}">${media[m.media]?`<button type="button" class="btn sm danger" data-mdel="${m.media}">Buang gambar</button>`:''}</div></div></div>`;
   // songs: one of the couple's own (any design) or three records (Piring); the built-in list stays as a fallback
   const laguHint='MP3 atau M4A, maksimum 10MB. Gunakan lagu yang anda ada hak atau kebenaran untuk guna.';
   // the couple confirms their right to the song before any upload; the date is kept with the card

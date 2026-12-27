@@ -2,6 +2,7 @@
 import { initializeApp, cert, getApps } from 'firebase-admin/app';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 import crypto from 'node:crypto';
+import { jenis } from './harga.js';
 
 const CHIP = process.env.CHIP_API_BASE || 'https://gate.chip-in.asia/api/v1';
 
@@ -109,6 +110,9 @@ export async function aktifkan(p, origin) {
     tx.update(oRef, { status: 'paid', paidAt: FieldValue.serverTimestamp(), test: !!p.is_test });
     const kemas = { updatedAt: FieldValue.serverTimestamp() };
     if (!od.tambah && w.exists && w.data().status === 'draf') kemas.status = 'aktif';
+    // paid for a classic design, then changed the draft to an interactive one before paying: it goes live as the one paid for
+    const tplKini = w.exists && (w.data().d || {}).tpl;
+    if (kemas.status && !od.khas && jenis(tplKini) !== 'klasik' && jenis(od.tpl) === 'klasik') kemas['d.tpl'] = od.tpl || 'klasik';
     if (od.galeri) kemas.galeri = true;
     if (od.suara) kemas.suara = true;
     if (w.exists && (kemas.status || kemas.galeri || kemas.suara)) tx.update(wRef, kemas);

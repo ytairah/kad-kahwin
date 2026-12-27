@@ -158,7 +158,7 @@ section[data-k=kira]>div{width:29.6rem;position:relative;z-index:2}.kiri>.kr{mar
 
 <script type="module">
 import {tulis} from '/js/tulis.js?v=3';
-import {firestore,authLib,DEMO,demoNama,songFor,laguSendiri,esc,toDate,waNum,pecahNama,bukanMuslim,UMUM_T} from '/js/lib.js';
+import {tapisMedia,firestore,authLib,DEMO,demoNama,songFor,laguSendiri,esc,toDate,waNum,pecahNama,bukanMuslim,UMUM_T} from '/js/lib.js';
 import {temaNo} from '/js/tema.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
@@ -318,7 +318,7 @@ async function loadCard(){
  let w=null,denied=false;try{w=await get()}catch(e){denied=true}
  if(denied){const A=await authLib();const user=await new Promise(r=>{const u=A.onAuthStateChanged(A.auth,x=>{u();r(x)})});if(user){try{w=await get()}catch(e){}}if(!w)return {blocked:true}}
  if(!w)return null;
- let media={};try{const m=await F.getDoc(F.doc(F.db,'weddings',slug,'media','main'));if(m.exists())media=m.data()}catch(e){}
+ let media={};try{const m=await F.getDoc(F.doc(F.db,'weddings',slug,'media','main'));if(m.exists())media=tapisMedia(m.data())}catch(e){}
  return {d:w.d,media,status:w.status,galeri:!!w.galeri,suara:!!w.suara}}
 
 

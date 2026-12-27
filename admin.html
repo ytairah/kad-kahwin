@@ -87,8 +87,9 @@ function list(){
     try{const t=await A.auth.currentUser.getIdToken(),x=await fetch('/api/jual',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+t},body:'{"uji":true}'}),j=await x.json().catch(()=>({}));
       m.innerHTML=j.ok?'<div class="msg ok">Dah hantar. Tengok Telegram kau.</div>':`<div class="msg bad">${esc(j.error||S[j.sebab]||'Ralat: '+(j.sebab||x.status))}</div>`}
     catch(err){m.innerHTML=`<div class="msg bad">${esc(err.message)}</div>`}b.disabled=false};
-  let rows=[];
-  stop=F.onSnapshot(F.query(F.collection(F.db,'weddings'),F.orderBy('updatedAt','desc')),s=>{rows=s.docs.map(d=>({id:d.id,...d.data()}));draw()},e=>document.getElementById('ls').innerHTML=`<div class="msg bad">Tidak dapat dimuatkan (${esc(e.code)}).</div>`);
+  let rows=[],emel={};
+  const muatEmel=async()=>{try{(await F.getDocs(F.collection(F.db,'pelanggan'))).forEach(x=>emel[x.id]=x.data().email);rows.forEach(r=>r.email=emel[r.uid]||r.email);draw()}catch(e){}};muatEmel();
+  stop=F.onSnapshot(F.query(F.collection(F.db,'weddings'),F.orderBy('updatedAt','desc')),s=>{rows=s.docs.map(d=>{const x=d.data();return{id:d.id,...x,email:emel[x.uid]||x.email}});if(rows.some(r=>!r.email&&!(r.uid in emel))){rows.forEach(r=>{if(!(r.uid in emel))emel[r.uid]=''});muatEmel()}draw()},e=>document.getElementById('ls').innerHTML=`<div class="msg bad">Tidak dapat dimuatkan (${esc(e.code)}).</div>`);
   document.getElementById('fl').onchange=draw;document.getElementById('q').oninput=draw;
   function draw(){const fl=document.getElementById('fl').value,q=document.getElementById('q').value.toLowerCase().trim();
     const c=k=>rows.filter(r=>r.status===k).length;

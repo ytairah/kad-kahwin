@@ -30,6 +30,7 @@ export async function POST(request) {
       if (x.status !== 'draf') return 'Kad ini sudah aktif.';
       if (!/^\d{4}-\d{2}-\d{2}$/.test((x.d || {}).tarikh || '')) return 'Tarikh majlis belum diisi. Minta dia isi dulu.';
       if (pindah && (await tx.get(kRef)).exists) return 'Link ini sudah digunakan. Pilih link lain.';
+      const e = await tx.get(db.collection('pelanggan').doc(x.uid)), email = (e.exists && e.data().email) || x.email || '';
       const media = pindah ? (await tx.get(dRef.collection('media'))).docs : [];
       const now = FieldValue.serverTimestamp(), baru = { status: 'aktif', updatedAt: now, ...(b.galeri || x.galeri ? { galeri: true } : {}), ...(b.suara || x.suara ? { suara: true } : {}) };
       if (pindah) {
@@ -37,7 +38,7 @@ export async function POST(request) {
         media.forEach(m => { tx.set(kRef.collection('media').doc(m.id), m.data()); tx.delete(m.ref); });
         tx.delete(dRef);
       } else tx.update(dRef, baru);
-      tx.set(db.collection('orders').doc('percuma-' + link), { slug: link, uid: x.uid, email: x.email || '', tpl: (x.d || {}).tpl || 'klasik', sen: 0, galeri: !!b.galeri, suara: !!b.suara, tambah: false,
+      tx.set(db.collection('orders').doc('percuma-' + link), { slug: link, uid: x.uid, email, tpl: (x.d || {}).tpl || 'klasik', sen: 0, galeri: !!b.galeri, suara: !!b.suara, tambah: false,
         cara: 'percuma', oleh: u.uid, status: 'percuma', test: false, createdAt: now });
       return '';
     });
@@ -49,9 +50,10 @@ export async function POST(request) {
     const w = await tx.get(wRef);
     if (!w.exists) return 'Kad tidak dijumpai.';
     if (w.data().status !== 'draf') return 'Kad ini sudah aktif.';
+    const e = await tx.get(db.collection('pelanggan').doc(w.data().uid)), email = (e.exists && e.data().email) || w.data().email || '';
     const galeri = !!b.galeri || !!w.data().galeri, now = FieldValue.serverTimestamp();
     tx.update(wRef, { status: 'aktif', updatedAt: now, ...(galeri ? { galeri: true } : {}), ...(b.suara || w.data().suara ? { suara: true } : {}) });
-    tx.set(oRef, { slug, uid: w.data().uid, email: w.data().email || '', tpl: (w.data().d || {}).tpl || 'klasik', sen, galeri: !!b.galeri, suara: !!b.suara, tambah: false,
+    tx.set(oRef, { slug, uid: w.data().uid, email, tpl: (w.data().d || {}).tpl || 'klasik', sen, galeri: !!b.galeri, suara: !!b.suara, tambah: false,
       cara: 'manual', oleh: u.uid, status: 'paid', test: false, createdAt: now, paidAt: now });
     tx.set(db.collection('meta').doc('kedai'), { dibayar: FieldValue.increment(1) }, { merge: true });
     return '';

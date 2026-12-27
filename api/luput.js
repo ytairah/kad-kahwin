@@ -31,5 +31,16 @@ export async function GET(request) {
     const g = await d.ref.collection('suara').get();
     for (let i = 0; i < g.docs.length; i += 200) { const b = db.batch(); g.docs.slice(i, i + 200).forEach(x => { b.delete(x.ref.collection('fail').doc('a')); b.delete(x.ref); }); await b.commit(); }
   }
-  return json({ tamat: tamat.map(d => d.id) });
+  // emails once sat in the card's own document, which guests can read: move any that are left to the private list
+  const lama = (await db.collection('weddings').get()).docs.filter(d => d.data().email != null);
+  for (let i = 0; i < lama.length; i += 200) {
+    const b = db.batch();
+    lama.slice(i, i + 200).forEach(d => {
+      const x = d.data();
+      if (x.uid && x.email) b.set(db.collection('pelanggan').doc(x.uid), { email: x.email }, { merge: true });
+      b.update(d.ref, { email: FieldValue.delete() });
+    });
+    await b.commit();
+  }
+  return json({ tamat: tamat.length, emel: lama.length });
 }

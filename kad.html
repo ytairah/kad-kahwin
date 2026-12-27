@@ -472,7 +472,7 @@ form .btn{width:100%}
 
 <script type="module">
 import {warnakan,temaNo,TEMA} from '/js/tema.js';
-import {firestore,authLib,DEMO,demoNama,songFor,laguSendiri,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum,pecahNama,bukanMuslim} from '/js/lib.js';
+import {tapisMedia,firestore,authLib,DEMO,demoNama,songFor,laguSendiri,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum,pecahNama,bukanMuslim} from '/js/lib.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
 import {drafMode} from '/js/draf.js';
@@ -534,7 +534,7 @@ async function loadCard(){
     if(!w)return {blocked:true};
   }
   if(!w)return null;
-  let media={};try{const m=await F.getDoc(F.doc(F.db,'weddings',slug,'media','main'));if(m.exists())media=m.data()}catch(e){}
+  let media={};try{const m=await F.getDoc(F.doc(F.db,'weddings',slug,'media','main'));if(m.exists())media=tapisMedia(m.data())}catch(e){}
   return {d:w.d,media,status:w.status,galeri:!!w.galeri,suara:!!w.suara};
 }
 
@@ -583,7 +583,7 @@ function render(D,media){
   $('rNote').textContent=D.rsvp&&D.rsvp.akhir?tx('Sila maklumkan kehadiran sebelum ','Please reply by ')+tRingkas(D.rsvp.akhir):tx('Sila maklumkan kehadiran anda','Please let us know if you can come');
   const mx=Math.min(10,Math.max(1,+(D.rsvp&&D.rsvp.maks)||5));$('rx').innerHTML=Array.from({length:mx},(_,i)=>`<option${i===Math.min(1,mx-1)?' selected':''}>${i+1}</option>`).join('');
   if(D.salam&&D.salam.on){$('bank').innerHTML=`<b>${esc(D.salam.bank)}<br>${esc(D.salam.akaun)}</b>${esc(D.salam.nama)}`;
-    if(media.qr)$('qrBox').innerHTML=`<img src="${media.qr}" alt="${tx('Kod QR salam kaut','Money gift QR code')}" style="width:100%;height:100%;object-fit:contain;display:block">`;
+    if(media.qr)$('qrBox').innerHTML=`<img src="${esc(media.qr)}" alt="${tx('Kod QR salam kaut','Money gift QR code')}" style="width:100%;height:100%;object-fit:contain;display:block">`;
     else if(demo)fakeQR();else $('qrBox').hidden=true;
     $('qrNote').hidden=!demo;
     const acc=String(D.salam.akaun||'').replace(/\s/g,'');
