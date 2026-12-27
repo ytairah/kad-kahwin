@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Suara ikut tema · contoh</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#6a1729">
+<link rel="icon" href="/brand/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alice&family=Bellefair&family=Bodoni+Moda:wght@600&family=Caprasimo&family=Cormorant+Garamond:wght@600&family=DM+Serif+Display&family=Elsie+Swash+Caps&family=Fraunces:wght@700&family=Italiana&family=Marcellus&family=Mea+Culpa&family=Pinyon+Script&family=Press+Start+2P&family=Special+Elite&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html{background:#fbf6ee;-webkit-text-size-adjust:100%}
+body{color:#3d2a2e;font:400 17px/1.45 Alice,Georgia,serif;-webkit-tap-highlight-color:transparent;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+header{text-align:center;padding:34px 24px 22px;text-wrap:balance}h1{font:400 38px/1.1 "Elsie Swash Caps",serif;color:#6a1729;margin-bottom:8px}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(168px,44vw),1fr));gap:10px;max-width:1080px;margin:auto;padding:0 12px}
+.t{font:inherit;border:0;border-radius:18px;padding:20px 12px 14px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0}
+.t b{display:block;font-weight:400;font-size:21px;line-height:1.15;min-height:26px;overflow-wrap:anywhere}
+.k{transition:opacity .15s}
+:focus-visible{outline:3px solid #5b7fc4;outline-offset:3px}
+#bar{position:fixed;z-index:5;left:50%;translate:-50% 0;bottom:calc(16px + env(safe-area-inset-bottom));width:min(360px,calc(100vw - 32px));text-align:center}
+#st{display:inline-block;background:#fffaf2;color:#6a1729;border-radius:14px;padding:4px 14px;margin-bottom:8px;box-shadow:0 3px 12px #3d2a2e33}#st:empty{display:none}
+#b{width:100%;min-height:56px;border:0;border-radius:28px;background:#6a1729;color:#fffaf2;font:inherit;font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 20px #3d2a2e55}#b svg{width:22px;height:22px}
+</style>
+</head>
+<body>
+<header><h1>Suara ikut tema</h1><p>Rakam sekali. Semua kad bergerak ikut suara kau.</p></header>
+<main id="g"></main>
+<div id="bar"><span id="st" role="status"></span><button id="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V22"/></svg><span id="bt">Rakam suara</span></button></div>
+<script type="module">
+import {rakam,boleh,main,berhenti,KELOPAK} from '/js/suara.js';
+import {lukis,gerak,maju,GAYA} from '/js/suara-bentuk.js';
+document.head.insertAdjacentHTML('beforeend',`<style>${GAYA}</style>`);
+const $=i=>document.getElementById(i);
+const T=[['klasik','Klasik','#4a68a3','#fff',"\'Pinyon Script\'",30],['melur','Melur','#8fa8cf','#1c2f55','Bellefair',25],['kereta','Kereta Pengantin','#dfe6d6','#3f4a35',"\'Mea Culpa\'",29],['batik','Batik','#0f5a58','#fbeacb',"\'Cormorant Garamond\'",25],['songket','Songket','#6e1730','#f0cd74','Marcellus',22],['garden','Klasik Garden','#fdf3e2','#7d2140',"\'Elsie Swash Caps\'",22],['arcade','Arcade','#6ec3f0','#241a3a',"\'Press Start 2P\'",13],['group','Group Chat','#e9ecd4','#23502f','Caprasimo',20],['jalan','Jalan','#e2f1ea','#2d2a45',"\'DM Serif Display\'",22],['taman','Secret Garden','#e9e2cc','#5c2036',"\'Pinyon Script\'",29],['taip','Typewriter','#f0b98a','#4a0f20',"\'Special Elite\'",20],['piring','Piring Hitam','#f8ecc0','#241c10',"\'Bodoni Moda\'",21],['bonceng','Bonceng','#bfe3f2','#2d2a45','Fraunces',21],['telefon','Telefon Pengantin','#f7e4ed','#43304f','Italiana',22]];
+let P=[.15,.45,.9,.6,.3,.75,1,.5,.2,.4,.85,.65,.95,.35,.55,.2],klip=null,rk=null,sibuk=false;
+$('g').innerHTML=T.map(([k,n,b,c,h,z])=>`<button class="t" data-k="${k}" style="background:${b};color:${c}" aria-label="Dengar suara dalam ${n}">${lukis(k,P)}<b style="font-family:${h};font-size:${z}px">${n}</b></button>`).join('');
+const E=[...document.querySelectorAll('.t')].map(el=>({el,k:el.dataset.k,s:el.querySelector('.sb')}));E.forEach(e=>maju(e.el,null));
+const nampak=e=>{const r=e.el.getBoundingClientRect();return r.bottom>-40&&r.top<innerHeight+40};
+const semua=p=>E.forEach(e=>gerak(e.s,e.k,p));
+$('g').onclick=ev=>{const el=ev.target.closest('.t');if(!el||rk||sibuk)return;if(!klip){$('st').textContent='Rakam dulu, lepas tu tekan mana-mana kad';return}
+ $('st').textContent='';if(!el.classList.contains('main'))berhenti();if(main(klip.url,klip.saat,{onTick:t=>maju(el,t),onHabis(){el.classList.remove('main');maju(el,null)}}))el.classList.add('main')};
+const siap=async j=>{const h=await j.catch(()=>null);rk=null;$('bt').textContent='Rakam semula';if(!h||h.saat<1||!h.blob.size){semua(P);$('st').textContent='Pendek sangat, cuba lagi';return}
+ if(klip)URL.revokeObjectURL(klip.url);P=h.puncak;klip={...h,url:URL.createObjectURL(h.blob)};semua(P);$('st').textContent='Tekan mana-mana kad untuk dengar'};
+$('b').onclick=async()=>{if(rk)return siap(rk.henti());if(sibuk)return;sibuk=true;berhenti();$('st').textContent='Benarkan mikrofon…';
+ const p=Array(KELOPAK).fill(0);let i=0;
+ try{if(!boleh())throw 0;rk=await rakam({onTick({baki,kuat}){i++;for(let j=0;j<KELOPAK;j++)p[j]=Math.max(p[j]*.9,kuat*(.55+.45*Math.sin(i*.35+j*2.1)));E.forEach((e,n)=>(n+i)%2&&nampak(e)&&gerak(e.s,e.k,p));$('st').textContent=`${Math.ceil(baki)} saat lagi`},onTamat:siap});$('bt').textContent='Siap'}
+ catch(e){semua(P);$('st').textContent='Tak dapat guna mikrofon. Buka dalam Chrome atau Safari dan benarkan mikrofon.'}sibuk=false};
+</script>
+</body>
+</html>
