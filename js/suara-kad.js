@@ -19,7 +19,7 @@ const terang=c=>{const m=(c.match(/[\d.]+/g)||[0,0,0]).map(Number);return(.299*m
 
 export async function suaraKad(c,slug,en){
   const wf=document.getElementById('wf'),d=c&&c.d;if(!wf||!d||document.getElementById('trsuara'))return;
-  const k=document.body.dataset.tpl||(d.tpl&&BENTUK[d.tpl]?d.tpl:'klasik'),T=KATA[en?'en':'ms'],tema=+d.tema||0,demo=slug==='contoh'&&c.status==='aktif',aktif=c.status==='aktif';
+  const k=document.body.dataset.tpl||(d.tpl&&BENTUK[d.tpl]?d.tpl:'klasik'),T=k==='cincin'&&!en?Object.fromEntries(Object.entries(KATA.ms).map(([a,v])=>[a,typeof v==='string'?v.replace(/pengantin/g,'pasangan').replace(/Pengantin/g,'Pasangan'):v])):KATA[en?'en':'ms'],tema=+d.tema||0,demo=slug==='contoh'&&c.status==='aktif',aktif=c.status==='aktif';
   if(!BENTUK[k]||!(c.suara||jenisTpl(k)==='interaktif'||demo||(!aktif&&d.mahuSuara)))return;
   let F=null,S=[];
   if(aktif&&!demo){try{F=await firestore();const q=await F.getDocs(F.query(F.collection(F.db,'weddings',slug,'suara'),F.where('tunjuk','==',true)));

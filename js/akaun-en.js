@@ -179,6 +179,8 @@ const D={
   'Gambar pengantin':'Photo of the couple','Terselit di sebelah kad tarikh. Jika tiada, corak bunga dipaparkan.':'Tucked beside the date card. Without one, the flower pattern is shown.',
   'Kereta pengantin lalu atas kad, reben mengikut skrol tetamu. Boleh letak gambar anda dalam polaroid.':'The wedding car drives over the card, and a ribbon follows your guests as they scroll. Your own photos can go in the polaroids.',
   'Bunga batik terbuka dari tengah, kemudian nama pengantin keluar perlahan dalam tulisan Jawi.':'Batik flowers part from the middle, then your names appear slowly in Jawi script.',
+  'Tetamu tolong sarungkan cincin, kemudian jemputan terbuka dengan kelopak gugur. Khas untuk majlis pertunangan.':'Guests slide the ring on, then the invitation opens in falling petals. Made for engagements.',
+  'Majlis Pertunangan':'Engagement Ceremony',
   'Tetamu tarik jumbai, kain songket terbuka, dan torak menenun nama pengantin dengan benang emas.':'Guests pull the tassel, the songket opens, and a shuttle weaves your names in gold thread.',
   'Tetamu masuk ke taman orkid dan melur. Bunga berkembang dan daun bergerak sepanjang kad dibaca.':'Guests step into a garden of orchids and jasmine. Flowers bloom and leaves sway as they read.',
   'Sampul berlapik bunga dengan cop lilin. Nama pengantin ditulis perlahan di depan mata tetamu.':'A flower-lined envelope with a wax seal. The couple\'s names are written slowly before your guests\' eyes.',

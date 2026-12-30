@@ -25,6 +25,8 @@ const SAMPLE_WISHES=[
 const fakeTs=t=>({toMillis:()=>t,toDate:()=>new Date(t),seconds:Math.floor(t/1000),nanoseconds:0});
 let demoW=null,demoL=[];
 const demoWishes=()=>{if(!demoW){const now=Date.now();demoW=SAMPLE_WISHES.map(([name,msg,h])=>({name,msg:msg.replace(/\{L\}/g,DEMO_NAMA[0]).replace(/\{P\}/g,DEMO_NAMA[1]),at:fakeTs(now-h*3600e3)}))}return demoW};
+// a design with its own sample wishes (an engagement is not a wedding)
+export const ucapanContoh=(l,a,b)=>{const now=Date.now();demoW=l.map(([name,msg,h])=>({name,msg:msg.replace(/\{L\}/g,a).replace(/\{P\}/g,b),at:fakeTs(now-h*3600e3)}))};
 const isDemoCol=c=>!!(c&&c.__demo);
 export const firestore=async()=>{const [a,fs]=await Promise.all([app(),import(G+'firebase-firestore.js')]);
   return {db:fs.getFirestore(a),...fs,
@@ -40,9 +42,9 @@ export const authLib=async()=>{const [a,au]=await Promise.all([app(),import(G+'f
 export const BRAND='Titik Rintik Creation';
 // every visit to a demo starts fresh: forget any RSVP or gift a visitor made there before
 {const seg=decodeURIComponent(location.pathname.split('/')[1]||'').replace(/\.html$/,'').toLowerCase();
- if(['','index','kad','contoh','garden','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','group','arcade','jodoh','emboss'].includes(seg))
+ if(['','index','kad','contoh','garden','songket','piring','jalan','cincin','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','group','arcade','jodoh','emboss'].includes(seg))
   try{['kr','kr:contoh','kh:contoh'].forEach(k=>localStorage.removeItem(k))}catch(e){}}
-export const RESERVED=['akaun','game','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login','garden','songket','piring','jalan','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','group','arcade','jodoh','emboss','terma','soalan-lazim','hubungi','info','refund','privasi','galeri','g'];
+export const RESERVED=['akaun','game','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login','garden','songket','piring','jalan','cincin','surat','tiket','bonceng','taip','taman','melur','kereta','batik','telefon','group','arcade','jodoh','emboss','terma','soalan-lazim','hubungi','info','refund','privasi','galeri','g'];
 // Background music offered in the form: key → [name, file]. Add a song only with a licence that covers this business and keep the proof.
 //   wedding: "Wedding - Wedding Trailer Music" by HitsLab, Pixabay Content License, 23 Dec 2026
 //            https://pixabay.com/music/wedding-wedding-wedding-trailer-music-269139/
@@ -52,9 +54,9 @@ export const RESERVED=['akaun','game','admin','kad','contoh','index','api','asse
 //            https://pixabay.com/music/scotland-flute-meadow-breeze-melody-578506/
 //   ukulele: "Ukulele Summer Music" by Tunetank, Pixabay Content License, 23 Dec 2026
 //            https://pixabay.com/music/indie-pop-ukulele-summer-music-348484/
-export const MUSIC={'wedding':['Wedding (HitsLab)','/muzik/wedding.mp3'],'crystal':['Crystal Caverns (Vadim)','/muzik/crystal.mp3'],'flute':['Meadow Breeze (Alex Morgan)','/muzik/flute.mp3'],'ukulele':['Ukulele Summer (Tunetank)','/muzik/ukulele.mp3'],'tiada':['Tiada muzik','']};
+export const MUSIC={'wedding':['Wedding (HitsLab)','/muzik/wedding.mp3'],'crystal':['Crystal Caverns (Vadim)','/muzik/crystal.mp3'],'flute':['Meadow Breeze (Alex Morgan)','/muzik/flute.mp3'],'ukulele':['Ukulele Summer (Tunetank)','/muzik/ukulele.mp3'],'piano':['With You (Harumachi)','/muzik/with-you.mp3'],'tiada':['Tiada muzik','']};
 // the song a design plays when the couple has not picked one; a design not listed here is silent
-export const LAGU_TPL={klasik:'wedding',melur:'wedding',kereta:'wedding',taip:'wedding',group:'wedding',telefon:'wedding',taman:'crystal',batik:'flute',songket:'flute',garden:'flute',jalan:'ukulele',bonceng:'ukulele'};
+export const LAGU_TPL={cincin:'piano',klasik:'wedding',melur:'wedding',kereta:'wedding',taip:'wedding',group:'wedding',telefon:'wedding',taman:'crystal',batik:'flute',songket:'flute',garden:'flute',jalan:'ukulele',bonceng:'ukulele'};
 // a template's own song: the demo always plays it; a card keeps the song its owner chose, unless that is still the form's default
 // A song the couple uploaded (Cloudinary only), as [name, url]; null when there is none
 export const awanUrl=u=>/^https:\/\/res\.cloudinary\.com\//.test(String(u||''));
@@ -83,13 +85,14 @@ export const TEMPLATES=[
   ['group','Group Chat','Tetamu ditambah ke dalam group chat keluarga. Tekan untuk tanya, pengantin balas dengan tarikh, peta dan kod pakaian.'],
   ['arcade','Arcade Love Game','Masukkan coin, bantu pengantin melompat sampai ke pelamin. Tetamu yang sudi hadir ikut berlari sekali.'],
   ['melur','Melur','Sampul berlapik bunga dengan cop lilin. Nama pengantin ditulis perlahan di depan mata tetamu.'],
+  ['cincin','Sarung Cincin','Tetamu tolong sarungkan cincin, kemudian jemputan terbuka dengan kelopak gugur. Khas untuk majlis pertunangan.'],
   ['kereta','Kereta Pengantin','Kereta pengantin lalu atas kad, reben mengikut skrol tetamu. Boleh letak gambar anda dalam polaroid.'],
   ['batik','Batik','Bunga batik terbuka dari tengah, kemudian nama pengantin keluar perlahan dalam tulisan Jawi.'],
   ['songket','Songket','Tetamu tarik jumbai, kain songket terbuka, dan torak menenun nama pengantin dengan benang emas.'],
   ['garden','Klasik Garden','Tetamu masuk ke taman orkid dan melur. Bunga berkembang dan daun bergerak sepanjang kad dibaca.']
 ];
 // designs sold at the Classic price
-export const jenisTpl=k=>!k||k==='klasik'||k==='melur'||k==='kereta'||k==='batik'||k==='songket'||k==='garden'?'klasik':'interaktif';
+export const jenisTpl=k=>!k||k==='klasik'||k==='melur'||k==='kereta'||k==='batik'||k==='songket'||k==='garden'||k==='cincin'?'klasik':'interaktif';
 export const tplName=k=>(TEMPLATES.find(t=>t[0]===k)||TEMPLATES[0])[1];
 export const ICONS={people:'Tetamu',ring:'Cincin',crown:'Mahkota',cam:'Kamera',heart:'Hati',food:'Hidangan',pray:'Doa',music:'Muzik',gift:'Hadiah',car:'Kereta'};
 
@@ -152,7 +155,19 @@ export const BLANK=()=>{const d=JSON.parse(JSON.stringify(DEMO));
 
 // The sample wording in both languages. Switching the card's language swaps only the lines the couple has not changed.
 export const DOA_UMUM_EN='May this union be filled with love, patience and happiness, and may the couple always complete each other, all their lives.';
+// An engagement card (cincin) starts with its own programme and prayer. Only sample wording the couple has not changed is swapped.
+const DOA_TUNANG='Ya Allah, berkatilah pertunangan ini. Permudahkanlah setiap urusan mereka, peliharalah hati mereka, dan satukanlah mereka dalam ikatan pernikahan pada waktu yang terbaik. Amin.',
+ DOA_TUNANG_UMUM='Semoga setiap langkah pertunangan ini dipermudahkan, dan membawa mereka ke hari bahagia dengan penuh kasih sayang.';
+const ATUR_TUNANG=[['11:00','Ketibaan tetamu','people'],['11:30','Ketibaan rombongan lelaki','people'],['12:00','Adat menyarung cincin','ring'],['12:20','Bacaan doa','pray'],['12:30','Jamuan makan','food']].map(([masa,acara,ikon])=>({masa,acara,ikon}));
+export const isTunang=k=>k==='cincin';
+export const tukarMajlis=d=>{const en=d.bahasa==='en',b=d.agama==='bukan',t=isTunang(d.tpl);if(en)tukarBahasa(d,false);
+  const kunci=l=>JSON.stringify((l||[]).map(a=>[a.masa,a.acara])),dari=t?DEMO.aturcara:ATUR_TUNANG,ke=t?ATUR_TUNANG:DEMO.aturcara;
+  if(kunci(d.aturcara)===kunci(dari))d.aturcara=ke.map(a=>({...a}));
+  if([DEMO.doa,DOA_UMUM,DOA_TUNANG,DOA_TUNANG_UMUM].includes(d.doa))d.doa=t?(b?DOA_TUNANG_UMUM:DOA_TUNANG):b?DOA_UMUM:DEMO.doa;
+  if(en)tukarBahasa(d,true);return d};
 const CONTOH=()=>[
+ ['Ketibaan tetamu','Guests arrive'],['Ketibaan rombongan lelaki',"The groom-to-be's family arrives"],['Adat menyarung cincin','The ring ceremony'],['Bacaan doa','Prayers'],['Jamuan makan','Lunch'],
+ [DOA_TUNANG,'May Allah bless this engagement, ease every step of the way, and bring them together in marriage at the best of times. Ameen.'],[DOA_TUNANG_UMUM,'May every step of this engagement be an easy one, and may it lead them to their wedding day with love.'],
  ['Ketibaan Tetamu','Guests Arrive'],['Ketibaan Pengantin','Arrival of the Couple'],
  ['Majlis Bersanding','Bersanding Ceremony'],['Sesi Bergambar','Photo Session'],
  ['Majlis Bersurai','Farewell'],

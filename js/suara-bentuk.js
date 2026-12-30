@@ -10,6 +10,8 @@ const palma=(x,y,h)=>{const s=h/78;return `<g transform="translate(${f(x)} ${f(y
 // 16 evenly spaced points on the smoke trail behind the kapcai
 const ASAP=(()=>{const B=t=>{const u=1-t,c=(a,b,d,e)=>u*u*u*a+3*u*u*t*b+3*u*t*t*d+t*t*t*e;return[c(58,-34,-16,130),c(98,108,10,20)]},a=[...Array(201)].map((_,i)=>B(i/200)),L=[0];for(let i=1;i<201;i++)L[i]=L[i-1]+Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1]);return[...Array(N)].map((_,i)=>a[L.findIndex(l=>l>=L[200]*i/(N-1)-1e-6)])})();
 export const BENTUK={
+ // a gold ring; the diamonds around it grew where the voice was louder
+ cincin:p=>C(70,60,32,'none','stroke="#94691f" stroke-width="6.5"')+C(70,60,32,'none','stroke="#e3b95c" stroke-width="5"')+C(69.4,59.4,32.6,'none','stroke="#fff0c0" stroke-width="1.2"')+S(p,(v,i)=>G(i,`<g transform="translate(70 60) rotate(${i*22.5}) translate(0 -36) scale(${f(.32+v*.62)})"><path d="M0 0-13-17-7-26H7L13-17Z" fill="#dcebff" stroke="#7d9fd0" stroke-width="1.5" stroke-linejoin="round"/><path d="M-13-17H13L7-26 4-17 0-26-4-17-7-26Z" fill="#fff" stroke="#9db9e2" stroke-width="1"/></g>`)),
  // string of pearls with the wax seal
  klasik:p=>{const T=S(p,(v,i)=>{const a=Math.PI*(1-(i+.5)/N),x=70+60*Math.cos(a),y=14+90*Math.sin(a),r=3+v*5.6;return G(i,C(x,y,r,'url(#sb-mt)')+C(x-r*.3,y-r*.35,r*.24,'#fff'))});
   return `<defs><radialGradient id="sb-mt" cx=".36" cy=".3" r=".8"><stop stop-color="#fffdf7"/><stop offset=".55" stop-color="#eadfca"/><stop offset="1" stop-color="#a8987b"/></radialGradient></defs><path d="M10 14A60 90 0 0 0 130 14" fill="none" stroke="#d9ccb2" stroke-width="1"/>${T}${I('melur/cop.webp',39,8,62,62)}<path d="M70 48s-9-5.500-9-11a4.700 4.700 0 0 1 9-2 4.700 4.700 0 0 1 9 2c0 5.500-9 11-9 11Z" fill="#c9b894"/>`},
@@ -46,9 +48,9 @@ export const BENTUK={
 let no=0;
 export const lukis=(k,p,{warna=0,tema=0}={})=>{const u='sb'+(++no);return `<svg class="sb" viewBox="0 0 140 120" aria-hidden="true">${(BENTUK[k]||BENTUK.garden)(p,warna,tema).replace(/sb-(mt|em|tf)/g,u+'-$1')}</svg>`};
 // what a voice sits on, in the card's own colour (--sa); the rest stand on the page as they are
-const ALAS={klasik:'var(--sa)',melur:'color-mix(in srgb,var(--sa) 62%,#fff)',batik:'var(--sa)',songket:'var(--sa)',kereta:'color-mix(in srgb,var(--sa) 20%,#fff)',arcade:'#6ec3f0',jalan:'#e2f1ea',bonceng:'#bfe3f2'};
+const ALAS={klasik:'var(--sa)',melur:'color-mix(in srgb,var(--sa) 62%,#fff)',batik:'var(--sa)',songket:'var(--sa)',kereta:'color-mix(in srgb,var(--sa) 20%,#fff)',arcade:'#6ec3f0',jalan:'#e2f1ea',bonceng:'#bfe3f2',cincin:'#edf3fc'};
 export const alas=k=>ALAS[k]?`background:${ALAS[k]};padding:9% 8%`:'padding:2% 0';
-export const AKSEN={klasik:'#3b5a8c',melur:'#3b5a8c',kereta:'#56663f',batik:'#01565c',songket:'#74142a',garden:'#7d2140',group:'#2f5d3a',taip:'#7a1230',piring:'#6a5488',telefon:'#a8486f',taman:'#8a2f4a',jalan:'#ee8d8d',bonceng:'#d98aa8',arcade:'#d13b3b'};
+export const AKSEN={cincin:'#2c4168',klasik:'#3b5a8c',melur:'#3b5a8c',kereta:'#56663f',batik:'#01565c',songket:'#74142a',garden:'#7d2140',group:'#2f5d3a',taip:'#7a1230',piring:'#6a5488',telefon:'#a8486f',taman:'#8a2f4a',jalan:'#ee8d8d',bonceng:'#d98aa8',arcade:'#d13b3b'};
 // loudness read from the database: always 16 plain numbers
 export const bersih=a=>Array.from({length:N},(_,i)=>Math.min(1,Math.max(0,+(Array.isArray(a)?a[i]:0)||0)));
 // live: redraw into the same nodes, so pictures never flicker

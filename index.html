@@ -378,6 +378,9 @@ const T=[
  {k:'melur',n:'Melur',c:'#4A6DA4',cat:['classic'],b:['new'],p:[29,49],
   en:'A flower-lined envelope with a wax seal. The names are written slowly, as if by an unseen pen.',ms:'Sampul berlapik bunga dengan cop lilin. Nama pengantin ditulis perlahan, macam ada pen yang tak nampak.',
   tags:{en:['Handwritten names','Wax seal','Fresh flowers'],ms:['Tulisan tangan','Cop lilin','Bunga segar']}},
+ {k:'cincin',n:'Sarung Cincin',c:'#c3daf5',cat:['classic'],b:['new'],p:[29,49],
+  en:'For engagements. Guests slide the ring on, then your invitation opens in falling petals.',ms:'Khas untuk majlis tunang. Tetamu tolong sarungkan cincin, kemudian jemputan terbuka dengan kelopak gugur.',
+  tags:{en:['Engagement','Slide the ring on','5 pastel colours'],ms:['Majlis tunang','Sarung cincin','5 warna pastel']}},
  {k:'kereta',n:'Kereta Pengantin',c:'#B7C2A5',cat:['classic'],b:['new'],p:[29,49],
   en:'A vintage wedding car drives across the card, trailing a ribbon from page to page. Your own photos go in the polaroids.',ms:'Kereta pengantin klasik lalu atas kad, menarik reben dari helaian ke helaian. Gambar anda dalam polaroid.',
   tags:{en:['Wedding car','Polaroid photos','Satin ribbon'],ms:['Kereta pengantin','Gambar polaroid','Reben satin']}},
@@ -437,7 +440,7 @@ document.querySelectorAll('h1>[data-lang],h2>[data-lang]').forEach(e=>{const v=d
 const solid=()=>hdr.classList.toggle('solid',scrollY>hero.offsetHeight*.55);addEventListener('scroll',solid,{passive:true});solid();
 
 // ---- the shop: the most eye-catching designs first, both prices in every screenful
-{const U=['taman','garden','group','songket','melur','taip','klasik','jalan','batik','telefon','kereta','piring','bonceng','arcade'];T.sort((a,b)=>U.indexOf(a.k)-U.indexOf(b.k))}
+{const U=['cincin','taman','garden','group','songket','melur','taip','klasik','jalan','batik','telefon','kereta','piring','bonceng','arcade'];T.sort((a,b)=>U.indexOf(a.k)-U.indexOf(b.k))}
 $('grid').innerHTML=T.map((t,i)=>`<article class="prod" data-k="${t.k}" style="--c:${t.c}">
   <button type="button" class="pbox" data-k="${t.k}" aria-label="${t.n}"><div class="badges">${badges(t)}</div><div class="scene">${phone(t.k,i>3)}<span class="shelf"></span></div></button>
   <div class="pinfo"><h3>${t.n} ${price(t)}</h3><p>${L(t.en,t.ms)}</p></div></article>`).join('');
@@ -467,7 +470,7 @@ if(!reduce){const live=new Set();
 // ---- compare
 $('cmp').innerHTML=(()=>{const J=[
   ['classic','songket','melur',29,49,L('Classic','Klasik'),L('A beautiful card that opens like a real one.','Kad cantik yang terbuka macam kad betul.'),
-   [L('Guests open it, then scroll and read','Tetamu buka, skrol dan baca'),L('Elegant and traditional','Elegan dan tradisional'),L('Easy for every age','Senang untuk semua umur')],L('See 6 Classic designs','Tengok 6 kad Klasik')],
+   [L('Guests open it, then scroll and read','Tetamu buka, skrol dan baca'),L('Elegant and traditional','Elegan dan tradisional'),L('Easy for every age','Senang untuk semua umur')],L('See 7 Classic designs','Tengok 7 kad Klasik')],
   ['interactive','taman','taip',59,79,L('Interactive','Interaktif'),L('A little story your guests play a part in.','Cerita kecil, dan tetamu jadi sebahagian darinya.'),
    [L('Guests tap, play and join in','Tetamu tekan, main dan ikut serta'),L('Walk a garden, type a letter, play a game','Jalan dalam taman, taip surat, main game'),L('Fun, and a little different','Seronok, dan lain dari yang lain')],L('See 7 Interactive designs','Tengok 7 kad Interaktif')]];
   const f=k=>`<img src="/img/tpl/${k}-1.webp?v=8" alt="" width="390" height="780" loading="lazy">`;

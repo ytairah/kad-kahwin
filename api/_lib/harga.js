@@ -7,9 +7,9 @@ const PROMO = { klasik: 2900, interaktif: 5900 };
 export const GALERI_SEN = 1000;
 // Voice wishes: an add-on for the classic designs; the interactive ones include it
 export const SUARA_SEN = 1000;
-export const NAMA = { klasik: 'Klasik', piring: 'Piring Hitam', jalan: 'Jalan', surat: 'Surat', bonceng: 'Bonceng', taip: 'Typewriter', taman: 'Secret Garden', melur: 'Melur', kereta: 'Kereta Pengantin', batik: 'Batik', songket: 'Songket', garden: 'Klasik Garden', telefon: 'Telefon Pengantin', group: 'Group Chat', arcade: 'Arcade Love Game' };
+export const NAMA = { klasik: 'Klasik', piring: 'Piring Hitam', jalan: 'Jalan', surat: 'Surat', bonceng: 'Bonceng', taip: 'Typewriter', taman: 'Secret Garden', melur: 'Melur', cincin: 'Sarung Cincin', kereta: 'Kereta Pengantin', batik: 'Batik', songket: 'Songket', garden: 'Klasik Garden', telefon: 'Telefon Pengantin', group: 'Group Chat', arcade: 'Arcade Love Game' };
 
-export const jenis = tpl => (['klasik', 'melur', 'kereta', 'batik', 'songket', 'garden'].includes(tpl) || !NAMA[tpl] ? 'klasik' : 'interaktif');
+export const jenis = tpl => (['klasik', 'melur', 'kereta', 'batik', 'songket', 'garden', 'cincin'].includes(tpl) || !NAMA[tpl] ? 'klasik' : 'interaktif');
 export const promoAktif = (dibayar, now = Date.now()) => now < PROMO_TAMAT && dibayar < PROMO_HAD;
 export function harga(tpl, dibayar, now = Date.now()) {
   const j = jenis(tpl);
