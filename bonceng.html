@@ -65,6 +65,7 @@ a{color:inherit}
 .bow .bob{transform:rotate(9deg)}
 .bow.r .bob{transform:rotate(-9deg)}
 /* a real wave: the shoulder stays put, the hand goes up and swings */
+.muat{transform:scale(.83);transition:transform .8s}.luar .muat{transform:none}
 .wave .arm{transform-box:fill-box;transform-origin:50% 12%;animation:wave 2.8s ease-in-out both}
 @keyframes wave{0%,100%{transform:none}16%,44%,72%{transform:rotate(-178deg)}30%,58%,86%{transform:rotate(-158deg)}}
 .bub{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:scale(.6);transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
@@ -596,7 +597,7 @@ function drawGate(D){
   <rect x="222" y="461" width="56" height="99" rx="3" fill="#fff" stroke="${INK}" stroke-width="2"/>
   <rect class="inside" x="227" y="466" width="46" height="94" fill="#685451"/>
   <g clip-path="url(#doorC)"><g class="fig" id="dad" style="transform:translate(250px,560px)"><g transform="scale(.83)">${man('#8dae7f','#2d120d',{tache:1,specs:1})}</g></g>
-   <g class="fig" id="bride" style="opacity:0;transform:translate(250px,560px)">${woman('#cbdef1','#a9c8e8','#fffcf4',{bride:1})}</g></g>
+   <g class="fig" id="bride" style="opacity:0;transform:translate(250px,560px)"><g class="muat">${woman('#cbdef1','#a9c8e8','#fffcf4',{bride:1})}</g></g></g>
   <g class="leaf l"><rect x="227" y="466" width="23" height="94" fill="#a9c8e8"/><rect x="231" y="472" width="15" height="34" rx="2" fill="#93a7c1"/><rect x="231" y="512" width="15" height="40" rx="2" fill="#93a7c1"/><circle cx="246" cy="514" r="1.9" fill="#f2b84b"/></g>
   <g class="leaf r"><rect x="250" y="466" width="23" height="94" fill="#a9c8e8"/><rect x="254" y="472" width="15" height="34" rx="2" fill="#93a7c1"/><rect x="254" y="512" width="15" height="40" rx="2" fill="#93a7c1"/><circle cx="254" cy="514" r="1.9" fill="#f2b84b"/></g>
   <rect class="ring" x="220" y="459" width="60" height="103" rx="6"/>
@@ -661,7 +662,7 @@ async function opening(){$('gUi').classList.add('hide');$('skip').hidden=true;co
  await wait(1300);unbub('b3');g.classList.remove('bow');d.classList.remove('bow','r');
  await moveTo(d,276,560,700);                       // the father steps aside
  const b=fig('bride');b.style.opacity=1;await wait(500);
- $('scene').insertBefore(b,$('groom'));
+ $('scene').insertBefore(b,$('groom'));b.getBoundingClientRect();b.classList.add('luar');
  await moveTo(b,230,560,800);
  await wait(300);
  // down the porch steps together, over to the bike
