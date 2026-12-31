@@ -64,8 +64,9 @@ a{color:inherit}
 @keyframes step{to{transform:translateY(-3px) rotate(1.5deg)}}
 .bow .bob{transform:rotate(9deg)}
 .bow.r .bob{transform:rotate(-9deg)}
-.wave .arm{transform-box:fill-box;transform-origin:50% 90%;animation:wave .5s ease-in-out 4 alternate}
-@keyframes wave{to{transform:rotate(-28deg)}}
+/* a real wave: the shoulder stays put, the hand goes up and swings */
+.wave .arm{transform-box:fill-box;transform-origin:50% 12%;animation:wave 2.8s ease-in-out both}
+@keyframes wave{0%,100%{transform:none}16%,44%,72%{transform:rotate(-178deg)}30%,58%,86%{transform:rotate(-158deg)}}
 .bub{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:scale(.6);transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
 .bub.on{opacity:1;transform:none}
 .tok{font:900 11.2px Outfit,sans-serif;fill:var(--ink);opacity:0}
@@ -594,7 +595,7 @@ function drawGate(D){
   ${win(154,482,54,52,1)}${win(294,482,54,52,1)}
   <rect x="222" y="461" width="56" height="99" rx="3" fill="#fff" stroke="${INK}" stroke-width="2"/>
   <rect class="inside" x="227" y="466" width="46" height="94" fill="#685451"/>
-  <g clip-path="url(#doorC)"><g class="fig" id="dad" style="transform:translate(250px,560px)">${man('#8dae7f','#2d120d',{tache:1,specs:1})}</g>
+  <g clip-path="url(#doorC)"><g class="fig" id="dad" style="transform:translate(250px,560px)"><g transform="scale(.83)">${man('#8dae7f','#2d120d',{tache:1,specs:1})}</g></g>
    <g class="fig" id="bride" style="opacity:0;transform:translate(250px,560px)">${woman('#cbdef1','#a9c8e8','#fffcf4',{bride:1})}</g></g>
   <g class="leaf l"><rect x="227" y="466" width="23" height="94" fill="#a9c8e8"/><rect x="231" y="472" width="15" height="34" rx="2" fill="#93a7c1"/><rect x="231" y="512" width="15" height="40" rx="2" fill="#93a7c1"/><circle cx="246" cy="514" r="1.9" fill="#f2b84b"/></g>
   <g class="leaf r"><rect x="250" y="466" width="23" height="94" fill="#a9c8e8"/><rect x="254" y="472" width="15" height="34" rx="2" fill="#93a7c1"/><rect x="254" y="512" width="15" height="40" rx="2" fill="#93a7c1"/><circle cx="254" cy="514" r="1.9" fill="#f2b84b"/></g>
@@ -665,9 +666,10 @@ async function opening(){$('gUi').classList.add('hide');$('skip').hidden=true;co
  await wait(300);
  // down the porch steps together, over to the bike
  await Promise.all([moveTo(g,236,636,1200),moveTo(b,264,638,1200)]);
+ moveTo(d,244,560,900);                            // the father comes back to the doorway to see them off
  await Promise.all([moveTo(g,160,650,1300),moveTo(b,132,652,1300)]);
  g.style.opacity=0;b.style.opacity=0;await wait(300);
- const c=$('gbike');c.querySelector('.riders').style.opacity=1;fig('dad').classList.add('wave');
+ const c=$('gbike');c.querySelector('.riders').style.opacity=1;d.classList.add('wave');
  await wait(700);horn();await wait(800);c.classList.add('drive');
  if(!reduce&&c.animate)await new Promise(r=>{c.animate([{transform:'translate(56px,578px) scale(1.05)'},{transform:'translate(560px,578px) scale(1.05)'}],{duration:2000,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'}).onfinish=r});
  depart()}

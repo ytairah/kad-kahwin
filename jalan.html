@@ -64,8 +64,9 @@ a{color:inherit}
 @keyframes step{to{transform:translateY(-3px) rotate(1.5deg)}}
 .bow .bob{transform:rotate(9deg)}
 .bow.r .bob{transform:rotate(-9deg)}
-.wave .arm{transform-box:fill-box;transform-origin:50% 90%;animation:wave .5s ease-in-out 4 alternate}
-@keyframes wave{to{transform:rotate(-28deg)}}
+/* a real wave: the shoulder stays put, the hand goes up and swings */
+.wave .arm{transform-box:fill-box;transform-origin:50% 12%;animation:wave 2.8s ease-in-out both}
+@keyframes wave{0%,100%{transform:none}16%,44%,72%{transform:rotate(-188deg)}30%,58%,86%{transform:rotate(-172deg)}}
 .bub{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:scale(.6);transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
 .bub.on{opacity:1;transform:none}
 .tok{font:900 13px Overpass,sans-serif;fill:var(--ink);opacity:0}
@@ -528,7 +529,7 @@ function drawGate(D){const host=D.pihak==='lelaki'?D.lelaki:D.perempuan;
    <path d="M310 434 V480" stroke="#fff" stroke-width="3"/></g>
   <rect x="222" y="413" width="56" height="99" rx="3" fill="#fff"/>
   <rect class="inside" x="227" y="418" width="46" height="94" fill="#8a6a55"/>
-  <g clip-path="url(#doorC)"><g class="fig" id="dad" style="transform:translate(250px,512px)">${man('#efe0c8','#8a6a4a',{tache:1,specs:1})}</g>
+  <g clip-path="url(#doorC)"><g class="fig" id="dad" style="transform:translate(250px,512px)"><g transform="scale(.83)">${man('#efe0c8','#8a6a4a',{tache:1,specs:1})}</g></g>
    <g class="fig" id="bride" style="opacity:0;transform:translate(250px,512px)">${woman('#f9cbd5','#f6b8c5','#fffaf3',{bride:1})}</g></g>
   <g class="leaf l"><rect x="227" y="418" width="23" height="94" fill="#d39b70"/><rect x="231" y="424" width="15" height="34" rx="2" fill="#c68b60"/><rect x="231" y="464" width="15" height="40" rx="2" fill="#c68b60"/><circle cx="246" cy="466" r="1.8" fill="#f4c95d"/></g>
   <g class="leaf r"><rect x="250" y="418" width="23" height="94" fill="#d39b70"/><rect x="254" y="424" width="15" height="34" rx="2" fill="#c68b60"/><rect x="254" y="464" width="15" height="40" rx="2" fill="#c68b60"/><circle cx="254" cy="466" r="1.8" fill="#f4c95d"/></g>
@@ -582,7 +583,7 @@ function knock(){if(knocks>=3||done_)return;knocks++;const n=knocks;if(n===3)sta
  const tk=$('tok');tk.classList.remove('on');void tk.getBBox();tk.classList.add('on');
  const g=fig('groom');g.classList.add('bow','r');setTimeout(()=>g.classList.remove('bow','r'),350);
  unbub('b1');bubble(200,392,n<3?T.salam1:T.salam3,'b1');
- if(n===2)chain=chain.then(async()=>{await wait(400);h.classList.add('lit');const m=fig('mom');m.style.opacity=1;await moveTo(m,310,548,700,false);m.classList.add('wave')});
+ if(n===2)chain=chain.then(async()=>{await wait(400);h.classList.add('lit');const m=fig('mom');m.style.opacity=1;await moveTo(m,304,548,700,false);m.classList.add('wave')});
  if(n===3)chain=chain.then(opening)}
 async function opening(){$('gUi').classList.add('hide');$('skip').hidden=true;const h=$('house');
  await wait(900);unbub('b1');h.classList.add('open');
@@ -597,9 +598,10 @@ async function opening(){$('gUi').classList.add('hide');$('skip').hidden=true;co
  await wait(300);
  // down the steps together, out to the car
  await Promise.all([moveTo(g,236,592,1200),moveTo(b,264,594,1200)]);
+ moveTo(d,244,512,900);                            // the father comes back to the doorway to see them off
  await Promise.all([moveTo(g,140,604,1300),moveTo(b,166,606,1300)]);
  g.style.opacity=0;b.style.opacity=0;await wait(400);
- const c=$('gcar');c.querySelector('.heads').style.opacity=1;fig('dad').classList.add('wave');
+ const c=$('gcar');c.querySelector('.heads').style.opacity=1;d.classList.add('wave');
  await wait(500);c.classList.add('drive');
  if(!reduce&&c.animate)await new Promise(r=>{c.animate([{transform:'translate(30px,549px) scale(1.05)'},{transform:'translate(480px,549px) scale(1.05)'}],{duration:1900,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'}).onfinish=r});
  depart()}
