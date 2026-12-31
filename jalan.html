@@ -510,13 +510,13 @@ function drawGate(D){const host=D.pihak==='lelaki'?D.lelaki:D.perempuan;
  let rays='';for(let i=0;i<=10;i++){const t=i/10,px=200+100*t,py=404-(t<.5?t*2:(1-t)*2)*40;rays+=`<path d="M250 404 L${px.toFixed(1)} ${py.toFixed(1)}" stroke="#f2c39f" stroke-width="1.4"/>`}
  $('scene').innerHTML=`<defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe4f2"/><stop offset="1" stop-color="#fdf0e2"/></linearGradient>
   <clipPath id="winR"><rect x="294" y="434" width="32" height="46"/></clipPath><clipPath id="doorC"><rect x="227" y="418" width="46" height="94"/></clipPath></defs>
- <rect x="-400" y="-800" width="1200" height="1600" fill="url(#gsky)"/>
- <circle cx="330" cy="250" r="58" fill="#ffe2b0" opacity=".35"/><circle cx="330" cy="250" r="36" fill="#ffe2b0"/>
- ${cloud(40,190,1)}${cloud(250,140,.8)}${cloud(-30,320,.7)}
- <path d="M-200 470 Q-60 400 80 455 T340 430 T600 450 V900 H-200Z" fill="#d6ecdf"/>
- <path d="M-200 530 Q0 470 160 520 T600 505 V900 H-200Z" fill="#bfe2c9"/>
- ${palm(40,586,1)}${palm(388,580,.9)}
- <rect x="-400" y="580" width="1200" height="400" fill="#b5dfc0"/>
+ <rect x="-800" y="-800" width="2100" height="1600" fill="url(#gsky)"/>
+ <g id="gsun"><circle cx="330" cy="250" r="58" fill="#ffe2b0" opacity=".35"/><circle cx="330" cy="250" r="36" fill="#ffe2b0"/></g>
+ ${cloud(40,190,1)}${cloud(250,140,.8)}${cloud(-30,320,.7)}${cloud(-200,250,.9)}${cloud(520,230,1)}${cloud(-420,300,.8)}${cloud(780,290,.8)}
+ <path d="M-800 470 Q-500 410 -200 470 Q-60 400 80 455 T340 430 T600 450 T1300 460 V900 H-800Z" fill="#d6ecdf"/>
+ <path d="M-800 510 Q-500 560 -200 530 Q0 470 160 520 T600 505 T1300 500 V900 H-800Z" fill="#bfe2c9"/>
+ ${palm(40,586,1)}${palm(388,580,.9)}${palm(-150,584,.9)}${palm(600,586,1)}${palm(-380,580,.8)}${palm(830,582,.85)}
+ <rect x="-800" y="580" width="2100" height="400" fill="#b5dfc0"/>
  <path d="M150 720 Q170 640 240 600 L262 600 Q230 650 230 720Z" fill="#f6e3c9"/>
  <g id="house">
   ${[162,204,246,288,330].map(x=>`<rect x="${x}" y="516" width="8" height="70" fill="#c99f7d"/>`).join('')}
@@ -545,9 +545,14 @@ function drawGate(D){const host=D.pihak==='lelaki'?D.lelaki:D.perempuan;
  <g class="fig" id="groom" style="transform:translate(200px,512px)">${man('#fce1e6','#c45f78',{flowers:1})}</g>
  <text class="tok" id="tok" x="286" y="440">TOK TOK</text>
  <g id="bubs"></g>`;
- $('gcar').querySelector('.heads').style.opacity=0;
+ $('gcar').querySelector('.heads').style.opacity=0;gateView();
  $('gTtl').innerHTML=T.bantu(esc(host===D.lelaki?D.lelaki.panggilan:D.lelaki.panggilan));
 }
+// on a wide screen (tablet on its side, computer) step back so the whole house shows below the title; phones keep their view
+function gateView(){const W=innerWidth,H=innerHeight,h=Math.min(860,404/(1-Math.min(.53,205/H))),w=h*W/H,luas=h>Math.min(720,400*H/W);
+ const sun=$('gsun');if(sun)sun.setAttribute('transform',luas?`translate(${Math.min(190,w/2-150).toFixed(0)} ${(760-h-250+130*h/H).toFixed(0)})`:'');
+ $('scene').setAttribute('viewBox',luas?`${(250-w/2).toFixed(1)} ${(720-h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`:'0 0 400 720')}
+gateView();addEventListener('resize',gateView);
 function bubble(x,y,text,id){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','bub');g.id=id;
  g.innerHTML=`<rect rx="10" fill="#fff"/><path d="M${x-5} ${y-1} L${x} ${y+7} L${x+5} ${y-1}Z" fill="#fff"/><text x="${x}" y="${y-9}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="11.5" fill="${INK}">${esc(text)}</text>`;
  $('bubs').appendChild(g);const tb=g.querySelector('text').getBBox(),r=g.querySelector('rect');
