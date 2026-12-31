@@ -68,6 +68,11 @@
       "permanent": false
     },
     {
+      "source": "/contoh-glasshouse",
+      "destination": "/contoh?tpl=glasshouse",
+      "permanent": false
+    },
+    {
       "source": "/contoh-garden",
       "destination": "/contoh?tpl=garden",
       "permanent": false
