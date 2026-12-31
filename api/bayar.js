@@ -1,9 +1,10 @@
 // POST /api/bayar with the customer's Firebase ID token → a CHIP checkout link.
 //   {slug, galeri}         → activate a draft card (galeri: true adds the guest photo gallery)
 //                            (suara: true adds voice wishes to a classic design; interactive ones include them)
+//                            (kod: a promo code; the card is refused, not charged in full, if the code no longer works)
 //   {slug, tambah:'galeri'|'suara'} → add one of these to a card that is already live
 import { admin, json, pengguna, chip } from './_lib/server.js';
-import { harga, jenis, NAMA, GALERI_SEN, SUARA_SEN } from './_lib/harga.js';
+import { harga, jenis, semakKod, NAMA, GALERI_SEN, SUARA_SEN } from './_lib/harga.js';
 import { tempohGaleri } from './galeri.js';
 
 export async function POST(request) {
@@ -33,8 +34,13 @@ export async function POST(request) {
 
   const m = await db.collection('meta').doc('kedai').get();
   const khas = Math.round(Number(w.data().hargaKhas) || 0);
-  const h = khas >= 100 ? { sen: khas, promo: false } : harga(tpl, (m.exists && m.data().dibayar) || 0);
-  const namaKad = `Kad jemputan digital: ${NAMA[tpl] || 'Klasik'}${khas >= 100 ? ', design khas' : ''} (/${slug})`;
+  let kod = null;
+  if (b.kod && !tambah && khas < 100) {
+    kod = semakKod(b.kod, (m.exists && m.data().kod) || {});
+    if (!kod.ok) return json({ error: kod.sebab, kod: 'promo' }, 409);
+  }
+  const h = kod ? { sen: kod[jenis(tpl)], promo: false } : khas >= 100 ? { sen: khas, promo: false } : harga(tpl, (m.exists && m.data().dibayar) || 0);
+  const namaKad = `Kad jemputan digital: ${NAMA[tpl] || 'Klasik'}${khas >= 100 ? ', design khas' : ''}${kod ? `, kod ${kod.kod}` : ''} (/${slug})`;
   const namaGaleri = `Galeri gambar tetamu (/${slug})`;
   const products = [...(tambah ? [] : [{ name: namaKad, price: h.sen }]), ...(galeri ? [{ name: namaGaleri, price: GALERI_SEN }] : []), ...(suara ? [{ name: `Ucapan suara tetamu (/${slug})`, price: SUARA_SEN }] : [])];
   const jumlah = products.reduce((a, p) => a + p.price, 0);
@@ -66,7 +72,7 @@ export async function POST(request) {
     return json({ error: 'Halaman pembayaran tidak dapat dibuka. Sila cuba lagi.' }, 502);
   }
   await db.collection('orders').doc(p.id).set({
-    slug, uid: u.uid, email: u.email || '', tpl, nama, sen: jumlah, khas: khas >= 100, promo: !tambah && h.promo, galeri, suara, tambah,
+    slug, uid: u.uid, email: u.email || '', tpl, nama, sen: jumlah, khas: khas >= 100, promo: !tambah && h.promo, galeri, suara, tambah, kod: kod ? kod.kod : '',
     status: 'created', test: !!p.is_test, createdAt: FieldValue.serverTimestamp(),
   });
   return json({ url: p.checkout_url });

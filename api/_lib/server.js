@@ -118,7 +118,9 @@ export async function aktifkan(p, origin) {
     if (w.exists && (kemas.status || kemas.galeri || kemas.suara)) tx.update(wRef, kemas);
     // only a card sale counts towards the launch price (an add-on does not)
     // and a payment under RM10 is the owner testing (a special price), not a customer
-    if (!p.is_test && !od.tambah && od.sen >= 1000) tx.set(mRef, { dibayar: FieldValue.increment(1) }, { merge: true });
+    // a promo code sale is counted under its code instead
+    if (!p.is_test && od.kod) tx.set(mRef, { kod: { [od.kod]: FieldValue.increment(1) } }, { merge: true });
+    else if (!p.is_test && !od.tambah && od.sen >= 1000) tx.set(mRef, { dibayar: FieldValue.increment(1) }, { merge: true });
     return { aktif: true, slug: od.slug, baru: true, od };
   });
   if (hasil.baru) {

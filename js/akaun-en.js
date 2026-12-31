@@ -132,6 +132,9 @@ const D={
   'Pembayaran tidak berjaya. Tiada caj dibuat; sila cuba semula.':'Payment failed. You were not charged; please try again.','Mengesahkan bayaran anda…':'Confirming your payment…',
   'Bayaran belum dapat disahkan. Jika anda sudah membayar, kad akan aktif secara automatik dalam beberapa minit; muat semula halaman ini nanti. Jika masih draf selepas 1 jam, sila ':"We couldn't confirm the payment yet. If you have paid, the card will activate on its own within a few minutes; reload this page later. If it is still a draft after 1 hour, please ",
   'hubungi kami':'contact us',
+  'Kod promo (jika ada)':'Promo code (if you have one)','Guna kod':'Apply','Harga dengan kod promo':'Price with promo code','✓ Kod diterima. Harga sudah dikemas kini.':'✓ Code accepted. The price is updated.',
+  'Kod ini tidak sah. Semak ejaan dan cuba lagi.':'This code is not valid. Check the spelling and try again.','Promo untuk kod ini sudah tamat.':'This promo has ended.','Kod ini sudah habis digunakan.':'This code has been fully used.','Kod tidak dapat disemak. Sila cuba lagi.':'The code could not be checked. Please try again.',
+  'Tekan ':'Tap ',' dahulu, atau kosongkan ruang kod promo.':' first, or clear the promo code box.',
   'Sila log masuk semula.':'Please sign in again.','Kad tidak sah.':'Invalid card.','Pembayaran belum dibuka. Sila cuba sebentar lagi.':'Payments are not open yet. Please try again shortly.',
   'Kad tidak dijumpai.':'Card not found.','Kad ini sudah aktif.':'This card is already active.','Halaman pembayaran tidak dapat dibuka. Sila cuba lagi.':"The payment page couldn't be opened. Please try again.",
   // form sections

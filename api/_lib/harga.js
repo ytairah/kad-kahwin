@@ -10,6 +10,20 @@ export const SUARA_SEN = 1000;
 export const NAMA = { klasik: 'Klasik', piring: 'Piring Hitam', jalan: 'Jalan', surat: 'Surat', bonceng: 'Bonceng', taip: 'Typewriter', taman: 'Secret Garden', melur: 'Melur', cincin: 'Sarung Cincin', kereta: 'Kereta Pengantin', batik: 'Batik', songket: 'Songket', garden: 'Klasik Garden', telefon: 'Telefon Pengantin', group: 'Group Chat', arcade: 'Arcade Love Game' };
 
 export const jenis = tpl => (['klasik', 'melur', 'kereta', 'batik', 'songket', 'garden', 'cincin'].includes(tpl) || !NAMA[tpl] ? 'klasik' : 'interaktif');
+// Promo codes, typed on the payment page. Card price only (add-ons keep theirs); not for custom designs.
+// Sales with a code are counted on their own (meta/kedai.kod) and do not use up a launch slot.
+export const KOD = {
+  NEWYEAR27: { tamat: Date.parse('2027-01-04T00:00:00+08:00'), had: 20, klasik: 1000, interaktif: 1900 },
+};
+export const kemasKod = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20);
+// guna: the counts so far, {CODE: n}
+export function semakKod(teks, guna, now = Date.now()) {
+  const kod = kemasKod(teks), k = Object.hasOwn(KOD, kod) ? KOD[kod] : null;
+  if (!k) return { ok: false, sebab: 'Kod ini tidak sah. Semak ejaan dan cuba lagi.' };
+  if (now >= k.tamat) return { ok: false, sebab: 'Promo untuk kod ini sudah tamat.' };
+  if (((guna || {})[kod] || 0) >= k.had) return { ok: false, sebab: 'Kod ini sudah habis digunakan.' };
+  return { ok: true, kod, klasik: k.klasik, interaktif: k.interaktif };
+}
 export const promoAktif = (dibayar, now = Date.now()) => now < PROMO_TAMAT && dibayar < PROMO_HAD;
 export function harga(tpl, dibayar, now = Date.now()) {
   const j = jenis(tpl);

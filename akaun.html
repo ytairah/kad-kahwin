@@ -162,9 +162,9 @@ async function api(path,body){const t=await A.auth.currentUser.getIdToken();
   const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+t},body:JSON.stringify(body)});
   let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.error||'Ralat '+r.status),{kod:j.kod});return j}
 // until the payment gateway is switched on: pay by hand, arranged on WhatsApp (an admin then activates the card in /admin)
-function bayarWA(slug,D,sen,galeri,tambah,suara){
+function bayarWA(slug,D,sen,galeri,tambah,suara,kod){
   const en=LG==='en',j='RM'+(sen/100).toFixed(sen%100?2:0),t=(en?['Hi Titik Rintik, I would like to pay for this '+(tambah?'add-on.':'card.'),'Card: ','Design: ','Photo gallery: ','Yes','No','Total: ','Voice wishes: ']:['Hai Titik Rintik, saya nak bayar untuk '+(tambah?'tambahan ini.':'kad ini.'),'Kad: ','Reka bentuk: ','Galeri gambar: ','Ya','Tidak','Jumlah: ','Ucapan suara: ']);
-  const m=[t[0],t[1]+location.host+'/'+slug,t[2]+tplName(D.tpl),t[3]+(galeri?t[4]:t[5]),t[7]+(suara||jenisTpl(D.tpl)!=='klasik'?t[4]:t[5]),t[6]+j].join('\n');
+  const m=[t[0],t[1]+location.host+'/'+slug,t[2]+tplName(D.tpl),t[3]+(galeri?t[4]:t[5]),t[7]+(suara||jenisTpl(D.tpl)!=='klasik'?t[4]:t[5]),...(kod?['Kod promo: '+kod]:[]),t[6]+j].join('\n');
   return `<div class="msg info" style="font-size:15px"><b>Satu langkah lagi: bayar melalui WhatsApp</b><br><span>Kad anda sudah disimpan. Tekan butang di bawah dan hantar mesej yang sudah siap ditulis; kami akan balas dengan cara bayaran. </span><span>${tambah==='suara'?'Ucapan suara dihidupkan':tambah?'Galeri dihidupkan':'Kad diaktifkan'} selepas bayaran disahkan, dalam masa 1 hari bekerja.</span>
     <div class="row" style="margin-top:12px"><a class="btn fill" id="pWA" target="_blank" rel="noopener" href="https://wa.me/601164431810?text=${encodeURIComponent(m)}"><span>Bayar melalui WhatsApp</span> · ${j}</a></div>
     <p class="small" style="margin:10px 0 0">Bayar hanya mengikut butiran yang diberi oleh nombor rasmi kami, +60 11-6443 1810.</p></div>`}
@@ -191,14 +191,17 @@ function payBox(slug,w,D,msg,full){
     <div class="row" style="align-items:baseline;gap:10px"><b id="pP" style="font:600 30px/1 'Cormorant Garamond',serif"></b><s class="muted" id="pS"></s><span class="small muted" id="pN"></span></div>
     ${w.galeri?'':`<label class="small galx" style="display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-weight:400;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fffaf0"><input type="checkbox" id="pG" style="width:auto;margin-top:3px" ${D.mahuGaleri?'checked':''}> <span><b style="color:var(--wine)">Tambah Galeri gambar tetamu (+RM10)</b> <button type="button" class="qbtn" id="pGi" aria-label="Macam mana galeri berfungsi">?</button><br>Tetamu tekan butang dalam kad atau imbas poster QR untuk berkongsi gambar majlis. Gambar terus keluar dalam galeri live, ada tayangan slaid untuk skrin besar, dan anda boleh muat turun semuanya.</span></label>`}
     ${w.suara||k!=='klasik'?'':`<label class="small galx sTam" style="display:flex;gap:10px;align-items:flex-start;margin:10px 0 4px;font-weight:400;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fffaf0"><input type="checkbox" id="pU" style="width:auto;margin-top:3px" ${D.mahuSuara?'checked':''}> <span><b style="color:var(--wine)">Tambah ucapan suara (+RM10)</b><br>Tetamu rakam ucapan suara dalam kad. Anda dengar dulu, kemudian pilih mana yang ditunjuk.</span></label>`}
+    ${w.hargaKhas>=100?'':`<div style="margin:14px 0 4px"><label for="pK" style="margin:0">Kod promo (jika ada)</label><div class="row" style="flex-wrap:nowrap;margin-top:6px"><input id="pK" maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase;min-width:0;flex:1"><button type="button" class="btn sm" id="pKb" style="flex:none">Guna kod</button></div><div class="small" id="pKm" role="status" style="margin-top:6px"></div></div>`}
     <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin:14px 0 12px;font-weight:400"><input type="checkbox" id="pT" style="width:auto;margin-top:3px"> <span>Saya setuju dengan <a href="/terma" target="_blank" rel="noopener">Terma</a> dan <a href="/terma#refund" target="_blank" rel="noopener">Polisi refund</a>.</span></label>
     <div class="row"><button class="btn fill" id="pB" type="button">Bayar &amp; aktifkan</button></div>
     <div id="pM"></div></div>`;
   const $=id=>document.getElementById(id);
   const say=(t,c='bad')=>$('pM').innerHTML=t?`<div class="msg ${c}">${t}</div>`:'';
-  let lastH=null,GAL=1000,SUA=1000,manual=false;const tunjukWA=()=>{manual=true;$('pB').hidden=true;$('pM').innerHTML=bayarWA(slug,D,lastH.sen+tam(),!!gal()||!!w.galeri,false,!!sua()||!!w.suara)};
+  let lastH=null,GAL=1000,SUA=1000,manual=false;const tunjukWA=()=>{manual=true;$('pB').hidden=true;$('pM').innerHTML=bayarWA(slug,D,kini(lastH).sen+tam(),!!gal()||!!w.galeri,false,!!sua()||!!w.suara,KP&&KP.kod)};
   const gal=()=>$('pG')&&$('pG').checked?GAL:0,sua=()=>$('pU')&&$('pU').checked&&document.body.classList.contains('suaraOK')?SUA:0,tam=()=>gal()+sua();
-  const showP=h=>{lastH=h;$('pP').textContent=rm(h.sen+tam());$('pS').textContent=h.promo?rm(h.biasa+tam()):'';$('pN').textContent=h.sen===+w.hargaKhas?'Harga design khas':h.promo?'Harga pelancaran':'';if(manual)tunjukWA()};
+  // a promo code lowers the price of the card itself; it is kept for this visit, so a cancelled payment does not lose it
+  let KP=null;const kini=h=>KP?{sen:h===H.interaktif?KP.interaktif:KP.klasik,biasa:h.biasa,promo:true}:h;
+  const showP=h0=>{lastH=h0;const h=kini(h0);$('pP').textContent=rm(h.sen+tam());$('pS').textContent=h.promo?rm(h.biasa+tam()):'';$('pN').textContent=KP?'Harga dengan kod promo':h.sen===+w.hargaKhas?'Harga design khas':h.promo?'Harga pelancaran':'';if(manual)tunjukWA()};
   if($('pG')){$('pG').onchange=()=>lastH&&showP(lastH);$('pGi').onclick=e=>{e.preventDefault();galeriInfo()}}
   if($('pU'))$('pU').onchange=()=>lastH&&showP(lastH);
   let H=HARGA0;const kOf=jenisTpl;
@@ -208,6 +211,14 @@ function payBox(slug,w,D,msg,full){
   fetch('/api/harga').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.klasik){H=j;if(j.galeri)GAL=j.galeri;if(j.suara)SUA=j.suara;showP(H[kOf(D.tpl)])}}).catch(()=>{});
   // the price follows the design picked in the form below (it is charged for the design that is saved)
   document.addEventListener('change',e=>{if(e.target.name==='tpl'&&$('pP'))showP(H[kOf(e.target.value)])})}
+  if($('pK')){const ingat=v=>{try{v?sessionStorage.setItem('tr-kod',v):sessionStorage.removeItem('tr-kod')}catch(e){}};let N=0;
+    const batal=()=>{N++;if(KP){KP=null;showP(lastH)}ingat('');$('pKm').textContent=''};
+    const guna=async()=>{const v=$('pK').value.trim();batal();if(!v)return;const n=N;$('pKm').innerHTML='<span class="muted">Menyemak…</span>';
+      const j=await fetch('/api/harga?kod='+encodeURIComponent(v)).then(r=>r.ok?r.json():null).catch(()=>null);if(n!==N||!$('pKm'))return;const c=j&&j.kod;
+      if(c&&c.ok){KP=c;ingat(c.kod);$('pK').value=c.kod;if(!manual)say('');showP(lastH);$('pKm').innerHTML='<span style="color:#1b6b3a">✓ Kod diterima. Harga sudah dikemas kini.</span>'}
+      else $('pKm').innerHTML=`<span style="color:#b3261e">${esc(c?c.sebab:'Kod tidak dapat disemak. Sila cuba lagi.')}</span>`};
+    $('pKb').onclick=guna;$('pK').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();guna()}};$('pK').oninput=batal;
+    let s='';try{s=sessionStorage.getItem('tr-kod')||''}catch(e){}if(s){$('pK').value=s;guna()}}
   const okLink=v=>validSlug(v)&&!isTmp(v);let cekN=0;
   const cek=async()=>{const v=$('pL').value,n=++cekN,m=$('pLm');
     if(!okLink(v)){m.innerHTML=v?'<span style="color:#b3261e">Link perlu 3–40 aksara: huruf kecil, nombor atau tanda sempang.</span>':'';return false}
@@ -217,6 +228,7 @@ function payBox(slug,w,D,msg,full){
     $('pL').oninput=()=>{const c=slugify($('pL').value);if($('pL').value!==c&&!/-$/.test($('pL').value))$('pL').value=c;clearTimeout(t);t=setTimeout(cek,400)};cek()}
   if(msg&&msg.manual){if($('pG'))$('pG').checked=msg.galeri;if($('pU'))$('pU').checked=msg.suara;$('pT').checked=true;showP(lastH);tunjukWA()}else if(msg)say(msg);
   $('pB').onclick=async()=>{say('');
+    if($('pK')&&$('pK').value.trim()&&!KP)return say('Tekan <b>Guna kod</b> dahulu, atau kosongkan ruang kod promo.');
     if(!D.tarikh)return say('Sila isi <b>tarikh majlis</b> dalam butiran kad dahulu.');
     if(!$('pT').checked)return say('Sila tandakan persetujuan dengan Terma dan Polisi refund.');
     let s=slug;
@@ -226,7 +238,7 @@ function payBox(slug,w,D,msg,full){
       try{await pindah(slug,v,w);s=v;history.replaceState(null,'','/akaun#bayar/'+v)}
       catch(e){$('pB').disabled=false;$('pB').textContent='Bayar & aktifkan';return say(e.code==='permission-denied'?'Link ini sudah digunakan. Sila pilih link lain.':'Link tidak dapat disimpan ('+esc(e.code||e.message)+').')}}
     $('pB').disabled=true;$('pB').textContent='Membuka halaman bayaran…';
-    try{const j=await api('/api/bayar',{slug:s,galeri:!!($('pG')&&$('pG').checked),suara:!!sua()});location.href=j.url}
+    try{const j=await api('/api/bayar',{slug:s,galeri:!!($('pG')&&$('pG').checked),suara:!!sua(),...(KP?{kod:KP.kod}:{})});location.href=j.url}
     catch(e){if(e.kod==='manual'){if(s===slug)return tunjukWA();return payView(s,{manual:true,galeri:!!gal(),suara:!!sua()})}
       if(s!==slug)return payView(s,esc(e.message));$('pB').disabled=false;$('pB').textContent='Bayar & aktifkan';say(esc(e.message))}};
   if(q.get('batal')||q.get('gagal')){tidyUrl();say(q.get('batal')?'Pembayaran dibatalkan. Anda boleh cuba semula bila-bila masa.':'Pembayaran tidak berjaya. Tiada caj dibuat; sila cuba semula.','info')}
