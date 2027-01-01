@@ -313,7 +313,7 @@ function warnai(i){TW=WARNA[i]||WARNA[0];RT=RM+(WARNA.indexOf(TW)+1)+'/';for(con
 let ringan=1,nB=0,jB=0,VW=0,VH=0,view=1,q=1,ttk=[];
 function ukur(){const r=cv.getBoundingClientRect();VW=r.width;VH=r.height;q=Math.max(1,Math.min(devicePixelRatio||1,2,1000/VW)*ringan);cv.width=VW*q;cv.height=VH*q;const p=Math.min(q,1.5);ud.width=VW*p;ud.height=VH*p;dp.width=ud.width;dp.height=ud.height;cu.setTransform(p,0,0,p,0,0);cd.setTransform(p,0,0,p,0,0);
  view=Math.min(IW/VW,IH/VH);gl&&gl.viewport(0,0,cv.width,cv.height);susun()}
-function susun(){const T=document.scrollingElement.scrollTop;ttk=[[0,0]];document.querySelectorAll('[data-w]').forEach(e=>{const y=e.getBoundingClientRect().top+T,W=+e.dataset.w;ttk.push([Math.max(1,y-VH*(e.classList.contains('r')?.55:.42)),W])})}
+function susun(){const T=document.scrollingElement.scrollTop;ttk=[[0,0]];document.querySelectorAll('[data-w]').forEach(e=>{if(!e.getClientRects().length)return;const y=e.getBoundingClientRect().top+T,W=+e.dataset.w;ttk.push([Math.max(1,y-VH*(e.classList.contains('r')?.55:.42)),W])})}
 var wDari=y=>{for(let i=1;i<ttk.length;i++)if(y<ttk[i][0]){const[a,b]=ttk[i-1],[c,d]=ttk[i];return b+(d-b)*(y-a)/(c-a)}return 5};
 /* kamera: w (0..3) -> z dalam koridor, kemudian taman memenuhi skrin */
 /* babak penutup: pentas naik secukupnya supaya tapak kaki pemain sentiasa di atas tulisan, pada mana-mana tinggi skrin */

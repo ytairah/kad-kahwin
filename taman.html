@@ -269,7 +269,7 @@ let ringan=1,nB=0,jB=0;let VW=0,VH=0,view=1,q=1,ttk=[];
 function ukur(){const r=cv.getBoundingClientRect();VW=r.width;VH=r.height;q=Math.max(1,Math.min(devicePixelRatio||1,2,1000/VW)*ringan);cv.width=VW*q;cv.height=VH*q;ud.width=VW*Math.min(q,1.5);ud.height=VH*Math.min(q,1.5);cx.setTransform(Math.min(q,1.5),0,0,Math.min(q,1.5),0,0);
  view=Math.min(IW/VW,IH/VH);gl&&gl.viewport(0,0,cv.width,cv.height);
  susun()}
-function susun(){const T=document.scrollingElement.scrollTop;ttk=[[0,0]];document.querySelectorAll('[data-w]').forEach(e=>{const y=e.getBoundingClientRect().top+T,W=+e.dataset.w;ttk.push([Math.max(1,y-VH*(e.classList.contains('r')?.55:.42)),W])});}
+function susun(){const T=document.scrollingElement.scrollTop;ttk=[[0,0]];document.querySelectorAll('[data-w]').forEach(e=>{if(!e.getClientRects().length)return;const y=e.getBoundingClientRect().top+T,W=+e.dataset.w;ttk.push([Math.max(1,y-VH*(e.classList.contains('r')?.55:.42)),W])});}
 var wDari=y=>{for(let i=1;i<ttk.length;i++)if(y<ttk[i][0]){const[a,b]=ttk[i-1],[c,d]=ttk[i];return b+(d-b)*(y-a)/(c-a)}return 3};
 /* titik gambar pelamin -> skrin */
 const skrin=(x,y,k)=>{const r=RUAS[2],S=Math.pow(r.S,1-k);return[(r.q[0]+(x-r.q[0])*S-IW/2)/view+VW/2,(r.q[1]+(y-r.q[1])*S-IH/2)/view+VH/2,S/view]};
