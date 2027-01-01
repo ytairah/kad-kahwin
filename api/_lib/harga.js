@@ -7,9 +7,9 @@ const PROMO = { klasik: 2900, interaktif: 5900 };
 export const GALERI_SEN = 1000;
 // Voice wishes: an add-on for the classic designs; the interactive ones include it
 export const SUARA_SEN = 1000;
-export const NAMA = { klasik: 'Klasik', piring: 'Piring Hitam', jalan: 'Jalan', surat: 'Surat', bonceng: 'Bonceng', taip: 'Typewriter', taman: 'Secret Garden', glasshouse: 'Glasshouse', melur: 'Melur', cincin: 'Sarung Cincin', kereta: 'Kereta Pengantin', batik: 'Batik', songket: 'Songket', garden: 'Klasik Garden', telefon: 'Telefon Pengantin', group: 'Group Chat', arcade: 'Arcade Love Game' };
+export const NAMA = { klasik: 'Klasik', piring: 'Piring Hitam', jalan: 'Jalan', surat: 'Surat', bonceng: 'Bonceng', taip: 'Typewriter', taman: 'Secret Garden', glasshouse: 'Glasshouse', courtyard: 'Courtyard', melur: 'Melur', cincin: 'Sarung Cincin', kereta: 'Kereta Pengantin', batik: 'Batik', songket: 'Songket', garden: 'Klasik Garden', telefon: 'Telefon Pengantin', group: 'Group Chat', arcade: 'Arcade Love Game' };
 
-export const jenis = tpl => (['klasik', 'melur', 'kereta', 'batik', 'songket', 'garden', 'cincin', 'glasshouse'].includes(tpl) || !NAMA[tpl] ? 'klasik' : 'interaktif');
+export const jenis = tpl => (['klasik', 'melur', 'kereta', 'batik', 'songket', 'garden', 'cincin', 'glasshouse', 'courtyard'].includes(tpl) || !NAMA[tpl] ? 'klasik' : 'interaktif');
 // Promo codes, typed on the payment page. Card price only (add-ons keep theirs); not for custom designs.
 // Sales with a code are counted on their own (meta/kedai.kod) and do not use up a launch slot.
 export const KOD = {

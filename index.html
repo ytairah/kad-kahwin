@@ -390,6 +390,9 @@ const T=[
  {k:'songket',n:'Songket',c:'#74142a',cat:['classic'],b:['new'],p:[29,49],
   en:'Guests pull the tassel and the songket opens. A shuttle crosses the cloth and weaves your names in gold thread, in Jawi or Rumi.',ms:'Tetamu tarik jumbai dan kain songket terbuka. Torak lalu dan menenun nama anda dengan benang emas, dalam Jawi atau Rumi.',
   tags:{en:['Names woven in gold','Jawi or Rumi','8 colours'],ms:['Nama ditenun','Jawi atau Rumi','8 warna']}},
+ {k:'courtyard',n:'Courtyard',c:'#F7DDE0',cat:['classic'],b:['new'],p:[29,49],
+  en:'The curtains part on a violinist. Guests watch the long table being laid and the dais come into bloom, then find a seat with their own name.',ms:'Langsir terbuka, violin dimainkan. Tetamu lihat meja panjang dihias dan pelamin berbunga, kemudian jumpa tempat duduk dengan nama sendiri.',
+  tags:{en:['Live scenes','Name on the seat','5 colours'],ms:['Babak bergerak','Nama di tempat duduk','5 warna']}},
  {k:'glasshouse',n:'Glasshouse',c:'#E4DAF3',cat:['classic'],b:['new'],p:[29,49],
   en:'The curtains part, and guests walk under hanging wisteria to a fountain garden. Butterflies fly out of your names.',ms:'Langsir terbuka, dan tetamu berjalan bawah bunga wisteria sampai ke taman air pancut. Rama-rama keluar dari nama anda.',
   tags:{en:['Wisteria','Fountain garden','5 colours'],ms:['Wisteria','Taman air pancut','5 warna']}},
@@ -443,7 +446,7 @@ document.querySelectorAll('h1>[data-lang],h2>[data-lang]').forEach(e=>{const v=d
 const solid=()=>hdr.classList.toggle('solid',scrollY>hero.offsetHeight*.55);addEventListener('scroll',solid,{passive:true});solid();
 
 // ---- the shop: the most eye-catching designs first, both prices in every screenful
-{const U=['cincin','glasshouse','taman','garden','group','songket','melur','taip','klasik','jalan','batik','telefon','kereta','piring','bonceng','arcade'];T.sort((a,b)=>U.indexOf(a.k)-U.indexOf(b.k))}
+{const U=['courtyard','cincin','glasshouse','taman','garden','group','songket','melur','taip','klasik','jalan','batik','telefon','kereta','piring','bonceng','arcade'];T.sort((a,b)=>U.indexOf(a.k)-U.indexOf(b.k))}
 $('grid').innerHTML=T.map((t,i)=>`<article class="prod" data-k="${t.k}" style="--c:${t.c}">
   <button type="button" class="pbox" data-k="${t.k}" aria-label="${t.n}"><div class="badges">${badges(t)}</div><div class="scene">${phone(t.k,i>3)}<span class="shelf"></span></div></button>
   <div class="pinfo"><h3>${t.n} ${price(t)}</h3><p>${L(t.en,t.ms)}</p></div></article>`).join('');
@@ -473,7 +476,7 @@ if(!reduce){const live=new Set();
 // ---- compare
 $('cmp').innerHTML=(()=>{const J=[
   ['classic','songket','melur',29,49,L('Classic','Klasik'),L('A beautiful card that opens like a real one.','Kad cantik yang terbuka macam kad betul.'),
-   [L('Guests open it, then scroll and read','Tetamu buka, skrol dan baca'),L('Elegant and traditional','Elegan dan tradisional'),L('Easy for every age','Senang untuk semua umur')],L('See 8 Classic designs','Tengok 8 kad Klasik')],
+   [L('Guests open it, then scroll and read','Tetamu buka, skrol dan baca'),L('Elegant and traditional','Elegan dan tradisional'),L('Easy for every age','Senang untuk semua umur')],L('See 9 Classic designs','Tengok 9 kad Klasik')],
   ['interactive','taman','taip',59,79,L('Interactive','Interaktif'),L('A little story your guests play a part in.','Cerita kecil, dan tetamu jadi sebahagian darinya.'),
    [L('Guests tap, play and join in','Tetamu tekan, main dan ikut serta'),L('Walk a garden, type a letter, play a game','Jalan dalam taman, taip surat, main game'),L('Fun, and a little different','Seronok, dan lain dari yang lain')],L('See 7 Interactive designs','Tengok 7 kad Interaktif')]];
   const f=k=>`<img src="/img/tpl/${k}-1.webp?v=13" alt="" width="390" height="780" loading="lazy">`;

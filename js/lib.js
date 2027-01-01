@@ -42,9 +42,9 @@ export const authLib=async()=>{const [a,au]=await Promise.all([app(),import(G+'f
 export const BRAND='Titik Rintik Creation';
 // every visit to a demo starts fresh: forget any RSVP or gift a visitor made there before
 {const seg=decodeURIComponent(location.pathname.split('/')[1]||'').replace(/\.html$/,'').toLowerCase();
- if(['','index','kad','contoh','garden','songket','piring','jalan','cincin','surat','tiket','bonceng','taip','taman','glasshouse','melur','kereta','batik','telefon','group','arcade','jodoh','emboss'].includes(seg))
+ if(['','index','kad','contoh','garden','songket','piring','jalan','cincin','surat','tiket','bonceng','taip','taman','glasshouse','courtyard','melur','kereta','batik','telefon','group','arcade','jodoh','emboss'].includes(seg))
   try{['kr','kr:contoh','kh:contoh'].forEach(k=>localStorage.removeItem(k))}catch(e){}}
-export const RESERVED=['akaun','game','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login','garden','songket','piring','jalan','cincin','surat','tiket','bonceng','taip','taman','glasshouse','melur','kereta','batik','telefon','group','arcade','jodoh','emboss','terma','soalan-lazim','hubungi','info','refund','privasi','galeri','g'];
+export const RESERVED=['akaun','game','admin','kad','contoh','index','api','assets','js','muzik','borang','daftar','login','garden','songket','piring','jalan','cincin','surat','tiket','bonceng','taip','taman','glasshouse','courtyard','melur','kereta','batik','telefon','group','arcade','jodoh','emboss','terma','soalan-lazim','hubungi','info','refund','privasi','galeri','g'];
 // Background music offered in the form: key → [name, file]. Add a song only with a licence that covers this business and keep the proof.
 //   wedding: "Wedding - Wedding Trailer Music" by HitsLab, Pixabay Content License, 23 Dec 2026
 //            https://pixabay.com/music/wedding-wedding-wedding-trailer-music-269139/
@@ -56,7 +56,7 @@ export const RESERVED=['akaun','game','admin','kad','contoh','index','api','asse
 //            https://pixabay.com/music/indie-pop-ukulele-summer-music-348484/
 export const MUSIC={'wedding':['Wedding (HitsLab)','/muzik/wedding.mp3'],'crystal':['Crystal Caverns (Vadim)','/muzik/crystal.mp3'],'flute':['Meadow Breeze (Alex Morgan)','/muzik/flute.mp3'],'ukulele':['Ukulele Summer (Tunetank)','/muzik/ukulele.mp3'],'piano':['With You (Harumachi)','/muzik/with-you.mp3'],'tiada':['Tiada muzik','']};
 // the song a design plays when the couple has not picked one; a design not listed here is silent
-export const LAGU_TPL={cincin:'piano',klasik:'wedding',melur:'wedding',kereta:'wedding',taip:'wedding',group:'wedding',telefon:'wedding',taman:'crystal',glasshouse:'crystal',batik:'flute',songket:'flute',garden:'flute',jalan:'ukulele',bonceng:'ukulele'};
+export const LAGU_TPL={cincin:'piano',klasik:'wedding',melur:'wedding',kereta:'wedding',taip:'wedding',group:'wedding',telefon:'wedding',taman:'crystal',glasshouse:'crystal',courtyard:'crystal',batik:'flute',songket:'flute',garden:'flute',jalan:'ukulele',bonceng:'ukulele'};
 // a template's own song: the demo always plays it; a card keeps the song its owner chose, unless that is still the form's default
 // A song the couple uploaded (Cloudinary only), as [name, url]; null when there is none
 export const awanUrl=u=>/^https:\/\/res\.cloudinary\.com\//.test(String(u||''));
@@ -80,6 +80,7 @@ export const TEMPLATES=[
   ['surat','Surat','Sampul pos di peti surat depan rumah, dibuka seperti surat yang sampai.'],
   ['bonceng','Bonceng','Pengantin naik kapcai berhias; jalan bergerak mengikut tatal skrin.'],
   ['taip','Typewriter','Tetamu tolong pengantin taip surat jemputan. Peta, RSVP dan hadiah terus atas kertas.'],
+  ['courtyard','Courtyard','Tetamu buka langsir dan lihat majlis anda disiapkan: pemain violin, meja panjang, sampai pelamin siap berbunga.'],
   ['glasshouse','Glasshouse','Tetamu buka langsir dan berjalan bawah bunga wisteria sampai ke taman air pancut.'],
   ['taman','Secret Garden','Tetamu buka pagar dan berjalan dalam taman mawar sampai ke pelamin. Setiap sentuhan menumbuhkan bunga.'],
   ['telefon','Telefon Pengantin','Skrin tetamu bertukar jadi telefon pengantin. Setiap app satu bahagian majlis.'],
@@ -93,7 +94,7 @@ export const TEMPLATES=[
   ['garden','Klasik Garden','Tetamu masuk ke taman orkid dan melur. Bunga berkembang dan daun bergerak sepanjang kad dibaca.']
 ];
 // designs sold at the Classic price
-export const jenisTpl=k=>!k||k==='klasik'||k==='melur'||k==='kereta'||k==='batik'||k==='songket'||k==='garden'||k==='cincin'||k==='glasshouse'?'klasik':'interaktif';
+export const jenisTpl=k=>!k||k==='klasik'||k==='melur'||k==='kereta'||k==='batik'||k==='songket'||k==='garden'||k==='cincin'||k==='glasshouse'||k==='courtyard'?'klasik':'interaktif';
 export const tplName=k=>(TEMPLATES.find(t=>t[0]===k)||TEMPLATES[0])[1];
 export const ICONS={people:'Tetamu',ring:'Cincin',crown:'Mahkota',cam:'Kamera',heart:'Hati',food:'Hidangan',pray:'Doa',music:'Muzik',gift:'Hadiah',car:'Kereta'};
 
@@ -139,7 +140,7 @@ const PASANGAN=[
   [{panggilan:'Rasyad',penuh:'Amrun Rasyad',bin:'bin Abdullah'},{panggilan:'Anggun',penuh:'Anggun Ariana',bin:'binti Saiful Nizam'},['Saiful Nizam','bin Kamarudin'],['Haslinda','binti Yaakob']],
   [{panggilan:'Irfan',penuh:'Irfan Hakimi',bin:'bin Zulkifli'},{panggilan:'Nadia',penuh:'Nadia Safiya',bin:'binti Hakim'},['Hakim','bin Rahman'],['Salmah','binti Yusof']]
 ];
-const PASANGAN_TPL={klasik:0,kad:0,jalan:2,piring:1,surat:3,bonceng:0,taip:4,taman:4,glasshouse:4,melur:4,kereta:0,batik:0,songket:0,garden:0,telefon:0,group:0,arcade:0};
+const PASANGAN_TPL={klasik:0,kad:0,jalan:2,piring:1,surat:3,bonceng:0,taip:4,taman:4,glasshouse:4,courtyard:4,melur:4,kereta:0,batik:0,songket:0,garden:0,telefon:0,group:0,arcade:0};
 let DEMO_NAMA=['Irfan','Nadia'];
 // The names part of a design's demo, laid over the demo data `base` (Malay, or English with en)
 export const demoNama=(tpl,base,en)=>{

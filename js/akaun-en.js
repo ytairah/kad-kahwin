@@ -190,6 +190,7 @@ const D={
   'Skrin tetamu bertukar jadi telefon pengantin. Setiap app satu bahagian majlis.':"The guest's screen turns into the couple's phone. Every app is one part of the day.",
   'Tetamu ditambah ke dalam group chat keluarga. Tekan untuk tanya, pengantin balas dengan tarikh, peta dan kod pakaian.':'Guests are added to the family group chat. They tap to ask, and the couple reply with the date, the map and the dress code.',
   'Masukkan coin, bantu pengantin melompat sampai ke pelamin. Tetamu yang sudi hadir ikut berlari sekali.':'Insert a coin and help the couple jump all the way to the dais. Guests who say yes run along with them.',
+  'Tetamu buka langsir dan lihat majlis anda disiapkan: pemain violin, meja panjang, sampai pelamin siap berbunga.':'Guests part the curtains and watch your day being prepared: a violinist, a long table, then the dais in full bloom.',
   'Tetamu buka langsir dan berjalan bawah bunga wisteria sampai ke taman air pancut.':'Guests part the curtains and walk under wisteria to a fountain garden.',
   'Tetamu buka pagar dan berjalan dalam taman mawar sampai ke pelamin. Setiap sentuhan menumbuhkan bunga.':'Guests open the gate and walk through a rose garden to the dais. Every touch grows a flower.',
   'Tetamu tolong pengantin taip surat jemputan. Peta, RSVP dan hadiah terus atas kertas.':'Guests help the couple type the invitation. Map, RSVP and gifts are right on the paper.',
