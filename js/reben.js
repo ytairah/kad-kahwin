@@ -60,21 +60,31 @@ export function reben(kod,sebelum){
  /* membuka: cop pecah jadi rama-rama, reben terlerai, langsir ditarik ke tepi */
  let an=[];const ger=(e,k,ms,lewat=0,ease='ease-in-out')=>{const x=e.animate(k,{duration:ms,delay:lewat,easing:ease,fill:'forwards'});an.push(x);return x};
  let larian=0;
- /* serpihan: cop dibahagi kepada banyak kepingan kecil tak sekata, semua terpelanting serentak dari tengah */
- function pecah(no){const im=Q('#rbC img'),c=Q('#rbP'),eb=E.getBoundingClientRect(),r=Q('#rbC').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),W=eb.width,T=eb.height,S=im.offsetWidth,X=r.left-eb.left+r.width/2,Y=r.top-eb.top+r.height/2;
-  c.width=W*d;c.height=T*d;const k=c.getContext('2d'),N=[[0,0]];for(const[n,j]of[[6,.17],[11,.33],[15,.47]])for(let i=0;i<n;i++){const a=(i+Math.random()*.75)/n*6.283+j*9,q=j+(Math.random()-.5)*.09;N.push([Math.cos(a)*q,Math.sin(a)*q])}
-  const K=N.map((o,i)=>{let p=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]];N.forEach((b,j)=>{if(j===i||!p.length)return;const nx=b[0]-o[0],ny=b[1]-o[1],m=(b[0]*b[0]+b[1]*b[1]-o[0]*o[0]-o[1]*o[1])/2,f=v=>v[0]*nx+v[1]*ny-m,q=[];p.forEach((v,n)=>{const w=p[(n+1)%p.length],a=f(v),e=f(w);if(a<=0)q.push(v);if(a*e<0){const t=a/(a-e);q.push([v[0]+(w[0]-v[0])*t,v[1]+(w[1]-v[1])*t])}});p=q});
-   const a=Math.atan2(o[1],o[0])+(Math.random()-.5)*.7,l=S*(1.5+Math.random()*2.3);return {o,p,x:o[0]*S,y:o[1]*S,vx:Math.cos(a)*l,vy:Math.sin(a)*l-S*1.1,r:0,vr:(Math.random()-.5)*13,f:Math.random()*6,vf:5+Math.random()*9,h:.75+Math.random()*.55}}).filter(e=>e.p.length>2);
-  let t0=performance.now(),u=0;const lukisP=t=>{if(no!==larian){k.clearRect(0,0,c.width,c.height);return}const dt=Math.min(.04,Math.max(0,(t-t0)/1000));t0=t;u+=dt;k.setTransform(d,0,0,d,0,0);k.clearRect(0,0,W,T);let ada=false;
-   for(const e of K){if(u>e.h)continue;ada=true;const g=Math.exp(-2.1*dt);e.vx*=g;e.vy=e.vy*g+S*5.2*dt;e.x+=e.vx*dt;e.y+=e.vy*dt;e.r+=e.vr*dt;const v=Math.max(0,(u/e.h-.45)/.55),z=1-v*v;
-    k.save();k.translate(X+e.x,Y+e.y);k.rotate(e.r);k.scale(z*(.45+.55*Math.abs(Math.cos(e.f*Math.min(1,u*3)+e.vf*u))),z);k.beginPath();e.p.forEach((q,n)=>k[n?'lineTo':'moveTo']((q[0]-e.o[0])*S,(q[1]-e.o[1])*S));k.closePath();k.clip();k.drawImage(im,-e.o[0]*S-S/2,-e.o[1]*S-S/2,S,S);k.restore()}
-   if(ada)requestAnimationFrame(lukisP)};Q('#rbC').style.visibility='hidden';lukisP(t0)}
+ /* cop menjadi debu halus yang bercahaya: cahaya lembut mekar dari tengah, debu berpusar naik dan berkelip,
+    rama-rama (R: {x,y}) meninggalkan jejak kilauan */
+ const DEBU=[['#8d4fc0','#b78be0'],['#b57fe0','#d3b0f2'],['#e3a7e6','#f0c8f0'],['#e9b64a','#f6d68c'],['#ffffff','#c9a2f0']].map(([t,l])=>{const c=document.createElement('canvas');c.width=c.height=48;const k=c.getContext('2d'),g=k.createRadialGradient(24,24,0,24,24,24);g.addColorStop(0,'#fff');g.addColorStop(.16,t);g.addColorStop(.3,t+'cc');g.addColorStop(.42,l+'55');g.addColorStop(1,l+'00');k.fillStyle=g;k.fillRect(0,0,48,48);return c});
+ function pecah(no,R){const im=Q('#rbC img'),c=Q('#rbP'),eb=E.getBoundingClientRect(),r=Q('#rbC').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),W=eb.width,T=eb.height,S=r.width,X=r.left-eb.left+S/2,Y=r.top-eb.top+S/2,M=Math.random;
+  c.width=W*d;c.height=T*d;const k=c.getContext('2d'),tp=document.createElement('canvas');tp.width=tp.height=Math.ceil(S*d);const o=tp.getContext('2d');
+  const K=[],warna=()=>{const a=M();return a<.3?0:a<.55?1:a<.68?2:a<.84?3:4};
+  for(let i=0;i<620;i++){const j=Math.sqrt(M())*.49,a=M()*6.283,l=S*(.2+M()*M()*1.35);K.push({x:Math.cos(a)*j*S,y:Math.sin(a)*j*S,a,l,p:.5+M()*.9,m:.01+j*.44+M()*.05,h:1.1+M()*1.3,n:S*(.15+M()*.75),z:S*(.035+M()*M()*.085),f:M()*6.3,v:7+M()*9,w:warna()})}
+  const J=[];let t0=performance.now(),lalu=0,hutang=0;
+  const titik=(b,x,y,z,al)=>{k.globalAlpha=al;k.drawImage(DEBU[b.w],x-z,y-z,z*2,z*2)};
+  const lukisP=t=>{if(no!==larian){k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,c.width,c.height);return}const u=Math.max(0,(t-t0)/1000),dt=Math.min(.05,u-lalu);lalu=u;k.setTransform(d,0,0,d,0,0);k.globalAlpha=1;k.clearRect(0,0,W,T);let ada=u<.9;
+   /* baki cop, dimakan cahaya dari tengah */
+   const q=u/.27;if(q<1){const e=tp.width,rr=e*(.02+.62*q);o.globalCompositeOperation='source-over';o.clearRect(0,0,e,e);o.drawImage(im,0,0,e,e);o.globalCompositeOperation='destination-out';const g=o.createRadialGradient(e/2,e/2,Math.max(0,rr-e*.16),e/2,e/2,rr);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');o.fillStyle=g;o.fillRect(0,0,e,e);k.drawImage(tp,X-S/2,Y-S/2,S,S)}
+   /* cahaya mekar */
+   if(u<.9){const v=u/.9,rr=S*(.25+1.15*(1-(1-v)*(1-v))),g=k.createRadialGradient(X,Y,0,X,Y,rr),al=Math.min(1,v*7)*(1-v)*(1-v);g.addColorStop(0,`rgba(255,255,255,${.9*al})`);g.addColorStop(.3,`rgba(248,236,255,${.42*al})`);g.addColorStop(.72,`rgba(206,166,244,${.42*al})`);g.addColorStop(1,'rgba(206,166,244,0)');k.fillStyle=g;k.fillRect(X-rr,Y-rr,rr*2,rr*2)}
+   for(const b of K){const s=(u-b.m)/b.h;if(s>=1)continue;ada=true;if(s<=0)continue;const g=1-Math.pow(1-s,4),a=b.a+b.p*g;titik(b,X+b.x+Math.cos(a)*b.l*g,Y+b.y+Math.sin(a)*b.l*g*.85-b.n*s*s,b.z*(1-s*s*.75),Math.min(1,s*24)*Math.min(1,(1-s)*2.2)*(.62+.38*Math.sin(b.f+u*b.v)))}
+   /* jejak rama-rama */
+   if(R&&u<2.6){ada=true;hutang+=dt*40;while(hutang>1){hutang--;for(const b of R)if(u>.25)J.push({x:b.x+(M()-.5)*b.s*.45,y:b.y+(M()-.5)*b.s*.4,t:u,h:.7+M()*.7,z:S*(.03+M()*.045),vx:(M()-.5)*14,vy:8+M()*16,f:M()*6.3,w:warna()})}}
+   for(const b of J){const s=(u-b.t)/b.h;if(s>=1)continue;ada=true;titik(b,b.x+b.vx*s,b.y+b.vy*s*s,b.z*(1-s*.6),(1-s)*Math.min(1,s*8)*(.65+.35*Math.sin(b.f+u*11)))}
+   k.globalAlpha=1;if(ada)requestAnimationFrame(lukisP)};lukisP(t0);Q('#rbC').style.visibility='hidden'}
  async function buka(jadiRama){const no=++larian;
   if(tenang){ger(E,[{opacity:1},{opacity:0}],400);await tunggu(300);return}
-  /* cop lilin pecah menjadi serpihan kecil, rama-rama keluar dari situ */
-  ger(Q('#rbC'),[{scale:1},{scale:.95,offset:.4,easing:'ease-out'},{scale:1.07}],300);await tunggu(290);if(no!==larian)return;
-  pecah(no);if(jadiRama)jadiRama();
-  await tunggu(620);if(no!==larian)return;
+  /* cop lilin menjadi debu bercahaya, rama-rama keluar dari situ */
+  ger(Q('#rbC'),[{scale:1,filter:'brightness(1)'},{scale:1.04,filter:'brightness(1.28)'}],300,0,'ease-in');await tunggu(290);if(no!==larian)return;
+  pecah(no,jadiRama&&jadiRama());
+  await tunggu(900);if(no!==larian)return;
   for(const e of QA('.rbG'))ger(e,[{transform:'none'},{transform:'rotate(-5deg) scale(.8,.86)',offset:.35},{transform:'rotate(-14deg) scale(.12,.2)',opacity:1,offset:.92},{transform:'rotate(-16deg) scale(.06,.1)',opacity:0}],1000,0,'cubic-bezier(.45,0,.4,1)');
   for(const e of QA('.rbE'))ger(e,[{transform:'none'},{transform:'translate(-.6%,2%) rotate(4deg) scale(1,1.1)',offset:.45},{transform:'translate(-1.5%,4%) rotate(9deg) scale(.96,1.2)'}],1000,0,'cubic-bezier(.45,0,.4,1)');
   ger(Q('#rbN'),[{transform:'none',opacity:1},{transform:'scale(1.12,.96)',offset:.55},{transform:'scale(1.35,.8)',opacity:1,offset:.8},{transform:'scale(1.6,.5)',opacity:0}],1040);
