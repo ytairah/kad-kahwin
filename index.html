@@ -95,6 +95,7 @@ img{display:block;max-width:100%}
 .chips button{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.6);border-radius:99px;padding:9px 16px;font-size:14px;transition:.2s}
 .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
 .chips button>span:last-child{opacity:.6;margin-left:5px;font-size:12px}
+#chips{margin-bottom:10px}.mjf{margin:0 0 26px}.mjf>span{display:block;font-size:13px;color:var(--mute);margin:0 0 6px}.mjf .chips{margin-bottom:0}.mjf .chips button>span:last-child{opacity:1;margin:0;font-size:inherit}.pinfo .mjl{font-size:12.5px;color:var(--ink);opacity:.75}.mjs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.mjs button{border:1px solid var(--line);background:rgba(255,255,255,.6);border-radius:99px;padding:9px 15px;font-size:14px}.mjs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(12px,2.4vw,26px)}
 @media (min-width:820px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -280,6 +281,7 @@ body.adatik{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
     <span class="promo"><i></i><span data-lang="en">Launch price · first 20 couples or until 31 Jan 2027</span><span data-lang="ms">Harga pelancaran · 20 pasangan pertama atau sehingga 31 Jan 2027</span></span>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+  <div class="mjf"><span><span data-lang="en">For your</span><span data-lang="ms">Untuk majlis</span></span><div class="chips" id="chipsM" role="group" aria-label="Majlis"></div></div>
   <div class="grid" id="grid"></div>
 </section>
 
@@ -379,8 +381,8 @@ const T=[
   en:'A flower-lined envelope with a wax seal. The names are written slowly, as if by an unseen pen.',ms:'Sampul berlapik bunga dengan cop lilin. Nama pengantin ditulis perlahan, macam ada pen yang tak nampak.',
   tags:{en:['Handwritten names','Wax seal','Fresh flowers'],ms:['Tulisan tangan','Cop lilin','Bunga segar']}},
  {k:'cincin',n:'Sarung Cincin',c:'#c3daf5',cat:['classic'],b:['new'],p:[29,49],
-  en:'For engagements. Guests slide the ring on, then your invitation opens in falling petals.',ms:'Khas untuk majlis tunang. Tetamu tolong sarungkan cincin, kemudian jemputan terbuka dengan kelopak gugur.',
-  tags:{en:['Engagement','Slide the ring on','5 pastel colours'],ms:['Majlis tunang','Sarung cincin','5 warna pastel']}},
+  en:'For engagements or the nikah. Guests slide the ring on, then your invitation opens in falling petals.',ms:'Untuk majlis tunang atau akad nikah. Tetamu tolong sarungkan cincin, kemudian jemputan terbuka dengan kelopak gugur.',
+  tags:{en:['Slide the ring on','5 pastel colours'],ms:['Sarung cincin','5 warna pastel']}},
  {k:'kereta',n:'Kereta Pengantin',c:'#B7C2A5',cat:['classic'],b:['new'],p:[29,49],
   en:'A vintage wedding car drives across the card, trailing a ribbon from page to page. Your own photos go in the polaroids.',ms:'Kereta pengantin klasik lalu atas kad, menarik reben dari helaian ke helaian. Gambar anda dalam polaroid.',
   tags:{en:['Wedding car','Polaroid photos','Satin ribbon'],ms:['Kereta pengantin','Gambar polaroid','Reben satin']}},
@@ -430,6 +432,10 @@ const T=[
 const L=(en,ms)=>`<span data-lang="en">${en}</span><span data-lang="ms">${ms}</span>`;
 const BADGE={interactive:L('Interactive','Interaktif'),classic:L('Classic','Klasik'),music:L('Music','Muzik'),new:L('New','Baru')};
 const CHIPS=[['all',L('All','Semua')],['classic',L('Classic','Klasik')],['interactive',L('Interactive','Interaktif')],['new',L('New','Baru')]];
+// the occasions each Classic design can be worded for (the same list as js/majlis.js); the others are wedding cards
+const MJ=[['tunang',L('Engagement','Tunang')],['nikah',L('Nikah','Nikah')],['kahwin',L('Wedding','Kahwin')],['tandang',L('Bertandang','Bertandang')]];
+const mjT=t=>t.k==='cincin'?['tunang','nikah']:t.k==='kereta'?['nikah','kahwin','tandang']:t.cat.includes('classic')?MJ.map(m=>m[0]):['kahwin'];
+const mjL=t=>t.cat.includes('classic')?`<p class="mjl">${MJ.filter(m=>mjT(t).includes(m[0])).map(m=>m[1]).join(' · ')}</p>`:'';
 const INCL=[['RSVP & guest list','RSVP & senarai tetamu'],['Live wishes','Ucapan secara langsung'],['Waze & Google Maps','Waze & Google Maps'],['Background music','Muzik latar'],['Countdown & calendar','Kiraan detik & kalendar'],['Named guest links','Link nama tetamu'],['Money gift QR','Salam kaut (QR)'],['Malay & English','BM & English']];
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -449,12 +455,15 @@ const solid=()=>hdr.classList.toggle('solid',scrollY>hero.offsetHeight*.55);addE
 {const U=['courtyard','cincin','glasshouse','taman','garden','group','songket','melur','taip','klasik','jalan','batik','telefon','kereta','piring','bonceng','arcade'];T.sort((a,b)=>U.indexOf(a.k)-U.indexOf(b.k))}
 $('grid').innerHTML=T.map((t,i)=>`<article class="prod" data-k="${t.k}" style="--c:${t.c}">
   <button type="button" class="pbox" data-k="${t.k}" aria-label="${t.n}"><div class="badges">${badges(t)}</div><div class="scene">${phone(t.k,i>3)}<span class="shelf"></span></div></button>
-  <div class="pinfo"><h3>${t.n} ${price(t)}</h3><p>${L(t.en,t.ms)}</p></div></article>`).join('');
+  <div class="pinfo"><h3>${t.n} ${price(t)}</h3><p>${L(t.en,t.ms)}</p>${mjL(t)}</div></article>`).join('');
 const count=c=>c==='all'?T.length:T.filter(t=>t.cat.includes(c)||t.b.includes(c)).length;
 $('chips').innerHTML=CHIPS.map(([c,l],i)=>`<button type="button" data-c="${c}" aria-pressed="${i===0}">${l}<span>${count(c)}</span></button>`).join('');
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;
-  [...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
-  [...$('grid').children].forEach(p=>{const t=T.find(x=>x.k===p.dataset.k);p.hidden=!(c==='all'||t.cat.includes(c)||t.b.includes(c))})});
+let catF='all',mjF='';
+$('chipsM').innerHTML=MJ.map(([m,l])=>`<button type="button" data-m="${m}" aria-pressed="false">${l}</button>`).join('');
+const tapis=()=>{[...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===catF));[...$('chipsM').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===mjF));
+  [...$('grid').children].forEach(p=>{const t=T.find(x=>x.k===p.dataset.k);p.hidden=!((catF==='all'||t.cat.includes(catF)||t.b.includes(catF))&&(!mjF||mjT(t).includes(mjF)))})};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;catF=b.dataset.c;if(catF==='interactive'&&mjF!=='kahwin')mjF='';tapis()});
+$('chipsM').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mjF=mjF===b.dataset.m?'':b.dataset.m;if(mjF&&mjF!=='kahwin'&&catF==='interactive')catF='all';tapis()});
 // each phone quietly flips through its screens while it is on screen
 if(!reduce){const live=new Set();
   const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?live.add(e.target):live.delete(e.target)),{threshold:.5});
@@ -492,15 +501,20 @@ function openT(k,push=true){const t=T.find(x=>x.k===k);if(!t)return;opener=docum
    <div class="sinfo" style="--c:${t.c}"><div class="badges" style="position:static">${badges(t)}</div><h2 id="sN">${t.n}</h2><p class="lead">${L(t.en,t.ms)}</p>
    ${price(t)}<span class="pn">${L('<span class="pl">Launch price · </span>one payment, no hidden fees','<span class="pl">Harga pelancaran · </span>bayar sekali, tiada caj tersembunyi')}</span>
    <p class="mono" style="color:var(--mute);margin:14px 0 8px"><span id="swcL"></span></p><div class="swc" id="swc"></div>
+   ${mjT(t).length>1?`<p class="mono" style="color:var(--mute);margin:14px 0 8px">${L('Worded for','Ayat untuk majlis')}</p><div class="mjs" id="mjs">${MJ.filter(m=>mjT(t).includes(m[0])).map(([m,l])=>`<button type="button" data-m="${m}">${l}</button>`).join('')}</div>`:''}
    <div class="tags">${t.tags.en.map((x,i)=>`<i>${L(x,t.tags.ms[i])}</i>`).join('')}</div>
    <p class="mono" style="color:var(--mute);margin:0 0 10px">${L('Included in every card','Ada dalam setiap kad')}</p>
    <ul class="incl">${INCL.map(([a,b])=>`<li>${L(a,b)}</li>`).join('')}</ul>
    <div class="sact"><a class="btn line" id="sDemo" href="${demo(k)}" target="_blank" rel="noopener">${L('Try the demo','Cuba demo')} ↗</a><a class="btn fill" id="sPick" href="/akaun?tpl=${k}#baru">${L('Choose this design','Pilih reka bentuk ini')}</a></div></div>`;
+  // colour and occasion travel with both buttons
+  let qT='',mjS=mjT(t).includes(mjF)?mjF:mjT(t).includes('kahwin')?'kahwin':'tunang';
+  const pautan=()=>{const q=[qT,mjT(t).length>1?'majlis='+mjS:''].filter(Boolean).join('&');$('sDemo').href=demo(k)+(q?(demo(k).includes('?')?'&':'?')+q:'');$('sPick').href=`/akaun?tpl=${k}${q?'&'+q:''}#baru`;if($('mjs'))[...$('mjs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mjS))};
+  if($('mjs'))$('mjs').onclick=e=>{const b=e.target.closest('button');if(b){mjS=b.dataset.m;pautan()}};pautan();
   const trk=$('trk'),dots=[...$('gd').children];
   // colour themes: swap the phone screens and point the buttons at that colour
   import('/js/tema.js').then(({TEMA})=>{const th=TEMA[k]||[],nampak=th.filter(x=>!x.x).length;
     const pick=n=>{[...trk.querySelectorAll('img')].forEach((im,i)=>im.src=`/img/tpl/${k}${n>1?'-t'+n:''}-${i+1}.webp?v=13`);
-      const q=n>1?'tema='+n:'';$('sDemo').href=demo(k)+(q?(demo(k).includes('?')?'&':'?')+q:'');$('sPick').href=`/akaun?tpl=${k}${q?'&'+q:''}#baru`;
+      qT=n>1?'tema='+n:'';pautan();
       [...$('swc').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',i+1===n));$('swcN').innerHTML=L(th[n-1].e,th[n-1].n)};
     $('swcL').innerHTML=L(`${nampak} colours · pick one`,`${nampak} warna · pilih satu`);
     $('swc').innerHTML=th.map((x,i)=>`<button type="button"${x.x?' hidden':''} style="--s:${x.c}" aria-label="${x.e} / ${x.n}" aria-pressed="${!i}"></button>`).join('')+`<span id="swcN">${th[0]?L(th[0].e,th[0].n):''}</span>`;

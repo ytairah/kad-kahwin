@@ -73,6 +73,7 @@ export const songFor=(lagu,tpl,demo)=>MUSIC[demo||!lagu||lagu==='its-you'?LAGU_T
 // the designs a customer can choose; a card with no tpl is Klasik
 // designs not offered to new customers for now; cards already made with them keep working
 export const SOROK=['surat','group'];
+import {jenisMajlis,majlisTpl,masaMajlis,aturMajlis,ATUR_BAHASA} from '/js/majlis.js';
 export const TEMPLATES=[
   ['klasik','Klasik','Sampul berlilin dan kad berenda, gaya tradisional.'],
   ['piring','Piring Hitam','Jemputan dalam bentuk piring hitam: setiap trek satu bahagian majlis.'],
@@ -87,7 +88,7 @@ export const TEMPLATES=[
   ['group','Group Chat','Tetamu ditambah ke dalam group chat keluarga. Tekan untuk tanya, pengantin balas dengan tarikh, peta dan kod pakaian.'],
   ['arcade','Arcade Love Game','Masukkan coin, bantu pengantin melompat sampai ke pelamin. Tetamu yang sudi hadir ikut berlari sekali.'],
   ['melur','Melur','Sampul berlapik bunga dengan cop lilin. Nama pengantin ditulis perlahan di depan mata tetamu.'],
-  ['cincin','Sarung Cincin','Tetamu tolong sarungkan cincin, kemudian jemputan terbuka dengan kelopak gugur. Khas untuk majlis pertunangan.'],
+  ['cincin','Sarung Cincin','Tetamu tolong sarungkan cincin, kemudian jemputan terbuka dengan kelopak gugur. Untuk majlis pertunangan atau akad nikah.'],
   ['kereta','Kereta Pengantin','Kereta pengantin lalu atas kad, reben mengikut skrol tetamu. Boleh letak gambar anda dalam polaroid.'],
   ['batik','Batik','Bunga batik terbuka dari tengah, kemudian nama pengantin keluar perlahan dalam tulisan Jawi.'],
   ['songket','Songket','Tetamu tarik jumbai, kain songket terbuka, dan torak menenun nama pengantin dengan benang emas.'],
@@ -160,19 +161,27 @@ export const DOA_UMUM_EN='May this union be filled with love, patience and happi
 // An engagement card (cincin) starts with its own programme and prayer. Only sample wording the couple has not changed is swapped.
 const DOA_TUNANG='Ya Allah, berkatilah pertunangan ini. Permudahkanlah setiap urusan mereka, peliharalah hati mereka, dan satukanlah mereka dalam ikatan pernikahan pada waktu yang terbaik. Amin.',
  DOA_TUNANG_UMUM='Semoga setiap langkah pertunangan ini dipermudahkan, dan membawa mereka ke hari bahagia dengan penuh kasih sayang.';
-const ATUR_TUNANG=[['11:00','Ketibaan tetamu','people'],['11:30','Ketibaan rombongan lelaki','people'],['12:00','Adat menyarung cincin','ring'],['12:20','Bacaan doa','pray'],['12:30','Jamuan makan','food']].map(([masa,acara,ikon])=>({masa,acara,ikon}));
-export const isTunang=k=>k==='cincin';
-export const tukarMajlis=d=>{const en=d.bahasa==='en',b=d.agama==='bukan',t=isTunang(d.tpl);if(en)tukarBahasa(d,false);
-  const kunci=l=>JSON.stringify((l||[]).map(a=>[a.masa,a.acara])),dari=t?DEMO.aturcara:ATUR_TUNANG,ke=t?ATUR_TUNANG:DEMO.aturcara;
-  if(kunci(d.aturcara)===kunci(dari))d.aturcara=ke.map(a=>({...a}));
+const kunciAtur=l=>JSON.stringify((l||[]).map(a=>[a.masa,a.acara]));
+// Lay the sample programme and prayer of the card's occasion over the card. d.aturAsal remembers the sample last put in,
+// so a programme the couple has edited is never touched.
+export const tukarMajlis=d=>{const en=d.bahasa==='en',b=d.agama==='bukan',j=jenisMajlis(d),t=j==='tunang';if(en)tukarBahasa(d,false);
+  const ada=kunciAtur(d.aturcara);
+  if([d.aturAsal,kunciAtur(aturMajlis('kahwin')),kunciAtur(aturMajlis('tunang'))].includes(ada)){d.aturcara=aturMajlis(j,d.mula,d.tamat,!b&&d.nikahSama);d.aturAsal=kunciAtur(d.aturcara)}
   if([DEMO.doa,DOA_UMUM,DOA_TUNANG,DOA_TUNANG_UMUM].includes(d.doa))d.doa=t?(b?DOA_TUNANG_UMUM:DOA_TUNANG):b?DOA_UMUM:DEMO.doa;
   if(en)tukarBahasa(d,true);return d};
+// A design's demo shown for another occasion (/contoh?tpl=garden&majlis=tunang): laid over the demo data B
+const UCAPAN_TUNANG={ms:[['Kak Long sekeluarga','Tahniah {L} & {P}! Semoga dipermudahkan segala urusan sampai hari bahagia.',2],['Aiman','Tahniah bro! Selangkah lagi. Jaga {P} elok-elok.',5],['Mak Ngah','Alhamdulillah, tumpang gembira untuk kamu berdua.',27],['Sarah & Hafiz','Selamat bertunang!',51]],
+ en:[['Kak Long & family','Congratulations {L} & {P}! May everything go smoothly until the big day.',2],['Aiman','Congrats bro! One step closer. Take good care of {P}.',5],['Mak Ngah','Alhamdulillah, so happy for you both.',27],['Sarah & Hafiz','Happy engagement to the both of you!',51]]};
+export const contohMajlis=(d,m,L)=>{if(!m||!majlisTpl(d.tpl).includes(m)||m===jenisMajlis(d))return d;
+  const w=masaMajlis(m),o={...d,majlis:m,...w,aturcara:aturMajlis(m,w.mula,w.tamat,false,L),faq:d.faq.slice(1)};
+  if(m==='tunang'){o.doa=CONTOH().find(x=>x[0]===DOA_TUNANG)[L==='en'?1:0];o.hashtag=`#${d.lelaki.panggilan}${d.perempuan.panggilan}Bertunang`;ucapanContoh(UCAPAN_TUNANG[L],d.lelaki.panggilan,d.perempuan.panggilan)}
+  else if(d.tpl==='cincin'){o.doa=CONTOH().find(x=>x[0]===DEMO.doa)[L==='en'?1:0];o.hashtag=`#${d.perempuan.panggilan}${d.lelaki.panggilan}Selamanya`;ucapanContoh(SAMPLE_WISHES,d.lelaki.panggilan,d.perempuan.panggilan)}
+  if(m==='tandang'){const n=(d.lelaki.bin||'').replace(/^bin /,'');o.pihak='lelaki';o.bapa=L==='en'?`Mr ${n}`:`Encik ${n}`;o.ibu=L==='en'?'Mrs Aminah':'Puan Aminah binti Salleh';
+    o.hubungi=[{nama:o.bapa,peranan:L==='en'?"Groom's father":'Bapa pengantin lelaki',tel:'012-345 6789'},{nama:o.ibu,peranan:L==='en'?"Groom's mother":'Ibu pengantin lelaki',tel:'013-987 6543'}]}
+  return o};
 const CONTOH=()=>[
- ['Ketibaan tetamu','Guests arrive'],['Ketibaan rombongan lelaki',"The groom-to-be's family arrives"],['Adat menyarung cincin','The ring ceremony'],['Bacaan doa','Prayers'],['Jamuan makan','Lunch'],
+ ...ATUR_BAHASA,
  [DOA_TUNANG,'May Allah bless this engagement, ease every step of the way, and bring them together in marriage at the best of times. Ameen.'],[DOA_TUNANG_UMUM,'May every step of this engagement be an easy one, and may it lead them to their wedding day with love.'],
- ['Ketibaan Tetamu','Guests Arrive'],['Ketibaan Pengantin','Arrival of the Couple'],
- ['Majlis Bersanding','Bersanding Ceremony'],['Sesi Bergambar','Photo Session'],
- ['Majlis Bersurai','Farewell'],
  [DEMO.pakaian.ket,'We would love our guests to dress in this soft palette.'],['Zaitun','Olive'],['Anggur','Wine'],['Mawar','Rose'],['Krim','Cream'],
  ['Pukul berapa sebaiknya saya tiba?','What time should I arrive?'],[DEMO.faq[0].j,'Lunch starts at 11:00 AM. The couple will arrive at about 12:30 PM.'],
  [DEMO.faq[1].s,'Is parking available?'],[DEMO.faq[1].j,'Yes, inside the hall grounds. Space is limited, so please share rides if you can.'],

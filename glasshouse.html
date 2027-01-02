@@ -137,7 +137,8 @@ h1 .hw{display:inline-block;white-space:nowrap}h1 .hh{display:inline-block;trans
 <div id="gSheet" role="dialog" aria-modal="true" aria-labelledby="gsT" hidden><div><button id="gsX" type="button">×</button><div id="gsB"></div></div></div>
 
 <script type="module">
-import {tapisMedia,firestore,authLib,DEMO,demoNama,songFor,laguSendiri,esc,toDate,waNum,pecahNama,bukanMuslim,UMUM_T} from '/js/lib.js';
+import {tapisMedia,firestore,authLib,DEMO,demoNama,songFor,laguSendiri,esc,toDate,waNum,pecahNama,bukanMuslim,UMUM_T,contohMajlis} from '/js/lib.js';
+import {kataMajlis,jenisMajlis} from '/js/majlis.js';
 import {temaNo} from '/js/tema.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
@@ -385,7 +386,7 @@ const local=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(
 const msOf=t=>t&&t.toMillis?t.toMillis():(typeof t==='number'?t:Date.now());
 async function loadCard(){
  if(PV)return pvCard();
- if(demo){L=qs.get('lang')==='en'?'en':'ms';const B=L==='en'?DEMO_EN:DEMO;return {d:{...B,...demoNama('glasshouse',B,L==='en'),tpl:'glasshouse',tema:qs.get('tema'),bahasa:L},media:{},status:'aktif',galeri:true}}
+ if(demo){L=qs.get('lang')==='en'?'en':'ms';const B=L==='en'?DEMO_EN:DEMO;return {d:contohMajlis({...B,...demoNama('glasshouse',B,L==='en'),tpl:'glasshouse',tema:qs.get('tema'),bahasa:L},qs.get('majlis'),L),media:{},status:'aktif',galeri:true}}
  F=await firestore();
  const ref=F.doc(F.db,'weddings',slug),get=async()=>{const s=await F.getDoc(ref);return s.exists()?s.data():null};
  let w=null,denied=false;try{w=await get()}catch(e){denied=true}
@@ -396,8 +397,8 @@ async function loadCard(){
 
 const adaHadiah=D=>!!(D.hadiah&&D.hadiah.on&&(D.hadiah.item||[]).some(x=>x.nama));
 function render(D,media,c){
- L=D.bahasa==='en'?'en':'ms';T=KATA[L];document.documentElement.lang=L;
- if(bukanMuslim(D)){const U=UMUM_T[L];T={...T,...(U.kick?{kick:U.kick}:{}),bism:U.bism,doa:U.doa,penutup:U.penutup,okNo:U.okNo}}
+ L=D.bahasa==='en'?'en':'ms';T=kataMajlis(KATA[L],D,L);document.documentElement.lang=L;
+ if(bukanMuslim(D)){const U=UMUM_T[L];T={...T,...(U.kick&&jenisMajlis(D)==='kahwin'?{kick:U.kick}:{}),bism:U.bism,doa:U.doa,penutup:U.penutup,okNo:U.okNo}}
  document.querySelectorAll('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(typeof v==='string')e.textContent=v});
  const P=D.tempat||{},A=D.lelaki||{},B=D.perempuan||{},tuan=D.pihak==='lelaki'?A:B,lain=D.pihak==='lelaki'?B:A,n1=tuan.panggilan||'…',n2=lain.panggilan||'…',names=`${n1} & ${n2}`,umum=bukanMuslim(D);document.title=`${T.kick} ${names}`;
  const isi=(id,v)=>{const e=I(id);e.textContent=v||'';e.hidden=!v},ada=(k,v)=>{document.querySelector(`section[data-k=${k}]`).hidden=!v};

@@ -4,6 +4,17 @@
 import {TEMA} from '/js/tema.js';
 
 const D={
+  // light start
+  'Kad ini untuk majlis apa?':'What is this card for?','Ayat dan atur cara dalam kad akan ikut pilihan ini.':'The wording and programme on the card follow this choice.',
+  'Ayat dan atur cara dalam kad ikut pilihan ini. Ayat yang anda tulis sendiri tidak berubah.':"The wording and programme on the card follow this choice. Lines you wrote yourself don't change.",
+  'Pertunangan':'Engagement','Pernikahan':'Nikah','Perkahwinan':'Wedding','Bertandang':'Bertandang',
+  'Majlis tunang dan sarung cincin':'Engagement and ring ceremony','Majlis akad nikah':'The solemnisation ceremony','Walimatulurus atau resepsi':'Walimatulurus or wedding reception','Majlis di pihak pasangan':"The reception on the other family's side",
+  'Akad nikah pada hari yang sama':'Nikah on the same day','Pasangan bukan Muslim':'Non-Muslim couple','Seterusnya →':'Next →','← Kembali':'← Back',
+  'Siapa dan bila?':'Who and when?','Yang lain boleh isi kemudian.':'The rest can wait.','Nama dia (perempuan)':'Her short name','Nama dia (lelaki)':'His short name',
+  'Belum pasti tarikh atau tempat? Tinggalkan dulu.':'Not sure of the date or venue yet? Leave them for now.','Tengok kad saya →':'See my card →','Sila isi kedua-dua nama panggilan.':'Please fill in both short names.',
+  'Menyediakan kad anda…':'Preparing your card…','Ucapan dalam kad':'Greeting on the card',
+  'Sikit lagi sebelum bayar':'Almost ready to pay','Butiran ini belum diisi:':'These details are still empty:','Isi sekarang':'Fill them in now',
+  'Majlis Akad Nikah':'Nikah Ceremony','Majlis Bertandang':'Wedding Reception (Bertandang)',
   // list
   'Kad Saya':'My Cards','← Kad Saya':'← My Cards','+ Buat kad baharu':'+ Create a new card','Memuatkan…':'Loading…',
   'Selamat datang!':'Welcome!','Anda belum ada kad jemputan. Mulakan dengan menekan ':"You don't have an invitation yet. Start by tapping ",
@@ -182,7 +193,7 @@ const D={
   'Gambar pengantin':'Photo of the couple','Terselit di sebelah kad tarikh. Jika tiada, corak bunga dipaparkan.':'Tucked beside the date card. Without one, the flower pattern is shown.',
   'Kereta pengantin lalu atas kad, reben mengikut skrol tetamu. Boleh letak gambar anda dalam polaroid.':'The wedding car drives over the card, and a ribbon follows your guests as they scroll. Your own photos can go in the polaroids.',
   'Bunga batik terbuka dari tengah, kemudian nama pengantin keluar perlahan dalam tulisan Jawi.':'Batik flowers part from the middle, then your names appear slowly in Jawi script.',
-  'Tetamu tolong sarungkan cincin, kemudian jemputan terbuka dengan kelopak gugur. Khas untuk majlis pertunangan.':'Guests slide the ring on, then the invitation opens in falling petals. Made for engagements.',
+  'Tetamu tolong sarungkan cincin, kemudian jemputan terbuka dengan kelopak gugur. Untuk majlis pertunangan atau akad nikah.':'Guests slide the ring on, then the invitation opens in falling petals. For engagements or nikah ceremonies.',
   'Majlis Pertunangan':'Engagement Ceremony',
   'Tetamu tarik jumbai, kain songket terbuka, dan torak menenun nama pengantin dengan benang emas.':'Guests pull the tassel, the songket opens, and a shuttle weaves your names in gold thread.',
   'Tetamu masuk ke taman orkid dan melur. Bunga berkembang dan daun bergerak sepanjang kad dibaca.':'Guests step into a garden of orchids and jasmine. Flowers bloom and leaves sway as they read.',
@@ -219,6 +230,7 @@ const HARI={Ahad:'Sunday',Isnin:'Monday',Selasa:'Tuesday',Rabu:'Wednesday',Khami
 const BULAN={Januari:'January',Februari:'February',Mac:'March',April:'April',Mei:'May',Jun:'June',Julai:'July',Ogos:'August',September:'September',Oktober:'October',November:'November',Disember:'December'};
 const BLN3={Jan:'Jan',Feb:'Feb',Mac:'Mar',Apr:'Apr',Mei:'May',Jun:'Jun',Jul:'Jul',Ogo:'Aug',Sep:'Sep',Okt:'Oct',Nov:'Nov',Dis:'Dec'};
 const R=[
+  [/^Langkah (\d) daripada 3$/,(m,a)=>`Step ${a} of 3`],
   [/^Sila isi: (.*)\.$/,(m,a)=>'Please fill in: '+a.split(', ').map(x=>tr(x)).join(', ')+'.'],
   [/^Ralat (\d+)$/,(m,a)=>'Error '+a],
   [/^Harga: $/,()=>'Price: '],

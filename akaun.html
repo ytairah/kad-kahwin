@@ -25,12 +25,14 @@
 <script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('tr-lang');document.documentElement.lang=l==='ms'?'ms':'en';document.querySelector('#app p').textContent=l==='ms'?'Memuatkan…':'Loading…'}catch(e){}</script>
 
 <script type="module">
-import {tapisMedia,firestore,DEMO,BLANK,MUSIC,LAGU_TPL,PIRING_DEF,ICONS,TEMPLATES,SOROK,tplName,jenisTpl,esc,slugify,validSlug,tarikhPanjang,masa,tukarBahasa,tukarMajlis,isTunang,gengAsal} from '/js/lib.js';
+import {tapisMedia,firestore,DEMO,BLANK,MUSIC,LAGU_TPL,PIRING_DEF,ICONS,TEMPLATES,SOROK,tplName,jenisTpl,esc,slugify,validSlug,tarikhPanjang,masa,tukarBahasa,tukarMajlis,gengAsal} from '/js/lib.js';
+import {majlisTpl,jenisMajlis,masaMajlis,MAJLIS_T,MAJLIS_N} from '/js/majlis.js';
 import {withAuth,LG} from '/js/auth.js';
 {const q=new URLSearchParams(location.search);if(q.get('baru')==='1'){q.delete('baru');history.replaceState(null,'','/akaun?'+q+(location.hash||'#baru'))}}
 import {TEMA,temaNo} from '/js/tema.js';
 import {cleanTag} from '/js/hashtag.js';
 if(LG==='en')(await import('/js/akaun-en.js')).englishPage();
+let majlisKedai=new URLSearchParams(location.search).get('majlis'); // the occasion picked in the shop
 const app=document.getElementById('app'),who=document.getElementById('who');
 const F=await firestore();
 let USER=null,A=null,unsub=[];
@@ -88,11 +90,42 @@ async function newDraft(){
   catch(e){app.innerHTML=`<p><a href="#">← Kad Saya</a></p><div class="msg bad">Kad tidak dapat dibuat (${esc(e.code||e.message)}). Sila cuba lagi.</div>`}
 }
 
+// ---------- a new Classic card starts light: which occasion, then who and when. The rest is filled in the full form, beside their own card.
+const IKON_M={tunang:'<circle cx="17" cy="21" r="9"/><path d="M13 7h8l3 3-7 5-7-5z"/>',nikah:'<path d="M5 8c5-2 9-1 12 2 3-3 7-4 12-2v18c-5-2-9-1-12 2-3-3-7-4-12-2zM17 10v18"/>',kahwin:'<path d="M17 29C8 22 5 18 5 13a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-3 9-12 16z"/>',tandang:'<path d="M5 16L17 6l12 10M8 14v14h18V14M14 28v-8h6v8"/>'};
+const TERANG_M={tunang:'Majlis tunang dan sarung cincin',nikah:'Majlis akad nikah',kahwin:'Walimatulurus atau resepsi',tandang:'Majlis di pihak pasangan'};
+function mulaRingan(slug,D){
+  if(majlisTpl(D.tpl).includes(majlisKedai))D.majlis=majlisKedai;majlisKedai=null;
+  const X={j:jenisMajlis(D),umum:D.agama==='bukan',sama:!!D.nikahSama,p:'',l:'',tarikh:'',tempat:'',mula:'',tamat:''};
+  const atas=(n,h,s)=>`<p><a href="#">← Kad Saya</a></p><div class="mrb" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=n?'a':''}"></i>`).join('')}</div><p class="muted small">Langkah ${n} daripada 3</p><h1>${h}</h1><p class="muted">${s}</p>`;
+  const satu=()=>{const l=majlisTpl(D.tpl,X.umum);if(!l.includes(X.j))X.j=l.includes('kahwin')?'kahwin':l[0];
+    app.innerHTML=`<div class="mr">${atas(1,'Kad ini untuk majlis apa?','Ayat dan atur cara dalam kad akan ikut pilihan ini.')}<div role="radiogroup" aria-label="Majlis">${l.map(j=>`<label class="mro"><input type="radio" name="mj" value="${j}" ${j===X.j?'checked':''}><svg viewBox="0 0 34 34" aria-hidden="true">${IKON_M[j]}</svg><span><b>${MAJLIS_N[j]}</b><span>${TERANG_M[j]}</span></span></label>${j==='kahwin'&&!X.umum?`<label class="check mrs" ${X.j==='kahwin'?'':'hidden'}><input type="checkbox" id="mSama" ${X.sama?'checked':''}>Akad nikah pada hari yang sama</label>`:''}`).join('')}</div>
+      <label class="check mru"><input type="checkbox" id="mUmum" ${X.umum?'checked':''}>Pasangan bukan Muslim</label><button type="button" class="btn fill mrk" id="mNext">Seterusnya →</button></div>`;
+    const s=app.querySelector('.mrs');app.querySelectorAll('[name=mj]').forEach(r=>r.onchange=()=>{X.j=r.value;if(s)s.hidden=X.j!=='kahwin'});
+    if(s)s.querySelector('input').onchange=e=>X.sama=e.target.checked;
+    document.getElementById('mUmum').onchange=e=>{X.umum=e.target.checked;satu();document.getElementById('mUmum').focus()};
+    document.getElementById('mNext').onclick=()=>{const m=masaMajlis(X.j);if(!X.ubahMasa){X.mula=m.mula;X.tamat=m.tamat}dua();scrollTo(0,0)}};
+  const dua=()=>{const f=(k,l,type,ph='')=>`<label>${l}<input type="${type}" data-m="${k}" value="${esc(X[k])}" ${ph?`placeholder="${ph}"`:''} ${type==='text'?'maxlength="60" autocomplete="off"':''}></label>`;
+    app.innerHTML=`<div class="mr">${atas(2,'Siapa dan bila?','Yang lain boleh isi kemudian.')}<div class="mrd">${f('p','Nama dia (perempuan)','text','Nadia')}${f('l','Nama dia (lelaki)','text','Irfan')}</div>${f('tarikh','Tarikh majlis','date')}<div class="mrd">${f('mula','Masa mula','time')}${f('tamat','Masa tamat','time')}</div>${f('tempat','Nama tempat','text','Dewan Taman Rimba')}
+      <p class="muted small">Belum pasti tarikh atau tempat? Tinggalkan dulu.</p><div id="mMsg" role="alert"></div><button type="button" class="btn fill mrk" id="mOk">Tengok kad saya →</button><button type="button" class="btn ghost mrk" id="mBack">← Kembali</button></div>`;
+    app.querySelectorAll('[data-m]').forEach(i=>i.oninput=()=>{X[i.dataset.m]=i.value;if(i.type==='time')X.ubahMasa=1});
+    document.getElementById('mBack').onclick=()=>{satu();scrollTo(0,0)};
+    document.getElementById('mOk').onclick=async e=>{const b=e.currentTarget,say=t=>document.getElementById('mMsg').innerHTML=`<div class="msg bad">${t}</div>`,p=X.p.trim(),l=X.l.trim();
+      if(!p||!l){say('Sila isi kedua-dua nama panggilan.');app.querySelector(`[data-m=${p?'l':'p'}]`).focus();return}
+      b.disabled=true;b.textContent='Menyediakan kad anda…';
+      const d=JSON.parse(JSON.stringify(D)),nm=s=>s.replace(/[^\p{L}\p{N}]/gu,'').replace(/^./,c=>c.toUpperCase());
+      d.majlis=X.j;d.agama=X.umum?'bukan':'muslim';d.nikahSama=X.j==='kahwin'&&!X.umum&&X.sama;if(X.j==='tandang')d.pihak='lelaki';
+      d.perempuan={panggilan:p,penuh:'',bin:''};d.lelaki={panggilan:l,penuh:'',bin:''};d.hashtag=cleanTag(`#${nm(l)}${nm(p)}${X.j==='tunang'?'Bertunang':'Selamanya'}`);
+      d.tarikh=X.tarikh;if(X.mula)d.mula=X.mula;d.tamat=X.tamat;d.tempat={...d.tempat,nama:X.tempat.trim()};delete d.baru;tukarMajlis(d);
+      try{await F.updateDoc(F.doc(F.db,'weddings',slug),{d,updatedAt:F.serverTimestamp()});manage(slug);scrollTo(0,0)}
+      catch(x){say('Tidak dapat disimpan ('+esc(x.code||x.message)+'). Sila cuba lagi.');b.disabled=false;b.textContent='Tengok kad saya →'}}};
+  satu()}
+
 // ---------- manage one card
 async function manage(slug){
   app.innerHTML='<p class="muted">Memuatkan…</p>';
   const ref=F.doc(F.db,'weddings',slug);let w;
   try{const s=await F.getDoc(ref);if(!s.exists())throw {code:'not-found'};w=s.data()}catch(e){app.innerHTML=`<p><a href="#">← Kad Saya</a></p><div class="msg bad">Kad tidak dijumpai atau anda tiada akses.</div>`;return}
+  if(w.status==='draf'&&w.d.baru&&majlisTpl(w.d.tpl).length>1)return mulaRingan(slug,w.d);
   await semakSuara(slug);const D=w.d;window.__kad={galeri:!!w.galeri,suara:!!w.suara,hargaKhas:w.hargaKhas};
   app.innerHTML=`<p><a href="#">← Kad Saya</a></p>
   <div class="row" style="justify-content:space-between"><div><span class="badge ${w.status}">${STATUS[w.status]||w.status}</span><h1 style="font-size:38px;margin-top:6px" id="mT"></h1><div class="muted small">${isTmp(slug)?'Link dipilih semasa bayaran':esc(location.host)+'/'+esc(slug)}</div></div>
@@ -141,8 +174,11 @@ async function payView(slug,msg){
   <div class="muted small">${esc(tarikhPanjang(D.tarikh)||'Tarikh belum diisi')} · ${esc(tplName(D.tpl))}</div>
   <div class="row" style="margin-top:10px"><a class="btn sm ghost" href="/${esc(slug)}" target="_blank" rel="noopener">Pratonton kad ↗</a><a class="btn sm ghost" href="#kad/${esc(slug)}">Ubah butiran</a></div></div>
   <div id="payW" style="margin-top:16px"></div>`;
+  const kosong=wajib(D);if(kosong.length){document.getElementById('payW').innerHTML=`<div class="box"><h2 style="font-size:24px">Sikit lagi sebelum bayar</h2><p class="muted" style="margin:6px 0 0">Butiran ini belum diisi:</p><ul style="margin:8px 0 14px;padding-left:20px">${kosong.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn fill" href="#kad/${esc(slug)}">Isi sekarang</a></div>`;return}
   payBox(slug,w,D,msg,true);
 }
+// what a card still needs before it can be paid for; a draft can be saved without these
+const wajib=D=>SECTIONS.flatMap(s=>s[1]).filter(f=>f.req&&!String(get(D,f.p)||'').trim()).map(f=>f.label);
 // A temporary draft link becomes the chosen link: the card and its media move in one batch
 async function pindah(from,to,w){
   const b=F.writeBatch(F.db),mOld=F.doc(F.db,'weddings',from,'media','main');
@@ -254,7 +290,7 @@ const set=(o,p,v)=>{const k=p.split('.');let a=o;k.slice(0,-1).forEach(x=>{if(a[
 const F_=(p,label,type='text',extra={})=>({p,label,type,...extra});
 const SECTIONS=[
   ['Reka bentuk',[F_('tpl','Reka bentuk','tpl'),F_('tema','Warna tema','tema'),F_('bahasa','Bahasa kad','select',{opts:[['en','English'],['ms','Bahasa Melayu']],full:1,hint:'Bahasa yang tetamu nampak dalam kad. Ayat yang anda tulis sendiri tidak berubah.'})],true],
-  ['Pengantin',[F_('agama','Majlis','agama'),F_('pihak','Majlis ini di pihak','select',{opts:[['perempuan','Pengantin perempuan ("puteri kami")'],['lelaki','Pengantin lelaki ("putera kami")']],full:1}),
+  ['Pengantin',[F_('majlis','Kad ini untuk majlis apa?','majlis'),F_('agama','Majlis','agama'),F_('pihak','Majlis ini di pihak','select',{opts:[['perempuan','Pengantin perempuan ("puteri kami")'],['lelaki','Pengantin lelaki ("putera kami")']],full:1}),
     F_('lelaki.panggilan','Nama panggilan pengantin lelaki','text',{ph:'Irfan',req:1}),F_('perempuan.panggilan','Nama panggilan pengantin perempuan','text',{ph:'Nadia',req:1}),
     F_('lelaki.penuh','Nama penuh pengantin lelaki (termasuk bin)','text',{ph:'Irfan bin Zulkifli',req:1}),F_('perempuan.penuh','Nama penuh pengantin perempuan (termasuk binti)','text',{ph:'Nadia binti Hakim',req:1}),
     F_('hashtag','Hashtag majlis','hashtag',{ph:'#IrfanNadiaSelamanya',hint:'Dipaparkan bawah nama pengantin. Tetamu tekan untuk salin dan guna dalam posting mereka. Pilih cadangan atau taip sendiri.'})],1],
@@ -279,13 +315,15 @@ const SECTIONS=[
   ['Tambahan',[{tambahan:1}]]
 ];
 // what the card will say for each choice, shown under the Majlis selector
-const agamaPv=v=>v==='bukan'?`Ucapan pembuka: <b>Salam sejahtera</b> · Tajuk: <b>${isTunang(window.__tplNow)?'Majlis Pertunangan':'Majlis Perkahwinan'}</b> · Bahagian doa menjadi <b>Ucapan &amp; Harapan</b> · Tarikh Hijrah tidak dipaparkan`
-  :`Ucapan pembuka: <b>Assalamualaikum warahmatullahi wabarakatuh</b> · Tajuk: <b>${isTunang(window.__tplNow)?'Majlis Pertunangan':'Walimatulurus'}</b> · Bahagian <b>Doa</b>`;
+const tajukKad=b=>{const j=jenisMajlis(window.__D);return j==='kahwin'?b:MAJLIS_T[j].ms.kick};
+const agamaPv=v=>v==='bukan'?`Ucapan pembuka: <b>Salam sejahtera</b> · Tajuk: <b>${tajukKad('Majlis Perkahwinan')}</b> · Bahagian doa menjadi <b>Ucapan &amp; Harapan</b> · Tarikh Hijrah tidak dipaparkan`
+  :`Ucapan pembuka: <b>Assalamualaikum warahmatullahi wabarakatuh</b> · Tajuk: <b>${tajukKad('Walimatulurus')}</b> · Bahagian <b>Doa</b>`;
 const fieldHTML=(f,val,attr)=>{const id='f'+Math.random().toString(36).slice(2,8),cls=f.full?' class="full"':'';
   if(f.type==='tpl')return `<div class="full"><span class="hint">Link kad tidak berubah. Tekan Simpan, kemudian Pratonton untuk melihat.</span>${tplHTML(val||'klasik',attr)}</div>`;
   if(f.type==='tema')return `<div class="full" id="temaW">${temaHTML(window.__tplNow||'klasik',val,attr)}</div>`;
   if(f.type==='hashtag')return `<label class="full">${esc(f.label)}<span class="hint">${esc(f.hint)}</span><input type="text" ${attr} value="${esc(val??'')}" placeholder="${esc(f.ph)}" maxlength="41" autocapitalize="off" spellcheck="false"></label><div class="full hsug" id="hsug"></div>`;
-  if(f.type==='agama')return `<label class="full">Majlis<span class="hint">Menentukan ucapan pembuka dan perkataan dalam kad.</span><select ${attr}><option value="muslim" ${val!=='bukan'?'selected':''}>Muslim</option><option value="bukan" ${val==='bukan'?'selected':''}>Bukan Muslim</option></select></label><div class="full agpv">${agamaPv(val)}</div>`;
+  if(f.type==='majlis'){const D=window.__D,l=majlisTpl(D.tpl,D.agama==='bukan'),j=jenisMajlis(D);return l.length<2?'':`<label class="full">${esc(f.label)}<span class="hint">Ayat dan atur cara dalam kad ikut pilihan ini. Ayat yang anda tulis sendiri tidak berubah.</span><select ${attr}>${l.map(m=>`<option value="${m}" ${m===j?'selected':''}>${MAJLIS_N[m]}</option>`).join('')}</select></label>${j==='kahwin'&&D.agama!=='bukan'?`<label class="check full"><input type="checkbox" data-p="nikahSama" ${D.nikahSama?'checked':''}>Akad nikah pada hari yang sama</label>`:''}`}
+  if(f.type==='agama')return `<label class="full">Ucapan dalam kad<span class="hint">Menentukan ucapan pembuka dan perkataan dalam kad.</span><select ${attr}><option value="muslim" ${val!=='bukan'?'selected':''}>Muslim</option><option value="bukan" ${val==='bukan'?'selected':''}>Bukan Muslim</option></select></label><div class="full agpv">${agamaPv(val)}</div>`;
   if(f.type==='jawi')return `<div class="full jwW"><label>${esc(f.label)}<span class="hint">${esc(f.hint)}</span><input type="text" ${attr} value="${esc(val??'')}" dir="rtl" lang="ms-Arab" maxlength="40" autocapitalize="off" autocomplete="off" spellcheck="false" style="font-size:24px;line-height:1.6"></label><button type="button" class="chip" data-jk aria-expanded="false" style="margin-top:8px">Papan kekunci Jawi</button><div class="jwK" hidden>${[...'ابتثجحخچدذرزسشصضطظعغڠفڤقکݢلمنڽوۏهةيىءآأإئؤ'].map(c=>`<button type="button" data-h="${c}">${c}</button>`).join('')}<button type="button" data-h=" " class="lb">Jarak</button><button type="button" data-h="" class="lb">Padam</button></div></div>`;
   if(f.type==='check')return `<label class="check full"><input type="checkbox" ${attr} ${val?'checked':''}>${esc(f.label)}</label>`;
   const lab=`${esc(f.label)}${f.req?' *':''}${f.hint?`<span class="hint">${esc(f.hint)}</span>`:''}`;
@@ -297,7 +335,7 @@ async function editForm(slug,D,setT,st){
   const locked=st&&st!=='draf';
   const mref=F.doc(F.db,'weddings',slug,'media','main');
   let media={};try{const m=await F.getDoc(mref);if(m.exists())media=tapisMedia(m.data())}catch(e){}
-  const pane=preview(D,()=>media);
+  window.__D=D;const pane=preview(D,()=>media);
   // one full-name field now: an older card's separate bin part joins the name
   ['lelaki','perempuan'].forEach(k=>{const p=D[k];if(p&&p.bin){let n=String(p.penuh||'').trim();const bapa=p.bin.replace(/^\S+\s+/,'');if(bapa&&n.endsWith(' '+bapa))n=n.slice(0,-bapa.length).trim();p.penuh=`${n} ${p.bin}`.trim();p.bin=''}});
   // a draft from before cards had a language follows the site's; a live card stays as its guests know it
@@ -361,7 +399,7 @@ async function editForm(slug,D,setT,st){
   const mark=()=>{dirty=true;pane.pvSoon();const s=document.getElementById('sv');if(s)s.textContent='Ada perubahan belum disimpan'};
   const val=el=>el.type==='checkbox'?el.checked:el.type==='number'?(+el.value||0):el.value;
   function bind(){
-    pane.querySelectorAll('[data-p]').forEach(el=>el.addEventListener(el.type==='checkbox'||el.type==='radio'||el.tagName==='SELECT'?'change':'input',()=>{if(el.type==='radio'&&!el.checked)return;if(el.dataset.p==='hashtag'){const c=cleanTag(el.value);if(el.value!==c&&el.value!=='#')el.value=c}set(D,el.dataset.p,el.dataset.p==='tema'?+el.value:el.dataset.p==='hashtag'?cleanTag(el.value):val(el));mark();if(el.dataset.p.endsWith('panggilan'))setT();if(el.dataset.p==='tpl'){window.__tplNow=D.tpl;tukarMajlis(D);redraw()}if(el.dataset.p==='bahasa'){tukarBahasa(D,D.bahasa==='en');redraw()}if(el.dataset.p==='tpl')harga()}));
+    pane.querySelectorAll('[data-p]').forEach(el=>el.addEventListener(el.type==='checkbox'||el.type==='radio'||el.tagName==='SELECT'?'change':'input',()=>{if(el.type==='radio'&&!el.checked)return;if(el.dataset.p==='hashtag'){const c=cleanTag(el.value);if(el.value!==c&&el.value!=='#')el.value=c}set(D,el.dataset.p,el.dataset.p==='tema'?+el.value:el.dataset.p==='hashtag'?cleanTag(el.value):val(el));mark();if(el.dataset.p.endsWith('panggilan'))setT();if(el.dataset.p==='tpl'){window.__tplNow=D.tpl;tukarMajlis(D);redraw()}if(el.dataset.p==='bahasa'){tukarBahasa(D,D.bahasa==='en');redraw()}if(el.dataset.p==='tpl')harga();if(el.dataset.p==='majlis'||el.dataset.p==='nikahSama'){tukarMajlis(D);redraw();pane.pvSoon()}}));
     pane.querySelectorAll('.jwW').forEach(w=>{const i=w.querySelector('input'),k=w.querySelector('.jwK'),b=w.querySelector('[data-jk]');b.onclick=()=>{k.hidden=!k.hidden;b.setAttribute('aria-expanded',!k.hidden)};k.onpointerdown=e=>e.preventDefault();
       k.onclick=e=>{const x=e.target.closest('[data-h]');if(!x)return;const a=i.selectionStart??i.value.length,z=i.selectionEnd??a,h=x.dataset.h,m=!h&&a===z?Math.max(0,a-1):a;if(h&&i.value.length-(z-a)>=40)return;i.value=i.value.slice(0,m)+h+i.value.slice(z);i.setSelectionRange(m+h.length,m+h.length);i.dispatchEvent(new Event('input'))}});
     pane.querySelectorAll('[data-r]').forEach(el=>el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{get(D,el.dataset.r)[+el.dataset.i][el.dataset.k]=val(el);mark()}));
@@ -380,7 +418,7 @@ async function editForm(slug,D,setT,st){
     pane.querySelectorAll('[data-pt]').forEach(el=>el.addEventListener('input',()=>{D.piring[+el.dataset.pt][el.dataset.k]=el.value;mark()}));
     const hs=pane.querySelector('#hsug');if(hs){
       const nm=v=>String(v||'').replace(/[^\p{L}\p{N}]/gu,'').replace(/^./,c=>c.toUpperCase());
-      const upd=()=>{const a=nm(D.lelaki.panggilan),b=nm(D.perempuan.panggilan);hs.innerHTML=a&&b?[`#${a}${b}Selamanya`,`#Kisah${a}${b}`,`#${b}${a}Bersatu`,`#${a}Dan${b}`].map(t=>`<button type="button" class="chip" data-h="${esc(t)}">${esc(t)}</button>`).join(''):''};
+      const upd=()=>{const a=nm(D.lelaki.panggilan),b=nm(D.perempuan.panggilan);hs.innerHTML=a&&b?(jenisMajlis(D)==='tunang'?[`#${a}${b}Bertunang`,`#Kisah${a}${b}`,`#${b}${a}Bertunang`,`#${a}Dan${b}`]:[`#${a}${b}Selamanya`,`#Kisah${a}${b}`,`#${b}${a}Bersatu`,`#${a}Dan${b}`]).map(t=>`<button type="button" class="chip" data-h="${esc(t)}">${esc(t)}</button>`).join(''):''};
       upd();pane.querySelectorAll('[data-p$="panggilan"]').forEach(x=>x.addEventListener('input',upd));
       hs.onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const i=pane.querySelector('[data-p="hashtag"]');i.value=b.dataset.h;i.dispatchEvent(new Event('input'))}}
     const ag=pane.querySelector('[data-p="agama"]');if(ag)ag.addEventListener('change',()=>{const b=D.agama==='bukan';
@@ -395,8 +433,8 @@ async function editForm(slug,D,setT,st){
     harga();
     document.getElementById('saveB').onclick=save;
     const nx=document.getElementById('nextB');if(nx)nx.onclick=async()=>{if(await window.__simpan())location.hash='bayar/'+slug}}
-  async function save(){const say=(t,k='bad')=>document.getElementById('sM').innerHTML=`<div class="msg ${k}">${t}</div>`;
-    const miss=SECTIONS.flatMap(s=>s[1]).filter(f=>f.req&&!String(get(D,f.p)||'').trim()).map(f=>f.label);
+  async function save(bayar){const say=(t,k='bad')=>document.getElementById('sM').innerHTML=`<div class="msg ${k}">${t}</div>`;
+    const miss=SECTIONS.flatMap(s=>s[1]).filter(f=>f.req&&(locked||bayar===true||f.p.endsWith('panggilan'))&&!String(get(D,f.p)||'').trim()).map(f=>f.label);
     if(miss.length){say('Sila isi: '+miss.map(esc).join(', ')+'.');return false}
     let ok=false;delete D.baru;
     const b=document.getElementById('saveB');b.disabled=true;b.textContent='Menyimpan…';
@@ -405,7 +443,7 @@ async function editForm(slug,D,setT,st){
       dirty=false;document.getElementById('sv').textContent='Disimpan ✓';ok=true;buangNanti.splice(0).forEach(id=>id&&api('/api/muat',{padam:id}).catch(()=>{}));say('Butiran kad telah disimpan. Tekan <b>Pratonton</b> untuk melihat kad.','ok')}
     catch(e){say('Tidak dapat disimpan ('+esc(e.code||e.message)+'). Jika gambar terlalu besar, cuba gambar yang lebih kecil.')}
     b.disabled=false;b.textContent='Simpan';return ok}
-  window.__simpan=()=>dirty||mediaDirty||bahasaBaru||D.baru?save():Promise.resolve(true);unsub.push(()=>{window.__simpan=null});
+  window.__simpan=()=>save(true);unsub.push(()=>{window.__simpan=null});
   const warn=e=>{if(dirty){e.preventDefault();e.returnValue=''}};addEventListener('beforeunload',warn);unsub.push(()=>removeEventListener('beforeunload',warn));
   draw();
 }
@@ -555,7 +593,7 @@ function galeriTab(slug,D,w){
 function shareTab(slug,D){
   const pane=document.getElementById('pane'),url=`${location.origin}/${slug}`,pair=`${D.lelaki.panggilan} & ${D.perempuan.panggilan}`;
   const EN=D.bahasa==='en',tEn=()=>{const [y,m,d]=D.tarikh.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})},jEn=()=>{const [h,m]=D.mula.split(':').map(Number);return `${h%12||12}:${String(m||0).padStart(2,'0')} ${h<12?'AM':'PM'}`};
-  const text=EN?`${D.agama==='bukan'?'Hello!':'Assalamualaikum and warm greetings.'}\n\nWe would be honoured to have you at the ${isTunang(D.tpl)?'engagement':'wedding'} of ${pair}${D.tarikh?` on ${tEn()}`:''}${D.mula?`, ${jEn()}`:''}${D.tempat.nama?`, at ${D.tempat.nama}`:''}.\n\nPlease open our invitation here:\n${url}`:`${D.agama==='bukan'?'Salam sejahtera.':'Assalamualaikum dan salam sejahtera.'}\n\nDengan penuh kesyukuran, kami menjemput anda ke majlis ${isTunang(D.tpl)?'pertunangan':'perkahwinan'} ${pair}${D.tarikh?` pada ${tarikhPanjang(D.tarikh)}`:''}${D.mula?`, jam ${masa(D.mula)}`:''}${D.tempat.nama?` di ${D.tempat.nama}`:''}.\n\nSila buka kad jemputan di sini:\n${url}`;
+  const text=EN?`${D.agama==='bukan'?'Hello!':'Assalamualaikum and warm greetings.'}\n\nWe would be honoured to have you at ${MAJLIS_T[jenisMajlis(D)].en.m} of ${pair}${D.tarikh?` on ${tEn()}`:''}${D.mula?`, ${jEn()}`:''}${D.tempat.nama?`, at ${D.tempat.nama}`:''}.\n\nPlease open our invitation here:\n${url}`:`${D.agama==='bukan'?'Salam sejahtera.':'Assalamualaikum dan salam sejahtera.'}\n\nDengan penuh kesyukuran, kami menjemput anda ke ${MAJLIS_T[jenisMajlis(D)].ms.m} ${pair}${D.tarikh?` pada ${tarikhPanjang(D.tarikh)}`:''}${D.mula?`, jam ${masa(D.mula)}`:''}${D.tempat.nama?` di ${D.tempat.nama}`:''}.\n\nSila buka kad jemputan di sini:\n${url}`;
   pane.innerHTML=`<div class="box"><h2>Link kad</h2><div class="row" style="margin-top:10px"><input id="u" value="${esc(url)}" readonly style="flex:1 1 240px"><button class="btn sm" id="cp">Salin</button><a class="btn sm fill" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">Kongsi di WhatsApp</a></div></div>
   <div class="box"><h2>Mesej jemputan</h2><textarea id="tx" style="min-height:170px;margin-top:10px">${esc(text)}</textarea><div class="row" style="margin-top:8px"><button class="btn sm" id="cpt">Salin mesej</button></div></div>
   <div class="box"><h2>Link dengan nama tetamu</h2><p class="muted small">Nama tetamu akan tertera pada sampul: "Kepada Encik Ali".</p><div class="row"><input id="gn" placeholder="cth. Encik Ali sekeluarga" style="flex:1 1 240px"><button class="btn sm" id="gb">Salin link</button></div><p class="small" id="gl" style="word-break:break-all"></p></div>`;

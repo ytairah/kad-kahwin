@@ -148,3 +148,12 @@ label input[type=checkbox]{flex:none;width:20px!important;height:20px;accent-col
   .save .pvl{display:none}.save{flex-wrap:wrap}.save #sv{flex:1 0 100%;text-align:right}.save #sv:empty{display:none}
   .pvlay.taip .pvw:not(.big),.pvlay.taip .save{position:static}
 }
+
+/* light start for a new card */
+.mr{max-width:460px;margin:0 auto}.mr h1{font-size:34px;margin:2px 0 4px}.mr p{margin:0 0 6px}
+.mrb{display:flex;gap:6px;margin:6px 0 18px}.mrb i{flex:1;height:4px;border-radius:9px;background:var(--line)}.mrb i.a{background:var(--wine)}
+.mro{display:flex;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:15px 16px;margin-top:12px;cursor:pointer;font-weight:400;font-size:14px}
+.mro input{position:absolute;opacity:0;width:1px;height:1px}.mro b{display:block;font-weight:500;font-size:17px;color:var(--wine)}.mro:has(:checked){border-color:var(--wine);background:#fff;box-shadow:0 0 0 1.5px var(--wine)}.mro:has(:focus-visible){outline:2px solid var(--olive2);outline-offset:3px}
+.mro svg{width:34px;height:34px;flex:none;stroke:var(--wine);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mr .check[hidden]{display:none}.mrs{margin:12px 6px 0}.mru{margin:20px 6px 0}.mr .check input{flex:none}.mrk{width:100%;margin-top:20px;min-height:50px;font-size:16px}.mrk+.mrk{margin-top:10px}
+.mr label:not(.check):not(.mro){margin-top:14px;font-size:14px}.mr input:not([type=radio]):not([type=checkbox]){border-radius:14px;padding:12px 14px}.mrd{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end}.mr #mMsg:empty{display:none}.mr p.small{margin-top:10px}

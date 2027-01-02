@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kad Jemputan · Titik Rintik Creation</title>
-<meta name="description" content="Kad jemputan perkahwinan digital oleh Titik Rintik Creation">
+<meta name="description" content="Kad jemputan digital oleh Titik Rintik Creation">
 <meta property="og:title" content="Kad Jemputan Perkahwinan">
 <meta property="og:description" content="Anda dijemput. Tekan untuk buka kad jemputan.">
 <meta property="og:image" content="https://titikrintik.com/bg.jpg">
@@ -472,7 +472,8 @@ form .btn{width:100%}
 
 <script type="module">
 import {warnakan,temaNo,TEMA} from '/js/tema.js';
-import {tapisMedia,firestore,authLib,DEMO,demoNama,songFor,laguSendiri,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum,pecahNama,bukanMuslim} from '/js/lib.js';
+import {tapisMedia,firestore,authLib,DEMO,demoNama,songFor,laguSendiri,esc,toDate,tarikhPanjang,tarikhRingkas,tarikhCaps,masa,masaPendek,waNum,pecahNama,bukanMuslim,contohMajlis} from '/js/lib.js';
+import {jenisMajlis,MAJLIS_T} from '/js/majlis.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
 import {drafMode} from '/js/draf.js';
@@ -491,6 +492,14 @@ const UMUM_TXT={"Walimatulurus":["Majlis Perkahwinan","The Wedding of"],
  "Kehadiran dan doa anda sudah memadai. Jika ingin memberi salam kaut, boleh gunakan maklumat di bawah.":["Kehadiran dan restu anda sudah memadai. Jika ingin memberi salam kaut, boleh gunakan maklumat di bawah.","Your presence and good wishes are more than enough. If you would like to send a money gift, you can use the details below."],
  "Doa Pengantin":["Ucapan & Harapan","Wishes for the Couple"],
  "Kehadiran dan doa anda amat kami hargai.":["Kehadiran dan restu anda amat kami hargai.","Your presence and good wishes mean the world to us."]};
+// engagement, nikah or bertandang: change the heading, the lead and the words that only fit a wedding (before umumkan/toEnglish)
+let MJ=null;
+function majlisKan(D){const j=jenisMajlis(D);if(j==='kahwin')return;MJ=MAJLIS_T[j];const X={"Walimatulurus":[MJ.ms.kick,MJ.en.kick],
+  "Dengan penuh kesyukuran, anda dijemput ke majlis perkahwinan":["Dengan penuh kesyukuran, anda dijemput ke "+MJ.ms.m,"With grateful hearts, we invite you to "+MJ.en.m+" of"],
+  ...(j==='tunang'?{"Doa Pengantin":["Doa Kami","Our Prayer"]}:{})};
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){const k=n.nodeValue.trim(),v=X[k];if(v&&n.parentNode.nodeName!=='SCRIPT'){n.nodeValue=n.nodeValue.replace(k,v[0]);EN_TXT[v[0]]=v[1]}}
+  if(j==='tunang'){UMUM_TXT["Doa Kami"]=["Ucapan & Harapan","Our Wishes"];$('wm').placeholder='Tahniah…';EN_ATTR['Tahniah…']='Congratulations…'}}
 function umumkan(){UMUM=true;document.querySelectorAll('.arab').forEach(e=>e.remove());
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
   while(n=w.nextNode()){const k=n.nodeValue.trim(),v=UMUM_TXT[k];if(v&&n.parentNode.nodeName!=='SCRIPT'){n.nodeValue=n.nodeValue.replace(k,v[0]);EN_TXT[v[0]]=v[1]}}}
@@ -521,7 +530,7 @@ let F=null;
 
 async function loadCard(){
  if(PV)return pvCard();
-  if(demo){const en=new URLSearchParams(location.search).get('lang')==='en',B=en?{...DEMO_EN,bahasa:'en'}:DEMO;return {d:{...B,...demoNama('kad',B,en)},media:{},status:'aktif',galeri:true}}
+  if(demo){const en=new URLSearchParams(location.search).get('lang')==='en',B=en?{...DEMO_EN,bahasa:'en'}:DEMO;return {d:contohMajlis({...B,...demoNama('kad',B,en)},new URLSearchParams(location.search).get('majlis'),en?'en':'ms'),media:{},status:'aktif',galeri:true}}
   F=await firestore();
   const ref=F.doc(F.db,'weddings',slug);
   const get=async()=>{const s=await F.getDoc(ref);return s.exists()?s.data():null};
@@ -558,14 +567,14 @@ const cardP=loadCard().catch(()=>null);
 function render(D,media){
   const L=D.lelaki,P=D.perempuan,hostChild=D.pihak==='lelaki'?L:P,other=D.pihak==='lelaki'?P:L;
   const pair=`${L.panggilan} & ${P.panggilan}`;
-  document.title=tx(UMUM?'Majlis Perkahwinan ':'Walimatulurus ','The Wedding of ')+pair;
+  document.title=(MJ?tx(MJ.ms.kick,MJ.en.kick)+' ':tx(UMUM?'Majlis Perkahwinan ':'Walimatulurus ','The Wedding of '))+pair;
   $('fNames').textContent=pair;$('fDate').textContent=tCaps(D.tarikh);
   $('sealT').textContent=`${(L.panggilan||'?')[0]} & ${(P.panggilan||'?')[0]}`.toUpperCase();
   $('hNames').innerHTML=`${esc(L.panggilan)}<span class="amp">&amp;</span>${esc(P.panggilan)}`;
   $('hDate').textContent=tCaps(D.tarikh);
   $('hVenue').innerHTML=`${esc(D.tempat.nama)}<br>${esc(D.tempat.kawasan)}`;
   $('bPar').innerHTML=D.ibu?`${esc(D.bapa)}<i>&amp;</i>${esc(D.ibu)}`:esc(D.bapa);
-  $('bInv').innerHTML=LG==='en'?`joyfully invite you and your family<br>to the wedding of their ${D.pihak==='lelaki'?'son':'daughter'}`:`dengan sukacitanya ingin mengundang<br>Dato' Seri | Datin Seri | Dato' | Datin | Tuan | Puan | Encik | Cik<br>seisi keluarga ke majlis perkahwinan ${D.pihak==='lelaki'?'putera':'puteri'} kami`;
+  $('bInv').innerHTML=LG==='en'?`joyfully invite you and your family<br>to ${MJ?MJ.en.m:'the wedding'} of their ${D.pihak==='lelaki'?'son':'daughter'}`:`dengan sukacitanya ingin mengundang<br>Dato' Seri | Datin Seri | Dato' | Datin | Tuan | Puan | Encik | Cik<br>seisi keluarga ke ${MJ?MJ.ms.m:'majlis perkahwinan'} ${D.pihak==='lelaki'?'putera':'puteri'} kami`;
   const nm=p=>{p=pecahNama(p);return `<p class="bride script">${esc(p.penuh)}</p><p class="bin">${esc(p.bin||'').toUpperCase()}</p>`};
   $('cpl').innerHTML=nm(hostChild)+'<p class="and script">&amp;</p>'+nm(other);
   $('tKaw').textContent=D.tempat.kawasan||D.tempat.nama;
@@ -597,7 +606,7 @@ function render(D,media){
   monogram((L.panggilan||'?')[0].toUpperCase(),(P.panggilan||'?')[0].toUpperCase());
   const s=toDate(D.tarikh,D.mula),e=toDate(D.tarikh,D.tamat||D.mula);
   const f=d=>d?d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00':'';
-  const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(tx(UMUM?'Majlis Perkahwinan ':'Walimatulurus ','Wedding of ')+pair)+'&dates='+f(s)+'/'+f(e)+'&ctz=Asia/Kuala_Lumpur&location='+q;
+  const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent((MJ?tx(MJ.ms.kick,MJ.en.kick)+' ':tx(UMUM?'Majlis Perkahwinan ':'Walimatulurus ','Wedding of '))+pair)+'&dates='+f(s)+'/'+f(e)+'&ctz=Asia/Kuala_Lumpur&location='+q;
   document.querySelectorAll('.gcal').forEach(a=>a.href=gcal);
   const tick=()=>{const ms=Math.max(0,(s||new Date())-new Date());$('d').textContent=Math.floor(ms/864e5);$('h').textContent=String(Math.floor(ms/36e5)%24).padStart(2,'0');$('m').textContent=String(Math.floor(ms/6e4)%60).padStart(2,'0');$('s').textContent=String(Math.floor(ms/1e3)%60).padStart(2,'0')};
   tick();setInterval(tick,1000);
@@ -709,7 +718,7 @@ $('rf').addEventListener('submit',async e=>{e.preventDefault();if(busyR)return;$
 (async()=>{
   const c=await cardP;
   if(!c||c.blocked){$('loadT').innerHTML='Kad jemputan ini tidak dijumpai atau belum diaktifkan.<br><small>Sila semak link anda. Jika anda pemilik kad, log masuk di <a href="/akaun">halaman akaun</a> untuk pratonton.</small>';$('load').classList.add('msg');return}
-  if(bukanMuslim(c.d))umumkan();
+  majlisKan(c.d);if(bukanMuslim(c.d))umumkan();
   if(c.d.bahasa==='en'){LG='en';toEnglish()}
   render(c.d,c.media||{});hashtag(c.d,LG==='en');galeriBtn(c,slug,LG==='en');
   {const saved=local(RK)||(demo?local('kr'):null);if(saved)showOk(saved)}

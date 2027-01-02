@@ -116,7 +116,8 @@ details{text-align:left;border-bottom:1px solid rgba(0,0,0,.14)}summary{display:
 <div id="gSheet" role="dialog" aria-modal="true" aria-labelledby="gsT" hidden><div><button id="gsX" type="button">×</button><div id="gsB"></div></div></div>
 
 <script type="module">
-import {tapisMedia,firestore,authLib,DEMO,songFor,laguSendiri,esc,toDate,waNum,pecahNama,bukanMuslim,UMUM_T,ucapanContoh} from '/js/lib.js';
+import {tapisMedia,firestore,authLib,DEMO,songFor,laguSendiri,esc,toDate,waNum,pecahNama,bukanMuslim,UMUM_T,ucapanContoh,contohMajlis} from '/js/lib.js';
+import {kataMajlis,jenisMajlis} from '/js/majlis.js';
 import {ucapanBergilir} from '/js/ucapan.js';
 import {temaNo} from '/js/tema.js';
 import {hashtag,galeriBtn} from '/js/hashtag.js';
@@ -273,7 +274,7 @@ const local=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(
 const msOf=t=>t&&t.toMillis?t.toMillis():(typeof t==='number'?t:Date.now());
 async function loadCard(){
  if(PV)return pvCard();
- if(demo){L=qs.get('lang')==='en'?'en':'ms';const B=L==='en'?DEMO_EN:DEMO;return {d:{...B,...CONTOH(L==='en'),tpl:'cincin',tema:qs.get('tema'),bahasa:L},media:{},status:'aktif',galeri:true}}
+ if(demo){L=qs.get('lang')==='en'?'en':'ms';const B=L==='en'?DEMO_EN:DEMO;return {d:contohMajlis({...B,...CONTOH(L==='en'),tpl:'cincin',tema:qs.get('tema'),bahasa:L},qs.get('majlis'),L),media:{},status:'aktif',galeri:true}}
  F=await firestore();
  const ref=F.doc(F.db,'weddings',slug),get=async()=>{const s=await F.getDoc(ref);return s.exists()?s.data():null};
  let w=null,denied=false;try{w=await get()}catch(e){denied=true}
@@ -285,7 +286,7 @@ async function loadCard(){
 
 const adaHadiah=D=>!!(D.hadiah&&D.hadiah.on&&(D.hadiah.item||[]).some(x=>x.nama));
 function render(D,media,c){
- L=D.bahasa==='en'?'en':'ms';T=KATA[L];document.documentElement.lang=L;
+ L=D.bahasa==='en'?'en':'ms';T=kataMajlis(KATA[L],D,L);document.documentElement.lang=L;
  if(bukanMuslim(D)){const U=UMUM_T[L];T={...T,bism:U.bism,doa:U.doa,penutup:U.penutup,okNo:U.okNo}}
  document.querySelectorAll('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(typeof v==='string')e.textContent=v});
  const P=D.tempat||{},A=D.lelaki||{},B=D.perempuan||{},tuan=D.pihak==='lelaki'?A:B,lain=D.pihak==='lelaki'?B:A,n1=tuan.panggilan||'…',n2=lain.panggilan||'…',names=`${n1} & ${n2}`,umum=bukanMuslim(D);document.title=`${T.kick} ${names}`;
@@ -372,7 +373,7 @@ function watchGifts(){if(demo||!GD||gUnsub)return;gUnsub=F.onSnapshot(F.collecti
 (async()=>{
  history.scrollRestoration='manual';scrollTo(0,0);
  let c=null;try{c=await loadCard()}catch(e){}
- if(demo)ucapanContoh(L==='en'?[['Kak Long & family','Congratulations {L} & {P}! May everything go smoothly until the big day.',2],['Aiman','Congrats bro! One step closer. Take good care of {P}.',5],['Mak Ngah','Alhamdulillah, so happy for you both. See you at the engagement.',27],['Sarah & Hafiz','Happy engagement to the both of you!',51],['The old school gang','Finally! We will be there 💙',75]]:[['Kak Long & keluarga','Tahniah {L} & {P}! Semoga dipermudahkan segala urusan sampai ke hari bahagia.',2],['Aiman, rakan sekerja','Tahniah bro! Selangkah lagi. Jaga {P} baik-baik.',5],['Mak Ngah','Alhamdulillah, seronoknya dengar berita ni. Jumpa di majlis nanti.',27],['Sarah & Hafiz','Selamat bertunang! Semoga jodoh berkekalan.',51],['Geng sekolah lama','Akhirnya! Kami semua datang 💙',75]],'Adam','Hana');
+ if(demo&&c&&jenisMajlis(c.d)==='tunang')ucapanContoh(L==='en'?[['Kak Long & family','Congratulations {L} & {P}! May everything go smoothly until the big day.',2],['Aiman','Congrats bro! One step closer. Take good care of {P}.',5],['Mak Ngah','Alhamdulillah, so happy for you both. See you at the engagement.',27],['Sarah & Hafiz','Happy engagement to the both of you!',51],['The old school gang','Finally! We will be there 💙',75]]:[['Kak Long & keluarga','Tahniah {L} & {P}! Semoga dipermudahkan segala urusan sampai ke hari bahagia.',2],['Aiman, rakan sekerja','Tahniah bro! Selangkah lagi. Jaga {P} baik-baik.',5],['Mak Ngah','Alhamdulillah, seronoknya dengar berita ni. Jumpa di majlis nanti.',27],['Sarah & Hafiz','Selamat bertunang! Semoga jodoh berkekalan.',51],['Geng sekolah lama','Akhirnya! Kami semua datang 💙',75]],'Adam','Hana');
  if(!c||c.blocked){I('load').innerHTML=`<p>${KATA.ms.tiada}<br><small>${KATA.en.tiada}</small></p>`;return}
  const D=c.d;warnai(temaNo('cincin',D.tema));render(D,c.media||{});hashtag(D,L==='en');galeriBtn(c,slug,L==='en');
  if(c.status!=='aktif'&&!PV){I('draft').textContent=T.draf;I('draft').hidden=false;drafMode(L==='en')}
