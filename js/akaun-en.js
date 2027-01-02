@@ -218,6 +218,7 @@ const D={
   ' · belum ditempah':' · not reserved yet','Buka semula':'Reopen','Buka semula hadiah ini supaya tetamu lain boleh menempahnya?':'Reopen this gift so other guests can reserve it?',
   'Tidak dapat dibuka semula.':"Couldn't reopen it.",
   // share
+  'Nama bapa pihak pasangan (pilihan)':"Partner's father (optional)",'Nama ibu pihak pasangan (pilihan)':"Partner's mother (optional)",'Untuk mesej jemputan WhatsApp sahaja, jika kedua-dua keluarga menjemput bersama.':'Only for the WhatsApp invitation message, if both families are inviting together.',
   'Jemput tetamu':'Invite your guests','Mesej jemputan sudah siap ditulis, lengkap dengan link kad. Pilih siapa yang anda mahu jemput dan tekan hantar.':'Your invitation message is ready, with the card link included. Choose who to invite and press send.','Hantar jemputan di WhatsApp':'Send invitation on WhatsApp','Lihat atau ubah mesej':'See or edit the message',
   'Link kad':'Card link','Salin':'Copy','Kongsi di WhatsApp':'Share on WhatsApp','Mesej jemputan':'Invitation message','Salin mesej':'Copy message',
   'Link dengan nama tetamu':'Link with a guest name','Nama tetamu akan tertera pada sampul: "Kepada Encik Ali".':'The guest\'s name appears on the envelope: "Kepada Encik Ali" (To Encik Ali).',

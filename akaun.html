@@ -25,7 +25,7 @@
 <script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('tr-lang');document.documentElement.lang=l==='ms'?'ms':'en';document.querySelector('#app p').textContent=l==='ms'?'Memuatkan…':'Loading…'}catch(e){}</script>
 
 <script type="module">
-import {tapisMedia,firestore,DEMO,BLANK,MUSIC,LAGU_TPL,PIRING_DEF,ICONS,TEMPLATES,SOROK,tplName,jenisTpl,esc,slugify,validSlug,tarikhPanjang,masa,tukarBahasa,tukarMajlis,gengAsal} from '/js/lib.js';
+import {tapisMedia,firestore,DEMO,BLANK,MUSIC,LAGU_TPL,PIRING_DEF,ICONS,TEMPLATES,SOROK,tplName,jenisTpl,esc,slugify,validSlug,tarikhPanjang,pecahNama,masa,tukarBahasa,tukarMajlis,gengAsal} from '/js/lib.js';
 import {majlisTpl,jenisMajlis,masaMajlis,MAJLIS_T,MAJLIS_N} from '/js/majlis.js';
 import {withAuth,LG} from '/js/auth.js';
 {const q=new URLSearchParams(location.search);if(q.get('baru')==='1'){q.delete('baru');history.replaceState(null,'','/akaun?'+q+(location.hash||'#baru'))}}
@@ -297,7 +297,8 @@ const SECTIONS=[
     F_('lelaki.panggilan','Nama panggilan pengantin lelaki','text',{ph:'Irfan',req:1}),F_('perempuan.panggilan','Nama panggilan pengantin perempuan','text',{ph:'Nadia',req:1}),
     F_('lelaki.penuh','Nama penuh pengantin lelaki (termasuk bin)','text',{ph:'Irfan bin Zulkifli',req:1}),F_('perempuan.penuh','Nama penuh pengantin perempuan (termasuk binti)','text',{ph:'Nadia binti Hakim',req:1}),
     F_('hashtag','Hashtag majlis','hashtag',{ph:'#IrfanNadiaSelamanya',hint:'Dipaparkan bawah nama pengantin. Tetamu tekan untuk salin dan guna dalam posting mereka. Pilih cadangan atau taip sendiri.'})],1],
-  ['Tuan rumah',[F_('bapa','Nama bapa, dengan gelaran','text',{ph:'Encik Hakim bin Rahman'}),F_('ibu','Nama ibu, dengan gelaran','text',{ph:'Puan Salmah binti Yusof'})]],
+  ['Tuan rumah',[F_('bapa','Nama bapa, dengan gelaran','text',{ph:'Encik Hakim bin Rahman'}),F_('ibu','Nama ibu, dengan gelaran','text',{ph:'Puan Salmah binti Yusof'}),
+    F_('bapa2','Nama bapa pihak pasangan (pilihan)','text',{ph:'Encik Zulkifli bin Omar',hint:'Untuk mesej jemputan WhatsApp sahaja, jika kedua-dua keluarga menjemput bersama.'}),F_('ibu2','Nama ibu pihak pasangan (pilihan)','text',{ph:'Puan Rohana binti Said'})]],
   ['Tarikh dan masa',[F_('tarikh','Tarikh majlis','date',{req:1}),F_('hijrah','Tarikh Hijrah (pilihan)','text',{ph:'11 Syawal 1448H'}),F_('mula','Masa mula','time',{req:1}),F_('tamat','Masa tamat','time')]],
   ['Tempat',[F_('tempat.nama','Nama tempat','text',{ph:'Dewan Taman Rimba',req:1}),F_('tempat.kawasan','Kawasan ringkas','text',{ph:'Hulu Langat'}),F_('tempat.alamat','Alamat penuh','textarea',{full:1}),F_('tempat.peta','Pautan Google Maps (pilihan)','url',{ph:'https://maps.app.goo.gl/…',full:1,hint:'Jika kosong, peta dicari menggunakan nama tempat dan alamat.'})]],
   ['Aturcara',[{rep:'aturcara',add:'+ Tambah acara',blank:{masa:'',acara:'',ikon:'heart'},fields:[F_('masa','Masa','time'),F_('acara','Acara','text'),F_('ikon','Ikon','select',{opts:Object.entries(ICONS)})]}]],
@@ -595,15 +596,26 @@ function galeriTab(slug,D,w){
 
 // the ready-made WhatsApp invitation, in the card's own language
 function pesanJemputan(slug,D){
-  const url=`${location.origin}/${slug}`,pair=`${D.lelaki.panggilan} & ${D.perempuan.panggilan}`;
-  const EN=D.bahasa==='en',tEn=()=>{const [y,m,d]=D.tarikh.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})},jEn=()=>{const [h,m]=D.mula.split(':').map(Number);return `${h%12||12}:${String(m||0).padStart(2,'0')} ${h<12?'AM':'PM'}`};
-  return EN?`${D.agama==='bukan'?'Hello!':'Assalamualaikum and warm greetings.'}\n\nWe would be honoured to have you at ${MAJLIS_T[jenisMajlis(D)].en.m} of ${pair}${D.tarikh?` on ${tEn()}`:''}${D.mula?`, ${jEn()}`:''}${D.tempat.nama?`, at ${D.tempat.nama}`:''}.\n\nPlease open our invitation here:\n${url}`:`${D.agama==='bukan'?'Salam sejahtera.':'Assalamualaikum dan salam sejahtera.'}\n\nDengan penuh kesyukuran, kami menjemput anda ke ${MAJLIS_T[jenisMajlis(D)].ms.m} ${pair}${D.tarikh?` pada ${tarikhPanjang(D.tarikh)}`:''}${D.mula?`, jam ${masa(D.mula)}`:''}${D.tempat.nama?` di ${D.tempat.nama}`:''}.\n\nSila buka kad jemputan di sini:\n${url}`;
+  const url=`${location.origin}/${slug}`,EN=D.bahasa==='en',umum=D.agama==='bukan',j=jenisMajlis(D),b=t=>`*${String(t||'').replace(/\*/g,'').replace(/\s+/g,' ').trim()}*`;
+  const tuan=D.pihak==='lelaki'?D.lelaki:D.perempuan,lain=D.pihak==='lelaki'?D.perempuan:D.lelaki,pair=`${tuan.panggilan} & ${lain.panggilan}`;
+  const penuh=p=>{p=pecahNama(p);return b([p.penuh||p.panggilan,p.bin].filter(Boolean).join(' '))},ibubapa=(x,y)=>[x,y].map(v=>String(v||'').trim()).filter(Boolean).join(' & ');
+  const K1=ibubapa(D.bapa,D.ibu),K2=ibubapa(D.bapa2,D.ibu2),P=D.tempat||{},alamat=String(P.alamat||'').split(/\s*\n\s*/).map(s=>s.replace(/,\s*$/,'').trim()).filter(Boolean).join(', '),lokasi=[P.nama,alamat].filter(Boolean).join(', ');
+  const tEn=()=>{const [y,m,d]=D.tarikh.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})},jEn=t=>{const [h,m]=t.split(':').map(Number);return `${h%12||12}:${String(m||0).padStart(2,'0')} ${h<12?'AM':'PM'}`};
+  const SALAM='السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ',waktu=f=>[D.mula,D.tamat].filter(Boolean).map(f).join(' - ');
+  const butir=(T,M,L,tk,wk)=>[D.tarikh&&`📅 ${T}: ${tk()}`,D.mula&&`🕚 ${M}: ${waktu(wk)}`,lokasi&&`📍 ${L}: ${lokasi}`].filter(Boolean).join('\n');
+  if(EN){const nama={tunang:'Engagement',nikah:'Nikah Ceremony',kahwin:'Wedding',tandang:'Wedding Reception'}[j];
+    return [`*${nama} Invitation: ${pair}* 💌`,umum?'Hello and warm greetings.':`${SALAM}\nand warm greetings.`,K1?`With joyful hearts, we,\n\n${b('The family of '+K1)}${K2?`\n\ntogether with\n\n${b('The family of '+K2)}`:''}\n\nrequest the honour of your presence at ${MAJLIS_T[j].en.m} of`:`With joyful hearts, we request the honour of your presence at ${MAJLIS_T[j].en.m} of`,`${penuh(tuan)}\n&\n${penuh(lain)}`,butir('Date','Time','Venue',tEn,jEn),'Your presence and blessings mean the world to us.',`Kindly RSVP through our invitation here:\n🔗 ${url}`,'Thank you ✨'].filter(Boolean).join('\n\n')}
+  const nama={tunang:'Majlis Pertunangan',nikah:'Majlis Akad Nikah',kahwin:'Majlis Perkahwinan',tandang:'Majlis Bertandang'}[j],m=MAJLIS_T[j].ms.m,syukur=umum?'Dengan penuh rasa syukur, kami':'Dengan penuh rasa syukur ke hadrat Allah SWT, kami';
+  return [`*Undangan ${nama} ${pair}* 💌`,umum?'Salam Sejahtera.':`${SALAM}\ndan Salam Sejahtera.`,
+    K1?`${syukur},\n\n${b('Keluarga '+K1)}${K2?`\n\nserta\n\n${b('Keluarga '+K2)}`:''}\n\ndengan segala hormatnya menjemput Tuan / Puan sekeluarga ke ${m} anakanda kami,`:`${syukur} dengan segala hormatnya menjemput Tuan / Puan sekeluarga ke ${m} kami,`,
+    `${penuh(tuan)}\n${K1&&!K2?'dengan pasangannya':'&'}\n${penuh(lain)}`,butir('Tarikh','Masa','Lokasi',()=>{const [h,...r]=tarikhPanjang(D.tarikh).split(', ');return `${r.join(', ')} (${h})`},masa),
+    `Kehadiran serta doa restu daripada Tuan / Puan amatlah kami hargai${umum?'.':' dan semoga majlis ini diberkati Allah SWT.'}`,`Sila sahkan kehadiran (RSVP) melalui kad jemputan di bawah:\n🔗 ${url}`,'Terima kasih ✨'].filter(Boolean).join('\n\n');
 }
 function shareTab(slug,D){
   const pane=document.getElementById('pane'),url=`${location.origin}/${slug}`;
   const text=pesanJemputan(slug,D);
   pane.innerHTML=`<div class="box"><h2>Link kad</h2><div class="row" style="margin-top:10px"><input id="u" value="${esc(url)}" readonly style="flex:1 1 240px"><button class="btn sm" id="cp">Salin</button><a class="btn sm fill" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">Kongsi di WhatsApp</a></div></div>
-  <div class="box"><h2>Mesej jemputan</h2><textarea id="tx" style="min-height:170px;margin-top:10px">${esc(text)}</textarea><div class="row" style="margin-top:8px"><button class="btn sm" id="cpt">Salin mesej</button></div></div>
+  <div class="box"><h2>Mesej jemputan</h2><textarea id="tx" style="min-height:440px;margin-top:10px">${esc(text)}</textarea><div class="row" style="margin-top:8px"><button class="btn sm" id="cpt">Salin mesej</button></div></div>
   <div class="box"><h2>Link dengan nama tetamu</h2><p class="muted small">Nama tetamu akan tertera pada sampul: "Kepada Encik Ali".</p><div class="row"><input id="gn" placeholder="cth. Encik Ali sekeluarga" style="flex:1 1 240px"><button class="btn sm" id="gb">Salin link</button></div><p class="small" id="gl" style="word-break:break-all"></p></div>`;
   const copy=async(t,b)=>{try{await navigator.clipboard.writeText(t);const o=b.textContent;b.textContent='Disalin ✓';setTimeout(()=>b.textContent=o,1800)}catch(e){prompt('Salin:',t)}};
   const $=id=>document.getElementById(id);
