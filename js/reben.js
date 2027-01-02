@@ -12,7 +12,7 @@ const HURUF={aa:{kotak:[40,6,394,290],nama:'A A',garis:[[424.0,266.0,0.83,420.9,
 
 const GAYA=`#rb{position:fixed;top:0;left:50%;width:var(--W);height:var(--H);margin-left:calc(var(--W)/-2);z-index:3;pointer-events:none;overflow:hidden}
 #rb img{position:absolute;display:block;max-width:none}#rb.tiada{visibility:hidden}
-#rbH{position:absolute;left:18.5%;width:63%;top:calc(var(--H)*.3 - var(--W)*.232);overflow:visible;fill:#6f4f98;filter:drop-shadow(0 1px 0 rgba(255,255,255,.75))}
+#rbH{position:absolute;left:25%;width:50%;top:calc(var(--H)*.3 - var(--W)*.184);overflow:visible;fill:#6f4f98;filter:drop-shadow(0 1px 0 rgba(255,255,255,.75))}
 #rbR{position:absolute;left:50%;top:calc(var(--H)*.566);width:calc(var(--W)*1.13);aspect-ratio:3/2;transform:translate(-49.9%,-35.6%);filter:drop-shadow(0 6px 6px rgba(70,50,100,.26))}
 .rbS{position:absolute;inset:0;transform-origin:50% 36%}.rbS.b{transform:scaleX(-1);left:-.2%}.rbS>div{position:absolute;inset:0}
 .rbE{transform-origin:47.4% 37%}.rbG{transform-origin:46.4% 34%}.rbL{transform-origin:0 36%}
@@ -21,10 +21,12 @@ const GAYA=`#rb{position:fixed;top:0;left:50%;width:var(--W);height:var(--H);mar
 #rbN{transform-origin:50% 50%}
 .rbB{position:absolute;left:-1%;top:calc(var(--H)*.555);width:30.5%;aspect-ratio:232/566;transform:translateY(-52%)}.rbB.b{left:auto;right:-1%;transform:translateY(-52%) scaleX(-1)}
 .rbB img{width:100%;transform-origin:0 50%;animation:rbB 5.4s ease-in-out infinite;filter:drop-shadow(0 4px 5px rgba(70,50,90,.2))}.rbB.b img{animation-delay:-2.1s}@keyframes rbB{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.6deg) scale(1.012)}}
-#rbC{position:absolute;left:50%;top:calc(var(--H)*.566);width:calc(var(--W)*.27);aspect-ratio:1;transform:translate(-50%,-50%);perspective:calc(var(--W)*1.7)}
+#rbC{position:absolute;left:50%;top:calc(var(--H)*.566);width:calc(var(--W)*.27);aspect-ratio:1;transform:translate(-50%,-50%)}
 #rbC img,#rbC i{position:absolute;inset:0;width:100%;height:100%}
 #rbC i{inset:5%;width:auto;height:auto;border-radius:50%;background:rgba(48,24,76,.5);filter:blur(5px);transform:translate(1%,5%)}
 @media(prefers-reduced-motion:reduce){#rb img{animation:none!important}}`;
+/* true: inisial ditulis garis demi garis. false: terus ada, tidak bergerak */
+const TULIS=false;
 const tunggu=ms=>new Promise(r=>setTimeout(r,ms)),had=v=>v<0?0:v>1?1:v;
 
 export function reben(kod,sebelum){
@@ -46,23 +48,19 @@ export function reben(kod,sebelum){
  const lukis=(n,f)=>{const d=f>=1?bentuk(G[n],G[n].j+1):bentuk(G[n],f*G[n].j);for(const e of P[n])e.setAttribute('d',d);for(const c of B)if(+c.dataset.b===n){const k=+c.dataset.u?had((f-.965)/.035):had(f*40);c.setAttribute('r',+c.dataset.r*k)}};
  /* menulis: garisan demi garisan, laju ikut panjang */
  let larian=0;
- function tulis(){const no=++larian;if(tenang){G.forEach((_,n)=>lukis(n,1));return}G.forEach((_,n)=>lukis(n,0));
+ function tulis(){const no=++larian;if(tenang||!TULIS){G.forEach((_,n)=>lukis(n,1));return}G.forEach((_,n)=>lukis(n,0));
   const masa=G.map(g=>260+g.j*2.05);let n=0,a=performance.now()+350;const jalan=t=>{if(no!==larian)return;const f=had((t-a)/masa[n]);if(t>=a)lukis(n,f*f*(3-2*f)*.55+f*.45);if(f>=1){lukis(n,1);if(++n>=G.length)return;a=t+90}requestAnimationFrame(jalan)};requestAnimationFrame(jalan)}
- /* membuka: cop dikopek sebiji, reben terlerai, langsir ditarik ke tepi */
+ /* membuka: cop pudar perlahan, reben terlerai, langsir ditarik ke tepi */
  let an=[];const ger=(e,k,ms,lewat=0,ease='ease-in-out')=>{const x=e.animate(k,{duration:ms,delay:lewat,easing:ease,fill:'forwards'});an.push(x);return x};
  async function buka(){const no=++larian;
   if(tenang){ger(E,[{opacity:1},{opacity:0}],400);await tunggu(300);return}
   G.forEach((_,n)=>lukis(n,1));
-  const cop=Q('#rbC img'),by=Q('#rbC i');cop.style.transformOrigin='58% 4%';
-  ger(cop,[{transform:'none',offset:0},{transform:'scale(.965)',offset:.07,easing:'ease-out'},{transform:'rotate3d(1,.35,0,9deg)',offset:.17},{transform:'rotate3d(1,.35,0,13deg)',offset:.26,easing:'ease-in'},
-   {transform:'translate(2%,-3%) rotate3d(1,.35,0,46deg) scale(1.04)',offset:.5,easing:'ease-out'},{transform:'translate(7%,-22%) rotate3d(1,.3,.1,30deg) scale(1.16)',offset:.66,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:'translate(34%,calc(var(--H)*.62)) rotate3d(.5,.3,.8,58deg) scale(1.22)'}],1750,0,'linear');
-  ger(by,[{transform:'translate(1%,5%)',opacity:1},{transform:'translate(1%,7%) scale(1.02)',opacity:.9,offset:.26},{transform:'translate(5%,20%) scale(1.02,.86)',opacity:.55,offset:.5},{transform:'translate(12%,46%) scale(1.15)',opacity:.22,offset:.68},{transform:'translate(18%,90%) scale(1.3)',opacity:0}],1750,0,'linear');
-  ger(Q('#rbR'),[{translate:'0 0'},{translate:'0 -.5%',offset:.55},{translate:'0 0'}],760,420);
-  await tunggu(1150);if(no!==larian)return;
+  ger(Q('#rbC'),[{opacity:1},{opacity:0}],900);
+  await tunggu(800);if(no!==larian)return;
   for(const e of QA('.rbG'))ger(e,[{transform:'none'},{transform:'rotate(-5deg) scale(.8,.86)',offset:.35},{transform:'rotate(-14deg) scale(.12,.2)',opacity:1,offset:.92},{transform:'rotate(-16deg) scale(.06,.1)',opacity:0}],1000,0,'cubic-bezier(.45,0,.4,1)');
   for(const e of QA('.rbE'))ger(e,[{transform:'none'},{transform:'translate(-.6%,2%) rotate(4deg) scale(1,1.1)',offset:.45},{transform:'translate(-1.5%,4%) rotate(9deg) scale(.96,1.2)'}],1000,0,'cubic-bezier(.45,0,.4,1)');
   ger(Q('#rbN'),[{transform:'none',opacity:1},{transform:'scale(1.12,.96)',offset:.55},{transform:'scale(1.35,.8)',opacity:1,offset:.8},{transform:'scale(1.6,.5)',opacity:0}],1040);
-  ger(Q('#rbH'),[{opacity:1},{opacity:0,transform:'translateY(-3%)'}],700,520);
+  ger(Q('#rbH'),[{opacity:1},{opacity:0}],700,520);
   await tunggu(860);if(no!==larian)return;
   for(const e of QA('.rbS'))ger(e.querySelector('.rbL'),[{transform:'none'},{transform:'translateX(-2%) rotate(5deg) scaleY(.94)',offset:.3},{transform:'translateX(-50%) rotate(13deg) scaleY(.8)'}],1300,0,'cubic-bezier(.45,0,.55,1)'),ger(e.querySelector('.rbE'),[{translate:'0 0'},{translate:'-2% 2%',offset:.3},{translate:'-52% 13%'}],1300,0,'cubic-bezier(.45,0,.55,1)');
   QA('.rbB img').forEach(e=>ger(e.parentNode,[{translate:'0 0'},{translate:(e.parentNode.classList.contains('b')?'':'-')+'115% 2%'}],1700,350,'cubic-bezier(.5,0,.6,1)'));
