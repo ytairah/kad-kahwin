@@ -413,7 +413,7 @@ function render(D,media,c){
  let hk='';try{hk=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ').trim()}catch(e){}if(hk.length>=50||PV)hk='';isi('kpd',hk&&`${T.kepada}: ${hk}`);isi('kpdG',hk&&`${T.kepada}: ${hk}`);
  I('n1').textContent=n1;I('n2').textContent=n2;mekarNama();isi('tk1',dt(D.tarikh,1));
  isi('bism',T.bism);I('ibp').innerHTML=[D.bapa,D.ibu].filter(Boolean).map(esc).join('<br>&amp; ');isi('inv',T.inv(D.pihak).replace(/ \| /g,'\u00a0| '));
- const penuh=p=>{p=pecahNama(p);return `<h3>${esc(p.penuh||p.panggilan||'')}${p.bin?`<br>${esc(p.bin)}`:''}</h3>`};I('cpl').innerHTML=penuh(tuan)+`<p style="margin:10px 0"><i>${esc(T.dengan)}</i></p>`+penuh(lain);
+ const penuh=p=>{p=pecahNama(p);return `<h3><span class="np">${esc(p.penuh||p.panggilan||'')}</span>${p.bin?`<br>${esc(p.bin)}`:''}</h3>`};I('cpl').innerHTML=penuh(tuan)+`<p style="margin:10px 0"><i>${esc(T.dengan)}</i></p>`+penuh(lain);
  I('tk2').innerHTML=[dt(D.tarikh,1),umum?'':D.hijrah,[tm(D.mula),tm(D.tamat)].filter(Boolean).join(` ${T.hingga} `)].filter(Boolean).map(esc).join('<br>');ada('tarikh',D.tarikh);
  isi('lNama',P.nama);isi('lKaw',P.kawasan);ada('lokasi',P.nama||P.alamat);
  const ac=[...(D.aturcara||[])].filter(a=>a.acara).sort((a,b)=>String(a.masa).localeCompare(String(b.masa)));ada('aturcara',ac.length);

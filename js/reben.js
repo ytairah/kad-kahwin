@@ -16,6 +16,7 @@ const GAYA=`#rb{position:fixed;top:0;left:50%;width:var(--W);height:var(--H);mar
 #rbH{position:absolute;left:25%;width:50%;top:calc(var(--H)*.3 - var(--W)*.184)}
 #akhir::before{top:-84px!important;background:radial-gradient(42% 26% at 50% 27%,rgba(var(--kb),.9),rgba(var(--kb),.62) 52%,transparent),radial-gradient(50% 50% at 50% 54%,rgba(var(--kb),.95),rgba(var(--kb),.78) 55%,transparent)!important}
 #rbT{display:block;width:min(56%,236px);margin:0 auto 14px}
+.np{display:block;font:400 clamp(40px,calc(var(--W)*.122),60px)/1.1 "Pinyon Script",cursive;text-wrap:balance;padding:.06em 0 .04em}.np+br{display:none}
 #rbR{position:absolute;left:50%;top:calc(var(--H)*.566);width:calc(var(--W)*1.13);aspect-ratio:3/2;transform:translate(-49.9%,-35.6%);filter:drop-shadow(0 6px 6px rgba(70,50,100,.26))}
 .rbS{position:absolute;inset:0;transform-origin:50% 36%}.rbS.b{transform:scaleX(-1);left:-.2%}.rbS>div{position:absolute;inset:0}
 .rbE{transform-origin:47.4% 37%}.rbG{transform-origin:46.4% 34%}.rbL{transform-origin:0 36%}
