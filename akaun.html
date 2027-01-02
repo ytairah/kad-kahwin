@@ -78,13 +78,14 @@ async function listView(){
 const isTmp=s=>String(s).startsWith('draf-');
 async function newDraft(){
   app.innerHTML='<p class="muted">Menyediakan kad anda…</p>';
-  const tpl=pickedTpl(),tema=temaNo(tpl,new URLSearchParams(location.search).get('tema'));
+  const q=new URLSearchParams(location.search),tpl=pickedTpl(),tema=temaNo(tpl,q.get('tema'));
+  const depan=tpl==='glasshouse'&&q.get('depan')==='aa'?'aa':''; // a front made for one customer, given by a link sent to them; not offered in the shop
   try{const s=await F.getDocs(F.query(F.collection(F.db,'weddings'),F.where('uid','==',USER.uid)));
     const old=s.docs.find(x=>isTmp(x.id)&&x.data().status==='draf'&&(x.data().d||{}).baru);let id;
-    if(old){id=old.id;const d=old.data().d;if(d.tpl!==tpl||d.tema!==tema||d.bahasa!==LG)await F.updateDoc(old.ref,{d:tukarMajlis({...tukarBahasa(d,LG==='en'),tpl,tema}),updatedAt:F.serverTimestamp()})}
+    if(old){id=old.id;const d=old.data().d;if(d.tpl!==tpl||d.tema!==tema||d.bahasa!==LG||(d.depan||'')!==depan)await F.updateDoc(old.ref,{d:tukarMajlis({...tukarBahasa(d,LG==='en'),tpl,tema,depan}),updatedAt:F.serverTimestamp()})}
     else{id='draf-'+Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('');
       const d=BLANK();d.lelaki={panggilan:'Irfan',penuh:'Irfan bin Zulkifli',bin:''};d.perempuan={panggilan:'Nadia',penuh:'Nadia binti Hakim',bin:''};
-      d.hashtag='#IrfanNadiaSelamanya';d.tpl=tpl;d.tema=tema;d.baru=true;tukarBahasa(d,LG==='en');tukarMajlis(d);
+      d.hashtag='#IrfanNadiaSelamanya';d.tpl=tpl;d.tema=tema;if(depan)d.depan=depan;d.baru=true;tukarBahasa(d,LG==='en');tukarMajlis(d);
       await F.setDoc(F.doc(F.db,'weddings',id),{uid:USER.uid,status:'draf',d,createdAt:F.serverTimestamp(),updatedAt:F.serverTimestamp()})}
     history.replaceState(null,'','/akaun#kad/'+id);route()}
   catch(e){app.innerHTML=`<p><a href="#">← Kad Saya</a></p><div class="msg bad">Kad tidak dapat dibuat (${esc(e.code||e.message)}). Sila cuba lagi.</div>`}
