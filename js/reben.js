@@ -73,7 +73,7 @@ export function reben(kod,sebelum){
   const K=[],warna=()=>{const a=M();return a<.3?0:a<.55?1:a<.68?2:a<.84?3:4};
   for(let i=0;i<330;i++){const j=Math.sqrt(M())*.49,a=M()*6.283,l=S*(.2+M()*M()*1.35);K.push({x:Math.cos(a)*j*S,y:Math.sin(a)*j*S,a,l,p:.5+M()*.9,m:.01+j*.44+M()*.05,h:1.1+M()*1.3,n:S*(.15+M()*.75),z:S*(.035+M()*M()*.085),f:M()*6.3,v:7+M()*9,w:warna()})}
   /* separuh lagi kelopak: terpelanting lembut, kemudian melayang turun sambil berpusing */
-  const B=[];for(let i=0;i<54;i++){const j=Math.sqrt(M())*.44,a=M()*6.283;B.push({x:Math.cos(a)*j*S,y:Math.sin(a)*j*S,a:a+(M()-.5)*.5,l:S*(.35+M()*1.25),m:.01+j*.4,h:2.1+M()*1.2,z:S*(.075+M()*.085),r:M()*6.3,vr:(M()-.5)*3.6,f:M()*6.3,vf:2.4+M()*2.6,g:S*(.55+M()*.7),s:KELOPAK[M()*KELOPAK.length|0]})}
+  const B=[];for(let i=0;i<54;i++){const j=Math.sqrt(M())*.44,a=M()*6.283;B.push({x:Math.cos(a)*j*S,y:Math.sin(a)*j*S,a:a+(M()-.5)*.5,l:S*(.35+M()*1.25),m:.01+j*.4,h:2.1+M()*1.2,z:S*(.06+M()*.068),r:M()*6.3,vr:(M()-.5)*3.6,f:M()*6.3,vf:2.4+M()*2.6,g:S*(.55+M()*.7),s:KELOPAK[M()*KELOPAK.length|0]})}
   const J=[];let t0=performance.now(),lalu=0,hutang=0;
   const titik=(b,x,y,z,al)=>{k.globalAlpha=al;k.drawImage(DEBU[b.w],x-z,y-z,z*2,z*2)};
   const lukisP=t=>{if(no!==larian){k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,c.width,c.height);return}const u=Math.max(0,(t-t0)/1000),dt=Math.min(.05,u-lalu);lalu=u;k.setTransform(d,0,0,d,0,0);k.globalAlpha=1;k.clearRect(0,0,W,T);let ada=u<.9;
