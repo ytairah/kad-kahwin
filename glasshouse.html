@@ -287,7 +287,7 @@ const tetap=[0,1].map(i=>({x:0,y:0,vx:0,vy:0,f:i*2.1,s:0,u:1,h:1e9,i:[4,2,1][i],
 function lukisRama(b,t){if(!sR)return;const[hx,hy,ex,ey]=BD[b.i],mx=(hx+ex)/2,my=(hy+ey)/2,ax=Math.atan2(hy-ey,hx-ex),depan=b.i===2||b.i===5,laj=Math.hypot(b.vx,b.vy);
  // kepak: laju bila naik, melayang seketika bila turun
  const layang=had(.5+.5*Math.sin(t*.9+b.f*3)-(b.vy<0?.35:0)),fz=t*b.kp+b.f*5,kp=.60+.40*Math.sin(fz+.5*Math.sin(fz)),buka=.24+.76*(kp*(1-layang*.75)+.93*layang*.75);
- const mau=b.vx<-6?-1:b.vx>6?1:Math.sign(b.hd)||1;b.hd+=(mau-b.hd)*.09;const muka=depan?1:Math.abs(b.hd)<.16?.16*(Math.sign(b.hd)||1):b.hd,z=b.s/200*(b.cop?had(.4+b.u*1.1):1);
+ const mau=b.vx<-6?-1:b.vx>6?1:Math.sign(b.hd)||1;b.hd+=(mau-b.hd)*.09;const muka=depan?1:Math.abs(b.hd)<.16?.16*(Math.sign(b.hd)||1):b.hd,z=b.s/200*(b.cop?had(.3+b.u*1.8):1);
  const con=depan?had(b.vx/160,-.7,.7):had(b.vy/260,-.45,.45);
  cx.save();cx.globalAlpha=had(b.u*4)*had((b.h-b.u)*1.1)*(b.pudar??1);cx.translate(b.x,b.y+Math.sin(fz)*b.s*-.035);cx.scale(muka*z,z);cx.rotate(con);
  cx.rotate(ax);cx.scale(1,buka);cx.rotate(-ax);cx.drawImage(sR,b.i*200,0,200,200,-mx,-my,200,200);const lilin=b.cop?1-had((b.u-.5)/1.8):0;if(lilin){cx.globalAlpha*=lilin;cx.drawImage(ramaLilin(),b.i*200,0,200,200,-mx,-my,200,200)}cx.restore()}

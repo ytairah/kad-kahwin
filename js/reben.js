@@ -25,6 +25,7 @@ const GAYA=`#rb{position:fixed;top:0;left:50%;width:var(--W);height:var(--H);mar
 .rbB{position:absolute;left:-1%;top:calc(var(--H)*.555);width:30.5%;aspect-ratio:232/566;transform:translateY(-52%)}.rbB.b{left:auto;right:-1%;transform:translateY(-52%) scaleX(-1)}
 .rbB img{width:100%;transform-origin:0 50%;animation:rbB 5.4s ease-in-out infinite;filter:drop-shadow(0 4px 5px rgba(70,50,90,.2))}.rbB.b img{animation-delay:-2.1s}@keyframes rbB{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.6deg) scale(1.012)}}
 #rbC{position:absolute;left:50%;top:calc(var(--H)*.566);width:calc(var(--W)*.27);aspect-ratio:1;transform:translate(-50%,-50%)}
+#rbP{position:absolute;inset:0;width:100%;height:100%}
 #rbC img,#rbC i{position:absolute;inset:0;width:100%;height:100%}
 #rbC i{inset:5%;width:auto;height:auto;border-radius:50%;background:rgba(48,24,76,.5);filter:blur(5px);transform:translate(1%,5%)}
 @media(prefers-reduced-motion:reduce){#rb img{animation:none!important}}`;
@@ -53,17 +54,27 @@ export function reben(kod,sebelum){
  const Z=inisial(H,'rbH',tenang);
  const g=(n,x,y,w)=>`<img src="${A+n}.webp?v=1" alt="" style="left:${x}%;top:${y}%;width:${w}%">`;
  const sebelah=b=>`<div class="rbS${b}"><div class="rbL">${g('selempang',0,13.672,47.135)}</div><div class="rbE">${g('ekor',25.781,35.156,22.656)}</div><div class="rbG">${g('gelung',23.177,11.523,23.958)}</div></div>`;
- const E=document.createElement('div');E.id='rb';E.innerHTML=`${Z.svg}<div id="rbR">${sebelah('')}${sebelah(' b')}${g('simpul',45.573,28.32,8.594).replace('<img','<img id="rbN"')}</div><div class="rbB"><img src="${A}bunga.webp?v=1" alt=""></div><div class="rbB b"><img src="${A}bunga.webp?v=1" alt=""></div><div id="rbC"><i></i><img src="${A}cop.webp?v=1" alt=""></div>`;
+ const E=document.createElement('div');E.id='rb';E.innerHTML=`${Z.svg}<div id="rbR">${sebelah('')}${sebelah(' b')}${g('simpul',45.573,28.32,8.594).replace('<img','<img id="rbN"')}</div><div class="rbB"><img src="${A}bunga.webp?v=1" alt=""></div><div class="rbB b"><img src="${A}bunga.webp?v=1" alt=""></div><div id="rbC"><i></i><img src="${A}cop.webp?v=1" alt=""></div><canvas id="rbP"></canvas>`;
  sebelum.before(E);Z.pasang(E);Z.penuh();
  const Q=s=>E.querySelector(s),QA=s=>[...E.querySelectorAll(s)];
- /* membuka: cop jadi rama-rama, reben terlerai, langsir ditarik ke tepi */
+ /* membuka: cop pecah jadi rama-rama, reben terlerai, langsir ditarik ke tepi */
  let an=[];const ger=(e,k,ms,lewat=0,ease='ease-in-out')=>{const x=e.animate(k,{duration:ms,delay:lewat,easing:ease,fill:'forwards'});an.push(x);return x};
  let larian=0;
+ /* serpihan: cop dibahagi kepada banyak kepingan kecil tak sekata, semua terpelanting serentak dari tengah */
+ function pecah(no){const im=Q('#rbC img'),c=Q('#rbP'),eb=E.getBoundingClientRect(),r=Q('#rbC').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),W=eb.width,T=eb.height,S=im.offsetWidth,X=r.left-eb.left+r.width/2,Y=r.top-eb.top+r.height/2;
+  c.width=W*d;c.height=T*d;const k=c.getContext('2d'),N=[[0,0]];for(const[n,j]of[[6,.17],[11,.33],[15,.47]])for(let i=0;i<n;i++){const a=(i+Math.random()*.75)/n*6.283+j*9,q=j+(Math.random()-.5)*.09;N.push([Math.cos(a)*q,Math.sin(a)*q])}
+  const K=N.map((o,i)=>{let p=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]];N.forEach((b,j)=>{if(j===i||!p.length)return;const nx=b[0]-o[0],ny=b[1]-o[1],m=(b[0]*b[0]+b[1]*b[1]-o[0]*o[0]-o[1]*o[1])/2,f=v=>v[0]*nx+v[1]*ny-m,q=[];p.forEach((v,n)=>{const w=p[(n+1)%p.length],a=f(v),e=f(w);if(a<=0)q.push(v);if(a*e<0){const t=a/(a-e);q.push([v[0]+(w[0]-v[0])*t,v[1]+(w[1]-v[1])*t])}});p=q});
+   const a=Math.atan2(o[1],o[0])+(Math.random()-.5)*.7,l=S*(1.5+Math.random()*2.3);return {o,p,x:o[0]*S,y:o[1]*S,vx:Math.cos(a)*l,vy:Math.sin(a)*l-S*1.1,r:0,vr:(Math.random()-.5)*13,f:Math.random()*6,vf:5+Math.random()*9,h:.75+Math.random()*.55}}).filter(e=>e.p.length>2);
+  let t0=performance.now(),u=0;const lukisP=t=>{if(no!==larian){k.clearRect(0,0,c.width,c.height);return}const dt=Math.min(.04,Math.max(0,(t-t0)/1000));t0=t;u+=dt;k.setTransform(d,0,0,d,0,0);k.clearRect(0,0,W,T);let ada=false;
+   for(const e of K){if(u>e.h)continue;ada=true;const g=Math.exp(-2.1*dt);e.vx*=g;e.vy=e.vy*g+S*5.2*dt;e.x+=e.vx*dt;e.y+=e.vy*dt;e.r+=e.vr*dt;const v=Math.max(0,(u/e.h-.45)/.55),z=1-v*v;
+    k.save();k.translate(X+e.x,Y+e.y);k.rotate(e.r);k.scale(z*(.45+.55*Math.abs(Math.cos(e.f*Math.min(1,u*3)+e.vf*u))),z);k.beginPath();e.p.forEach((q,n)=>k[n?'lineTo':'moveTo']((q[0]-e.o[0])*S,(q[1]-e.o[1])*S));k.closePath();k.clip();k.drawImage(im,-e.o[0]*S-S/2,-e.o[1]*S-S/2,S,S);k.restore()}
+   if(ada)requestAnimationFrame(lukisP)};Q('#rbC').style.visibility='hidden';lukisP(t0)}
  async function buka(jadiRama){const no=++larian;
   if(tenang){ger(E,[{opacity:1},{opacity:0}],400);await tunggu(300);return}
-  /* cop lilin bertukar menjadi rama-rama */
-  ger(Q('#rbC'),[{opacity:1,scale:1},{opacity:1,scale:1.06,offset:.28},{opacity:0,scale:.62}],820);setTimeout(()=>{if(no===larian&&jadiRama)jadiRama()},260);
-  await tunggu(1000);if(no!==larian)return;
+  /* cop lilin pecah menjadi serpihan kecil, rama-rama keluar dari situ */
+  ger(Q('#rbC'),[{scale:1},{scale:.95,offset:.4,easing:'ease-out'},{scale:1.07}],300);await tunggu(290);if(no!==larian)return;
+  pecah(no);if(jadiRama)jadiRama();
+  await tunggu(620);if(no!==larian)return;
   for(const e of QA('.rbG'))ger(e,[{transform:'none'},{transform:'rotate(-5deg) scale(.8,.86)',offset:.35},{transform:'rotate(-14deg) scale(.12,.2)',opacity:1,offset:.92},{transform:'rotate(-16deg) scale(.06,.1)',opacity:0}],1000,0,'cubic-bezier(.45,0,.4,1)');
   for(const e of QA('.rbE'))ger(e,[{transform:'none'},{transform:'translate(-.6%,2%) rotate(4deg) scale(1,1.1)',offset:.45},{transform:'translate(-1.5%,4%) rotate(9deg) scale(.96,1.2)'}],1000,0,'cubic-bezier(.45,0,.4,1)');
   ger(Q('#rbN'),[{transform:'none',opacity:1},{transform:'scale(1.12,.96)',offset:.55},{transform:'scale(1.35,.8)',opacity:1,offset:.8},{transform:'scale(1.6,.5)',opacity:0}],1040);
@@ -72,7 +83,7 @@ export function reben(kod,sebelum){
   for(const e of QA('.rbS'))ger(e.querySelector('.rbL'),[{transform:'none'},{transform:'translateX(-2%) rotate(5deg) scaleY(.94)',offset:.3},{transform:'translateX(-50%) rotate(13deg) scaleY(.8)'}],1300,0,'cubic-bezier(.45,0,.55,1)'),ger(e.querySelector('.rbE'),[{translate:'0 0'},{translate:'-2% 2%',offset:.3},{translate:'-52% 13%'}],1300,0,'cubic-bezier(.45,0,.55,1)');
   QA('.rbB img').forEach(e=>ger(e.parentNode,[{translate:'0 0'},{translate:(e.parentNode.classList.contains('b')?'':'-')+'115% 2%'}],1700,350,'cubic-bezier(.5,0,.6,1)'));
   setTimeout(()=>{if(no===larian)E.classList.add('tiada')},2150)}
- const bersih=()=>{larian++;an.forEach(x=>x.cancel());an=[]};
+ const bersih=()=>{larian++;Q('#rbC').style.visibility='';Q('#rbP').width=1;an.forEach(x=>x.cancel());an=[]};
  return {teks:{ms:'Sentuh kad untuk masuk',en:'Touch the card to enter'},sedia:Promise.all(QA('img').map(i=>i.decode().catch(()=>{}))),buka,
   /* inisial sekali lagi di penutup, ditulis bila tetamu sampai */
   penutup(e){const X=inisial(H,'rbT',tenang);e.insertAdjacentHTML('afterbegin',X.svg);X.pasang(e);X.kosong();let dah=false;
