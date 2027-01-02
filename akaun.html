@@ -208,8 +208,11 @@ function payBox(slug,w,D,msg,full){
   const el=document.getElementById('payW');if(!el)return;
   const q=new URLSearchParams(location.search);
   const tidyUrl=()=>history.replaceState(null,'','/akaun'+location.hash);
-  if(w.status==='aktif'){
-    if(q.get('bayar')===slug&&!q.get('galeri')&&!q.get('suara')){tidyUrl();el.innerHTML=`<div class="msg ok"><b>Terima kasih! Kad anda kini aktif.</b> Resit telah dihantar ke e-mel anda. Kongsi link kad kepada tetamu melalui tab <b>Kongsi</b>.</div>`}
+  if(w.status==='aktif'){el.innerHTML='';
+    if(q.get('bayar')===slug&&!q.get('galeri')&&!q.get('suara')){tidyUrl();el.innerHTML=`<div class="msg ok"><b>Terima kasih! Kad anda kini aktif.</b> Resit telah dihantar ke e-mel anda. </div>`}
+    el.insertAdjacentHTML('beforeend',`<div class="box" id="jmp"><h2>Jemput tetamu</h2><p class="muted small" style="margin:6px 0 12px">Mesej jemputan sudah siap ditulis, lengkap dengan link kad. Pilih siapa yang anda mahu jemput dan tekan hantar.</p><div class="row"><a class="btn fill" id="jmpW" target="_blank" rel="noopener" href="https://wa.me/">Hantar jemputan di WhatsApp</a><button type="button" class="btn sm ghost" id="jmpU">Lihat atau ubah mesej</button></div></div>`);
+    document.getElementById('jmpW').onclick=e=>{e.currentTarget.href='https://wa.me/?text='+encodeURIComponent(pesanJemputan(slug,D))};
+    document.getElementById('jmpU').onclick=()=>{const t=document.querySelector('.tabs [data-t=kongsi]');t.click();t.scrollIntoView({block:'start',behavior:'smooth'})};
     return}
   if(w.status==='tamat'){el.innerHTML=`<div class="msg info">Tempoh kad ini telah tamat (4 bulan selepas tarikh majlis). Tetamu tidak lagi boleh membukanya.</div>`;return}
   // on the edit page a draft only shows a short note; payment has its own page
@@ -590,10 +593,15 @@ function galeriTab(slug,D,w){
   document.getElementById('gC').onclick=async e=>{try{await navigator.clipboard.writeText(url);e.target.textContent='Disalin ✓'}catch(x){prompt('Salin:',url)}};
 }
 
-function shareTab(slug,D){
-  const pane=document.getElementById('pane'),url=`${location.origin}/${slug}`,pair=`${D.lelaki.panggilan} & ${D.perempuan.panggilan}`;
+// the ready-made WhatsApp invitation, in the card's own language
+function pesanJemputan(slug,D){
+  const url=`${location.origin}/${slug}`,pair=`${D.lelaki.panggilan} & ${D.perempuan.panggilan}`;
   const EN=D.bahasa==='en',tEn=()=>{const [y,m,d]=D.tarikh.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})},jEn=()=>{const [h,m]=D.mula.split(':').map(Number);return `${h%12||12}:${String(m||0).padStart(2,'0')} ${h<12?'AM':'PM'}`};
-  const text=EN?`${D.agama==='bukan'?'Hello!':'Assalamualaikum and warm greetings.'}\n\nWe would be honoured to have you at ${MAJLIS_T[jenisMajlis(D)].en.m} of ${pair}${D.tarikh?` on ${tEn()}`:''}${D.mula?`, ${jEn()}`:''}${D.tempat.nama?`, at ${D.tempat.nama}`:''}.\n\nPlease open our invitation here:\n${url}`:`${D.agama==='bukan'?'Salam sejahtera.':'Assalamualaikum dan salam sejahtera.'}\n\nDengan penuh kesyukuran, kami menjemput anda ke ${MAJLIS_T[jenisMajlis(D)].ms.m} ${pair}${D.tarikh?` pada ${tarikhPanjang(D.tarikh)}`:''}${D.mula?`, jam ${masa(D.mula)}`:''}${D.tempat.nama?` di ${D.tempat.nama}`:''}.\n\nSila buka kad jemputan di sini:\n${url}`;
+  return EN?`${D.agama==='bukan'?'Hello!':'Assalamualaikum and warm greetings.'}\n\nWe would be honoured to have you at ${MAJLIS_T[jenisMajlis(D)].en.m} of ${pair}${D.tarikh?` on ${tEn()}`:''}${D.mula?`, ${jEn()}`:''}${D.tempat.nama?`, at ${D.tempat.nama}`:''}.\n\nPlease open our invitation here:\n${url}`:`${D.agama==='bukan'?'Salam sejahtera.':'Assalamualaikum dan salam sejahtera.'}\n\nDengan penuh kesyukuran, kami menjemput anda ke ${MAJLIS_T[jenisMajlis(D)].ms.m} ${pair}${D.tarikh?` pada ${tarikhPanjang(D.tarikh)}`:''}${D.mula?`, jam ${masa(D.mula)}`:''}${D.tempat.nama?` di ${D.tempat.nama}`:''}.\n\nSila buka kad jemputan di sini:\n${url}`;
+}
+function shareTab(slug,D){
+  const pane=document.getElementById('pane'),url=`${location.origin}/${slug}`;
+  const text=pesanJemputan(slug,D);
   pane.innerHTML=`<div class="box"><h2>Link kad</h2><div class="row" style="margin-top:10px"><input id="u" value="${esc(url)}" readonly style="flex:1 1 240px"><button class="btn sm" id="cp">Salin</button><a class="btn sm fill" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">Kongsi di WhatsApp</a></div></div>
   <div class="box"><h2>Mesej jemputan</h2><textarea id="tx" style="min-height:170px;margin-top:10px">${esc(text)}</textarea><div class="row" style="margin-top:8px"><button class="btn sm" id="cpt">Salin mesej</button></div></div>
   <div class="box"><h2>Link dengan nama tetamu</h2><p class="muted small">Nama tetamu akan tertera pada sampul: "Kepada Encik Ali".</p><div class="row"><input id="gn" placeholder="cth. Encik Ali sekeluarga" style="flex:1 1 240px"><button class="btn sm" id="gb">Salin link</button></div><p class="small" id="gl" style="word-break:break-all"></p></div>`;

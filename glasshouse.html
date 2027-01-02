@@ -393,7 +393,7 @@ const local=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(
 const msOf=t=>t&&t.toMillis?t.toMillis():(typeof t==='number'?t:Date.now());
 async function loadCard(){
  if(PV)return pvCard();
- if(demo){L=qs.get('lang')==='en'?'en':'ms';const B=L==='en'?DEMO_EN:DEMO;return {d:contohMajlis({...B,...demoNama('glasshouse',B,L==='en'),tpl:'glasshouse',tema:qs.get('tema'),bahasa:L},qs.get('majlis'),L),media:{},status:'aktif',galeri:true}}
+ if(demo){L=qs.get('lang')==='en'?'en':'ms';const B=L==='en'?DEMO_EN:DEMO;let d=contohMajlis({...B,...demoNama('glasshouse',B,L==='en'),tpl:'glasshouse',tema:qs.get('tema'),bahasa:L},qs.get('majlis'),L);if(qs.get('depan')==='aa')d=JSON.parse(JSON.stringify(d).replace(/Nadia/g,'Aina').replace(/Irfan/g,'Adam'));return {d,media:{},status:'aktif',galeri:true}}
  F=await firestore();
  const ref=F.doc(F.db,'weddings',slug),get=async()=>{const s=await F.getDoc(ref);return s.exists()?s.data():null};
  let w=null,denied=false;try{w=await get()}catch(e){denied=true}

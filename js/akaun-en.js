@@ -32,7 +32,7 @@ const D={
   'Kad tidak dijumpai atau anda tiada akses.':"Card not found, or you don't have access to it.",'Pratonton kad ↗':'Preview card ↗',
   'Butiran kad':'Card details','Ucapan':'Wishes','Hadiah':'Gifts','Kongsi':'Share',
   // payment
-  'Terima kasih! Kad anda kini aktif.':'Thank you! Your card is now active.',' Resit telah dihantar ke e-mel anda. Kongsi link kad kepada tetamu melalui tab ':' A receipt has been sent to your email. Share the card link with your guests from the ',
+  'Terima kasih! Kad anda kini aktif.':'Thank you! Your card is now active.',' Resit telah dihantar ke e-mel anda. ':' A receipt has been sent to your email. ',
   'Tempoh kad ini telah tamat (4 bulan selepas tarikh majlis). Tetamu tidak lagi boleh membukanya.':'This card has expired (4 months after the event date). Guests can no longer open it.',
   'MP3 atau M4A, maksimum 10MB. Gunakan lagu yang anda ada hak atau kebenaran untuk guna.':'MP3 or M4A, up to 10MB. Use a song you have the right or permission to use.',
   'Lagu anda sendiri':'Your own song','Muat naik lagu':'Upload a song','Tukar lagu':'Change song','Buang':'Remove','Memuat naik…':'Uploading…',
@@ -218,6 +218,7 @@ const D={
   ' · belum ditempah':' · not reserved yet','Buka semula':'Reopen','Buka semula hadiah ini supaya tetamu lain boleh menempahnya?':'Reopen this gift so other guests can reserve it?',
   'Tidak dapat dibuka semula.':"Couldn't reopen it.",
   // share
+  'Jemput tetamu':'Invite your guests','Mesej jemputan sudah siap ditulis, lengkap dengan link kad. Pilih siapa yang anda mahu jemput dan tekan hantar.':'Your invitation message is ready, with the card link included. Choose who to invite and press send.','Hantar jemputan di WhatsApp':'Send invitation on WhatsApp','Lihat atau ubah mesej':'See or edit the message',
   'Link kad':'Card link','Salin':'Copy','Kongsi di WhatsApp':'Share on WhatsApp','Mesej jemputan':'Invitation message','Salin mesej':'Copy message',
   'Link dengan nama tetamu':'Link with a guest name','Nama tetamu akan tertera pada sampul: "Kepada Encik Ali".':'The guest\'s name appears on the envelope: "Kepada Encik Ali" (To Encik Ali).',
   'cth. Encik Ali sekeluarga':'e.g. Encik Ali sekeluarga','Salin link':'Copy link','Disalin ✓':'Copied ✓','Salin:':'Copy:',
